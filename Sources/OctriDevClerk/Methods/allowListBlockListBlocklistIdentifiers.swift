@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AllowListBlockListMethods {
+public extension AllowListBlockListMethods {
     /// Get a list of all identifiers which are not allowed to access an instance
-    public static func listBlocklistIdentifiers(
+    static func listBlocklistIdentifiers(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> BlocklistIdentifiers {
@@ -30,7 +30,7 @@ extension AllowListBlockListMethods {
     /// - Parameters:
     ///   - identifier: The identifier to be added in the block-list. This can be an
     ///     email address, a phone number, or a web3 wallet.
-    public static func createBlocklistIdentifier(
+    static func createBlocklistIdentifier(
         config: ClientConfig,
         identifier: String,
         requestOptions: RequestOptions? = nil
@@ -57,7 +57,7 @@ extension AllowListBlockListMethods {
     ///
     /// - Parameters:
     ///   - identifierId: The ID of the identifier to delete from the block-list
-    public static func deleteBlocklistIdentifier(
+    static func deleteBlocklistIdentifier(
         config: ClientConfig,
         identifierId: String,
         requestOptions: RequestOptions? = nil
@@ -80,6 +80,6 @@ struct CreateBlocklistIdentifierRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.identifier, forKey: SdkCodingKey("identifier"))
+        try keyedContainer.encode(identifier, forKey: SdkCodingKey("identifier"))
     }
 }

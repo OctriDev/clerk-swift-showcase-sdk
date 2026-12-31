@@ -9,7 +9,7 @@ import Foundation
 
 public enum MachinesMethods {}
 
-extension MachinesMethods {
+public extension MachinesMethods {
     /// This request returns the list of machines for an instance. The machines are ordered by descending creation date
     /// (i.e. most recent machines will be returned first)
     ///
@@ -26,7 +26,7 @@ extension MachinesMethods {
     ///     For example, to return machines in descending order by `created_at`, use
     ///     `-created_at`. If you don't use `+` or `-`, then `+` is implied. Defaults to
     ///     `-created_at`.
-    public static func listMachines(
+    static func listMachines(
         config: ClientConfig,
         limit: Int? = nil,
         offset: Int? = nil,
@@ -34,11 +34,11 @@ extension MachinesMethods {
         orderBy: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -59,8 +59,9 @@ extension MachinesMethods {
                 "400": ClerkErrors.self,
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
-                "422": ClerkErrors.self
-            ])
+                "422": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

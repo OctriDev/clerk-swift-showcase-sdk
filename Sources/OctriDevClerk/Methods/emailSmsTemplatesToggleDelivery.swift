@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailSmsTemplatesMethods {
+public extension EmailSmsTemplatesMethods {
     /// Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk will not deliver the
     /// resulting email or SMS. The app developer will need to listen to the `email.created` or `sms.created` webhooks
     /// in order to handle delivery themselves.
@@ -19,7 +19,7 @@ extension EmailSmsTemplatesMethods {
     ///     based on the current template
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func toggleTemplateDelivery(
+    static func toggleTemplateDelivery(
         config: ClientConfig,
         templateType: ToggleTemplateDeliveryTemplateType,
         slug: String,
@@ -35,7 +35,7 @@ extension EmailSmsTemplatesMethods {
                 sdkPathParameter("template_type", templateType),
                 "/",
                 sdkPathParameter("slug", slug),
-                "/toggle_delivery"
+                "/toggle_delivery",
             ].joined(),
             config: config,
             body: requestBody,
@@ -47,7 +47,7 @@ extension EmailSmsTemplatesMethods {
                 "401": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "423": ClerkErrors.self,
-                "429": ClerkErrors.self
+                "429": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,6 +59,6 @@ struct ToggleTemplateDeliveryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.deliveredByClerk, forKey: SdkCodingKey("delivered_by_clerk"))
+        try keyedContainer.encodeIfPresent(deliveredByClerk, forKey: SdkCodingKey("delivered_by_clerk"))
     }
 }

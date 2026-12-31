@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MachinesMethods {
+public extension MachinesMethods {
     /// Retrieves the secret key for a machine. Use the `machine_id` to identify which machine's key you need.
     ///
     /// Returns the secret key for a machine.
     ///
     /// - Parameters:
     ///   - machineId: The ID of the machine to retrieve the secret key for
-    public static func getMachineSecretKey(
+    static func getMachineSecretKey(
         config: ClientConfig,
         machineId: String,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension MachinesMethods {
     ///     remain valid after rotation. This ensures a graceful transition period for
     ///     updating applications with the new secret key. Set to 0 to immediately
     ///     expire the previous key. Maximum value is 8 hours (28800 seconds).
-    public static func rotateMachineSecretKey(
+    static func rotateMachineSecretKey(
         config: ClientConfig,
         machineId: String,
         previousTokenTtl: Int,
@@ -64,7 +64,7 @@ extension MachinesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -76,6 +76,6 @@ struct RotateMachineSecretKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.previousTokenTtl, forKey: SdkCodingKey("previous_token_ttl"))
+        try keyedContainer.encode(previousTokenTtl, forKey: SdkCodingKey("previous_token_ttl"))
     }
 }

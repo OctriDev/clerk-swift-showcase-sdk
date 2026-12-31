@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
-    public struct GetCommerceSubscriptionItemListOptions: Codable {
+public extension BillingMethods {
+    struct GetCommerceSubscriptionItemListOptions: Codable {
         public var paginated: Bool?
         public var limit: Int?
         public var offset: Int?
@@ -55,7 +55,7 @@ extension BillingMethods {
     ///   - planId: Filter subscription items by plan ID
     ///   - includeFree: Whether to include free plan subscription items
     ///   - query: Search query to filter subscription items
-    public static func getCommerceSubscriptionItemList(
+    static func getCommerceSubscriptionItemList(
         config: ClientConfig,
         options: GetCommerceSubscriptionItemListOptions,
         requestOptions: RequestOptions? = nil
@@ -89,8 +89,9 @@ extension BillingMethods {
                 "400": ClerkErrors.self,
                 "401": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
-            ])
+                "500": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

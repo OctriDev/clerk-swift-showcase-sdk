@@ -13,11 +13,13 @@ public class OrganizationInvitationsNamespace {
         self.config = config
     }
 
-/// This request returns the list of organization invitations for the instance. Results can be paginated using the
-/// optional `limit` and `offset` query parameters. You can filter them by providing the 'status' query parameter, that
-/// accepts multiple values. You can change the order by providing the 'order' query parameter, that accepts multiple
-/// values. You can filter by the invited user email address providing the `query` query parameter. The organization
-/// invitations are ordered by descending creation date by default.
+    /// This request returns the list of organization invitations for the instance. Results can be paginated using the
+    /// optional `limit` and `offset` query parameters. You can filter them by providing the 'status' query parameter,
+    /// that
+    /// accepts multiple values. You can change the order by providing the 'order' query parameter, that accepts
+    /// multiple
+    /// values. You can filter by the invited user email address providing the `query` query parameter. The organization
+    /// invitations are ordered by descending creation date by default.
     public func listInstance(
         orderBy: String? = nil,
         status: ListInstanceOrganizationInvitationsStatus? = nil,
@@ -26,7 +28,7 @@ public class OrganizationInvitationsNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitationsWithPublicOrganizationData {
-        return try await OrganizationInvitationsMethods.listInstanceOrganizationInvitations(
+        try await OrganizationInvitationsMethods.listInstanceOrganizationInvitations(
             config: config,
             orderBy: orderBy,
             status: status,
@@ -37,32 +39,39 @@ public class OrganizationInvitationsNamespace {
         )
     }
 
-/// Creates a new organization invitation and sends an email to the provided `email_address` with a link to accept the
-/// invitation and join the organization. You can specify the `role` for the invited organization member. New
-/// organization invitations get a "pending" status until they are revoked by an organization administrator or accepted
-/// by the invitee. The request body supports passing an optional `redirect_url` parameter. When the invited user clicks
-/// the link to accept the invitation, they will be redirected to the URL provided. Use this parameter to implement a
-/// custom invitation acceptance flow. You can specify the ID of the user that will send the invitation with the
-/// `inviter_user_id` parameter. That user must be a member with administrator privileges in the organization. Only
-/// "admin" members can create organization invitations. You can optionally provide public and private metadata for the
-/// organization invitation. The public metadata are visible by both the Frontend and the Backend whereas the private
-/// ones only by the Backend. When the organization invitation is accepted, the metadata will be transferred to the
-/// newly created organization membership.
+    /// Creates a new organization invitation and sends an email to the provided `email_address` with a link to accept
+    /// the
+    /// invitation and join the organization. You can specify the `role` for the invited organization member. New
+    /// organization invitations get a "pending" status until they are revoked by an organization administrator or
+    /// accepted
+    /// by the invitee. The request body supports passing an optional `redirect_url` parameter. When the invited user
+    /// clicks
+    /// the link to accept the invitation, they will be redirected to the URL provided. Use this parameter to implement
+    /// a
+    /// custom invitation acceptance flow. You can specify the ID of the user that will send the invitation with the
+    /// `inviter_user_id` parameter. That user must be a member with administrator privileges in the organization. Only
+    /// "admin" members can create organization invitations. You can optionally provide public and private metadata for
+    /// the
+    /// organization invitation. The public metadata are visible by both the Frontend and the Backend whereas the
+    /// private
+    /// ones only by the Backend. When the organization invitation is accepted, the metadata will be transferred to the
+    /// newly created organization membership.
     public func create(
         options: OrganizationInvitationsMethods.CreateOrganizationInvitationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitation {
-        return try await OrganizationInvitationsMethods.createOrganizationInvitation(
+        try await OrganizationInvitationsMethods.createOrganizationInvitation(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// This request returns the list of organization invitations. Results can be paginated using the optional `limit` and
-/// `offset` query parameters. You can filter them by providing the 'status' query parameter, that accepts multiple
-/// values. The organization invitations are ordered by descending creation date. Most recent invitations will be
-/// returned first. Any invitations created as a result of an Organization Domain are not included in the results.
+    /// This request returns the list of organization invitations. Results can be paginated using the optional `limit`
+    /// and
+    /// `offset` query parameters. You can filter them by providing the 'status' query parameter, that accepts multiple
+    /// values. The organization invitations are ordered by descending creation date. Most recent invitations will be
+    /// returned first. Any invitations created as a result of an Organization Domain are not included in the results.
     public func list(
         organizationId: String,
         status: ListOrganizationInvitationsStatus? = nil,
@@ -72,7 +81,7 @@ public class OrganizationInvitationsNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitations {
-        return try await OrganizationInvitationsMethods.listOrganizationInvitations(
+        try await OrganizationInvitationsMethods.listOrganizationInvitations(
             config: config,
             organizationId: organizationId,
             status: status,
@@ -84,9 +93,10 @@ public class OrganizationInvitationsNamespace {
         )
     }
 
-/// Creates and sends organization invitations in bulk for a specified organization. Provide 1–10 invitation objects,
-/// each with `email_address` and `role`; you can set a different role and inviter for each invitation. Invitations
-/// remain pending until accepted or revoked, and `notify` controls whether an invitation email is sent.
+    /// Creates and sends organization invitations in bulk for a specified organization. Provide 1–10 invitation
+    /// objects,
+    /// each with `email_address` and `role`; you can set a different role and inviter for each invitation. Invitations
+    /// remain pending until accepted or revoked, and `notify` controls whether an invitation email is sent.
     ///
     /// Creates new organization invitations in bulk and sends out emails to the provided email addresses with a link to
     /// accept the invitation and join the organization. This endpoint is limited to a maximum of 10 invitations per API
@@ -106,7 +116,7 @@ public class OrganizationInvitationsNamespace {
         body: [CreateOrganizationInvitationBulkRequestBodyItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitations {
-        return try await OrganizationInvitationsMethods.createOrganizationInvitationBulk(
+        try await OrganizationInvitationsMethods.createOrganizationInvitationBulk(
             config: config,
             organizationId: organizationId,
             body: body,
@@ -114,11 +124,13 @@ public class OrganizationInvitationsNamespace {
         )
     }
 
-/// This request returns the list of organization invitations with "pending" status. These are the organization
-/// invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
-/// Results can be paginated using the optional `limit` and `offset` query parameters. The organization invitations are
-/// ordered by descending creation date. Most recent invitations will be returned first. Any invitations created as a
-/// result of an Organization Domain are not included in the results.
+    /// This request returns the list of organization invitations with "pending" status. These are the organization
+    /// invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
+    /// Results can be paginated using the optional `limit` and `offset` query parameters. The organization invitations
+    /// are
+    /// ordered by descending creation date. Most recent invitations will be returned first. Any invitations created as
+    /// a
+    /// result of an Organization Domain are not included in the results.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func listPending(
@@ -127,7 +139,7 @@ public class OrganizationInvitationsNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitations {
-        return try await OrganizationInvitationsMethods.listPendingOrganizationInvitations(
+        try await OrganizationInvitationsMethods.listPendingOrganizationInvitations(
             config: config,
             organizationId: organizationId,
             limit: limit,
@@ -136,13 +148,13 @@ public class OrganizationInvitationsNamespace {
         )
     }
 
-/// Use this request to get an existing organization invitation by ID.
+    /// Use this request to get an existing organization invitation by ID.
     public func get(
         organizationId: String,
         invitationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitation {
-        return try await OrganizationInvitationsMethods.getOrganizationInvitation(
+        try await OrganizationInvitationsMethods.getOrganizationInvitation(
             config: config,
             organizationId: organizationId,
             invitationId: invitationId,
@@ -150,17 +162,18 @@ public class OrganizationInvitationsNamespace {
         )
     }
 
-/// Use this request to revoke a previously issued organization invitation. Revoking an organization invitation makes it
-/// invalid; the invited user will no longer be able to join the organization with the revoked invitation. Only
-/// organization invitations with "pending" status can be revoked. The request accepts the `requesting_user_id`
-/// parameter to specify the user which revokes the invitation. Only users with "admin" role can revoke invitations.
+    /// Use this request to revoke a previously issued organization invitation. Revoking an organization invitation
+    /// makes it
+    /// invalid; the invited user will no longer be able to join the organization with the revoked invitation. Only
+    /// organization invitations with "pending" status can be revoked. The request accepts the `requesting_user_id`
+    /// parameter to specify the user which revokes the invitation. Only users with "admin" role can revoke invitations.
     public func revoke(
         organizationId: String,
         invitationId: String,
         requestingUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitation {
-        return try await OrganizationInvitationsMethods.revokeOrganizationInvitation(
+        try await OrganizationInvitationsMethods.revokeOrganizationInvitation(
             config: config,
             organizationId: organizationId,
             invitationId: invitationId,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SignInTokensMethods {
+public extension SignInTokensMethods {
     /// Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify the token; a successful
     /// response returns the token with its updated status.
     ///
@@ -15,7 +15,7 @@ extension SignInTokensMethods {
     ///
     /// - Parameters:
     ///   - signInTokenId: The ID of the sign-in token to be revoked
-    public static func revokeSignInToken(
+    static func revokeSignInToken(
         config: ClientConfig,
         signInTokenId: String,
         requestOptions: RequestOptions? = nil

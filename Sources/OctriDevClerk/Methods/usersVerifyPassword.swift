@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Check that the user's password matches the supplied input. Useful for custom auth flows and re-verification.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user for whom to verify the password
     ///   - password: The user password to verify
-    public static func verifyPassword(
+    static func verifyPassword(
         config: ClientConfig,
         userId: String,
         password: String,
@@ -40,6 +40,6 @@ struct VerifyPasswordRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.password, forKey: SdkCodingKey("password"))
+        try keyedContainer.encode(password, forKey: SdkCodingKey("password"))
     }
 }

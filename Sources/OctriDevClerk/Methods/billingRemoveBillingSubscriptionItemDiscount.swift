@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Removes the active discount from a subscription item. The discount_id must match the subscription item's
     /// currently active discount.
     ///
@@ -15,7 +15,7 @@ extension BillingMethods {
     ///   - subscriptionItemId: The ID of the subscription item to remove the discount
     ///     from
     ///   - discountId: The ID of the discount to remove
-    public static func removeBillingSubscriptionItemDiscount(
+    static func removeBillingSubscriptionItemDiscount(
         config: ClientConfig,
         subscriptionItemId: String,
         discountId: String,
@@ -27,7 +27,7 @@ extension BillingMethods {
                 "/billing/subscription_items/",
                 sdkPathParameter("subscription_item_id", subscriptionItemId),
                 "/discounts/",
-                sdkPathParameter("discount_id", discountId)
+                sdkPathParameter("discount_id", discountId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -40,7 +40,7 @@ extension BillingMethods {
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()

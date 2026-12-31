@@ -24,11 +24,11 @@ public struct OrganizationMemberships: Codable, SdkResource {
     }
 }
 
-extension OrganizationMemberships {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationMemberships {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -51,11 +51,11 @@ public struct OrganizationInvitationsWithPublicOrganizationData: Codable, SdkRes
     }
 }
 
-extension OrganizationInvitationsWithPublicOrganizationData {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInvitationsWithPublicOrganizationData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -150,25 +150,25 @@ public struct OrganizationInvitationWithPublicOrganizationData: Codable {
     }
 }
 
-extension OrganizationInvitationWithPublicOrganizationData {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInvitationWithPublicOrganizationData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.roleName = try container.sdkDecodeRequired(.roleName)
-        self.inviterId = try container.sdkDecodeIfPresent(.inviterId)
-        self.publicInviterData = try container.sdkDecodeIfPresent(.publicInviterData)
-        self.publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
-        self.publicOrganizationData = try container.sdkDecodeIfPresent(.publicOrganizationData)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        role = try container.sdkDecodeRequired(.role)
+        roleName = try container.sdkDecodeRequired(.roleName)
+        inviterId = try container.sdkDecodeIfPresent(.inviterId)
+        publicInviterData = try container.sdkDecodeIfPresent(.publicInviterData)
+        publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
+        url = try container.sdkDecodeIfPresent(.url)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        status = try container.sdkDecodeIfPresent(.status)
+        privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
+        publicOrganizationData = try container.sdkDecodeIfPresent(.publicOrganizationData)
     }
 }
 
@@ -233,19 +233,19 @@ public struct OrganizationMembershipPublicUserData: Codable {
     }
 }
 
-extension OrganizationMembershipPublicUserData {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationMembershipPublicUserData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.profileImageUrl = try container.sdkDecodeIfPresent(.profileImageUrl)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.hasImage = try container.sdkDecodeRequired(.hasImage)
-        self.identifier = try container.sdkDecodeIfPresent(.identifier)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.banned = try container.sdkDecodeIfPresent(.banned)
-        self.deprovisioned = try container.sdkDecodeIfPresent(.deprovisioned)
+        userId = try container.sdkDecodeRequired(.userId)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        profileImageUrl = try container.sdkDecodeIfPresent(.profileImageUrl)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        hasImage = try container.sdkDecodeRequired(.hasImage)
+        identifier = try container.sdkDecodeIfPresent(.identifier)
+        username = try container.sdkDecodeIfPresent(.username)
+        banned = try container.sdkDecodeIfPresent(.banned)
+        deprovisioned = try container.sdkDecodeIfPresent(.deprovisioned)
     }
 }
 
@@ -290,15 +290,15 @@ public struct OrganizationInvitationPublicUserData: Codable {
     }
 }
 
-extension OrganizationInvitationPublicUserData {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInvitationPublicUserData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.hasImage = try container.sdkDecodeRequired(.hasImage)
-        self.identifier = try container.sdkDecodeRequired(.identifier)
+        userId = try container.sdkDecodeRequired(.userId)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        hasImage = try container.sdkDecodeRequired(.hasImage)
+        identifier = try container.sdkDecodeRequired(.identifier)
     }
 }
 
@@ -414,30 +414,30 @@ public struct Organization: Codable, SdkResource {
     }
 }
 
-extension Organization {
-    public init(from decoder: Decoder) throws {
+public extension Organization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.hasImage = try container.sdkDecodeRequired(.hasImage)
-        self.maxAllowedMemberships = try container.sdkDecodeRequired(.maxAllowedMemberships)
-        self.adminDeleteEnabled = try container.sdkDecodeRequired(.adminDeleteEnabled)
-        self.publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.membersCount = try container.sdkDecodeIfPresent(.membersCount)
-        self.missingMemberWithElevatedPermissions =
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        hasImage = try container.sdkDecodeRequired(.hasImage)
+        maxAllowedMemberships = try container.sdkDecodeRequired(.maxAllowedMemberships)
+        adminDeleteEnabled = try container.sdkDecodeRequired(.adminDeleteEnabled)
+        publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        membersCount = try container.sdkDecodeIfPresent(.membersCount)
+        missingMemberWithElevatedPermissions =
             try container.sdkDecodeIfPresent(.missingMemberWithElevatedPermissions)
-        self.pendingInvitationsCount = try container.sdkDecodeIfPresent(.pendingInvitationsCount)
-        self.selfServeSsoEnabled = try container.sdkDecodeIfPresent(.selfServeSsoEnabled)
-        self.selfServeDirectorySyncEnabled = try container.sdkDecodeIfPresent(.selfServeDirectorySyncEnabled)
-        self.privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.lastActiveAt = try container.sdkDecodeIfPresent(.lastActiveAt)
-        self.roleSetKey = try container.sdkDecodeIfPresent(.roleSetKey)
+        pendingInvitationsCount = try container.sdkDecodeIfPresent(.pendingInvitationsCount)
+        selfServeSsoEnabled = try container.sdkDecodeIfPresent(.selfServeSsoEnabled)
+        selfServeDirectorySyncEnabled = try container.sdkDecodeIfPresent(.selfServeDirectorySyncEnabled)
+        privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        lastActiveAt = try container.sdkDecodeIfPresent(.lastActiveAt)
+        roleSetKey = try container.sdkDecodeIfPresent(.roleSetKey)
     }
 }
 
@@ -508,20 +508,20 @@ public struct OrganizationMembership: Codable, SdkResource {
     }
 }
 
-extension OrganizationMembership {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationMembership {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
-        self.organization = try container.sdkDecodeRequired(.organization)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.roleName = try container.sdkDecodeIfPresent(.roleName)
-        self.privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
-        self.publicUserData = try container.sdkDecodeIfPresent(.publicUserData)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        role = try container.sdkDecodeRequired(.role)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
+        organization = try container.sdkDecodeRequired(.organization)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        roleName = try container.sdkDecodeIfPresent(.roleName)
+        privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
+        publicUserData = try container.sdkDecodeIfPresent(.publicUserData)
     }
 }
 
@@ -555,14 +555,14 @@ public struct OrganizationInvitationPublicOrganizationData: Codable {
     }
 }
 
-extension OrganizationInvitationPublicOrganizationData {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInvitationPublicOrganizationData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.hasImage = try container.sdkDecodeRequired(.hasImage)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        hasImage = try container.sdkDecodeRequired(.hasImage)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
     }
 }
 

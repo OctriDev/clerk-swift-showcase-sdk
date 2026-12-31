@@ -13,7 +13,6 @@ public indirect enum SessionRefresh {
 }
 
 extension SessionRefresh: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "object"
     }
@@ -41,9 +40,9 @@ extension SessionRefresh: Codable {
 extension SessionRefresh {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "token": return .token(try Token(from: decoder))
-        case "cookies": return .cookies(try Cookies(from: decoder))
-        default: return nil
+        case "token": try .token(Token(from: decoder))
+        case "cookies": try .cookies(Cookies(from: decoder))
+        default: nil
         }
     }
 }
@@ -111,19 +110,19 @@ public struct Reverification: Codable, SdkResource {
     }
 }
 
-extension Reverification {
-    public init(from decoder: Decoder) throws {
+public extension Reverification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.level = try container.sdkDecodeRequired(.level)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.firstFactorVerifiedAt = try container.sdkDecodeIfPresent(.firstFactorVerifiedAt)
-        self.secondFactorVerifiedAt = try container.sdkDecodeIfPresent(.secondFactorVerifiedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        userId = try container.sdkDecodeRequired(.userId)
+        level = try container.sdkDecodeRequired(.level)
+        status = try container.sdkDecodeRequired(.status)
+        firstFactorVerifiedAt = try container.sdkDecodeIfPresent(.firstFactorVerifiedAt)
+        secondFactorVerifiedAt = try container.sdkDecodeIfPresent(.secondFactorVerifiedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -142,16 +141,16 @@ public struct Cookies: Codable {
     public init(object: CookiesObject, cookies: [String]) throws {
         self.object = object
         self.cookies = cookies
-            try sdkValidateRawEnum("object", self.object, CookiesObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, CookiesObject.allCases.map(\.rawValue))
     }
 }
 
-extension Cookies {
-    public init(from decoder: Decoder) throws {
+public extension Cookies {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.cookies = try container.sdkDecodeRequired(.cookies)
-            try sdkValidateRawEnum("object", self.object, CookiesObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        cookies = try container.sdkDecodeRequired(.cookies)
+        try sdkValidateRawEnum("object", object, CookiesObject.allCases.map(\.rawValue))
     }
 }
 
@@ -170,16 +169,16 @@ public struct Token: Codable {
     public init(object: TokenObject, jwt: String) throws {
         self.object = object
         self.jwt = jwt
-            try sdkValidateRawEnum("object", self.object, TokenObject.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("object", self.object, TokenObject.allCases.map(\.rawValue))
     }
 }
 
-extension Token {
-    public init(from decoder: Decoder) throws {
+public extension Token {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.jwt = try container.sdkDecodeRequired(.jwt)
-            try sdkValidateRawEnum("object", self.object, TokenObject.allCases.map(\.rawValue))
+        object = try container.sdkDecodeRequired(.object)
+        jwt = try container.sdkDecodeRequired(.jwt)
+        try sdkValidateRawEnum("object", object, TokenObject.allCases.map(\.rawValue))
     }
 }
 

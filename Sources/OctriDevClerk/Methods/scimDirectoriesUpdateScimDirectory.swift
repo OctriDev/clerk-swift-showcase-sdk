@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ScimDirectoriesMethods {
+public extension ScimDirectoriesMethods {
     /// Updates the configuration of a SCIM directory. Supply only the settings you want to change; `attribute_mapping`
     /// entries are merged, and setting a key to `null` removes it from the mapping.
     ///
@@ -23,7 +23,7 @@ extension ScimDirectoriesMethods {
     ///     mapping.
     ///   - groupRoleMappingEnabled: Whether group-to-role mapping is enabled for this
     ///     directory.
-    public static func updateScimDirectory(
+    static func updateScimDirectory(
         config: ClientConfig,
         scimDirectoryId: String,
         name: String? = nil,
@@ -54,7 +54,7 @@ extension ScimDirectoriesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -65,7 +65,7 @@ extension ScimDirectoriesMethods {
     ///
     /// - Parameters:
     ///   - scimDirectoryId: The ID of the directory to delete
-    public static func deleteScimDirectory(
+    static func deleteScimDirectory(
         config: ClientConfig,
         scimDirectoryId: String,
         requestOptions: RequestOptions? = nil
@@ -92,12 +92,12 @@ struct UpdateScimDirectoryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.provider, forKey: SdkCodingKey("provider"))
-        try keyedContainer.encodeIfPresent(self.attributeMapping, forKey: SdkCodingKey("attribute_mapping"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(provider, forKey: SdkCodingKey("provider"))
+        try keyedContainer.encodeIfPresent(attributeMapping, forKey: SdkCodingKey("attribute_mapping"))
         try keyedContainer.encodeIfPresent(
-            self.groupRoleMappingEnabled,
+            groupRoleMappingEnabled,
             forKey: SdkCodingKey("group_role_mapping_enabled")
         )
     }

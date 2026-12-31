@@ -51,7 +51,7 @@ extension EmailSmsTemplatesMethods {
                 sdkPathParameter("template_type", templateType),
                 "/",
                 sdkPathParameter("slug", slug),
-                "/preview"
+                "/preview",
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,10 +75,10 @@ extension EmailSmsTemplatesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-            try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-            try keyedContainer.encodeIfPresent(self.fromEmailName, forKey: SdkCodingKey("from_email_name"))
-            try keyedContainer.encodeIfPresent(self.replyToEmailName, forKey: SdkCodingKey("reply_to_email_name"))
+            try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+            try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+            try keyedContainer.encodeIfPresent(fromEmailName, forKey: SdkCodingKey("from_email_name"))
+            try keyedContainer.encodeIfPresent(replyToEmailName, forKey: SdkCodingKey("reply_to_email_name"))
         }
     }
 }

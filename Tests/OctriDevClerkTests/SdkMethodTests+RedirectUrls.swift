@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateRedirectURL")
         let actual = try await client.redirectUrls.create(
-                    url: "https://example.com"
-                )
+            url: "https://example.com"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateRedirectURL", "400")
         await example.expectError(400) {
-        try await client.redirectUrls.create(
-                    url: "https://example.com"
-                )
+            try await client.redirectUrls.create(
+                url: "https://example.com"
+            )
         }
     }
 
@@ -29,8 +29,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteRedirectURL")
         let actual = try await client.redirectUrls.delete(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -38,9 +38,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("DeleteRedirectURL", "404")
         await example.expectError(404) {
-        try await client.redirectUrls.delete(
-                    id: "id-1"
-                )
+            try await client.redirectUrls.delete(
+                id: "id-1"
+            )
         }
     }
 
@@ -48,8 +48,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetRedirectURL")
         let actual = try await client.redirectUrls.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -57,9 +57,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("GetRedirectURL", "404")
         await example.expectError(404) {
-        try await client.redirectUrls.get(
-                    id: "id-1"
-                )
+            try await client.redirectUrls.get(
+                id: "id-1"
+            )
         }
     }
 
@@ -67,10 +67,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListRedirectURLs")
         let actual = try await client.redirectUrls.list(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 }

@@ -28,12 +28,12 @@ public struct MachineDeleted: Codable, SdkResource {
     }
 }
 
-extension MachineDeleted {
-    public init(from decoder: Decoder) throws {
+public extension MachineDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -80,7 +80,7 @@ public struct MachineWithoutScopedMachines: Codable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.defaultTokenTtl = defaultTokenTtl
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
         if let value = self.defaultTokenTtl {
             try validateRange(
                 "default_token_ttl",
@@ -95,18 +95,18 @@ public struct MachineWithoutScopedMachines: Codable {
     }
 }
 
-extension MachineWithoutScopedMachines {
-    public init(from decoder: Decoder) throws {
+public extension MachineWithoutScopedMachines {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.defaultTokenTtl = try container.sdkDecodeIfPresent(.defaultTokenTtl)
-            try validateLength("name", self.name, min: 1, max: 255)
-        if let value = self.defaultTokenTtl {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        defaultTokenTtl = try container.sdkDecodeIfPresent(.defaultTokenTtl)
+        try validateLength("name", name, min: 1, max: 255)
+        if let value = defaultTokenTtl {
             try validateRange(
                 "default_token_ttl",
                 Double(value),
@@ -147,13 +147,13 @@ public struct MachineScopeDeleted: Codable, SdkResource {
     }
 }
 
-extension MachineScopeDeleted {
-    public init(from decoder: Decoder) throws {
+public extension MachineScopeDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.fromMachineId = try container.sdkDecodeRequired(.fromMachineId)
-        self.toMachineId = try container.sdkDecodeRequired(.toMachineId)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        fromMachineId = try container.sdkDecodeRequired(.fromMachineId)
+        toMachineId = try container.sdkDecodeRequired(.toMachineId)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -176,11 +176,11 @@ public struct MachineSecretKey: Codable, SdkResource {
     }
 }
 
-extension MachineSecretKey {
-    public init(from decoder: Decoder) throws {
+public extension MachineSecretKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.secret = try container.sdkDecodeRequired(.secret)
+        object = try container.sdkDecodeRequired(.object)
+        secret = try container.sdkDecodeRequired(.secret)
     }
 }
 
@@ -211,13 +211,13 @@ public struct MachineScope: Codable, SdkResource {
     }
 }
 
-extension MachineScope {
-    public init(from decoder: Decoder) throws {
+public extension MachineScope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.fromMachineId = try container.sdkDecodeRequired(.fromMachineId)
-        self.toMachineId = try container.sdkDecodeRequired(.toMachineId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        object = try container.sdkDecodeRequired(.object)
+        fromMachineId = try container.sdkDecodeRequired(.fromMachineId)
+        toMachineId = try container.sdkDecodeRequired(.toMachineId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 
@@ -240,11 +240,11 @@ public struct MachineList: Codable, SdkResource {
     }
 }
 
-extension MachineList {
-    public init(from decoder: Decoder) throws {
+public extension MachineList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -301,7 +301,7 @@ public struct MachineCreated: Codable {
         self.scopedMachines = scopedMachines
         self.secretKey = secretKey
         self.defaultTokenTtl = defaultTokenTtl
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
         if let value = self.defaultTokenTtl {
             try validateRange(
                 "default_token_ttl",
@@ -316,20 +316,20 @@ public struct MachineCreated: Codable {
     }
 }
 
-extension MachineCreated {
-    public init(from decoder: Decoder) throws {
+public extension MachineCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.scopedMachines = try container.sdkDecodeRequired(.scopedMachines)
-        self.secretKey = try container.sdkDecodeRequired(.secretKey)
-        self.defaultTokenTtl = try container.sdkDecodeIfPresent(.defaultTokenTtl)
-            try validateLength("name", self.name, min: 1, max: 255)
-        if let value = self.defaultTokenTtl {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        scopedMachines = try container.sdkDecodeRequired(.scopedMachines)
+        secretKey = try container.sdkDecodeRequired(.secretKey)
+        defaultTokenTtl = try container.sdkDecodeIfPresent(.defaultTokenTtl)
+        try validateLength("name", name, min: 1, max: 255)
+        if let value = defaultTokenTtl {
             try validateRange(
                 "default_token_ttl",
                 Double(value),
@@ -392,7 +392,7 @@ public struct Machine: Codable, SdkResource {
         self.updatedAt = updatedAt
         self.scopedMachines = scopedMachines
         self.defaultTokenTtl = defaultTokenTtl
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
         if let value = self.defaultTokenTtl {
             try validateRange(
                 "default_token_ttl",
@@ -407,19 +407,19 @@ public struct Machine: Codable, SdkResource {
     }
 }
 
-extension Machine {
-    public init(from decoder: Decoder) throws {
+public extension Machine {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.scopedMachines = try container.sdkDecodeRequired(.scopedMachines)
-        self.defaultTokenTtl = try container.sdkDecodeIfPresent(.defaultTokenTtl)
-            try validateLength("name", self.name, min: 1, max: 255)
-        if let value = self.defaultTokenTtl {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        scopedMachines = try container.sdkDecodeRequired(.scopedMachines)
+        defaultTokenTtl = try container.sdkDecodeIfPresent(.defaultTokenTtl)
+        try validateLength("name", name, min: 1, max: 255)
+        if let value = defaultTokenTtl {
             try validateRange(
                 "default_token_ttl",
                 Double(value),

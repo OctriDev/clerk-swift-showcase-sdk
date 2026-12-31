@@ -24,11 +24,11 @@ public struct PaginatedCommercePlanResponse: Codable, SdkResource {
     }
 }
 
-extension PaginatedCommercePlanResponse {
-    public init(from decoder: Decoder) throws {
+public extension PaginatedCommercePlanResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 

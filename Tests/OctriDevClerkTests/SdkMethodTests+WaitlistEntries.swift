@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateBulkWaitlistEntries")
         let actual = try await client.waitlistEntries.createBulk(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateBulkWaitlistEntries", "400")
         await example.expectError(400) {
-        try await client.waitlistEntries.createBulk(
-                    body: example.argument("body")
-                )
+            try await client.waitlistEntries.createBulk(
+                body: example.argument("body")
+            )
         }
     }
 
@@ -29,9 +29,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateWaitlistEntry")
         let actual = try await client.waitlistEntries.create(
-                    emailAddress: "user@example.com",
-                    notify: true
-                )
+            emailAddress: "user@example.com",
+            notify: true
+        )
         try example.expect(actual)
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateWaitlistEntry", "400")
         await example.expectError(400) {
-        try await client.waitlistEntries.create(
-                    emailAddress: "user@example.com",
-                    notify: true
-                )
+            try await client.waitlistEntries.create(
+                emailAddress: "user@example.com",
+                notify: true
+            )
         }
     }
 
@@ -50,8 +50,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteWaitlistEntry")
         let actual = try await client.waitlistEntries.delete(
-                    waitlistEntryId: "waitlist_entry-1"
-                )
+            waitlistEntryId: "waitlist_entry-1"
+        )
         try example.expect(actual)
     }
 
@@ -59,9 +59,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteWaitlistEntry", "400")
         await example.expectError(400) {
-        try await client.waitlistEntries.delete(
-                    waitlistEntryId: "waitlist_entry-1"
-                )
+            try await client.waitlistEntries.delete(
+                waitlistEntryId: "waitlist_entry-1"
+            )
         }
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("InviteWaitlistEntry")
         let actual = try await client.waitlistEntries.invite(
-                    waitlistEntryId: "waitlist_entry-1",
-                    ignoreExisting: false
-                )
+            waitlistEntryId: "waitlist_entry-1",
+            ignoreExisting: false
+        )
         try example.expect(actual)
     }
 
@@ -79,10 +79,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("InviteWaitlistEntry", "400")
         await example.expectError(400) {
-        try await client.waitlistEntries.invite(
-                    waitlistEntryId: "waitlist_entry-1",
-                    ignoreExisting: false
-                )
+            try await client.waitlistEntries.invite(
+                waitlistEntryId: "waitlist_entry-1",
+                ignoreExisting: false
+            )
         }
     }
 
@@ -90,12 +90,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListWaitlistEntries")
         let actual = try await client.waitlistEntries.list(
-                    limit: 10,
-                    offset: 0,
-                    query: "query",
-                    status: example.argument("status"),
-                    orderBy: "-created_at"
-                )
+            limit: 10,
+            offset: 0,
+            query: "query",
+            status: example.argument("status"),
+            orderBy: "-created_at"
+        )
         try example.expect(actual)
     }
 
@@ -103,8 +103,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RejectWaitlistEntry")
         let actual = try await client.waitlistEntries.reject(
-                    waitlistEntryId: "waitlist_entry-1"
-                )
+            waitlistEntryId: "waitlist_entry-1"
+        )
         try example.expect(actual)
     }
 
@@ -112,9 +112,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RejectWaitlistEntry", "400")
         await example.expectError(400) {
-        try await client.waitlistEntries.reject(
-                    waitlistEntryId: "waitlist_entry-1"
-                )
+            try await client.waitlistEntries.reject(
+                waitlistEntryId: "waitlist_entry-1"
+            )
         }
     }
 }

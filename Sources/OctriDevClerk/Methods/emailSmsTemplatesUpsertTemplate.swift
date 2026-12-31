@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailSmsTemplatesMethods {
-    public struct UpsertTemplateOptions: Codable {
+public extension EmailSmsTemplatesMethods {
+    struct UpsertTemplateOptions: Codable {
         public var templateType: UpsertTemplateTemplateType
         public var slug: String
         public var name: String?
@@ -61,7 +61,7 @@ extension EmailSmsTemplatesMethods {
     ///     local part is 'hello'. Applicable only to email templates.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func upsertTemplate(
+    static func upsertTemplate(
         config: ClientConfig,
         options: UpsertTemplateOptions,
         requestOptions: RequestOptions? = nil
@@ -74,7 +74,7 @@ extension EmailSmsTemplatesMethods {
                 "/templates/",
                 sdkPathParameter("template_type", options.templateType),
                 "/",
-                sdkPathParameter("slug", options.slug)
+                sdkPathParameter("slug", options.slug),
             ].joined(),
             config: config,
             body: requestBody,
@@ -89,7 +89,7 @@ extension EmailSmsTemplatesMethods {
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
                 "423": ClerkErrors.self,
-                "429": ClerkErrors.self
+                "429": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -112,23 +112,23 @@ extension EmailSmsTemplatesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
-            try keyedContainer.encodeIfPresent(self.markup, forKey: SdkCodingKey("markup"))
-            try keyedContainer.encodeIfPresent(self.body, forKey: SdkCodingKey("body"))
-            try keyedContainer.encodeIfPresent(self.deliveredByClerk, forKey: SdkCodingKey("delivered_by_clerk"))
-            try keyedContainer.encodeIfPresent(self.fromEmailName, forKey: SdkCodingKey("from_email_name"))
-            try keyedContainer.encodeIfPresent(self.replyToEmailName, forKey: SdkCodingKey("reply_to_email_name"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
+            try keyedContainer.encodeIfPresent(markup, forKey: SdkCodingKey("markup"))
+            try keyedContainer.encodeIfPresent(body, forKey: SdkCodingKey("body"))
+            try keyedContainer.encodeIfPresent(deliveredByClerk, forKey: SdkCodingKey("delivered_by_clerk"))
+            try keyedContainer.encodeIfPresent(fromEmailName, forKey: SdkCodingKey("from_email_name"))
+            try keyedContainer.encodeIfPresent(replyToEmailName, forKey: SdkCodingKey("reply_to_email_name"))
         }
 
         init(options: UpsertTemplateOptions) {
-            self.name = options.name
-            self.subject = options.subject
-            self.markup = options.markup
-            self.body = options.body
-            self.deliveredByClerk = options.deliveredByClerk
-            self.fromEmailName = options.fromEmailName
-            self.replyToEmailName = options.replyToEmailName
+            name = options.name
+            subject = options.subject
+            markup = options.markup
+            body = options.body
+            deliveredByClerk = options.deliveredByClerk
+            fromEmailName = options.fromEmailName
+            replyToEmailName = options.replyToEmailName
         }
     }
 }

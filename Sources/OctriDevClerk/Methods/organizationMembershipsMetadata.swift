@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationMembershipsMethods {
+public extension OrganizationMembershipsMethods {
     /// Update an organization membership's metadata attributes by merging existing values with the provided parameters.
     /// Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be merged as
     /// well. You can remove metadata keys at any level by setting their value to `null`.
@@ -22,7 +22,7 @@ extension OrganizationMembershipsMethods {
     ///   - privateMetadata: Metadata saved on the organization membership that is
     ///     only visible to your backend. The new object will be merged with the
     ///     existing value.
-    public static func updateOrganizationMembershipMetadata(
+    static func updateOrganizationMembershipMetadata(
         config: ClientConfig,
         organizationId: String,
         userId: String,
@@ -42,7 +42,7 @@ extension OrganizationMembershipsMethods {
                 sdkPathParameter("organization_id", organizationId),
                 "/memberships/",
                 sdkPathParameter("user_id", userId),
-                "/metadata"
+                "/metadata",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,7 +61,7 @@ struct UpdateOrganizationMembershipMetadataRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-        try keyedContainer.encodeIfPresent(self.privateMetadata, forKey: SdkCodingKey("private_metadata"))
+        try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+        try keyedContainer.encodeIfPresent(privateMetadata, forKey: SdkCodingKey("private_metadata"))
     }
 }

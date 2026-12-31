@@ -71,20 +71,20 @@ public struct JWKSEcdsaPublicKey: Codable {
     }
 }
 
-extension JWKSEcdsaPublicKey {
-    public init(from decoder: Decoder) throws {
+public extension JWKSEcdsaPublicKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kid = try container.sdkDecodeRequired(.kid)
-        self.alg = try container.sdkDecodeRequired(.alg)
-        self.use = try container.sdkDecodeRequired(.use)
-        self.kty = try container.sdkDecodeRequired(.kty)
-        self.crv = try container.sdkDecodeRequired(.crv)
-        self.x = try container.sdkDecodeRequired(.x)
-        self.y = try container.sdkDecodeRequired(.y)
-        self.x5c = try container.sdkDecodeIfPresent(.x5c)
-        self.x5t = try container.sdkDecodeIfPresent(.x5t)
-        self.x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
-        self.x5u = try container.sdkDecodeIfPresent(.x5u)
+        kid = try container.sdkDecodeRequired(.kid)
+        alg = try container.sdkDecodeRequired(.alg)
+        use = try container.sdkDecodeRequired(.use)
+        kty = try container.sdkDecodeRequired(.kty)
+        crv = try container.sdkDecodeRequired(.crv)
+        x = try container.sdkDecodeRequired(.x)
+        y = try container.sdkDecodeRequired(.y)
+        x5c = try container.sdkDecodeIfPresent(.x5c)
+        x5t = try container.sdkDecodeIfPresent(.x5t)
+        x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
+        x5u = try container.sdkDecodeIfPresent(.x5u)
     }
 }
 
@@ -149,19 +149,19 @@ public struct JWKSRsaPublicKey: Codable {
     }
 }
 
-extension JWKSRsaPublicKey {
-    public init(from decoder: Decoder) throws {
+public extension JWKSRsaPublicKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kid = try container.sdkDecodeRequired(.kid)
-        self.alg = try container.sdkDecodeRequired(.alg)
-        self.use = try container.sdkDecodeRequired(.use)
-        self.kty = try container.sdkDecodeRequired(.kty)
-        self.n = try container.sdkDecodeRequired(.n)
-        self.e = try container.sdkDecodeRequired(.e)
-        self.x5c = try container.sdkDecodeIfPresent(.x5c)
-        self.x5t = try container.sdkDecodeIfPresent(.x5t)
-        self.x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
-        self.x5u = try container.sdkDecodeIfPresent(.x5u)
+        kid = try container.sdkDecodeRequired(.kid)
+        alg = try container.sdkDecodeRequired(.alg)
+        use = try container.sdkDecodeRequired(.use)
+        kty = try container.sdkDecodeRequired(.kty)
+        n = try container.sdkDecodeRequired(.n)
+        e = try container.sdkDecodeRequired(.e)
+        x5c = try container.sdkDecodeIfPresent(.x5c)
+        x5t = try container.sdkDecodeIfPresent(.x5t)
+        x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
+        x5u = try container.sdkDecodeIfPresent(.x5u)
     }
 }
 

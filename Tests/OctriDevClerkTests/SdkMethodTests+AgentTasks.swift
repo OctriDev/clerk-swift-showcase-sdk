@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateAgentTask")
         let actual = try await client.agentTasks.create(
-                    onBehalfOf: example.argument("onBehalfOf"),
-                    permissions: example.argument("permissions"),
-                    agentName: "Example Name",
-                    taskDescription: "example text",
-                    redirectUrl: "https://example.com",
-                    sessionMaxDurationInSeconds: 1800
-                )
+            onBehalfOf: example.argument("onBehalfOf"),
+            permissions: example.argument("permissions"),
+            agentName: "Example Name",
+            taskDescription: "example text",
+            redirectUrl: "https://example.com",
+            sessionMaxDurationInSeconds: 1800
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateAgentTask", "400")
         await example.expectError(400) {
-        try await client.agentTasks.create(
-                    onBehalfOf: example.argument("onBehalfOf"),
-                    permissions: example.argument("permissions"),
-                    agentName: "Example Name",
-                    taskDescription: "example text",
-                    redirectUrl: "https://example.com",
-                    sessionMaxDurationInSeconds: 1800
-                )
+            try await client.agentTasks.create(
+                onBehalfOf: example.argument("onBehalfOf"),
+                permissions: example.argument("permissions"),
+                agentName: "Example Name",
+                taskDescription: "example text",
+                redirectUrl: "https://example.com",
+                sessionMaxDurationInSeconds: 1800
+            )
         }
     }
 
@@ -39,8 +39,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RevokeAgentTask")
         let actual = try await client.agentTasks.revoke(
-                    agentTaskId: "agent_task-1"
-                )
+            agentTaskId: "agent_task-1"
+        )
         try example.expect(actual)
     }
 
@@ -48,9 +48,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevokeAgentTask", "400")
         await example.expectError(400) {
-        try await client.agentTasks.revoke(
-                    agentTaskId: "agent_task-1"
-                )
+            try await client.agentTasks.revoke(
+                agentTaskId: "agent_task-1"
+            )
         }
     }
 }

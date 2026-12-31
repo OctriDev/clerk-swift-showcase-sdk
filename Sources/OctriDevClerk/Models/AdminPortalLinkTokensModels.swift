@@ -19,10 +19,10 @@ public struct CreateAdminPortalLinkTokenPermissionDeniedError: Codable {
     }
 }
 
-extension CreateAdminPortalLinkTokenPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -40,10 +40,10 @@ public struct RevokeAdminPortalLinkTokenNotFoundError: Codable {
     }
 }
 
-extension RevokeAdminPortalLinkTokenNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -72,12 +72,12 @@ public struct CreateAdminPortalLinkTokenConflictErrorErrorsItem: Codable {
     }
 }
 
-extension CreateAdminPortalLinkTokenConflictErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenConflictErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -95,10 +95,10 @@ public struct RevokeAdminPortalLinkTokenPermissionDeniedError: Codable {
     }
 }
 
-extension RevokeAdminPortalLinkTokenPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -116,10 +116,10 @@ public struct CreateAdminPortalLinkTokenBadRequestError: Codable {
     }
 }
 
-extension CreateAdminPortalLinkTokenBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -148,12 +148,12 @@ public struct RevokeAdminPortalLinkTokenPermissionDeniedErrorErrorsItem: Codable
     }
 }
 
-extension RevokeAdminPortalLinkTokenPermissionDeniedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenPermissionDeniedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -182,12 +182,12 @@ public struct CreateAdminPortalLinkTokenBadRequestErrorErrorsItem: Codable {
     }
 }
 
-extension CreateAdminPortalLinkTokenBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -205,10 +205,10 @@ public struct RevokeAdminPortalLinkTokenUnauthorizedError: Codable {
     }
 }
 
-extension RevokeAdminPortalLinkTokenUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -226,10 +226,10 @@ public struct CreateAdminPortalLinkTokenUnauthorizedError: Codable {
     }
 }
 
-extension CreateAdminPortalLinkTokenUnauthorizedError {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenUnauthorizedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -247,10 +247,10 @@ public struct CreateAdminPortalLinkTokenConflictError: Codable {
     }
 }
 
-extension CreateAdminPortalLinkTokenConflictError {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenConflictError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -279,12 +279,12 @@ public struct RevokeAdminPortalLinkTokenUnauthorizedErrorErrorsItem: Codable {
     }
 }
 
-extension RevokeAdminPortalLinkTokenUnauthorizedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenUnauthorizedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -302,10 +302,10 @@ public struct RevokeAdminPortalLinkTokenBadRequestError: Codable {
     }
 }
 
-extension RevokeAdminPortalLinkTokenBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -334,12 +334,12 @@ public struct CreateAdminPortalLinkTokenPermissionDeniedErrorErrorsItem: Codable
     }
 }
 
-extension CreateAdminPortalLinkTokenPermissionDeniedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenPermissionDeniedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -368,12 +368,12 @@ public struct CreateAdminPortalLinkTokenUnauthorizedErrorErrorsItem: Codable {
     }
 }
 
-extension CreateAdminPortalLinkTokenUnauthorizedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenUnauthorizedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -402,12 +402,12 @@ public struct RevokeAdminPortalLinkTokenNotFoundErrorErrorsItem: Codable {
     }
 }
 
-extension RevokeAdminPortalLinkTokenNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -436,11 +436,11 @@ public struct RevokeAdminPortalLinkTokenBadRequestErrorErrorsItem: Codable {
     }
 }
 
-extension RevokeAdminPortalLinkTokenBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }

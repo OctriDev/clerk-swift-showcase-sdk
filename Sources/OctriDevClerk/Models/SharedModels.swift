@@ -64,18 +64,18 @@ public struct Role: Codable, SdkResource {
     }
 }
 
-extension Role {
-    public init(from decoder: Decoder) throws {
+public extension Role {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.isCreatorEligible = try container.sdkDecodeRequired(.isCreatorEligible)
-        self.permissions = try container.sdkDecodeRequired(.permissions)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        key = try container.sdkDecodeRequired(.key)
+        description = try container.sdkDecodeIfPresent(.description)
+        isCreatorEligible = try container.sdkDecodeRequired(.isCreatorEligible)
+        permissions = try container.sdkDecodeRequired(.permissions)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -94,16 +94,16 @@ public struct IdentificationLink: Codable {
     public init(type: String, id: String) throws {
         self.type = type
         self.id = id
-            try sdkValidatePattern("type", self.type, #"^oauth_[a-z]+$"#)
+        try sdkValidatePattern("type", self.type, #"^oauth_[a-z]+$"#)
     }
 }
 
-extension IdentificationLink {
-    public init(from decoder: Decoder) throws {
+public extension IdentificationLink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
-            try sdkValidatePattern("type", self.type, #"^oauth_[a-z]+$"#)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
+        try sdkValidatePattern("type", type, #"^oauth_[a-z]+$"#)
     }
 }
 
@@ -144,14 +144,14 @@ public struct AdjustCreditBalanceRequest: Codable {
     }
 }
 
-extension AdjustCreditBalanceRequest {
-    public init(from decoder: Decoder) throws {
+public extension AdjustCreditBalanceRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.idempotencyKey = try container.sdkDecodeRequired(.idempotencyKey)
-        self.currency = try container.sdkDecodeIfPresent(.currency)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        amount = try container.sdkDecodeRequired(.amount)
+        action = try container.sdkDecodeRequired(.action)
+        idempotencyKey = try container.sdkDecodeRequired(.idempotencyKey)
+        currency = try container.sdkDecodeIfPresent(.currency)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -207,17 +207,17 @@ public struct Permission: Codable, SdkResource {
     }
 }
 
-extension Permission {
-    public init(from decoder: Decoder) throws {
+public extension Permission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        key = try container.sdkDecodeRequired(.key)
+        description = try container.sdkDecodeRequired(.description)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -262,15 +262,15 @@ public struct FeatureResponse: Codable {
     }
 }
 
-extension FeatureResponse {
-    public init(from decoder: Decoder) throws {
+public extension FeatureResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        slug = try container.sdkDecodeRequired(.slug)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
     }
 }
 
@@ -334,24 +334,24 @@ public struct Invitation: Codable, SdkResource {
         self.revoked = revoked
         self.url = url
         self.expiresAt = expiresAt
-            try sdkValidateEmail("email_address", self.emailAddress)
+        try sdkValidateEmail("email_address", self.emailAddress)
     }
 }
 
-extension Invitation {
-    public init(from decoder: Decoder) throws {
+public extension Invitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.revoked = try container.sdkDecodeIfPresent(.revoked)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-            try sdkValidateEmail("email_address", self.emailAddress)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        revoked = try container.sdkDecodeIfPresent(.revoked)
+        url = try container.sdkDecodeIfPresent(.url)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        try sdkValidateEmail("email_address", emailAddress)
     }
 }
 
@@ -386,14 +386,14 @@ public struct DeletedObject: Codable, SdkResource {
     }
 }
 
-extension DeletedObject {
-    public init(from decoder: Decoder) throws {
+public extension DeletedObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeIfPresent(.id)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
     }
 }
 

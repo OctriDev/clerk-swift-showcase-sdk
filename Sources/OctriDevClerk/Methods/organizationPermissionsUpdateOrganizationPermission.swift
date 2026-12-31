@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationPermissionsMethods {
+public extension OrganizationPermissionsMethods {
     /// Updates the properties of an existing organization permission. System permissions cannot be updated.
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension OrganizationPermissionsMethods {
     ///     digits, or underscores. Cannot begin with "org:sys_" as that prefix is
     ///     reserved for system permissions.
     ///   - description: A description of the permission.
-    public static func updateOrganizationPermission(
+    static func updateOrganizationPermission(
         config: ClientConfig,
         permissionId: String,
         name: String? = nil,
@@ -41,7 +41,7 @@ extension OrganizationPermissionsMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,7 +51,7 @@ extension OrganizationPermissionsMethods {
     ///
     /// - Parameters:
     ///   - permissionId: The ID of the permission to delete
-    public static func deleteOrganizationPermission(
+    static func deleteOrganizationPermission(
         config: ClientConfig,
         permissionId: String,
         requestOptions: RequestOptions? = nil
@@ -76,8 +76,8 @@ struct UpdateOrganizationPermissionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.key, forKey: SdkCodingKey("key"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(key, forKey: SdkCodingKey("key"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
     }
 }

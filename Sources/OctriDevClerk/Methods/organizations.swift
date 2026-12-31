@@ -9,8 +9,8 @@ import Foundation
 
 public enum OrganizationsMethods {}
 
-extension OrganizationsMethods {
-    public struct ListOrganizationsOptions: Codable {
+public extension OrganizationsMethods {
+    struct ListOrganizationsOptions: Codable {
         public var includeMembersCount: Bool?
         public var includeMissingMemberWithElevatedPermissions: Bool?
         public var query: String?
@@ -75,7 +75,7 @@ extension OrganizationsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listOrganizations(
+    static func listOrganizations(
         config: ClientConfig,
         options: ListOrganizationsOptions,
         requestOptions: RequestOptions? = nil
@@ -108,7 +108,8 @@ extension OrganizationsMethods {
             decoder: .json,
             operationId: "ListOrganizations",
             options: requestOptions,
-            errors: ["400": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["400": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum EmailSmsTemplatesMethods {}
 
-extension EmailSmsTemplatesMethods {
+public extension EmailSmsTemplatesMethods {
     /// Returns a list of all templates. The templates are returned sorted by position.
     ///
     /// - Parameters:
@@ -22,7 +22,7 @@ extension EmailSmsTemplatesMethods {
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func getTemplateList(
+    static func getTemplateList(
         config: ClientConfig,
         templateType: GetTemplateListTemplateType,
         paginated: Bool? = nil,
@@ -30,11 +30,11 @@ extension EmailSmsTemplatesMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Template] {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -50,7 +50,8 @@ extension EmailSmsTemplatesMethods {
             decoder: .json,
             operationId: "GetTemplateList",
             options: requestOptions,
-            errors: ["400": ClerkErrors.self, "401": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["400": ClerkErrors.self, "401": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResources()
     }
 }

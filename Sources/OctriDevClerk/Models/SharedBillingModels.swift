@@ -23,11 +23,11 @@ public struct BillingDiscountsResponse: Codable {
     }
 }
 
-extension BillingDiscountsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BillingDiscountsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.proration = try container.sdkDecodeIfPresent(.proration)
-        self.total = try container.sdkDecodeRequired(.total)
+        proration = try container.sdkDecodeIfPresent(.proration)
+        total = try container.sdkDecodeRequired(.total)
     }
 }
 
@@ -57,12 +57,12 @@ public struct BillingProrationDiscountDetail: Codable {
     }
 }
 
-extension BillingProrationDiscountDetail {
-    public init(from decoder: Decoder) throws {
+public extension BillingProrationDiscountDetail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.cycleDaysPassed = try container.sdkDecodeRequired(.cycleDaysPassed)
-        self.cycleDaysTotal = try container.sdkDecodeRequired(.cycleDaysTotal)
-        self.cyclePassedPercent = try container.sdkDecodeRequired(.cyclePassedPercent)
+        amount = try container.sdkDecodeRequired(.amount)
+        cycleDaysPassed = try container.sdkDecodeRequired(.cycleDaysPassed)
+        cycleDaysTotal = try container.sdkDecodeRequired(.cycleDaysTotal)
+        cyclePassedPercent = try container.sdkDecodeRequired(.cyclePassedPercent)
     }
 }

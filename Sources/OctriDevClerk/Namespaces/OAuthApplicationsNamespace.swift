@@ -13,9 +13,10 @@ public class OAuthApplicationsNamespace {
         self.config = config
     }
 
-/// This request returns the list of OAuth applications for an instance. Results can be paginated using the optional
-/// `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation date. Most recent
-/// OAuth applications will be returned first.
+    /// This request returns the list of OAuth applications for an instance. Results can be paginated using the optional
+    /// `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation date. Most
+    /// recent
+    /// OAuth applications will be returned first.
     public func list(
         limit: Int? = nil,
         offset: Int? = nil,
@@ -23,7 +24,7 @@ public class OAuthApplicationsNamespace {
         nameQuery: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplications {
-        return try await OAuthApplicationsMethods.listOAuthApplications(
+        try await OAuthApplicationsMethods.listOAuthApplications(
             config: config,
             limit: limit,
             offset: offset,
@@ -33,62 +34,65 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Creates a new OAuth application with the given name and callback URL for an instance. The callback URL must be a
-/// valid URL. All URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...
+    /// Creates a new OAuth application with the given name and callback URL for an instance. The callback URL must be a
+    /// valid URL. All URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...
     public func create(
         options: OAuthApplicationsMethods.CreateOAuthApplicationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplicationWithSecret {
-        return try await OAuthApplicationsMethods.createOAuthApplication(
+        try await OAuthApplicationsMethods.createOAuthApplication(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Fetches the OAuth application whose ID matches the provided `id` in the path.
+    /// Fetches the OAuth application whose ID matches the provided `id` in the path.
     public func get(
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplication {
-        return try await OAuthApplicationsMethods.getOAuthApplication(
+        try await OAuthApplicationsMethods.getOAuthApplication(
             config: config,
             oauthApplicationId: oauthApplicationId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates an existing OAuth application with the properties you provide. Use `scopes` to replace the application's
-/// complete built-in and custom scope ceiling, rather than adding individual scopes. Include required built-in scopes
-/// and use custom scope keys from the instance OAuth scope catalog.
+    /// Updates an existing OAuth application with the properties you provide. Use `scopes` to replace the application's
+    /// complete built-in and custom scope ceiling, rather than adding individual scopes. Include required built-in
+    /// scopes
+    /// and use custom scope keys from the instance OAuth scope catalog.
     ///
     /// Updates an existing OAuth application
     public func update(
         options: OAuthApplicationsMethods.UpdateOAuthApplicationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplication {
-        return try await OAuthApplicationsMethods.updateOAuthApplication(
+        try await OAuthApplicationsMethods.updateOAuthApplication(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes the given OAuth application. This is not reversible.
+    /// Deletes the given OAuth application. This is not reversible.
     public func delete(
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await OAuthApplicationsMethods.deleteOAuthApplication(
+        try await OAuthApplicationsMethods.deleteOAuthApplication(
             config: config,
             oauthApplicationId: oauthApplicationId,
             requestOptions: requestOptions
         )
     }
 
-/// Uploads an image to set or replace an OAuth application's logo. Send the request as `multipart/form-data` with the
-/// image in the `file` field; supported types are JPEG, PNG, GIF, and WebP, and the file must not exceed 10 MB. You can
-/// provide `uploader_user_id` to credit a user with the upload.
+    /// Uploads an image to set or replace an OAuth application's logo. Send the request as `multipart/form-data` with
+    /// the
+    /// image in the `file` field; supported types are JPEG, PNG, GIF, and WebP, and the file must not exceed 10 MB. You
+    /// can
+    /// provide `uploader_user_id` to credit a user with the upload.
     ///
     /// Set or replace an OAuth application's logo by uploading an image file. This endpoint uses the
     /// `multipart/form-data` request content type and accepts a file of image type. The file size cannot exceed 10MB.
@@ -99,7 +103,7 @@ public class OAuthApplicationsNamespace {
         uploaderUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplication {
-        return try await OAuthApplicationsMethods.uploadOAuthApplicationLogo(
+        try await OAuthApplicationsMethods.uploadOAuthApplicationLogo(
             config: config,
             oauthApplicationId: oauthApplicationId,
             file: file,
@@ -108,28 +112,28 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Rotates the OAuth application's client secret. When the client secret is rotated, make sure to update it in
-/// authorized OAuth clients.
+    /// Rotates the OAuth application's client secret. When the client secret is rotated, make sure to update it in
+    /// authorized OAuth clients.
     public func rotateSecret(
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplicationWithSecret {
-        return try await OAuthApplicationsMethods.rotateOAuthApplicationSecret(
+        try await OAuthApplicationsMethods.rotateOAuthApplicationSecret(
             config: config,
             oauthApplicationId: oauthApplicationId,
             requestOptions: requestOptions
         )
     }
 
-/// Revoke both OAuth access token and refresh token for the associated grant for the given OAuth application. The
-/// request may specify either token. JWT access tokens cannot be revoked.
+    /// Revoke both OAuth access token and refresh token for the associated grant for the given OAuth application. The
+    /// request may specify either token. JWT access tokens cannot be revoked.
     @discardableResult
     public func revokeToken(
         oauthApplicationId: String,
         token: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OAuthApplicationsMethods.revokeOAuthApplicationToken(
+        try await OAuthApplicationsMethods.revokeOAuthApplicationToken(
             config: config,
             oauthApplicationId: oauthApplicationId,
             token: token,

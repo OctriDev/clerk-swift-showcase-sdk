@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ApplyBillingSubscriptionItemDiscount")
         let actual = try await client.billing.applySubscriptionItemDiscount(
-                    subscriptionItemId: "subscription_item-1",
-                    discountId: "discount-1"
-                )
+            subscriptionItemId: "subscription_item-1",
+            discountId: "discount-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ApplyBillingSubscriptionItemDiscount", "400")
         await example.expectError(400) {
-        try await client.billing.applySubscriptionItemDiscount(
-                    subscriptionItemId: "subscription_item-1",
-                    discountId: "discount-1"
-                )
+            try await client.billing.applySubscriptionItemDiscount(
+                subscriptionItemId: "subscription_item-1",
+                discountId: "discount-1"
+            )
         }
     }
 
@@ -31,9 +31,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CancelCommerceSubscriptionItem")
         let actual = try await client.billing.cancelCommerceSubscriptionItem(
-                    subscriptionItemId: "subscription_item-1",
-                    endNow: false
-                )
+            subscriptionItemId: "subscription_item-1",
+            endNow: false
+        )
         try example.expect(actual)
     }
 
@@ -41,10 +41,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CancelCommerceSubscriptionItem", "400")
         await example.expectError(400) {
-        try await client.billing.cancelCommerceSubscriptionItem(
-                    subscriptionItemId: "subscription_item-1",
-                    endNow: false
-                )
+            try await client.billing.cancelCommerceSubscriptionItem(
+                subscriptionItemId: "subscription_item-1",
+                endNow: false
+            )
         }
     }
 
@@ -52,13 +52,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateBillingPrice")
         let actual = try await client.billing.createPrice(
-                    planId: "plan-1",
-                    amount: 100,
-                    currency: "USD",
-                    annualMonthlyAmount: 100,
-                    description: "example text",
-                    supportedBillingPeriods: example.argument("supportedBillingPeriods")
-                )
+            planId: "plan-1",
+            amount: 100,
+            currency: "USD",
+            annualMonthlyAmount: 100,
+            description: "example text",
+            supportedBillingPeriods: example.argument("supportedBillingPeriods")
+        )
         try example.expect(actual)
     }
 
@@ -66,14 +66,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateBillingPrice", "400")
         await example.expectError(400) {
-        try await client.billing.createPrice(
-                    planId: "plan-1",
-                    amount: 100,
-                    currency: "USD",
-                    annualMonthlyAmount: 100,
-                    description: "example text",
-                    supportedBillingPeriods: example.argument("supportedBillingPeriods")
-                )
+            try await client.billing.createPrice(
+                planId: "plan-1",
+                amount: 100,
+                currency: "USD",
+                annualMonthlyAmount: 100,
+                description: "example text",
+                supportedBillingPeriods: example.argument("supportedBillingPeriods")
+            )
         }
     }
 
@@ -81,10 +81,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateBillingPriceTransition")
         let actual = try await client.billing.createPriceTransition(
-                    subscriptionItemId: "subscription_item-1",
-                    fromPriceId: "from_price-1",
-                    toPriceId: "to_price-1"
-                )
+            subscriptionItemId: "subscription_item-1",
+            fromPriceId: "from_price-1",
+            toPriceId: "to_price-1"
+        )
         try example.expect(actual)
     }
 
@@ -92,11 +92,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateBillingPriceTransition", "400")
         await example.expectError(400) {
-        try await client.billing.createPriceTransition(
-                    subscriptionItemId: "subscription_item-1",
-                    fromPriceId: "from_price-1",
-                    toPriceId: "to_price-1"
-                )
+            try await client.billing.createPriceTransition(
+                subscriptionItemId: "subscription_item-1",
+                fromPriceId: "from_price-1",
+                toPriceId: "to_price-1"
+            )
         }
     }
 
@@ -104,9 +104,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ExtendBillingSubscriptionItemFreeTrial")
         let actual = try await client.billing.extendSubscriptionItemFreeTrial(
-                    subscriptionItemId: "subscription_item-1",
-                    extendTo: example.argument("extendTo")
-                )
+            subscriptionItemId: "subscription_item-1",
+            extendTo: example.argument("extendTo")
+        )
         try example.expect(actual)
     }
 
@@ -114,10 +114,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ExtendBillingSubscriptionItemFreeTrial", "400")
         await example.expectError(400) {
-        try await client.billing.extendSubscriptionItemFreeTrial(
-                    subscriptionItemId: "subscription_item-1",
-                    extendTo: example.argument("extendTo")
-                )
+            try await client.billing.extendSubscriptionItemFreeTrial(
+                subscriptionItemId: "subscription_item-1",
+                extendTo: example.argument("extendTo")
+            )
         }
     }
 
@@ -125,11 +125,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetBillingPriceList")
         let actual = try await client.billing.getPriceList(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0,
-                    planId: "plan-1"
-                )
+            paginated: false,
+            limit: 10,
+            offset: 0,
+            planId: "plan-1"
+        )
         try example.expect(actual)
     }
 
@@ -137,12 +137,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetBillingPriceList", "400")
         await example.expectError(400) {
-        try await client.billing.getPriceList(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0,
-                    planId: "plan-1"
-                )
+            try await client.billing.getPriceList(
+                paginated: false,
+                limit: 10,
+                offset: 0,
+                planId: "plan-1"
+            )
         }
     }
 
@@ -150,8 +150,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetBillingStatement")
         let actual = try await client.billing.getStatement(
-                    statementId: "statement-1"
-                )
+            statementId: "statement-1"
+        )
         try example.expect(actual)
     }
 
@@ -159,9 +159,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetBillingStatement", "400")
         await example.expectError(400) {
-        try await client.billing.getStatement(
-                    statementId: "statement-1"
-                )
+            try await client.billing.getStatement(
+                statementId: "statement-1"
+            )
         }
     }
 
@@ -169,10 +169,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetBillingStatementList")
         let actual = try await client.billing.getStatementList(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -180,11 +180,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetBillingStatementList", "400")
         await example.expectError(400) {
-        try await client.billing.getStatementList(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.billing.getStatementList(
+                paginated: false,
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -192,11 +192,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetBillingStatementPaymentAttempts")
         let actual = try await client.billing.getStatementPaymentAttempts(
-                    statementId: "statement-1",
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            statementId: "statement-1",
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -204,12 +204,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetBillingStatementPaymentAttempts", "400")
         await example.expectError(400) {
-        try await client.billing.getStatementPaymentAttempts(
-                    statementId: "statement-1",
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.billing.getStatementPaymentAttempts(
+                statementId: "statement-1",
+                paginated: false,
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -217,11 +217,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetCommercePlanList")
         let actual = try await client.billing.getCommercePlanList(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0,
-                    payerType: example.argument("payerType")
-                )
+            paginated: false,
+            limit: 10,
+            offset: 0,
+            payerType: example.argument("payerType")
+        )
         try example.expect(actual)
     }
 
@@ -229,12 +229,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetCommercePlanList", "400")
         await example.expectError(400) {
-        try await client.billing.getCommercePlanList(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0,
-                    payerType: example.argument("payerType")
-                )
+            try await client.billing.getCommercePlanList(
+                paginated: false,
+                limit: 10,
+                offset: 0,
+                payerType: example.argument("payerType")
+            )
         }
     }
 
@@ -242,17 +242,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetCommerceSubscriptionItemList")
         let actual = try await client.billing.getCommerceSubscriptionItemList(
-                    options: BillingMethods.GetCommerceSubscriptionItemListOptions(
-                        paginated: false,
-                        limit: 10,
-                        offset: 0,
-                        status: example.argument("status"),
-                        payerType: example.argument("payerType"),
-                        planId: "plan-1",
-                        includeFree: false,
-                        query: "query"
-                    )
-                )
+            options: BillingMethods.GetCommerceSubscriptionItemListOptions(
+                paginated: false,
+                limit: 10,
+                offset: 0,
+                status: example.argument("status"),
+                payerType: example.argument("payerType"),
+                planId: "plan-1",
+                includeFree: false,
+                query: "query"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -260,18 +260,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetCommerceSubscriptionItemList", "400")
         await example.expectError(400) {
-        try await client.billing.getCommerceSubscriptionItemList(
-                    options: BillingMethods.GetCommerceSubscriptionItemListOptions(
-                        paginated: false,
-                        limit: 10,
-                        offset: 0,
-                        status: example.argument("status"),
-                        payerType: example.argument("payerType"),
-                        planId: "plan-1",
-                        includeFree: false,
-                        query: "query"
-                    )
+            try await client.billing.getCommerceSubscriptionItemList(
+                options: BillingMethods.GetCommerceSubscriptionItemListOptions(
+                    paginated: false,
+                    limit: 10,
+                    offset: 0,
+                    status: example.argument("status"),
+                    payerType: example.argument("payerType"),
+                    planId: "plan-1",
+                    includeFree: false,
+                    query: "query"
                 )
+            )
         }
     }
 
@@ -279,9 +279,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RemoveBillingSubscriptionItemDiscount")
         let actual = try await client.billing.removeSubscriptionItemDiscount(
-                    subscriptionItemId: "subscription_item-1",
-                    discountId: "discount-1"
-                )
+            subscriptionItemId: "subscription_item-1",
+            discountId: "discount-1"
+        )
         try example.expect(actual)
     }
 
@@ -289,10 +289,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RemoveBillingSubscriptionItemDiscount", "400")
         await example.expectError(400) {
-        try await client.billing.removeSubscriptionItemDiscount(
-                    subscriptionItemId: "subscription_item-1",
-                    discountId: "discount-1"
-                )
+            try await client.billing.removeSubscriptionItemDiscount(
+                subscriptionItemId: "subscription_item-1",
+                discountId: "discount-1"
+            )
         }
     }
 }

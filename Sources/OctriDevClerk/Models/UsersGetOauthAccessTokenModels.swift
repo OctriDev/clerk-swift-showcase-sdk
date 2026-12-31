@@ -70,20 +70,20 @@ public struct OAuthAccessTokenItem: Codable {
     }
 }
 
-extension OAuthAccessTokenItem {
-    public init(from decoder: Decoder) throws {
+public extension OAuthAccessTokenItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.externalAccountId = try container.sdkDecodeRequired(.externalAccountId)
-        self.providerUserId = try container.sdkDecodeRequired(.providerUserId)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.idToken = try container.sdkDecodeIfPresent(.idToken)
-        self.tokenSecret = try container.sdkDecodeIfPresent(.tokenSecret)
+        object = try container.sdkDecodeRequired(.object)
+        externalAccountId = try container.sdkDecodeRequired(.externalAccountId)
+        providerUserId = try container.sdkDecodeRequired(.providerUserId)
+        token = try container.sdkDecodeRequired(.token)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        provider = try container.sdkDecodeRequired(.provider)
+        publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
+        label = try container.sdkDecodeIfPresent(.label)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        idToken = try container.sdkDecodeIfPresent(.idToken)
+        tokenSecret = try container.sdkDecodeIfPresent(.tokenSecret)
     }
 }
 

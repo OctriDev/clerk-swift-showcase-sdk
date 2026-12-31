@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RoleSetsMethods {
+public extension RoleSetsMethods {
     /// Adds one or more roles to an existing role set. You can optionally update the default role or creator role when
     /// adding new roles.
     ///
@@ -19,7 +19,7 @@ extension RoleSetsMethods {
     ///     added roles.
     ///   - creatorRoleKey: Optionally update the creator role to one of the newly
     ///     added roles.
-    public static func addRolesToRoleSet(
+    static func addRolesToRoleSet(
         config: ClientConfig,
         roleSetKeyOrId: String,
         roleKeys: [String],
@@ -46,7 +46,7 @@ extension RoleSetsMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,7 +59,7 @@ extension RoleSetsMethods {
     ///   - roleSetKeyOrId: The key or ID of the role set
     ///   - roleKey: The key of the role to remove from the role set
     ///   - toRoleKey: The key of the role to reassign members to
-    public static func replaceRoleInRoleSet(
+    static func replaceRoleInRoleSet(
         config: ClientConfig,
         roleSetKeyOrId: String,
         roleKey: String,
@@ -81,7 +81,7 @@ extension RoleSetsMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -95,9 +95,9 @@ struct AddRolesToRoleSetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roleKeys, forKey: SdkCodingKey("role_keys"))
-        try keyedContainer.encodeIfPresent(self.defaultRoleKey, forKey: SdkCodingKey("default_role_key"))
-        try keyedContainer.encodeIfPresent(self.creatorRoleKey, forKey: SdkCodingKey("creator_role_key"))
+        try keyedContainer.encode(roleKeys, forKey: SdkCodingKey("role_keys"))
+        try keyedContainer.encodeIfPresent(defaultRoleKey, forKey: SdkCodingKey("default_role_key"))
+        try keyedContainer.encodeIfPresent(creatorRoleKey, forKey: SdkCodingKey("creator_role_key"))
     }
 }
 
@@ -107,7 +107,7 @@ struct ReplaceRoleInRoleSetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roleKey, forKey: SdkCodingKey("role_key"))
-        try keyedContainer.encode(self.toRoleKey, forKey: SdkCodingKey("to_role_key"))
+        try keyedContainer.encode(roleKey, forKey: SdkCodingKey("role_key"))
+        try keyedContainer.encode(toRoleKey, forKey: SdkCodingKey("to_role_key"))
     }
 }

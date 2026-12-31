@@ -13,8 +13,9 @@ public class EnterpriseConnectionsNamespace {
         self.config = config
     }
 
-/// Returns the list of enterprise connections for the instance. Results can be paginated using the optional `limit` and
-/// `offset` query parameters.
+    /// Returns the list of enterprise connections for the instance. Results can be paginated using the optional `limit`
+    /// and
+    /// `offset` query parameters.
     public func list(
         limit: Int? = nil,
         offset: Int? = nil,
@@ -22,7 +23,7 @@ public class EnterpriseConnectionsNamespace {
         active: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnections {
-        return try await EnterpriseConnectionsMethods.listEnterpriseConnections(
+        try await EnterpriseConnectionsMethods.listEnterpriseConnections(
             config: config,
             limit: limit,
             offset: offset,
@@ -32,63 +33,64 @@ public class EnterpriseConnectionsNamespace {
         )
     }
 
-/// Creates a new enterprise connection for an identity provider and associates it with one or more domains. Supply
-/// `name`, `provider`, and at least one valid fully qualified domain name in `domains`; choose `saml` or `oidc`
-/// settings to configure the connection for the selected provider. When `active` is true, provide IdP metadata in
-/// `saml` for SAML connections.
+    /// Creates a new enterprise connection for an identity provider and associates it with one or more domains. Supply
+    /// `name`, `provider`, and at least one valid fully qualified domain name in `domains`; choose `saml` or `oidc`
+    /// settings to configure the connection for the selected provider. When `active` is true, provide IdP metadata in
+    /// `saml` for SAML connections.
     ///
     /// Create a new enterprise connection.
     public func create(
         options: EnterpriseConnectionsMethods.CreateEnterpriseConnectionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnection {
-        return try await EnterpriseConnectionsMethods.createEnterpriseConnection(
+        try await EnterpriseConnectionsMethods.createEnterpriseConnection(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Fetches the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
+    /// Fetches the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
     public func get(
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnection {
-        return try await EnterpriseConnectionsMethods.getEnterpriseConnection(
+        try await EnterpriseConnectionsMethods.getEnterpriseConnection(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path. When
-/// enabling the connection (setting `active` to true), any existing verified organization domains that match the
-/// connection's domains (e.g. used for enrollment modes like automatic invitation) may be deleted so the connection can
-/// be enabled.
+    /// Updates the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path. When
+    /// enabling the connection (setting `active` to true), any existing verified organization domains that match the
+    /// connection's domains (e.g. used for enrollment modes like automatic invitation) may be deleted so the connection
+    /// can
+    /// be enabled.
     public func update(
         options: EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnection {
-        return try await EnterpriseConnectionsMethods.updateEnterpriseConnection(
+        try await EnterpriseConnectionsMethods.updateEnterpriseConnection(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
+    /// Deletes the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
     public func delete(
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await EnterpriseConnectionsMethods.deleteEnterpriseConnection(
+        try await EnterpriseConnectionsMethods.deleteEnterpriseConnection(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             requestOptions: requestOptions
         )
     }
 
-/// Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection.
+    /// Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection.
     public func listTestRuns(
         enterpriseConnectionId: String,
         status: [ListEnterpriseConnectionTestRunsStatu]? = nil,
@@ -96,7 +98,7 @@ public class EnterpriseConnectionsNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnectionTestRuns {
-        return try await EnterpriseConnectionsMethods.listEnterpriseConnectionTestRuns(
+        try await EnterpriseConnectionsMethods.listEnterpriseConnectionTestRuns(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             status: status,
@@ -106,12 +108,12 @@ public class EnterpriseConnectionsNamespace {
         )
     }
 
-/// Returns a short-lived URL that starts the IdP test flow for this connection.
+    /// Returns a short-lived URL that starts the IdP test flow for this connection.
     public func createTestRun(
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnectionTestRunResponse {
-        return try await EnterpriseConnectionsMethods.createEnterpriseConnectionTestRun(
+        try await EnterpriseConnectionsMethods.createEnterpriseConnectionTestRun(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             requestOptions: requestOptions

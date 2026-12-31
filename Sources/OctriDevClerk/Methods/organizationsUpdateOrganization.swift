@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
-    public struct UpdateOrganizationOptions: Codable {
+public extension OrganizationsMethods {
+    struct UpdateOrganizationOptions: Codable {
         public var organizationId: String
         public var name: String?
         public var slug: String?
@@ -76,7 +76,7 @@ extension OrganizationsMethods {
     ///     Mapping a role that both role sets include moves its members to the
     ///     destination role. Memberships are reassigned asynchronously after the
     ///     response.
-    public static func updateOrganization(
+    static func updateOrganization(
         config: ClientConfig,
         options: UpdateOrganizationOptions,
         requestOptions: RequestOptions? = nil
@@ -100,7 +100,7 @@ extension OrganizationsMethods {
                 "402": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -131,33 +131,33 @@ extension OrganizationsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.slug, forKey: SdkCodingKey("slug"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(slug, forKey: SdkCodingKey("slug"))
             try keyedContainer.encodeIfPresent(
-                self.maxAllowedMemberships,
+                maxAllowedMemberships,
                 forKey: SdkCodingKey("max_allowed_memberships")
             )
-            try keyedContainer.encodeIfPresent(self.adminDeleteEnabled, forKey: SdkCodingKey("admin_delete_enabled"))
-            try keyedContainer.encodeIfPresent(self.selfServeSsoEnabled, forKey: SdkCodingKey("self_serve_sso_enabled"))
+            try keyedContainer.encodeIfPresent(adminDeleteEnabled, forKey: SdkCodingKey("admin_delete_enabled"))
+            try keyedContainer.encodeIfPresent(selfServeSsoEnabled, forKey: SdkCodingKey("self_serve_sso_enabled"))
             try keyedContainer.encodeIfPresent(
-                self.selfServeDirectorySyncEnabled,
+                selfServeDirectorySyncEnabled,
                 forKey: SdkCodingKey("self_serve_directory_sync_enabled")
             )
-            try keyedContainer.encodeIfPresent(self.createdAt, forKey: SdkCodingKey("created_at"))
-            try keyedContainer.encodeIfPresent(self.roleSetKey, forKey: SdkCodingKey("role_set_key"))
-            try keyedContainer.encodeIfPresent(self.reassignmentMappings, forKey: SdkCodingKey("reassignment_mappings"))
+            try keyedContainer.encodeIfPresent(createdAt, forKey: SdkCodingKey("created_at"))
+            try keyedContainer.encodeIfPresent(roleSetKey, forKey: SdkCodingKey("role_set_key"))
+            try keyedContainer.encodeIfPresent(reassignmentMappings, forKey: SdkCodingKey("reassignment_mappings"))
         }
 
         init(options: UpdateOrganizationOptions) {
-            self.name = options.name
-            self.slug = options.slug
-            self.maxAllowedMemberships = options.maxAllowedMemberships
-            self.adminDeleteEnabled = options.adminDeleteEnabled
-            self.selfServeSsoEnabled = options.selfServeSsoEnabled
-            self.selfServeDirectorySyncEnabled = options.selfServeDirectorySyncEnabled
-            self.createdAt = options.createdAt
-            self.roleSetKey = options.roleSetKey
-            self.reassignmentMappings = options.reassignmentMappings
+            name = options.name
+            slug = options.slug
+            maxAllowedMemberships = options.maxAllowedMemberships
+            adminDeleteEnabled = options.adminDeleteEnabled
+            selfServeSsoEnabled = options.selfServeSsoEnabled
+            selfServeDirectorySyncEnabled = options.selfServeDirectorySyncEnabled
+            createdAt = options.createdAt
+            roleSetKey = options.roleSetKey
+            reassignmentMappings = options.reassignmentMappings
         }
     }
 }

@@ -19,15 +19,15 @@ public enum AdminPortalLinkTokensMethods {
         secondsUntilExpiration: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAdminPortalLinkTokenResponse {
-        if let organizationId = organizationId {
+        if let organizationId {
             try sdkValidatePattern("organization_id", organizationId, #"^org_\w{27}$"#)
         }
 
-        if let itContactId = itContactId {
+        if let itContactId {
             try validateLength("it_contact_id", itContactId, min: 1)
         }
 
-        if let secondsUntilExpiration = secondsUntilExpiration {
+        if let secondsUntilExpiration {
             try validateRange("seconds_until_expiration", Double(secondsUntilExpiration), max: 86400, exclusiveMin: 0)
         }
 
@@ -50,11 +50,12 @@ public enum AdminPortalLinkTokensMethods {
                 "400": CreateAdminPortalLinkTokenBadRequestError.self,
                 "401": CreateAdminPortalLinkTokenUnauthorizedError.self,
                 "403": CreateAdminPortalLinkTokenPermissionDeniedError.self,
-                "409": CreateAdminPortalLinkTokenConflictError.self
+                "409": CreateAdminPortalLinkTokenConflictError.self,
             ]
         )
         return responseEnvelope.data
     }
+
     /// Revokes an admin portal link token identified by its token ID. You can include `revocation_reason` to record why
     /// the token was revoked. The response contains the token's updated revocation state.
     public static func revokeAdminPortalLinkToken(
@@ -72,7 +73,7 @@ public enum AdminPortalLinkTokensMethods {
             [
                 "/admin_portal_link_tokens/",
                 sdkPathParameter("adminPortalLinkTokenID", adminPortalLinkTokenId),
-                "/revoke"
+                "/revoke",
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,7 +84,7 @@ public enum AdminPortalLinkTokensMethods {
                 "400": RevokeAdminPortalLinkTokenBadRequestError.self,
                 "401": RevokeAdminPortalLinkTokenUnauthorizedError.self,
                 "403": RevokeAdminPortalLinkTokenPermissionDeniedError.self,
-                "404": RevokeAdminPortalLinkTokenNotFoundError.self
+                "404": RevokeAdminPortalLinkTokenNotFoundError.self,
             ]
         )
         return responseEnvelope.data
@@ -98,7 +99,7 @@ public enum AdminPortalLinkTokensMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.revocationReason, forKey: SdkCodingKey("revocation_reason"))
+            try keyedContainer.encodeIfPresent(revocationReason, forKey: SdkCodingKey("revocation_reason"))
         }
     }
 }
@@ -111,11 +112,11 @@ struct CreateAdminPortalLinkTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.organizationId, forKey: SdkCodingKey("organization_id"))
-        try keyedContainer.encodeIfPresent(self.itContactId, forKey: SdkCodingKey("it_contact_id"))
-        try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
+        try keyedContainer.encodeIfPresent(organizationId, forKey: SdkCodingKey("organization_id"))
+        try keyedContainer.encodeIfPresent(itContactId, forKey: SdkCodingKey("it_contact_id"))
+        try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
         try keyedContainer.encodeIfPresent(
-            self.secondsUntilExpiration,
+            secondsUntilExpiration,
             forKey: SdkCodingKey("seconds_until_expiration")
         )
     }

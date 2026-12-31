@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createM2MToken")
         let actual = try await client.m2mTokens.create(
-                    tokenFormat: example.argument("tokenFormat"),
-                    secondsUntilExpiration: 0.1,
-                    claims: example.argument("claims"),
-                    minRemainingTtlSeconds: 240
-                )
+            tokenFormat: example.argument("tokenFormat"),
+            secondsUntilExpiration: 0.1,
+            claims: example.argument("claims"),
+            minRemainingTtlSeconds: 240
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createM2MToken", "400")
         await example.expectError(400) {
-        try await client.m2mTokens.create(
-                    tokenFormat: example.argument("tokenFormat"),
-                    secondsUntilExpiration: 0.1,
-                    claims: example.argument("claims"),
-                    minRemainingTtlSeconds: 240
-                )
+            try await client.m2mTokens.create(
+                tokenFormat: example.argument("tokenFormat"),
+                secondsUntilExpiration: 0.1,
+                claims: example.argument("claims"),
+                minRemainingTtlSeconds: 240
+            )
         }
     }
 
@@ -35,12 +35,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getM2MTokens")
         let actual = try await client.m2mTokens.get(
-                    subject: "mch_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    revoked: false,
-                    expired: false,
-                    limit: 10,
-                    offset: 0
-                )
+            subject: "mch_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            revoked: false,
+            expired: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -48,13 +48,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getM2MTokens", "400")
         await example.expectError(400) {
-        try await client.m2mTokens.get(
-                    subject: "mch_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    revoked: false,
-                    expired: false,
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.m2mTokens.get(
+                subject: "mch_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                revoked: false,
+                expired: false,
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -62,9 +62,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeM2MToken")
         let actual = try await client.m2mTokens.revoke(
-                    m2mTokenId: "mt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    revocationReason: "revocation_reason"
-                )
+            m2mTokenId: "mt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            revocationReason: "revocation_reason"
+        )
         try example.expect(actual)
     }
 
@@ -72,10 +72,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("revokeM2MToken", "400")
         await example.expectError(400) {
-        try await client.m2mTokens.revoke(
-                    m2mTokenId: "mt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    revocationReason: "revocation_reason"
-                )
+            try await client.m2mTokens.revoke(
+                m2mTokenId: "mt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                revocationReason: "revocation_reason"
+            )
         }
     }
 
@@ -83,8 +83,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("verifyM2MToken")
         let actual = try await client.m2mTokens.verify(
-                    token: "token"
-                )
+            token: "token"
+        )
         try example.expect(actual)
     }
 
@@ -92,9 +92,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("verifyM2MToken", "400")
         await example.expectError(400) {
-        try await client.m2mTokens.verify(
-                    token: "token"
-                )
+            try await client.m2mTokens.verify(
+                token: "token"
+            )
         }
     }
 }

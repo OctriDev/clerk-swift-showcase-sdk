@@ -17,14 +17,14 @@ public struct ExtendFreeTrialRequest: Codable {
 
     public init(extendTo: Date) throws {
         self.extendTo = extendTo
-            try sdkValidateDateTime("extend_to", sdkWireString(self.extendTo))
+        try sdkValidateDateTime("extend_to", sdkWireString(self.extendTo))
     }
 }
 
-extension ExtendFreeTrialRequest {
-    public init(from decoder: Decoder) throws {
+public extension ExtendFreeTrialRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.extendTo = try container.sdkDecodeRequired(.extendTo)
-            try sdkValidateDateTime("extend_to", sdkWireString(self.extendTo))
+        extendTo = try container.sdkDecodeRequired(.extendTo)
+        try sdkValidateDateTime("extend_to", sdkWireString(extendTo))
     }
 }

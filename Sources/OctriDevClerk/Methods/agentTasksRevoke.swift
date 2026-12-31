@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentTasksMethods {
+public extension AgentTasksMethods {
     /// Revokes a pending agent task. Use `agent_task_id` to identify the task whose pending status you want to revoke.
     ///
     /// Revokes a pending agent task.
     ///
     /// - Parameters:
     ///   - agentTaskId: The ID of the agent task to be revoked.
-    public static func revokeAgentTask(
+    static func revokeAgentTask(
         config: ClientConfig,
         agentTaskId: String,
         requestOptions: RequestOptions? = nil

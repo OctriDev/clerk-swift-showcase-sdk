@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ApiKeysMethods {
+public extension ApiKeysMethods {
     /// Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or `api_key_` prefix
     /// followed by 32 hexadecimal characters. Treat the returned secret as a credential.
-    public static func getApiKeySecret(
+    static func getApiKeySecret(
         config: ClientConfig,
         apiKeyId: String,
         requestOptions: RequestOptions? = nil

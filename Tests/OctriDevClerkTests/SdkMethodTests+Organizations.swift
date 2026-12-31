@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("AdjustOrganizationBillingCreditBalance")
         let actual = try await client.organizations.adjustBillingCreditBalance(
-                    organizationId: "organization-1",
-                    amount: 100,
-                    action: example.argument("action"),
-                    idempotencyKey: "idempotency_key",
-                    currency: "currency",
-                    note: "note"
-                )
+            organizationId: "organization-1",
+            amount: 100,
+            action: example.argument("action"),
+            idempotencyKey: "idempotency_key",
+            currency: "currency",
+            note: "note"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("AdjustOrganizationBillingCreditBalance", "400")
         await example.expectError(400) {
-        try await client.organizations.adjustBillingCreditBalance(
-                    organizationId: "organization-1",
-                    amount: 100,
-                    action: example.argument("action"),
-                    idempotencyKey: "idempotency_key",
-                    currency: "currency",
-                    note: "note"
-                )
+            try await client.organizations.adjustBillingCreditBalance(
+                organizationId: "organization-1",
+                amount: 100,
+                action: example.argument("action"),
+                idempotencyKey: "idempotency_key",
+                currency: "currency",
+                note: "note"
+            )
         }
     }
 
@@ -39,17 +39,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateOrganization")
         let actual = try await client.organizations.create(
-                    options: OrganizationsMethods.CreateOrganizationOptions(
-                        name: "Example Name",
-                        createdBy: "created_by",
-                        privateMetadata: example.argument("privateMetadata"),
-                        publicMetadata: example.argument("publicMetadata"),
-                        slug: "slug",
-                        maxAllowedMemberships: 0,
-                        createdAt: "2024-01-01T00:00:00Z",
-                        roleSetKey: "role_set_key"
-                    )
-                )
+            options: OrganizationsMethods.CreateOrganizationOptions(
+                name: "Example Name",
+                createdBy: "created_by",
+                privateMetadata: example.argument("privateMetadata"),
+                publicMetadata: example.argument("publicMetadata"),
+                slug: "slug",
+                maxAllowedMemberships: 0,
+                createdAt: "2024-01-01T00:00:00Z",
+                roleSetKey: "role_set_key"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -57,18 +57,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateOrganization", "400")
         await example.expectError(400) {
-        try await client.organizations.create(
-                    options: OrganizationsMethods.CreateOrganizationOptions(
-                        name: "Example Name",
-                        createdBy: "created_by",
-                        privateMetadata: example.argument("privateMetadata"),
-                        publicMetadata: example.argument("publicMetadata"),
-                        slug: "slug",
-                        maxAllowedMemberships: 0,
-                        createdAt: "2024-01-01T00:00:00Z",
-                        roleSetKey: "role_set_key"
-                    )
+            try await client.organizations.create(
+                options: OrganizationsMethods.CreateOrganizationOptions(
+                    name: "Example Name",
+                    createdBy: "created_by",
+                    privateMetadata: example.argument("privateMetadata"),
+                    publicMetadata: example.argument("publicMetadata"),
+                    slug: "slug",
+                    maxAllowedMemberships: 0,
+                    createdAt: "2024-01-01T00:00:00Z",
+                    roleSetKey: "role_set_key"
                 )
+            )
         }
     }
 
@@ -76,8 +76,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteOrganization")
         let actual = try await client.organizations.delete(
-                    organizationId: "organization-1"
-                )
+            organizationId: "organization-1"
+        )
         try example.expect(actual)
     }
 
@@ -85,9 +85,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("DeleteOrganization", "404")
         await example.expectError(404) {
-        try await client.organizations.delete(
-                    organizationId: "organization-1"
-                )
+            try await client.organizations.delete(
+                organizationId: "organization-1"
+            )
         }
     }
 
@@ -95,8 +95,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteOrganizationLogo")
         let actual = try await client.organizations.deleteLogo(
-                    organizationId: "organization-1"
-                )
+            organizationId: "organization-1"
+        )
         try example.expect(actual)
     }
 
@@ -104,9 +104,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("DeleteOrganizationLogo", "404")
         await example.expectError(404) {
-        try await client.organizations.deleteLogo(
-                    organizationId: "organization-1"
-                )
+            try await client.organizations.deleteLogo(
+                organizationId: "organization-1"
+            )
         }
     }
 
@@ -114,10 +114,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetOrganization")
         let actual = try await client.organizations.get(
-                    organizationId: "organization-1",
-                    includeMembersCount: false,
-                    includeMissingMemberWithElevatedPermissions: false
-                )
+            organizationId: "organization-1",
+            includeMembersCount: false,
+            includeMissingMemberWithElevatedPermissions: false
+        )
         try example.expect(actual)
     }
 
@@ -125,11 +125,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("GetOrganization", "403")
         await example.expectError(403) {
-        try await client.organizations.get(
-                    organizationId: "organization-1",
-                    includeMembersCount: false,
-                    includeMissingMemberWithElevatedPermissions: false
-                )
+            try await client.organizations.get(
+                organizationId: "organization-1",
+                includeMembersCount: false,
+                includeMissingMemberWithElevatedPermissions: false
+            )
         }
     }
 
@@ -137,8 +137,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetOrganizationBillingCreditBalance")
         let actual = try await client.organizations.getBillingCreditBalance(
-                    organizationId: "organization-1"
-                )
+            organizationId: "organization-1"
+        )
         try example.expect(actual)
     }
 
@@ -146,9 +146,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetOrganizationBillingCreditBalance", "400")
         await example.expectError(400) {
-        try await client.organizations.getBillingCreditBalance(
-                    organizationId: "organization-1"
-                )
+            try await client.organizations.getBillingCreditBalance(
+                organizationId: "organization-1"
+            )
         }
     }
 
@@ -156,8 +156,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetOrganizationBillingSubscription")
         let actual = try await client.organizations.getBillingSubscription(
-                    organizationId: "organization-1"
-                )
+            organizationId: "organization-1"
+        )
         try example.expect(actual)
     }
 
@@ -165,9 +165,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetOrganizationBillingSubscription", "400")
         await example.expectError(400) {
-        try await client.organizations.getBillingSubscription(
-                    organizationId: "organization-1"
-                )
+            try await client.organizations.getBillingSubscription(
+                organizationId: "organization-1"
+            )
         }
     }
 
@@ -175,17 +175,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListOrganizations")
         let actual = try await client.organizations.list(
-                    options: OrganizationsMethods.ListOrganizationsOptions(
-                        includeMembersCount: false,
-                        includeMissingMemberWithElevatedPermissions: false,
-                        query: "query",
-                        userId: ["user-1"],
-                        organizationId: ["organization-1"],
-                        orderBy: "-created_at",
-                        limit: 10,
-                        offset: 0
-                    )
-                )
+            options: OrganizationsMethods.ListOrganizationsOptions(
+                includeMembersCount: false,
+                includeMissingMemberWithElevatedPermissions: false,
+                query: "query",
+                userId: ["user-1"],
+                organizationId: ["organization-1"],
+                orderBy: "-created_at",
+                limit: 10,
+                offset: 0
+            )
+        )
         try example.expect(actual)
     }
 
@@ -193,18 +193,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListOrganizations", "400")
         await example.expectError(400) {
-        try await client.organizations.list(
-                    options: OrganizationsMethods.ListOrganizationsOptions(
-                        includeMembersCount: false,
-                        includeMissingMemberWithElevatedPermissions: false,
-                        query: "query",
-                        userId: ["user-1"],
-                        organizationId: ["organization-1"],
-                        orderBy: "-created_at",
-                        limit: 10,
-                        offset: 0
-                    )
+            try await client.organizations.list(
+                options: OrganizationsMethods.ListOrganizationsOptions(
+                    includeMembersCount: false,
+                    includeMissingMemberWithElevatedPermissions: false,
+                    query: "query",
+                    userId: ["user-1"],
+                    organizationId: ["organization-1"],
+                    orderBy: "-created_at",
+                    limit: 10,
+                    offset: 0
                 )
+            )
         }
     }
 
@@ -212,10 +212,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("MergeOrganizationMetadata")
         let actual = try await client.organizations.mergeMetadata(
-                    organizationId: "organization-1",
-                    publicMetadata: example.argument("publicMetadata"),
-                    privateMetadata: example.argument("privateMetadata")
-                )
+            organizationId: "organization-1",
+            publicMetadata: example.argument("publicMetadata"),
+            privateMetadata: example.argument("privateMetadata")
+        )
         try example.expect(actual)
     }
 
@@ -223,11 +223,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("MergeOrganizationMetadata", "400")
         await example.expectError(400) {
-        try await client.organizations.mergeMetadata(
-                    organizationId: "organization-1",
-                    publicMetadata: example.argument("publicMetadata"),
-                    privateMetadata: example.argument("privateMetadata")
-                )
+            try await client.organizations.mergeMetadata(
+                organizationId: "organization-1",
+                publicMetadata: example.argument("publicMetadata"),
+                privateMetadata: example.argument("privateMetadata")
+            )
         }
     }
 
@@ -235,10 +235,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ReplaceOrganizationMetadata")
         let actual = try await client.organizations.replaceMetadata(
-                    organizationId: "organization-1",
-                    publicMetadata: example.argument("publicMetadata"),
-                    privateMetadata: example.argument("privateMetadata")
-                )
+            organizationId: "organization-1",
+            publicMetadata: example.argument("publicMetadata"),
+            privateMetadata: example.argument("privateMetadata")
+        )
         try example.expect(actual)
     }
 
@@ -246,11 +246,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ReplaceOrganizationMetadata", "400")
         await example.expectError(400) {
-        try await client.organizations.replaceMetadata(
-                    organizationId: "organization-1",
-                    publicMetadata: example.argument("publicMetadata"),
-                    privateMetadata: example.argument("privateMetadata")
-                )
+            try await client.organizations.replaceMetadata(
+                organizationId: "organization-1",
+                publicMetadata: example.argument("publicMetadata"),
+                privateMetadata: example.argument("privateMetadata")
+            )
         }
     }
 
@@ -258,19 +258,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateOrganization")
         let actual = try await client.organizations.update(
-                    options: OrganizationsMethods.UpdateOrganizationOptions(
-                        organizationId: "organization-1",
-                        name: "Example Name",
-                        slug: "slug",
-                        maxAllowedMemberships: 0,
-                        adminDeleteEnabled: false,
-                        selfServeSsoEnabled: false,
-                        selfServeDirectorySyncEnabled: false,
-                        createdAt: "2024-01-01T00:00:00Z",
-                        roleSetKey: "role_set_key",
-                        reassignmentMappings: example.argument("reassignmentMappings")
-                    )
-                )
+            options: OrganizationsMethods.UpdateOrganizationOptions(
+                organizationId: "organization-1",
+                name: "Example Name",
+                slug: "slug",
+                maxAllowedMemberships: 0,
+                adminDeleteEnabled: false,
+                selfServeSsoEnabled: false,
+                selfServeDirectorySyncEnabled: false,
+                createdAt: "2024-01-01T00:00:00Z",
+                roleSetKey: "role_set_key",
+                reassignmentMappings: example.argument("reassignmentMappings")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -278,20 +278,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateOrganization", "400")
         await example.expectError(400) {
-        try await client.organizations.update(
-                    options: OrganizationsMethods.UpdateOrganizationOptions(
-                        organizationId: "organization-1",
-                        name: "Example Name",
-                        slug: "slug",
-                        maxAllowedMemberships: 0,
-                        adminDeleteEnabled: false,
-                        selfServeSsoEnabled: false,
-                        selfServeDirectorySyncEnabled: false,
-                        createdAt: "2024-01-01T00:00:00Z",
-                        roleSetKey: "role_set_key",
-                        reassignmentMappings: example.argument("reassignmentMappings")
-                    )
+            try await client.organizations.update(
+                options: OrganizationsMethods.UpdateOrganizationOptions(
+                    organizationId: "organization-1",
+                    name: "Example Name",
+                    slug: "slug",
+                    maxAllowedMemberships: 0,
+                    adminDeleteEnabled: false,
+                    selfServeSsoEnabled: false,
+                    selfServeDirectorySyncEnabled: false,
+                    createdAt: "2024-01-01T00:00:00Z",
+                    roleSetKey: "role_set_key",
+                    reassignmentMappings: example.argument("reassignmentMappings")
                 )
+            )
         }
     }
 
@@ -299,10 +299,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UploadOrganizationLogo")
         let actual = try await client.organizations.uploadLogo(
-                    organizationId: "organization-1",
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    uploaderUserId: "uploader_user-1"
-                )
+            organizationId: "organization-1",
+            file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            uploaderUserId: "uploader_user-1"
+        )
         try example.expect(actual)
     }
 
@@ -310,11 +310,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UploadOrganizationLogo", "400")
         await example.expectError(400) {
-        try await client.organizations.uploadLogo(
-                    organizationId: "organization-1",
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    uploaderUserId: "uploader_user-1"
-                )
+            try await client.organizations.uploadLogo(
+                organizationId: "organization-1",
+                file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                uploaderUserId: "uploader_user-1"
+            )
         }
     }
 }

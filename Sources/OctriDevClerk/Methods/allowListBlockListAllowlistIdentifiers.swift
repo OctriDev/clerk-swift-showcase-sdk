@@ -9,7 +9,7 @@ import Foundation
 
 public enum AllowListBlockListMethods {}
 
-extension AllowListBlockListMethods {
+public extension AllowListBlockListMethods {
     /// Get a list of all identifiers allowed to sign up to an instance
     ///
     /// - Parameters:
@@ -19,18 +19,18 @@ extension AllowListBlockListMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listAllowlistIdentifiers(
+    static func listAllowlistIdentifiers(
         config: ClientConfig,
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AllowlistIdentifier] {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -46,7 +46,8 @@ extension AllowListBlockListMethods {
             decoder: .json,
             operationId: "ListAllowlistIdentifiers",
             options: requestOptions,
-            errors: ["401": ClerkErrors.self, "402": ClerkErrors.self])
+            errors: ["401": ClerkErrors.self, "402": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -58,7 +59,7 @@ extension AllowListBlockListMethods {
     ///   - notify: This flag denotes whether the given identifier will receive an
     ///     invitation to join the application. Note that this only works for email
     ///     address and phone number identifiers.
-    public static func createAllowlistIdentifier(
+    static func createAllowlistIdentifier(
         config: ClientConfig,
         identifier: String,
         notify: Bool? = nil,
@@ -86,7 +87,7 @@ struct CreateAllowlistIdentifierRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.identifier, forKey: SdkCodingKey("identifier"))
-        try keyedContainer.encodeIfPresent(self.notify, forKey: SdkCodingKey("notify"))
+        try keyedContainer.encode(identifier, forKey: SdkCodingKey("identifier"))
+        try keyedContainer.encodeIfPresent(notify, forKey: SdkCodingKey("notify"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Deletes an external account associated with a user. Supply the `user_id` and `external_account_id` for the
     /// account you want to remove.
     ///
@@ -16,7 +16,7 @@ extension UsersMethods {
     /// - Parameters:
     ///   - userId: The ID of the user's external account
     ///   - externalAccountId: The ID of the external account to delete
-    public static func deleteExternalAccount(
+    static func deleteExternalAccount(
         config: ClientConfig,
         userId: String,
         externalAccountId: String,
@@ -28,7 +28,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("user_id", userId),
                 "/external_accounts/",
-                sdkPathParameter("external_account_id", externalAccountId)
+                sdkPathParameter("external_account_id", externalAccountId),
             ].joined(),
             config: config,
             decoder: .json,

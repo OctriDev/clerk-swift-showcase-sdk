@@ -30,12 +30,12 @@ public struct GetM2MTokensNotFoundErrorErrorsItem: Codable {
     }
 }
 
-extension GetM2MTokensNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetM2MTokensNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -53,10 +53,10 @@ public struct GetM2MTokensBadRequestError: Codable {
     }
 }
 
-extension GetM2MTokensBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension GetM2MTokensBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -85,12 +85,12 @@ public struct VerifyM2MTokenNotFoundErrorErrorsItem: Codable {
     }
 }
 
-extension VerifyM2MTokenNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension VerifyM2MTokenNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -108,10 +108,10 @@ public struct CreateM2MTokenConflictError: Codable {
     }
 }
 
-extension CreateM2MTokenConflictError {
-    public init(from decoder: Decoder) throws {
+public extension CreateM2MTokenConflictError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -140,12 +140,12 @@ public struct RevokeM2MTokenNotFoundErrorErrorsItem: Codable {
     }
 }
 
-extension RevokeM2MTokenNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeM2MTokenNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -163,10 +163,10 @@ public struct RevokeM2MTokenNotFoundError: Codable {
     }
 }
 
-extension RevokeM2MTokenNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension RevokeM2MTokenNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -195,12 +195,12 @@ public struct CreateM2MTokenBadRequestErrorErrorsItem: Codable {
     }
 }
 
-extension CreateM2MTokenBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateM2MTokenBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -218,10 +218,10 @@ public struct RevokeM2MTokenBadRequestError: Codable {
     }
 }
 
-extension RevokeM2MTokenBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension RevokeM2MTokenBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -250,12 +250,12 @@ public struct GetM2MTokensPermissionDeniedErrorErrorsItem: Codable {
     }
 }
 
-extension GetM2MTokensPermissionDeniedErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetM2MTokensPermissionDeniedErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -273,10 +273,10 @@ public struct VerifyM2MTokenNotFoundError: Codable {
     }
 }
 
-extension VerifyM2MTokenNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension VerifyM2MTokenNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -305,12 +305,12 @@ public struct GetM2MTokensBadRequestErrorErrorsItem: Codable {
     }
 }
 
-extension GetM2MTokensBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetM2MTokensBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -328,10 +328,10 @@ public struct GetM2MTokensNotFoundError: Codable {
     }
 }
 
-extension GetM2MTokensNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension GetM2MTokensNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -349,10 +349,10 @@ public struct VerifyM2MTokenBadRequestError: Codable {
     }
 }
 
-extension VerifyM2MTokenBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension VerifyM2MTokenBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -381,12 +381,12 @@ public struct RevokeM2MTokenBadRequestErrorErrorsItem: Codable {
     }
 }
 
-extension RevokeM2MTokenBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeM2MTokenBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -404,10 +404,10 @@ public struct GetM2MTokensPermissionDeniedError: Codable {
     }
 }
 
-extension GetM2MTokensPermissionDeniedError {
-    public init(from decoder: Decoder) throws {
+public extension GetM2MTokensPermissionDeniedError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -425,10 +425,10 @@ public struct CreateM2MTokenBadRequestError: Codable {
     }
 }
 
-extension CreateM2MTokenBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension CreateM2MTokenBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -457,12 +457,12 @@ public struct VerifyM2MTokenBadRequestErrorErrorsItem: Codable {
     }
 }
 
-extension VerifyM2MTokenBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension VerifyM2MTokenBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -491,11 +491,11 @@ public struct CreateM2MTokenConflictErrorErrorsItem: Codable {
     }
 }
 
-extension CreateM2MTokenConflictErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateM2MTokenConflictErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }

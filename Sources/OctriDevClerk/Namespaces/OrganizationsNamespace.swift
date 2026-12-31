@@ -13,47 +13,51 @@ public class OrganizationsNamespace {
         self.config = config
     }
 
-/// This request returns the list of organizations for an instance. Results can be paginated using the optional `limit`
-/// and `offset` query parameters. The organizations are ordered by descending creation date. Most recent organizations
-/// will be returned first.
+    /// This request returns the list of organizations for an instance. Results can be paginated using the optional
+    /// `limit`
+    /// and `offset` query parameters. The organizations are ordered by descending creation date. Most recent
+    /// organizations
+    /// will be returned first.
     public func list(
         options: OrganizationsMethods.ListOrganizationsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organizations {
-        return try await OrganizationsMethods.listOrganizations(
+        try await OrganizationsMethods.listOrganizations(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a new organization with the given name for an instance. You can specify an optional slug for the new
-/// organization. If provided, the organization slug can contain only lowercase alphanumeric characters (letters and
-/// digits) and the dash "-". Organization slugs must be unique for the instance. You can provide additional metadata
-/// for the organization and set any custom attribute you want. Organizations support private and public metadata.
-/// Private metadata can only be accessed from the Backend API. Public metadata can be accessed from the Backend API,
-/// and are read-only from the Frontend API. The `created_by` user will see this as their [active
-/// organization](https://clerk.com/docs/organizations/overview#active-organization) the next time they create a
-/// session, presuming they don't explicitly set a different organization as active before then.
+    /// Creates a new organization with the given name for an instance. You can specify an optional slug for the new
+    /// organization. If provided, the organization slug can contain only lowercase alphanumeric characters (letters and
+    /// digits) and the dash "-". Organization slugs must be unique for the instance. You can provide additional
+    /// metadata
+    /// for the organization and set any custom attribute you want. Organizations support private and public metadata.
+    /// Private metadata can only be accessed from the Backend API. Public metadata can be accessed from the Backend
+    /// API,
+    /// and are read-only from the Frontend API. The `created_by` user will see this as their [active
+    /// organization](https://clerk.com/docs/organizations/overview#active-organization) the next time they create a
+    /// session, presuming they don't explicitly set a different organization as active before then.
     public func create(
         options: OrganizationsMethods.CreateOrganizationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.createOrganization(
+        try await OrganizationsMethods.createOrganization(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Fetches the organization whose ID or slug matches the provided `id_or_slug` URL query parameter.
+    /// Fetches the organization whose ID or slug matches the provided `id_or_slug` URL query parameter.
     public func get(
         organizationId: String,
         includeMembersCount: Bool? = nil,
         includeMissingMemberWithElevatedPermissions: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.getOrganization(
+        try await OrganizationsMethods.getOrganization(
             config: config,
             organizationId: organizationId,
             includeMembersCount: includeMembersCount,
@@ -62,41 +66,44 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Updates an existing organization. As of API version 2026-05-12, this endpoint no longer accepts `public_metadata` or
-/// `private_metadata`. Use `PATCH /v1/organizations/{organization_id}/metadata` to merge updates into existing
-/// metadata, or `PUT /v1/organizations/{organization_id}/metadata` to replace a metadata field entirely.
+    /// Updates an existing organization. As of API version 2026-05-12, this endpoint no longer accepts
+    /// `public_metadata` or
+    /// `private_metadata`. Use `PATCH /v1/organizations/{organization_id}/metadata` to merge updates into existing
+    /// metadata, or `PUT /v1/organizations/{organization_id}/metadata` to replace a metadata field entirely.
     public func update(
         options: OrganizationsMethods.UpdateOrganizationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.updateOrganization(
+        try await OrganizationsMethods.updateOrganization(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes the given organization. Please note that deleting an organization will also delete all memberships and
-/// invitations. This is not reversible. After the organization is deleted, any user's active sessions that contain the
-/// deleted organization will be cleared.
+    /// Deletes the given organization. Please note that deleting an organization will also delete all memberships and
+    /// invitations. This is not reversible. After the organization is deleted, any user's active sessions that contain
+    /// the
+    /// deleted organization will be cleared.
     public func delete(organizationId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await OrganizationsMethods.deleteOrganization(
+        try await OrganizationsMethods.deleteOrganization(
             config: config,
             organizationId: organizationId,
             requestOptions: requestOptions
         )
     }
 
-/// Update organization metadata attributes by merging existing values with the provided parameters. Metadata values
-/// will be updated via a deep merge. Deep meaning that any nested JSON objects will be merged as well. You can remove
-/// metadata keys at any level by setting their value to `null`.
+    /// Update organization metadata attributes by merging existing values with the provided parameters. Metadata values
+    /// will be updated via a deep merge. Deep meaning that any nested JSON objects will be merged as well. You can
+    /// remove
+    /// metadata keys at any level by setting their value to `null`.
     public func mergeMetadata(
         organizationId: String,
         publicMetadata: [String: JSONValue]? = nil,
         privateMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.mergeOrganizationMetadata(
+        try await OrganizationsMethods.mergeOrganizationMetadata(
             config: config,
             organizationId: organizationId,
             publicMetadata: publicMetadata,
@@ -105,18 +112,21 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Replace an organization's metadata attributes with the provided values. Unlike `PATCH
-/// /v1/organizations/{organization_id}/metadata` (merge semantics), this endpoint replaces the supplied metadata fields
-/// entirely — the prior contents of each supplied field are discarded. Fields omitted from the request body are left
-/// unchanged. Prefer the `PATCH` endpoint for partial updates. Use `PUT` only when you explicitly intend to overwrite a
-/// metadata field wholesale.
+    /// Replace an organization's metadata attributes with the provided values. Unlike `PATCH
+    /// /v1/organizations/{organization_id}/metadata` (merge semantics), this endpoint replaces the supplied metadata
+    /// fields
+    /// entirely — the prior contents of each supplied field are discarded. Fields omitted from the request body are
+    /// left
+    /// unchanged. Prefer the `PATCH` endpoint for partial updates. Use `PUT` only when you explicitly intend to
+    /// overwrite a
+    /// metadata field wholesale.
     public func replaceMetadata(
         organizationId: String,
         publicMetadata: [String: JSONValue]? = nil,
         privateMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.replaceOrganizationMetadata(
+        try await OrganizationsMethods.replaceOrganizationMetadata(
             config: config,
             organizationId: organizationId,
             publicMetadata: publicMetadata,
@@ -125,8 +135,10 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Uploads an image file as the logo for an organization. Send the request as `multipart/form-data`; files must be no
-/// larger than 10 MB and use a supported image content type. A 200 response returns the organization with its logo URL.
+    /// Uploads an image file as the logo for an organization. Send the request as `multipart/form-data`; files must be
+    /// no
+    /// larger than 10 MB and use a supported image content type. A 200 response returns the organization with its logo
+    /// URL.
     ///
     /// Set or replace an organization's logo, by uploading an image file. This endpoint uses the `multipart/form-data`
     /// request content type and accepts a file of image type. The file size cannot exceed 10MB. Only the following file
@@ -137,7 +149,7 @@ public class OrganizationsNamespace {
         uploaderUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationWithLogo {
-        return try await OrganizationsMethods.uploadOrganizationLogo(
+        try await OrganizationsMethods.uploadOrganizationLogo(
             config: config,
             organizationId: organizationId,
             file: file,
@@ -147,49 +159,53 @@ public class OrganizationsNamespace {
     }
 }
 
-extension OrganizationsNamespace {
-/// Deletes the logo associated with an organization. Use `organization_id` to identify the organization whose logo you
-/// want to remove. A 200 response returns the organization with its updated logo-related fields.
+public extension OrganizationsNamespace {
+    /// Deletes the logo associated with an organization. Use `organization_id` to identify the organization whose logo
+    /// you
+    /// want to remove. A 200 response returns the organization with its updated logo-related fields.
     ///
     /// Delete the organization's logo.
-    public func deleteLogo(organizationId: String, requestOptions: RequestOptions? = nil) async throws -> Organization {
-        return try await OrganizationsMethods.deleteOrganizationLogo(
+    func deleteLogo(organizationId: String, requestOptions: RequestOptions? = nil) async throws -> Organization {
+        try await OrganizationsMethods.deleteOrganizationLogo(
             config: config,
             organizationId: organizationId,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the billing subscription for the specified organization. This includes subscription details, active plans,
-/// billing information, and payment status. The subscription contains subscription items which represent the individual
-/// plans the organization is subscribed to.
-    public func getBillingSubscription(
+    /// Retrieves the billing subscription for the specified organization. This includes subscription details, active
+    /// plans,
+    /// billing information, and payment status. The subscription contains subscription items which represent the
+    /// individual
+    /// plans the organization is subscribed to.
+    func getBillingSubscription(
         organizationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceSubscription {
-        return try await OrganizationsMethods.getOrganizationBillingSubscription(
+        try await OrganizationsMethods.getOrganizationBillingSubscription(
             config: config,
             organizationId: organizationId,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the current credit balance for the specified organization. Credits can be applied during checkout to
-/// reduce the charge or automatically applied to upcoming recurring charges.
-    public func getBillingCreditBalance(
+    /// Retrieves the current credit balance for the specified organization. Credits can be applied during checkout to
+    /// reduce the charge or automatically applied to upcoming recurring charges.
+    func getBillingCreditBalance(
         organizationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceCreditBalanceResponse {
-        return try await OrganizationsMethods.getOrganizationBillingCreditBalance(
+        try await OrganizationsMethods.getOrganizationBillingCreditBalance(
             config: config,
             organizationId: organizationId,
             requestOptions: requestOptions
         )
     }
 
-/// Increases or decreases the credit balance for the specified organization. Each adjustment is recorded as a ledger
-/// entry. The idempotency_key parameter ensures that duplicate requests are safely handled.
-    public func adjustBillingCreditBalance(
+    /// Increases or decreases the credit balance for the specified organization. Each adjustment is recorded as a
+    /// ledger
+    /// entry. The idempotency_key parameter ensures that duplicate requests are safely handled.
+    func adjustBillingCreditBalance(
         organizationId: String,
         amount: Int,
         action: AdjustCreditBalanceRequestAction,
@@ -198,7 +214,7 @@ extension OrganizationsNamespace {
         note: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceCreditLedgerResponse {
-        return try await OrganizationsMethods.adjustOrganizationBillingCreditBalance(
+        try await OrganizationsMethods.adjustOrganizationBillingCreditBalance(
             config: config,
             organizationId: organizationId,
             amount: amount,

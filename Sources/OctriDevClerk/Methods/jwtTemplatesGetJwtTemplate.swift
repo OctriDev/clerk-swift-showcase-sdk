@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension JwtTemplatesMethods {
+public extension JwtTemplatesMethods {
     /// Retrieves the details of a JWT template by its identifier. Use `template_id` to select the template whose
     /// claims, lifetime, and signing configuration you need.
     ///
@@ -15,7 +15,7 @@ extension JwtTemplatesMethods {
     ///
     /// - Parameters:
     ///   - templateId: JWT Template ID
-    public static func getJwtTemplate(
+    static func getJwtTemplate(
         config: ClientConfig,
         templateId: String,
         requestOptions: RequestOptions? = nil

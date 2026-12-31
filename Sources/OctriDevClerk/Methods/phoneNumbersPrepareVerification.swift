@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PhoneNumbersMethods {
+public extension PhoneNumbersMethods {
     /// Sends a one-time code to the given phone number so that a backend can verify the user controls it (for example,
     /// in a custom, backend-driven sign-in flow). The code is tracked on its own verification; confirm it with
     /// attempt_verification.
     ///
     /// - Parameters:
     ///   - phoneNumberId: The ID of the phone number to send the verification code to
-    public static func preparePhoneNumberVerification(
+    static func preparePhoneNumberVerification(
         config: ClientConfig,
         phoneNumberId: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension PhoneNumbersMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "429": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()

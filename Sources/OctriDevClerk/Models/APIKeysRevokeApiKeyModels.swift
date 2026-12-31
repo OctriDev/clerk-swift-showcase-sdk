@@ -30,12 +30,12 @@ public struct RevokeApiKeyNotFoundErrorErrorsItem: Codable {
     }
 }
 
-extension RevokeApiKeyNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeApiKeyNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -64,12 +64,12 @@ public struct RevokeApiKeyBadRequestErrorErrorsItem: Codable {
     }
 }
 
-extension RevokeApiKeyBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension RevokeApiKeyBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -87,10 +87,10 @@ public struct RevokeApiKeyBadRequestError: Codable {
     }
 }
 
-extension RevokeApiKeyBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension RevokeApiKeyBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -108,9 +108,9 @@ public struct RevokeApiKeyNotFoundError: Codable {
     }
 }
 
-extension RevokeApiKeyNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension RevokeApiKeyNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }

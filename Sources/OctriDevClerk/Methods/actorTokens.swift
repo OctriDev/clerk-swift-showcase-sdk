@@ -48,6 +48,7 @@ public enum ActorTokensMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to identify the token; the
     /// response includes its resulting status and associated actor and user details.
     ///
@@ -81,11 +82,11 @@ struct CreateActorTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
-        try keyedContainer.encode(self.actor, forKey: SdkCodingKey("actor"))
-        try keyedContainer.encodeIfPresent(self.expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
+        try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encode(actor, forKey: SdkCodingKey("actor"))
+        try keyedContainer.encodeIfPresent(expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
         try keyedContainer.encodeIfPresent(
-            self.sessionMaxDurationInSeconds,
+            sessionMaxDurationInSeconds,
             forKey: SdkCodingKey("session_max_duration_in_seconds")
         )
     }

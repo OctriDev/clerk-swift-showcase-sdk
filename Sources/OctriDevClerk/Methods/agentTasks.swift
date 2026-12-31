@@ -9,7 +9,7 @@ import Foundation
 
 public enum AgentTasksMethods {}
 
-extension AgentTasksMethods {
+public extension AgentTasksMethods {
     /// Create an agent task on behalf of a user. The response contains a URL that, when visited, creates a session for
     /// the user. The agent_id is stable per agent_name within an instance. The agent_task_id is unique per call.
     ///
@@ -31,7 +31,7 @@ extension AgentTasksMethods {
     ///   - sessionMaxDurationInSeconds: The maximum duration that the session which
     ///     will be created by the generated agent task should last. By default, the
     ///     duration of a session created via an agent task lasts 30 minutes.
-    public static func createAgentTask(
+    static func createAgentTask(
         config: ClientConfig,
         onBehalfOf: CreateAgentTaskRequestBodyOnBehalfOf,
         permissions: CreateAgentTaskRequestBodyPermissions,
@@ -85,13 +85,13 @@ struct CreateAgentTaskRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.onBehalfOf, forKey: SdkCodingKey("on_behalf_of"))
-        try keyedContainer.encode(self.permissions, forKey: SdkCodingKey("permissions"))
-        try keyedContainer.encode(self.agentName, forKey: SdkCodingKey("agent_name"))
-        try keyedContainer.encode(self.taskDescription, forKey: SdkCodingKey("task_description"))
-        try keyedContainer.encode(self.redirectUrl, forKey: SdkCodingKey("redirect_url"))
+        try keyedContainer.encode(onBehalfOf, forKey: SdkCodingKey("on_behalf_of"))
+        try keyedContainer.encode(permissions, forKey: SdkCodingKey("permissions"))
+        try keyedContainer.encode(agentName, forKey: SdkCodingKey("agent_name"))
+        try keyedContainer.encode(taskDescription, forKey: SdkCodingKey("task_description"))
+        try keyedContainer.encode(redirectUrl, forKey: SdkCodingKey("redirect_url"))
         try keyedContainer.encodeIfPresent(
-            self.sessionMaxDurationInSeconds,
+            sessionMaxDurationInSeconds,
             forKey: SdkCodingKey("session_max_duration_in_seconds")
         )
     }

@@ -9,13 +9,13 @@ extension SdkMethodTests {
     func testGetPublicInterstitial() async throws {
         let client = try mockClient()
         _ = try await client.miscellaneous.getPublicInterstitial(
-                    frontendApi: "frontendApi",
-                    frontendApi2: "frontend_api",
-                    publishableKey: "publishable_key",
-                    proxyUrl: "https://example.com",
-                    domain: "domain",
-                    signInUrl: "https://example.com",
-                    useDomainForScript: false
-                )
+            frontendApi: "frontendApi",
+            frontendApi2: "frontend_api",
+            publishableKey: "publishable_key",
+            proxyUrl: "https://example.com",
+            domain: "domain",
+            signInUrl: "https://example.com",
+            useDomainForScript: false
+        )
     }
 }

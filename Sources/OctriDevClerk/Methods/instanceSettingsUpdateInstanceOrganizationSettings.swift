@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InstanceSettingsMethods {
-    public struct UpdateInstanceOrganizationSettingsOptions: Codable {
+public extension InstanceSettingsMethods {
+    struct UpdateInstanceOrganizationSettingsOptions: Codable {
         public var enabled: Bool?
         public var maxAllowedMemberships: Int?
         public var adminDeleteEnabled: Bool?
@@ -53,7 +53,7 @@ extension InstanceSettingsMethods {
     ///     organization creator.
     ///   - domainsDefaultRoleId: Specify what the default organization role is for
     ///     the organization domains.
-    public static func updateInstanceOrganizationSettings(
+    static func updateInstanceOrganizationSettings(
         config: ClientConfig,
         options: UpdateInstanceOrganizationSettingsOptions,
         requestOptions: RequestOptions? = nil
@@ -73,7 +73,7 @@ extension InstanceSettingsMethods {
                 "402": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -101,34 +101,34 @@ extension InstanceSettingsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
+            try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
             try keyedContainer.encodeIfPresent(
-                self.maxAllowedMemberships,
+                maxAllowedMemberships,
                 forKey: SdkCodingKey("max_allowed_memberships")
             )
-            try keyedContainer.encodeIfPresent(self.adminDeleteEnabled, forKey: SdkCodingKey("admin_delete_enabled"))
-            try keyedContainer.encodeIfPresent(self.domainsEnabled, forKey: SdkCodingKey("domains_enabled"))
-            try keyedContainer.encodeIfPresent(self.slugDisabled, forKey: SdkCodingKey("slug_disabled"))
+            try keyedContainer.encodeIfPresent(adminDeleteEnabled, forKey: SdkCodingKey("admin_delete_enabled"))
+            try keyedContainer.encodeIfPresent(domainsEnabled, forKey: SdkCodingKey("domains_enabled"))
+            try keyedContainer.encodeIfPresent(slugDisabled, forKey: SdkCodingKey("slug_disabled"))
             try keyedContainer.encodeIfPresent(
-                self.domainsEnrollmentModes,
+                domainsEnrollmentModes,
                 forKey: SdkCodingKey("domains_enrollment_modes")
             )
-            try keyedContainer.encodeIfPresent(self.creatorRoleId, forKey: SdkCodingKey("creator_role_id"))
+            try keyedContainer.encodeIfPresent(creatorRoleId, forKey: SdkCodingKey("creator_role_id"))
             try keyedContainer.encodeIfPresent(
-                self.domainsDefaultRoleId,
+                domainsDefaultRoleId,
                 forKey: SdkCodingKey("domains_default_role_id")
             )
         }
 
         init(options: UpdateInstanceOrganizationSettingsOptions) {
-            self.enabled = options.enabled
-            self.maxAllowedMemberships = options.maxAllowedMemberships
-            self.adminDeleteEnabled = options.adminDeleteEnabled
-            self.domainsEnabled = options.domainsEnabled
-            self.slugDisabled = options.slugDisabled
-            self.domainsEnrollmentModes = options.domainsEnrollmentModes
-            self.creatorRoleId = options.creatorRoleId
-            self.domainsDefaultRoleId = options.domainsDefaultRoleId
+            enabled = options.enabled
+            maxAllowedMemberships = options.maxAllowedMemberships
+            adminDeleteEnabled = options.adminDeleteEnabled
+            domainsEnabled = options.domainsEnabled
+            slugDisabled = options.slugDisabled
+            domainsEnrollmentModes = options.domainsEnrollmentModes
+            creatorRoleId = options.creatorRoleId
+            domainsDefaultRoleId = options.domainsDefaultRoleId
         }
     }
 }

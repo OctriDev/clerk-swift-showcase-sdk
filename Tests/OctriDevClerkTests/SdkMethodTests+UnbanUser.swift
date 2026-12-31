@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UnbanUser")
         let actual = try await client.users.unban(
-                    userId: "user-1"
-                )
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("UnbanUser", "402")
         await example.expectError(402) {
-        try await client.users.unban(
-                    userId: "user-1"
-                )
+            try await client.users.unban(
+                userId: "user-1"
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationInvitationsMethods {
+public extension OrganizationInvitationsMethods {
     /// Creates and sends organization invitations in bulk for a specified organization. Provide 1–10 invitation
     /// objects, each with `email_address` and `role`; you can set a different role and inviter for each invitation.
     /// Invitations remain pending until accepted or revoked, and `notify` controls whether an invitation email is sent.
@@ -28,7 +28,7 @@ extension OrganizationInvitationsMethods {
     ///
     /// - Parameters:
     ///   - organizationId: The organization ID.
-    public static func createOrganizationInvitationBulk(
+    static func createOrganizationInvitationBulk(
         config: ClientConfig,
         organizationId: String,
         body: [CreateOrganizationInvitationBulkRequestBodyItem],
@@ -40,7 +40,7 @@ extension OrganizationInvitationsMethods {
             "POST",
             ["/organizations/", sdkPathParameter("organization_id", organizationId), "/invitations/bulk"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "CreateOrganizationInvitationBulk",
             options: requestOptions,

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OAuthApplicationsMethods {
+public extension OAuthApplicationsMethods {
     /// Fetches the OAuth application whose ID matches the provided `id` in the path.
     ///
     /// - Parameters:
     ///   - oauthApplicationId: The ID of the OAuth application
-    public static func getOAuthApplication(
+    static func getOAuthApplication(
         config: ClientConfig,
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil

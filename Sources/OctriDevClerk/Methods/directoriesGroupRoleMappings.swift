@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DirectoriesMethods {
+public extension DirectoriesMethods {
     /// Returns the list of directory group to organization role mappings for a directory, ordered by precedence.
     ///
     /// - Parameters:
     ///   - directoryId: The ID of the directory.
-    public static func listDirectoryGroupRoleMappings(
+    static func listDirectoryGroupRoleMappings(
         config: ClientConfig,
         directoryId: String,
         requestOptions: RequestOptions? = nil
@@ -42,7 +42,7 @@ extension DirectoriesMethods {
     ///   - precedence: The precedence for this mapping. Lower values take priority
     ///     when a user belongs to multiple mapped groups. If omitted, the mapping is
     ///     appended with the next-highest precedence.
-    public static func createDirectoryGroupRoleMapping(
+    static func createDirectoryGroupRoleMapping(
         config: ClientConfig,
         directoryId: String,
         roleId: String,
@@ -51,7 +51,7 @@ extension DirectoriesMethods {
         precedence: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DirectoryGroupRoleMapping {
-        if let precedence = precedence {
+        if let precedence {
             try validateRange("precedence", Double(precedence), min: 1)
         }
 
@@ -75,7 +75,7 @@ extension DirectoriesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -90,9 +90,9 @@ struct CreateDirectoryGroupRoleMappingRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roleId, forKey: SdkCodingKey("role_id"))
-        try keyedContainer.encodeIfPresent(self.directoryGroupId, forKey: SdkCodingKey("directory_group_id"))
-        try keyedContainer.encodeIfPresent(self.scimGroupId, forKey: SdkCodingKey("scim_group_id"))
-        try keyedContainer.encodeIfPresent(self.precedence, forKey: SdkCodingKey("precedence"))
+        try keyedContainer.encode(roleId, forKey: SdkCodingKey("role_id"))
+        try keyedContainer.encodeIfPresent(directoryGroupId, forKey: SdkCodingKey("directory_group_id"))
+        try keyedContainer.encodeIfPresent(scimGroupId, forKey: SdkCodingKey("scim_group_id"))
+        try keyedContainer.encodeIfPresent(precedence, forKey: SdkCodingKey("precedence"))
     }
 }

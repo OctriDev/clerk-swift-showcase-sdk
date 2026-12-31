@@ -89,18 +89,18 @@ public struct CreateOrganizationInvitationBulkRequestBodyItem: Codable {
     }
 }
 
-extension CreateOrganizationInvitationBulkRequestBodyItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateOrganizationInvitationBulkRequestBodyItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.inviterUserId = try container.sdkDecodeIfPresent(.inviterUserId)
-        self.publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
-        self.privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
-        self.redirectUrl = try container.sdkDecodeIfPresent(.redirectUrl)
-        self.expiresInDays = try container.sdkDecodeIfPresent(.expiresInDays)
-        self.notify = try container.sdkDecodeIfPresent(.notify)
-        if let value = self.expiresInDays {
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        role = try container.sdkDecodeRequired(.role)
+        inviterUserId = try container.sdkDecodeIfPresent(.inviterUserId)
+        publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
+        privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
+        redirectUrl = try container.sdkDecodeIfPresent(.redirectUrl)
+        expiresInDays = try container.sdkDecodeIfPresent(.expiresInDays)
+        notify = try container.sdkDecodeIfPresent(.notify)
+        if let value = expiresInDays {
             try validateRange(
                 "expires_in_days",
                 Double(value),
@@ -114,8 +114,8 @@ extension CreateOrganizationInvitationBulkRequestBodyItem {
     }
 }
 
-extension CreateOrganizationInvitationBulkRequestBodyItem {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateOrganizationInvitationBulkRequestBodyItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(emailAddress, forKey: .emailAddress)
         try container.encode(role, forKey: .role)

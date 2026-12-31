@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InstanceSettingsMethods {
+public extension InstanceSettingsMethods {
     /// Retrieves the Protect settings for the instance, including rule enforcement and prerequisite check status. Use
     /// `rules_enabled` to distinguish active enforcement from shadow evaluation, where rules are scored and recorded
     /// without blocking traffic.
-    public static func getInstanceProtect(
+    static func getInstanceProtect(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceProtect {
@@ -34,7 +34,7 @@ extension InstanceSettingsMethods {
     ///     false to stop enforcing and return the instance to its default posture,
     ///     where traffic is still evaluated in shadow but nothing is blocked. This does
     ///     not remove the instance from Protect.
-    public static func updateInstanceProtect(
+    static func updateInstanceProtect(
         config: ClientConfig,
         rulesEnabled: Bool? = nil,
         requestOptions: RequestOptions? = nil
@@ -63,7 +63,7 @@ extension InstanceSettingsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.rulesEnabled, forKey: SdkCodingKey("rules_enabled"))
+            try keyedContainer.encodeIfPresent(rulesEnabled, forKey: SdkCodingKey("rules_enabled"))
         }
     }
 }

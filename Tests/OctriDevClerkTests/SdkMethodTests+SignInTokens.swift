@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSignInToken")
         let actual = try await client.signInTokens.create(
-                    userId: "user-1",
-                    orgId: "org-1",
-                    expiresInSeconds: 1,
-                    secondFactorVerification: example.argument("secondFactorVerification")
-                )
+            userId: "user-1",
+            orgId: "org-1",
+            expiresInSeconds: 1,
+            secondFactorVerification: example.argument("secondFactorVerification")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("CreateSignInToken", "403")
         await example.expectError(403) {
-        try await client.signInTokens.create(
-                    userId: "user-1",
-                    orgId: "org-1",
-                    expiresInSeconds: 1,
-                    secondFactorVerification: example.argument("secondFactorVerification")
-                )
+            try await client.signInTokens.create(
+                userId: "user-1",
+                orgId: "org-1",
+                expiresInSeconds: 1,
+                secondFactorVerification: example.argument("secondFactorVerification")
+            )
         }
     }
 
@@ -35,8 +35,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RevokeSignInToken")
         let actual = try await client.signInTokens.revoke(
-                    signInTokenId: "sign_in_token-1"
-                )
+            signInTokenId: "sign_in_token-1"
+        )
         try example.expect(actual)
     }
 
@@ -44,9 +44,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevokeSignInToken", "400")
         await example.expectError(400) {
-        try await client.signInTokens.revoke(
-                    signInTokenId: "sign_in_token-1"
-                )
+            try await client.signInTokens.revoke(
+                signInTokenId: "sign_in_token-1"
+            )
         }
     }
 }

@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateOrganizationInvitation")
         let actual = try await client.organizationInvitations.create(
-                    options: OrganizationInvitationsMethods.CreateOrganizationInvitationOptions(
-                        organizationId: "organization-1",
-                        emailAddress: "user@example.com",
-                        role: "role",
-                        inviterUserId: "inviter_user-1",
-                        publicMetadata: example.argument("publicMetadata"),
-                        privateMetadata: example.argument("privateMetadata"),
-                        redirectUrl: "https://example.com",
-                        expiresInDays: 1,
-                        notify: true
-                    )
-                )
+            options: OrganizationInvitationsMethods.CreateOrganizationInvitationOptions(
+                organizationId: "organization-1",
+                emailAddress: "user@example.com",
+                role: "role",
+                inviterUserId: "inviter_user-1",
+                publicMetadata: example.argument("publicMetadata"),
+                privateMetadata: example.argument("privateMetadata"),
+                redirectUrl: "https://example.com",
+                expiresInDays: 1,
+                notify: true
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateOrganizationInvitation", "400")
         await example.expectError(400) {
-        try await client.organizationInvitations.create(
-                    options: OrganizationInvitationsMethods.CreateOrganizationInvitationOptions(
-                        organizationId: "organization-1",
-                        emailAddress: "user@example.com",
-                        role: "role",
-                        inviterUserId: "inviter_user-1",
-                        publicMetadata: example.argument("publicMetadata"),
-                        privateMetadata: example.argument("privateMetadata"),
-                        redirectUrl: "https://example.com",
-                        expiresInDays: 1,
-                        notify: true
-                    )
+            try await client.organizationInvitations.create(
+                options: OrganizationInvitationsMethods.CreateOrganizationInvitationOptions(
+                    organizationId: "organization-1",
+                    emailAddress: "user@example.com",
+                    role: "role",
+                    inviterUserId: "inviter_user-1",
+                    publicMetadata: example.argument("publicMetadata"),
+                    privateMetadata: example.argument("privateMetadata"),
+                    redirectUrl: "https://example.com",
+                    expiresInDays: 1,
+                    notify: true
                 )
+            )
         }
     }
 
@@ -49,9 +49,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateOrganizationInvitationBulk")
         let actual = try await client.organizationInvitations.createBulk(
-                    organizationId: "organization-1",
-                    body: example.argument("body")
-                )
+            organizationId: "organization-1",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -59,10 +59,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateOrganizationInvitationBulk", "400")
         await example.expectError(400) {
-        try await client.organizationInvitations.createBulk(
-                    organizationId: "organization-1",
-                    body: example.argument("body")
-                )
+            try await client.organizationInvitations.createBulk(
+                organizationId: "organization-1",
+                body: example.argument("body")
+            )
         }
     }
 
@@ -70,9 +70,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetOrganizationInvitation")
         let actual = try await client.organizationInvitations.get(
-                    organizationId: "organization-1",
-                    invitationId: "invitation-1"
-                )
+            organizationId: "organization-1",
+            invitationId: "invitation-1"
+        )
         try example.expect(actual)
     }
 
@@ -80,10 +80,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetOrganizationInvitation", "400")
         await example.expectError(400) {
-        try await client.organizationInvitations.get(
-                    organizationId: "organization-1",
-                    invitationId: "invitation-1"
-                )
+            try await client.organizationInvitations.get(
+                organizationId: "organization-1",
+                invitationId: "invitation-1"
+            )
         }
     }
 
@@ -91,12 +91,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListInstanceOrganizationInvitations")
         let actual = try await client.organizationInvitations.listInstance(
-                    orderBy: "-created_at",
-                    status: example.argument("status"),
-                    query: "query",
-                    limit: 10,
-                    offset: 0
-                )
+            orderBy: "-created_at",
+            status: example.argument("status"),
+            query: "query",
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -104,13 +104,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListInstanceOrganizationInvitations", "400")
         await example.expectError(400) {
-        try await client.organizationInvitations.listInstance(
-                    orderBy: "-created_at",
-                    status: example.argument("status"),
-                    query: "query",
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.organizationInvitations.listInstance(
+                orderBy: "-created_at",
+                status: example.argument("status"),
+                query: "query",
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -118,13 +118,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListOrganizationInvitations")
         let actual = try await client.organizationInvitations.list(
-                    organizationId: "organization-1",
-                    status: example.argument("status"),
-                    emailAddress: "user@example.com",
-                    orderBy: "-created_at",
-                    limit: 10,
-                    offset: 0
-                )
+            organizationId: "organization-1",
+            status: example.argument("status"),
+            emailAddress: "user@example.com",
+            orderBy: "-created_at",
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -132,14 +132,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListOrganizationInvitations", "400")
         await example.expectError(400) {
-        try await client.organizationInvitations.list(
-                    organizationId: "organization-1",
-                    status: example.argument("status"),
-                    emailAddress: "user@example.com",
-                    orderBy: "-created_at",
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.organizationInvitations.list(
+                organizationId: "organization-1",
+                status: example.argument("status"),
+                emailAddress: "user@example.com",
+                orderBy: "-created_at",
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -147,10 +147,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListPendingOrganizationInvitations")
         let actual = try await client.organizationInvitations.listPending(
-                    organizationId: "organization-1",
-                    limit: 10,
-                    offset: 0
-                )
+            organizationId: "organization-1",
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -158,11 +158,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListPendingOrganizationInvitations", "400")
         await example.expectError(400) {
-        try await client.organizationInvitations.listPending(
-                    organizationId: "organization-1",
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.organizationInvitations.listPending(
+                organizationId: "organization-1",
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -170,10 +170,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RevokeOrganizationInvitation")
         let actual = try await client.organizationInvitations.revoke(
-                    organizationId: "organization-1",
-                    invitationId: "invitation-1",
-                    requestingUserId: "requesting_user-1"
-                )
+            organizationId: "organization-1",
+            invitationId: "invitation-1",
+            requestingUserId: "requesting_user-1"
+        )
         try example.expect(actual)
     }
 
@@ -181,11 +181,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevokeOrganizationInvitation", "400")
         await example.expectError(400) {
-        try await client.organizationInvitations.revoke(
-                    organizationId: "organization-1",
-                    invitationId: "invitation-1",
-                    requestingUserId: "requesting_user-1"
-                )
+            try await client.organizationInvitations.revoke(
+                organizationId: "organization-1",
+                invitationId: "invitation-1",
+                requestingUserId: "requesting_user-1"
+            )
         }
     }
 }

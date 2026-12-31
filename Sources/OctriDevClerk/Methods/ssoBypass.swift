@@ -29,9 +29,11 @@ public enum SsoBypassMethods {
             decoder: .json,
             operationId: "ListSSOBypassAllowlistUsers",
             options: requestOptions,
-            errors: ["403": ClerkErrors.self, "404": ClerkErrors.self])
+            errors: ["403": ClerkErrors.self, "404": ClerkErrors.self]
+        )
         return responseEnvelope.data
     }
+
     /// Puts a user on the allowlist. The request is rejected unless the user holds a verified email address on a domain
     /// one of the instance's enterprise connections serves.
     ///
@@ -56,6 +58,7 @@ public enum SsoBypassMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Removes the user from the allowlist, across every enterprise connection that serves them.
     ///
     /// - Parameters:
@@ -83,6 +86,6 @@ struct CreateSsoBypassAllowlistUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
     }
 }

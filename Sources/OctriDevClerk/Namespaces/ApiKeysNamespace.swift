@@ -13,17 +13,17 @@ public class ApiKeysNamespace {
         self.config = config
     }
 
-/// Creates an API key for the specified subject. Supply `name` and `subject`, and provide optional claims, scopes,
-/// creator, and expiration settings as needed. The response includes the key secret, so handle it as a credential.
+    /// Creates an API key for the specified subject. Supply `name` and `subject`, and provide optional claims, scopes,
+    /// creator, and expiration settings as needed. The response includes the key secret, so handle it as a credential.
     public func create(
         options: ApiKeysMethods.CreateApiKeyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateApiKeyResponse {
-        return try await ApiKeysMethods.createApiKey(config: config, options: options, requestOptions: requestOptions)
+        try await ApiKeysMethods.createApiKey(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
-/// included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
+    /// Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
+    /// included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
     public func list(
         subject: String,
         type: String? = nil,
@@ -33,7 +33,7 @@ public class ApiKeysNamespace {
         query: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListApiKeysResponse {
-        return try await ApiKeysMethods.listApiKeys(
+        try await ApiKeysMethods.listApiKeys(
             config: config,
             subject: subject,
             type: type,
@@ -45,14 +45,15 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_` or `api_key_` prefix
-/// followed by 32 hexadecimal characters. The response contains the key's configuration and status.
+    /// Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_` or `api_key_`
+    /// prefix
+    /// followed by 32 hexadecimal characters. The response contains the key's configuration and status.
     public func get(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> GetApiKeyResponse {
-        return try await ApiKeysMethods.getApiKey(config: config, apiKeyId: apiKeyId, requestOptions: requestOptions)
+        try await ApiKeysMethods.getApiKey(config: config, apiKeyId: apiKeyId, requestOptions: requestOptions)
     }
 
-/// Updates configurable properties of an API key. Include only the fields you want to change, such as `scopes`,
-/// `description`, `subject`, or `seconds_until_expiration`. The response contains the updated API key object.
+    /// Updates configurable properties of an API key. Include only the fields you want to change, such as `scopes`,
+    /// `description`, `subject`, or `seconds_until_expiration`. The response contains the updated API key object.
     public func update(
         apiKeyId: String,
         claims: JSONValue? = nil,
@@ -62,7 +63,7 @@ public class ApiKeysNamespace {
         secondsUntilExpiration: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateApiKeyResponse {
-        return try await ApiKeysMethods.updateApiKey(
+        try await ApiKeysMethods.updateApiKey(
             config: config,
             apiKeyId: apiKeyId,
             claims: claims,
@@ -74,33 +75,35 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_` prefix followed by 32
-/// hexadecimal characters. The response confirms that the key was deleted.
+    /// Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_` prefix followed by
+    /// 32
+    /// hexadecimal characters. The response confirms that the key was deleted.
     public func delete(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteApiKeyResponse {
-        return try await ApiKeysMethods.deleteApiKey(config: config, apiKeyId: apiKeyId, requestOptions: requestOptions)
+        try await ApiKeysMethods.deleteApiKey(config: config, apiKeyId: apiKeyId, requestOptions: requestOptions)
     }
 
-/// Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or `api_key_` prefix
-/// followed by 32 hexadecimal characters. Treat the returned secret as a credential.
+    /// Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or `api_key_` prefix
+    /// followed by 32 hexadecimal characters. Treat the returned secret as a credential.
     public func getSecret(
         apiKeyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetApiKeySecretResponse {
-        return try await ApiKeysMethods.getApiKeySecret(
+        try await ApiKeysMethods.getApiKeySecret(
             config: config,
             apiKeyId: apiKeyId,
             requestOptions: requestOptions
         )
     }
 
-/// Revokes an API key identified by its ID. You can include `revocation_reason` to record why the key was revoked. The
-/// response contains the API key's updated revocation state.
+    /// Revokes an API key identified by its ID. You can include `revocation_reason` to record why the key was revoked.
+    /// The
+    /// response contains the API key's updated revocation state.
     public func revoke(
         apiKeyId: String,
         revocationReason: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RevokeApiKeyResponse {
-        return try await ApiKeysMethods.revokeApiKey(
+        try await ApiKeysMethods.revokeApiKey(
             config: config,
             apiKeyId: apiKeyId,
             revocationReason: revocationReason,
@@ -108,9 +111,10 @@ public class ApiKeysNamespace {
         )
     }
 
-/// Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its metadata and status. The
-/// response includes whether the key is revoked or expired and its associated subject and scopes.
+    /// Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its metadata and status.
+    /// The
+    /// response includes whether the key is revoked or expired and its associated subject and scopes.
     public func verify(secret: String, requestOptions: RequestOptions? = nil) async throws -> VerifyApiKeyResponse {
-        return try await ApiKeysMethods.verifyApiKey(config: config, secret: secret, requestOptions: requestOptions)
+        try await ApiKeysMethods.verifyApiKey(config: config, secret: secret, requestOptions: requestOptions)
     }
 }

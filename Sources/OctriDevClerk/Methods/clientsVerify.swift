@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ClientsMethods {
+public extension ClientsMethods {
     /// Verifies a client by validating the JWT supplied in the request body. Send the token for the active client to
     /// retrieve the associated client and session details.
     ///
@@ -15,7 +15,7 @@ extension ClientsMethods {
     ///
     /// - Parameters:
     ///   - token: A JWT that represents the active client.
-    public static func verifyClient(
+    static func verifyClient(
         config: ClientConfig,
         token: String,
         requestOptions: RequestOptions? = nil
@@ -41,6 +41,6 @@ struct VerifyClientRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.token, forKey: SdkCodingKey("token"))
+        try keyedContainer.encode(token, forKey: SdkCodingKey("token"))
     }
 }

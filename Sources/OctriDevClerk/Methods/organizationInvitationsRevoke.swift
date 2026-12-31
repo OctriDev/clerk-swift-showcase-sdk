@@ -34,7 +34,7 @@ extension OrganizationInvitationsMethods {
                 sdkPathParameter("organization_id", organizationId),
                 "/invitations/",
                 sdkPathParameter("invitation_id", invitationId),
-                "/revoke"
+                "/revoke",
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,7 +55,7 @@ extension OrganizationInvitationsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.requestingUserId, forKey: SdkCodingKey("requesting_user_id"))
+            try keyedContainer.encodeIfPresent(requestingUserId, forKey: SdkCodingKey("requesting_user_id"))
         }
     }
 }

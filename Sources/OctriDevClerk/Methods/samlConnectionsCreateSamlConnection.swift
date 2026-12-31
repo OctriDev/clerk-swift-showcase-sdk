@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SamlConnectionsMethods {
-    public struct CreateSAMLConnectionOptions: Codable {
+public extension SamlConnectionsMethods {
+    struct CreateSAMLConnectionOptions: Codable {
         public var name: String
         public var provider: CreateSAMLConnectionRequestBodyProvider
         public var domain: String?
@@ -87,7 +87,7 @@ extension SamlConnectionsMethods {
     ///   - loginHint: Configuration for the login_hint sent to the IdP on SSO sign-in
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createSamlConnection(
+    static func createSamlConnection(
         config: ClientConfig,
         options: CreateSAMLConnectionOptions,
         requestOptions: RequestOptions? = nil
@@ -111,7 +111,7 @@ extension SamlConnectionsMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -146,37 +146,37 @@ extension SamlConnectionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.provider, forKey: SdkCodingKey("provider"))
-            try keyedContainer.encodeIfPresent(self.domain, forKey: SdkCodingKey("domain"))
-            try keyedContainer.encodeIfPresent(self.domains, forKey: SdkCodingKey("domains"))
-            try keyedContainer.encodeIfPresent(self.idpEntityId, forKey: SdkCodingKey("idp_entity_id"))
-            try keyedContainer.encodeIfPresent(self.idpSsoUrl, forKey: SdkCodingKey("idp_sso_url"))
-            try keyedContainer.encodeIfPresent(self.idpCertificate, forKey: SdkCodingKey("idp_certificate"))
-            try keyedContainer.encodeIfPresent(self.idpCertificates, forKey: SdkCodingKey("idp_certificates"))
-            try keyedContainer.encodeIfPresent(self.idpMetadataUrl, forKey: SdkCodingKey("idp_metadata_url"))
-            try keyedContainer.encodeIfPresent(self.idpMetadata, forKey: SdkCodingKey("idp_metadata"))
-            try keyedContainer.encodeIfPresent(self.organizationId, forKey: SdkCodingKey("organization_id"))
-            try keyedContainer.encodeIfPresent(self.attributeMapping, forKey: SdkCodingKey("attribute_mapping"))
-            try keyedContainer.encodeIfPresent(self.forceAuthn, forKey: SdkCodingKey("force_authn"))
-            try keyedContainer.encodeIfPresent(self.loginHint, forKey: SdkCodingKey("login_hint"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(provider, forKey: SdkCodingKey("provider"))
+            try keyedContainer.encodeIfPresent(domain, forKey: SdkCodingKey("domain"))
+            try keyedContainer.encodeIfPresent(domains, forKey: SdkCodingKey("domains"))
+            try keyedContainer.encodeIfPresent(idpEntityId, forKey: SdkCodingKey("idp_entity_id"))
+            try keyedContainer.encodeIfPresent(idpSsoUrl, forKey: SdkCodingKey("idp_sso_url"))
+            try keyedContainer.encodeIfPresent(idpCertificate, forKey: SdkCodingKey("idp_certificate"))
+            try keyedContainer.encodeIfPresent(idpCertificates, forKey: SdkCodingKey("idp_certificates"))
+            try keyedContainer.encodeIfPresent(idpMetadataUrl, forKey: SdkCodingKey("idp_metadata_url"))
+            try keyedContainer.encodeIfPresent(idpMetadata, forKey: SdkCodingKey("idp_metadata"))
+            try keyedContainer.encodeIfPresent(organizationId, forKey: SdkCodingKey("organization_id"))
+            try keyedContainer.encodeIfPresent(attributeMapping, forKey: SdkCodingKey("attribute_mapping"))
+            try keyedContainer.encodeIfPresent(forceAuthn, forKey: SdkCodingKey("force_authn"))
+            try keyedContainer.encodeIfPresent(loginHint, forKey: SdkCodingKey("login_hint"))
         }
 
         init(options: CreateSAMLConnectionOptions) {
-            self.name = options.name
-            self.provider = options.provider
-            self.domain = options.domain
-            self.domains = options.domains
-            self.idpEntityId = options.idpEntityId
-            self.idpSsoUrl = options.idpSsoUrl
-            self.idpCertificate = options.idpCertificate
-            self.idpCertificates = options.idpCertificates
-            self.idpMetadataUrl = options.idpMetadataUrl
-            self.idpMetadata = options.idpMetadata
-            self.organizationId = options.organizationId
-            self.attributeMapping = options.attributeMapping
-            self.forceAuthn = options.forceAuthn
-            self.loginHint = options.loginHint
+            name = options.name
+            provider = options.provider
+            domain = options.domain
+            domains = options.domains
+            idpEntityId = options.idpEntityId
+            idpSsoUrl = options.idpSsoUrl
+            idpCertificate = options.idpCertificate
+            idpCertificates = options.idpCertificates
+            idpMetadataUrl = options.idpMetadataUrl
+            idpMetadata = options.idpMetadata
+            organizationId = options.organizationId
+            attributeMapping = options.attributeMapping
+            forceAuthn = options.forceAuthn
+            loginHint = options.loginHint
         }
     }
 }

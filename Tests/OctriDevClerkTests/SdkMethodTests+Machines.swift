@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateMachine")
         let actual = try await client.machines.create(
-                    name: "Example Name",
-                    scopedMachines: ["scoped_machines"],
-                    defaultTokenTtl: 3600
-                )
+            name: "Example Name",
+            scopedMachines: ["scoped_machines"],
+            defaultTokenTtl: 3600
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateMachine", "400")
         await example.expectError(400) {
-        try await client.machines.create(
-                    name: "Example Name",
-                    scopedMachines: ["scoped_machines"],
-                    defaultTokenTtl: 3600
-                )
+            try await client.machines.create(
+                name: "Example Name",
+                scopedMachines: ["scoped_machines"],
+                defaultTokenTtl: 3600
+            )
         }
     }
 
@@ -33,9 +33,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateMachineScope")
         let actual = try await client.machines.createScope(
-                    machineId: "machine-1",
-                    toMachineId: "to_machine-1"
-                )
+            machineId: "machine-1",
+            toMachineId: "to_machine-1"
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateMachineScope", "400")
         await example.expectError(400) {
-        try await client.machines.createScope(
-                    machineId: "machine-1",
-                    toMachineId: "to_machine-1"
-                )
+            try await client.machines.createScope(
+                machineId: "machine-1",
+                toMachineId: "to_machine-1"
+            )
         }
     }
 
@@ -54,8 +54,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteMachine")
         let actual = try await client.machines.delete(
-                    machineId: "machine-1"
-                )
+            machineId: "machine-1"
+        )
         try example.expect(actual)
     }
 
@@ -63,9 +63,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteMachine", "400")
         await example.expectError(400) {
-        try await client.machines.delete(
-                    machineId: "machine-1"
-                )
+            try await client.machines.delete(
+                machineId: "machine-1"
+            )
         }
     }
 
@@ -73,9 +73,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteMachineScope")
         let actual = try await client.machines.deleteScope(
-                    machineId: "machine-1",
-                    otherMachineId: "other_machine-1"
-                )
+            machineId: "machine-1",
+            otherMachineId: "other_machine-1"
+        )
         try example.expect(actual)
     }
 
@@ -83,10 +83,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteMachineScope", "400")
         await example.expectError(400) {
-        try await client.machines.deleteScope(
-                    machineId: "machine-1",
-                    otherMachineId: "other_machine-1"
-                )
+            try await client.machines.deleteScope(
+                machineId: "machine-1",
+                otherMachineId: "other_machine-1"
+            )
         }
     }
 
@@ -94,8 +94,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetMachine")
         let actual = try await client.machines.get(
-                    machineId: "machine-1"
-                )
+            machineId: "machine-1"
+        )
         try example.expect(actual)
     }
 
@@ -103,9 +103,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetMachine", "400")
         await example.expectError(400) {
-        try await client.machines.get(
-                    machineId: "machine-1"
-                )
+            try await client.machines.get(
+                machineId: "machine-1"
+            )
         }
     }
 
@@ -113,8 +113,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetMachineSecretKey")
         let actual = try await client.machines.getSecretKey(
-                    machineId: "machine-1"
-                )
+            machineId: "machine-1"
+        )
         try example.expect(actual)
     }
 
@@ -122,9 +122,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetMachineSecretKey", "400")
         await example.expectError(400) {
-        try await client.machines.getSecretKey(
-                    machineId: "machine-1"
-                )
+            try await client.machines.getSecretKey(
+                machineId: "machine-1"
+            )
         }
     }
 
@@ -132,11 +132,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListMachines")
         let actual = try await client.machines.list(
-                    limit: 10,
-                    offset: 0,
-                    query: "query",
-                    orderBy: "-created_at"
-                )
+            limit: 10,
+            offset: 0,
+            query: "query",
+            orderBy: "-created_at"
+        )
         try example.expect(actual)
     }
 
@@ -144,12 +144,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListMachines", "400")
         await example.expectError(400) {
-        try await client.machines.list(
-                    limit: 10,
-                    offset: 0,
-                    query: "query",
-                    orderBy: "-created_at"
-                )
+            try await client.machines.list(
+                limit: 10,
+                offset: 0,
+                query: "query",
+                orderBy: "-created_at"
+            )
         }
     }
 
@@ -157,9 +157,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RotateMachineSecretKey")
         let actual = try await client.machines.rotateSecretKey(
-                    machineId: "machine-1",
-                    previousTokenTtl: 0
-                )
+            machineId: "machine-1",
+            previousTokenTtl: 0
+        )
         try example.expect(actual)
     }
 
@@ -167,10 +167,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RotateMachineSecretKey", "400")
         await example.expectError(400) {
-        try await client.machines.rotateSecretKey(
-                    machineId: "machine-1",
-                    previousTokenTtl: 0
-                )
+            try await client.machines.rotateSecretKey(
+                machineId: "machine-1",
+                previousTokenTtl: 0
+            )
         }
     }
 
@@ -178,10 +178,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateMachine")
         let actual = try await client.machines.update(
-                    machineId: "machine-1",
-                    name: "Example Name",
-                    defaultTokenTtl: 1
-                )
+            machineId: "machine-1",
+            name: "Example Name",
+            defaultTokenTtl: 1
+        )
         try example.expect(actual)
     }
 
@@ -189,11 +189,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateMachine", "400")
         await example.expectError(400) {
-        try await client.machines.update(
-                    machineId: "machine-1",
-                    name: "Example Name",
-                    defaultTokenTtl: 1
-                )
+            try await client.machines.update(
+                machineId: "machine-1",
+                name: "Example Name",
+                defaultTokenTtl: 1
+            )
         }
     }
 }

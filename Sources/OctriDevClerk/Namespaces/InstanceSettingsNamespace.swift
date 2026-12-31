@@ -13,18 +13,18 @@ public class InstanceSettingsNamespace {
         self.config = config
     }
 
-/// Retrieves the current instance configuration, including its environment, allowed origins, and subdomain access
-/// settings. Use the returned `allowed_subdomains` and `subdomain_allowlist_enabled` values to understand which
-/// subdomains may originate requests.
+    /// Retrieves the current instance configuration, including its environment, allowed origins, and subdomain access
+    /// settings. Use the returned `allowed_subdomains` and `subdomain_allowlist_enabled` values to understand which
+    /// subdomains may originate requests.
     ///
     /// Fetches the current instance
     public func getInstance(requestOptions: RequestOptions? = nil) async throws -> Instance {
-        return try await InstanceSettingsMethods.getInstance(config: config, requestOptions: requestOptions)
+        try await InstanceSettingsMethods.getInstance(config: config, requestOptions: requestOptions)
     }
 
-/// Updates configurable settings for an instance, including browser origins, password breach checks, and sign-in
-/// preferences. Supply only the settings you want to change; `preferred_sign_in_strategy_when_password_required`
-/// accepts `password`, `otp`, or an empty string.
+    /// Updates configurable settings for an instance, including browser origins, password breach checks, and sign-in
+    /// preferences. Supply only the settings you want to change; `preferred_sign_in_strategy_when_password_required`
+    /// accepts `password`, `otp`, or an empty string.
     ///
     /// Updates the settings of an instance
     @discardableResult
@@ -32,15 +32,16 @@ public class InstanceSettingsNamespace {
         options: InstanceSettingsMethods.UpdateInstanceOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await InstanceSettingsMethods.updateInstance(
+        try await InstanceSettingsMethods.updateInstance(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the restriction settings that control allowlisting, blocklisting, and email address checks for an instance.
-/// Supply the boolean settings you want to change; the response contains the resulting restriction configuration.
+    /// Updates the restriction settings that control allowlisting, blocklisting, and email address checks for an
+    /// instance.
+    /// Supply the boolean settings you want to change; the response contains the resulting restriction configuration.
     ///
     /// Updates the restriction settings of an instance
     public func updateInstanceRestrictions(
@@ -51,7 +52,7 @@ public class InstanceSettingsNamespace {
         blockDisposableEmailDomains: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceRestrictions {
-        return try await InstanceSettingsMethods.updateInstanceRestrictions(
+        try await InstanceSettingsMethods.updateInstanceRestrictions(
             config: config,
             allowlist: allowlist,
             blocklist: blocklist,
@@ -62,91 +63,94 @@ public class InstanceSettingsNamespace {
         )
     }
 
-/// Retrieves the Protect settings for the instance, including rule enforcement and prerequisite check status. Use
-/// `rules_enabled` to distinguish active enforcement from shadow evaluation, where rules are scored and recorded
-/// without blocking traffic.
+    /// Retrieves the Protect settings for the instance, including rule enforcement and prerequisite check status. Use
+    /// `rules_enabled` to distinguish active enforcement from shadow evaluation, where rules are scored and recorded
+    /// without blocking traffic.
     public func getInstanceProtect(requestOptions: RequestOptions? = nil) async throws -> InstanceProtect {
-        return try await InstanceSettingsMethods.getInstanceProtect(config: config, requestOptions: requestOptions)
+        try await InstanceSettingsMethods.getInstanceProtect(config: config, requestOptions: requestOptions)
     }
 
-/// Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true to enforce rules or false
-/// to return to shadow evaluation, which continues scoring and recording rules without blocking traffic.
+    /// Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true to enforce rules or
+    /// false
+    /// to return to shadow evaluation, which continues scoring and recording rules without blocking traffic.
     public func updateInstanceProtect(
         rulesEnabled: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceProtect {
-        return try await InstanceSettingsMethods.updateInstanceProtect(
+        try await InstanceSettingsMethods.updateInstanceProtect(
             config: config,
             rulesEnabled: rulesEnabled,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the per-instance SMS communication settings, including the SMS country blocklist.
+    /// Retrieves the per-instance SMS communication settings, including the SMS country blocklist.
     public func getInstanceCommunication(requestOptions: RequestOptions? = nil) async throws -> InstanceCommunication {
-        return try await InstanceSettingsMethods.getInstanceCommunication(
+        try await InstanceSettingsMethods.getInstanceCommunication(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Replaces the SMS country blocklist for this instance. Pass the full set of ISO 3166-1 alpha-2 country codes that
-/// should be blocked; codes that aren't recognized as SMS-tier countries are silently dropped from the persisted list.
-/// Omitting `blocked_country_codes` is a no-op.
+    /// Replaces the SMS country blocklist for this instance. Pass the full set of ISO 3166-1 alpha-2 country codes that
+    /// should be blocked; codes that aren't recognized as SMS-tier countries are silently dropped from the persisted
+    /// list.
+    /// Omitting `blocked_country_codes` is a no-op.
     public func updateInstanceCommunication(
         blockedCountryCodes: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceCommunication {
-        return try await InstanceSettingsMethods.updateInstanceCommunication(
+        try await InstanceSettingsMethods.updateInstanceCommunication(
             config: config,
             blockedCountryCodes: blockedCountryCodes,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the settings for OAuth applications for the instance (dynamic client registration, JWT access tokens,
-/// etc.).
+    /// Retrieves the settings for OAuth applications for the instance (dynamic client registration, JWT access tokens,
+    /// etc.).
     public func getInstanceOAuthApplicationSettings(requestOptions: RequestOptions? = nil) async
         throws -> OAuthApplicationSettings {
-        return try await InstanceSettingsMethods.getInstanceOAuthApplicationSettings(
+        try await InstanceSettingsMethods.getInstanceOAuthApplicationSettings(
             config: config,
             requestOptions: requestOptions
         )
     }
 }
 
-extension InstanceSettingsNamespace {
-/// Updates the OAuth application settings for the instance.
-    public func updateInstanceOAuthApplicationSettings(
+public extension InstanceSettingsNamespace {
+    /// Updates the OAuth application settings for the instance.
+    func updateInstanceOAuthApplicationSettings(
         options: InstanceSettingsMethods.UpdateInstanceOAuthApplicationSettingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplicationSettings {
-        return try await InstanceSettingsMethods.updateInstanceOAuthApplicationSettings(
+        try await InstanceSettingsMethods.updateInstanceOAuthApplicationSettings(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the organization settings of the instance
-    public func getInstanceOrganizationSettings(requestOptions: RequestOptions? = nil) async
+    /// Retrieves the organization settings of the instance
+    func getInstanceOrganizationSettings(requestOptions: RequestOptions? = nil) async
         throws -> OrganizationSettings {
-        return try await InstanceSettingsMethods.getInstanceOrganizationSettings(
+        try await InstanceSettingsMethods.getInstanceOrganizationSettings(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the organization settings for the instance. Use the available fields to configure organization creation,
-/// membership limits, deletion, and domain enrollment; `domains_enrollment_modes` supports automatic invitations and
-/// suggestions. The response returns the updated organization settings.
+    /// Updates the organization settings for the instance. Use the available fields to configure organization creation,
+    /// membership limits, deletion, and domain enrollment; `domains_enrollment_modes` supports automatic invitations
+    /// and
+    /// suggestions. The response returns the updated organization settings.
     ///
     /// Updates the organization settings of the instance
-    public func updateInstanceOrganizationSettings(
+    func updateInstanceOrganizationSettings(
         options: InstanceSettingsMethods.UpdateInstanceOrganizationSettingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSettings {
-        return try await InstanceSettingsMethods.updateInstanceOrganizationSettings(
+        try await InstanceSettingsMethods.updateInstanceOrganizationSettings(
             config: config,
             options: options,
             requestOptions: requestOptions

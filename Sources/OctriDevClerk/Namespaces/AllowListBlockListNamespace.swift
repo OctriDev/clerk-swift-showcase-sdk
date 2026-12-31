@@ -13,14 +13,14 @@ public class AllowListBlockListNamespace {
         self.config = config
     }
 
-/// Get a list of all identifiers allowed to sign up to an instance
+    /// Get a list of all identifiers allowed to sign up to an instance
     public func listAllowlistIdentifiers(
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AllowlistIdentifier] {
-        return try await AllowListBlockListMethods.listAllowlistIdentifiers(
+        try await AllowListBlockListMethods.listAllowlistIdentifiers(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -29,13 +29,13 @@ public class AllowListBlockListNamespace {
         )
     }
 
-/// Create an identifier allowed to sign up to an instance
+    /// Create an identifier allowed to sign up to an instance
     public func createAllowlistIdentifier(
         identifier: String,
         notify: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllowlistIdentifier {
-        return try await AllowListBlockListMethods.createAllowlistIdentifier(
+        try await AllowListBlockListMethods.createAllowlistIdentifier(
             config: config,
             identifier: identifier,
             notify: notify,
@@ -43,50 +43,52 @@ public class AllowListBlockListNamespace {
         )
     }
 
-/// Deletes an identifier from the instance allow-list. Use the `identifier_id` path parameter to select the entry to
-/// remove. The response confirms whether the object was deleted.
+    /// Deletes an identifier from the instance allow-list. Use the `identifier_id` path parameter to select the entry
+    /// to
+    /// remove. The response confirms whether the object was deleted.
     ///
     /// Delete an identifier from the instance allow-list
     public func deleteAllowlistIdentifier(
         identifierId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await AllowListBlockListMethods.deleteAllowlistIdentifier(
+        try await AllowListBlockListMethods.deleteAllowlistIdentifier(
             config: config,
             identifierId: identifierId,
             requestOptions: requestOptions
         )
     }
 
-/// Get a list of all identifiers which are not allowed to access an instance
+    /// Get a list of all identifiers which are not allowed to access an instance
     public func listBlocklistIdentifiers(requestOptions: RequestOptions? = nil) async throws -> BlocklistIdentifiers {
-        return try await AllowListBlockListMethods.listBlocklistIdentifiers(
+        try await AllowListBlockListMethods.listBlocklistIdentifiers(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Create an identifier that is blocked from accessing an instance
+    /// Create an identifier that is blocked from accessing an instance
     public func createBlocklistIdentifier(
         identifier: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BlocklistIdentifier {
-        return try await AllowListBlockListMethods.createBlocklistIdentifier(
+        try await AllowListBlockListMethods.createBlocklistIdentifier(
             config: config,
             identifier: identifier,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes an identifier from the instance block-list. Supply `identifier_id` to select the block-list identifier; a
-/// successful response indicates whether the object was deleted.
+    /// Deletes an identifier from the instance block-list. Supply `identifier_id` to select the block-list identifier;
+    /// a
+    /// successful response indicates whether the object was deleted.
     ///
     /// Delete an identifier from the instance block-list
     public func deleteBlocklistIdentifier(
         identifierId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await AllowListBlockListMethods.deleteBlocklistIdentifier(
+        try await AllowListBlockListMethods.deleteBlocklistIdentifier(
             config: config,
             identifierId: identifierId,
             requestOptions: requestOptions

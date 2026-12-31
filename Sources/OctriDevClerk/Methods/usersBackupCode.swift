@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Deletes all backup codes for a user, disabling them for future use. Supply `user_id` to identify the user whose
     /// backup codes you want to disable.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user whose backup codes are to be deleted.
-    public static func deleteBackupCode(
+    static func deleteBackupCode(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil

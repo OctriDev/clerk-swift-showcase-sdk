@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InstanceSettingsMethods {
+public extension InstanceSettingsMethods {
     /// Retrieves the organization settings of the instance
-    public static func getInstanceOrganizationSettings(
+    static func getInstanceOrganizationSettings(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSettings {

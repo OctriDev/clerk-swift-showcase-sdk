@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Fetches the organization whose ID or slug matches the provided `id_or_slug` URL query parameter.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension OrganizationsMethods {
     ///   - includeMissingMemberWithElevatedPermissions: Flag to denote whether or not
     ///     to include a member with elevated permissions who is not currently a member
     ///     of the organization.
-    public static func getOrganization(
+    static func getOrganization(
         config: ClientConfig,
         organizationId: String,
         includeMembersCount: Bool? = nil,
@@ -38,7 +38,8 @@ extension OrganizationsMethods {
             decoder: .json,
             operationId: "GetOrganization",
             options: requestOptions,
-            errors: ["403": ClerkErrors.self, "404": ClerkErrors.self])
+            errors: ["403": ClerkErrors.self, "404": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum SamlConnectionsMethods {}
 
-extension SamlConnectionsMethods {
+public extension SamlConnectionsMethods {
     /// Returns the list of SAML Connections for an instance. Results can be paginated using the optional `limit` and
     /// `offset` query parameters. The SAML Connections are ordered by descending creation date and the most recent will
     /// be returned first. Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed in
@@ -33,7 +33,7 @@ extension SamlConnectionsMethods {
     ///     to 100 organization IDs.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listSamlConnections(
+    static func listSamlConnections(
         config: ClientConfig,
         limit: Int? = nil,
         offset: Int? = nil,
@@ -42,11 +42,11 @@ extension SamlConnectionsMethods {
         organizationId: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SAMLConnections {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -64,7 +64,8 @@ extension SamlConnectionsMethods {
             decoder: .json,
             operationId: "ListSAMLConnections",
             options: requestOptions,
-            errors: ["402": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["402": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

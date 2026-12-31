@@ -56,22 +56,22 @@ public struct WaitlistEntry: Codable, SdkResource {
         self.updatedAt = updatedAt
         self.isLocked = isLocked
         self.invitation = invitation
-            try sdkValidateEmail("email_address", self.emailAddress)
+        try sdkValidateEmail("email_address", self.emailAddress)
     }
 }
 
-extension WaitlistEntry {
-    public init(from decoder: Decoder) throws {
+public extension WaitlistEntry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.isLocked = try container.sdkDecodeIfPresent(.isLocked)
-        self.invitation = try container.sdkDecodeIfPresent(.invitation)
-            try sdkValidateEmail("email_address", self.emailAddress)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        isLocked = try container.sdkDecodeIfPresent(.isLocked)
+        invitation = try container.sdkDecodeIfPresent(.invitation)
+        try sdkValidateEmail("email_address", emailAddress)
     }
 }
 
@@ -94,11 +94,11 @@ public struct WaitlistEntries: Codable, SdkResource {
     }
 }
 
-extension WaitlistEntries {
-    public init(from decoder: Decoder) throws {
+public extension WaitlistEntries {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 

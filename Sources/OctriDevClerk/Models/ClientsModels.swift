@@ -67,19 +67,19 @@ public struct Client: Codable, SdkResource {
     }
 }
 
-extension Client {
-    public init(from decoder: Decoder) throws {
+public extension Client {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.sessionIds = try container.sdkDecodeRequired(.sessionIds)
-        self.sessions = try container.sdkDecodeRequired(.sessions)
-        self.signInId = try container.sdkDecodeIfPresent(.signInId)
-        self.signUpId = try container.sdkDecodeIfPresent(.signUpId)
-        self.lastActiveSessionId = try container.sdkDecodeIfPresent(.lastActiveSessionId)
-        self.lastAuthenticationStrategy = try container.sdkDecodeIfPresent(.lastAuthenticationStrategy)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        sessionIds = try container.sdkDecodeRequired(.sessionIds)
+        sessions = try container.sdkDecodeRequired(.sessions)
+        signInId = try container.sdkDecodeIfPresent(.signInId)
+        signUpId = try container.sdkDecodeIfPresent(.signUpId)
+        lastActiveSessionId = try container.sdkDecodeIfPresent(.lastActiveSessionId)
+        lastAuthenticationStrategy = try container.sdkDecodeIfPresent(.lastAuthenticationStrategy)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
     }
 }
 

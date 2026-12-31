@@ -13,11 +13,11 @@ public class TestingTokensNamespace {
         self.config = config
     }
 
-/// Creates a testing token for use with Frontend API requests. Pass the returned `token` value in the
-/// `__clerk_testing_token` query parameter; the response includes its expiration time as `expires_at`.
+    /// Creates a testing token for use with Frontend API requests. Pass the returned `token` value in the
+    /// `__clerk_testing_token` query parameter; the response includes its expiration time as `expires_at`.
     ///
     /// Retrieve a new testing token.
     public func create(requestOptions: RequestOptions? = nil) async throws -> TestingToken {
-        return try await TestingTokensMethods.createTestingToken(config: config, requestOptions: requestOptions)
+        try await TestingTokensMethods.createTestingToken(config: config, requestOptions: requestOptions)
     }
 }

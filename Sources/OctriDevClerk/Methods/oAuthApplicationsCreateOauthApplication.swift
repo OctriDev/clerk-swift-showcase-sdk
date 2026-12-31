@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OAuthApplicationsMethods {
-    public struct CreateOAuthApplicationOptions: Codable {
+public extension OAuthApplicationsMethods {
+    struct CreateOAuthApplicationOptions: Codable {
         public var name: String
         public var redirectUris: [String]?
         public var callbackUrl: String?
@@ -44,7 +44,7 @@ extension OAuthApplicationsMethods {
             self.tokenExchangeEnabled = tokenExchangeEnabled
             self.adoptAudienceResource = adoptAudienceResource
             self.deviceAuthorizationGrantEnabled = deviceAuthorizationGrantEnabled
-            self.`public` = `public`
+            self.public = `public`
         }
     }
 
@@ -78,7 +78,7 @@ extension OAuthApplicationsMethods {
     ///     IdP and a reachable device verification page.
     ///   - `public`: If true, this client is public and you can use the Proof Key of
     ///     Code Exchange (PKCE) flow.
-    public static func createOAuthApplication(
+    static func createOAuthApplication(
         config: ClientConfig,
         options: CreateOAuthApplicationOptions,
         requestOptions: RequestOptions? = nil
@@ -132,43 +132,43 @@ extension OAuthApplicationsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.redirectUris, forKey: SdkCodingKey("redirect_uris"))
-            try keyedContainer.encodeIfPresent(self.callbackUrl, forKey: SdkCodingKey("callback_url"))
-            try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(redirectUris, forKey: SdkCodingKey("redirect_uris"))
+            try keyedContainer.encodeIfPresent(callbackUrl, forKey: SdkCodingKey("callback_url"))
+            try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
             try keyedContainer.encodeIfPresent(
-                self.consentScreenEnabled,
+                consentScreenEnabled,
                 forKey: SdkCodingKey("consent_screen_enabled")
             )
-            try keyedContainer.encodeIfPresent(self.pkceRequired, forKey: SdkCodingKey("pkce_required"))
-            try keyedContainer.encodeIfPresent(self.audienceUri, forKey: SdkCodingKey("audience_uri"))
+            try keyedContainer.encodeIfPresent(pkceRequired, forKey: SdkCodingKey("pkce_required"))
+            try keyedContainer.encodeIfPresent(audienceUri, forKey: SdkCodingKey("audience_uri"))
             try keyedContainer.encodeIfPresent(
-                self.tokenExchangeEnabled,
+                tokenExchangeEnabled,
                 forKey: SdkCodingKey("token_exchange_enabled")
             )
             try keyedContainer.encodeIfPresent(
-                self.adoptAudienceResource,
+                adoptAudienceResource,
                 forKey: SdkCodingKey("adopt_audience_resource")
             )
             try keyedContainer.encodeIfPresent(
-                self.deviceAuthorizationGrantEnabled,
+                deviceAuthorizationGrantEnabled,
                 forKey: SdkCodingKey("device_authorization_grant_enabled")
             )
-            try keyedContainer.encodeIfPresent(self.`public`, forKey: SdkCodingKey("public"))
+            try keyedContainer.encodeIfPresent(self.public, forKey: SdkCodingKey("public"))
         }
 
         init(options: CreateOAuthApplicationOptions) {
-            self.name = options.name
-            self.redirectUris = options.redirectUris
-            self.callbackUrl = options.callbackUrl
-            self.scopes = options.scopes
-            self.consentScreenEnabled = options.consentScreenEnabled
-            self.pkceRequired = options.pkceRequired
-            self.audienceUri = options.audienceUri
-            self.tokenExchangeEnabled = options.tokenExchangeEnabled
-            self.adoptAudienceResource = options.adoptAudienceResource
-            self.deviceAuthorizationGrantEnabled = options.deviceAuthorizationGrantEnabled
-            self.`public` = options.`public`
+            name = options.name
+            redirectUris = options.redirectUris
+            callbackUrl = options.callbackUrl
+            scopes = options.scopes
+            consentScreenEnabled = options.consentScreenEnabled
+            pkceRequired = options.pkceRequired
+            audienceUri = options.audienceUri
+            tokenExchangeEnabled = options.tokenExchangeEnabled
+            adoptAudienceResource = options.adoptAudienceResource
+            deviceAuthorizationGrantEnabled = options.deviceAuthorizationGrantEnabled
+            self.public = options.public
         }
     }
 }

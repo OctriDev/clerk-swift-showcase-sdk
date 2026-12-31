@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PhoneNumbersMethods {
+public extension PhoneNumbersMethods {
     /// Checks a one-time code against the verification identified by verification_id, and returns the verification with
     /// its updated status (`verified`, `unverified`, `expired`, or `failed`) and attempt count, so a backend driving
     /// its own frontend can react on every attempt — an incorrect or expired code is reported through the status, not
@@ -27,7 +27,7 @@ extension PhoneNumbersMethods {
     ///   - verificationId: The ID of the verification to check, such as one returned
     ///     by prepare_verification
     ///   - code: The verification code that was sent to the phone number
-    public static func attemptPhoneNumberVerification(
+    static func attemptPhoneNumberVerification(
         config: ClientConfig,
         phoneNumberId: String,
         verificationId: String,
@@ -51,7 +51,7 @@ extension PhoneNumbersMethods {
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
                 "429": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -64,7 +64,7 @@ struct AttemptPhoneNumberVerificationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.verificationId, forKey: SdkCodingKey("verification_id"))
-        try keyedContainer.encode(self.code, forKey: SdkCodingKey("code"))
+        try keyedContainer.encode(verificationId, forKey: SdkCodingKey("verification_id"))
+        try keyedContainer.encode(code, forKey: SdkCodingKey("code"))
     }
 }

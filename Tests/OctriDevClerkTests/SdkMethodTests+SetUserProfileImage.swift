@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("SetUserProfileImage")
         let actual = try await client.users.setProfileImage(
-                    userId: "user-1",
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")
-                )
+            userId: "user-1",
+            file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("SetUserProfileImage", "400")
         await example.expectError(400) {
-        try await client.users.setProfileImage(
-                    userId: "user-1",
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")
-                )
+            try await client.users.setProfileImage(
+                userId: "user-1",
+                file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin")
+            )
         }
     }
 }

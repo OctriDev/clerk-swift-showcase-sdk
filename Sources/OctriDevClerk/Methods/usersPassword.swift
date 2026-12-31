@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Marks a user's password as compromised so the user is prompted to reset it at their next sign-in. Supply the
     /// `user_id` of the user whose password you want to flag. You can optionally set `revoke_all_sessions` to revoke
     /// the user's sessions as part of the operation.
@@ -17,7 +17,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to set the password as compromised
-    public static func setUserPasswordCompromised(
+    static func setUserPasswordCompromised(
         config: ClientConfig,
         userId: String,
         revokeAllSessions: Bool? = nil,
@@ -38,7 +38,7 @@ extension UsersMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,7 +53,7 @@ extension UsersMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.revokeAllSessions, forKey: SdkCodingKey("revoke_all_sessions"))
+            try keyedContainer.encodeIfPresent(revokeAllSessions, forKey: SdkCodingKey("revoke_all_sessions"))
         }
     }
 
@@ -64,7 +64,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to unset the compromised status for
-    public static func unsetUserPasswordCompromised(
+    static func unsetUserPasswordCompromised(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,7 @@ extension UsersMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension M2mTokensMethods {
+public extension M2mTokensMethods {
     /// Lists stored opaque-format M2M tokens for a specific machine; stateless JWT-format tokens are not included. Use
     /// `revoked` and `expired` to filter the results, and `limit` and `offset` to control pagination. Authenticate with
     /// a Machine Secret Key to retrieve tokens for its machine, or a Clerk Secret Key to retrieve tokens for any
@@ -18,7 +18,7 @@ extension M2mTokensMethods {
     /// Machine Secret Key or by a Clerk Secret Key. - When fetching M2M tokens with a Machine Secret Key, only tokens
     /// associated with the authenticated machine can be retrieved. - When fetching M2M tokens with a Clerk Secret Key,
     /// tokens for any machine in the instance can be retrieved.
-    public static func getM2mTokens(
+    static func getM2mTokens(
         config: ClientConfig,
         subject: String,
         revoked: Bool? = nil,
@@ -29,11 +29,11 @@ extension M2mTokensMethods {
     ) async throws -> GetM2MTokensResponse {
         try sdkValidatePattern("subject", subject, #"^mch_\w{27}$"#)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -54,8 +54,9 @@ extension M2mTokensMethods {
             errors: [
                 "400": GetM2MTokensBadRequestError.self,
                 "403": GetM2MTokensPermissionDeniedError.self,
-                "404": GetM2MTokensNotFoundError.self
-            ])
+                "404": GetM2MTokensNotFoundError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

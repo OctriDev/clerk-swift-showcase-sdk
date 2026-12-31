@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Deletes all TOTP credentials associated with a user. Supply the `user_id` of the user whose TOTPs you want to
     /// delete; the operation removes all of that user's TOTPs.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user whose TOTPs are to be deleted
-    public static func deleteTotp(
+    static func deleteTotp(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil

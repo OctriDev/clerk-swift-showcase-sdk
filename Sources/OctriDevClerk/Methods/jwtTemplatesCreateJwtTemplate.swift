@@ -36,11 +36,11 @@ extension JwtTemplatesMethods {
         signingKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> JWTTemplate {
-        if let lifetime = lifetime {
-            try validateRange("lifetime", Double(lifetime), min: 30, max: 315360000)
+        if let lifetime {
+            try validateRange("lifetime", Double(lifetime), min: 30, max: 315_360_000)
         }
 
-        if let allowedClockSkew = allowedClockSkew {
+        if let allowedClockSkew {
             try validateRange("allowed_clock_skew", Double(allowedClockSkew), min: 0, max: 300)
         }
 
@@ -85,13 +85,13 @@ extension JwtTemplatesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.claims, forKey: SdkCodingKey("claims"))
-            try keyedContainer.encodeIfPresent(self.lifetime, forKey: SdkCodingKey("lifetime"))
-            try keyedContainer.encodeIfPresent(self.allowedClockSkew, forKey: SdkCodingKey("allowed_clock_skew"))
-            try keyedContainer.encodeIfPresent(self.customSigningKey, forKey: SdkCodingKey("custom_signing_key"))
-            try keyedContainer.encodeIfPresent(self.signingAlgorithm, forKey: SdkCodingKey("signing_algorithm"))
-            try keyedContainer.encodeIfPresent(self.signingKey, forKey: SdkCodingKey("signing_key"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(claims, forKey: SdkCodingKey("claims"))
+            try keyedContainer.encodeIfPresent(lifetime, forKey: SdkCodingKey("lifetime"))
+            try keyedContainer.encodeIfPresent(allowedClockSkew, forKey: SdkCodingKey("allowed_clock_skew"))
+            try keyedContainer.encodeIfPresent(customSigningKey, forKey: SdkCodingKey("custom_signing_key"))
+            try keyedContainer.encodeIfPresent(signingAlgorithm, forKey: SdkCodingKey("signing_algorithm"))
+            try keyedContainer.encodeIfPresent(signingKey, forKey: SdkCodingKey("signing_key"))
         }
     }
 }

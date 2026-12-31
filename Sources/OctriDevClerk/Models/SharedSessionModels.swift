@@ -61,18 +61,18 @@ public struct SessionActivityResponse: Codable {
     }
 }
 
-extension SessionActivityResponse {
-    public init(from decoder: Decoder) throws {
+public extension SessionActivityResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.isMobile = try container.sdkDecodeRequired(.isMobile)
-        self.deviceType = try container.sdkDecodeIfPresent(.deviceType)
-        self.browserName = try container.sdkDecodeIfPresent(.browserName)
-        self.browserVersion = try container.sdkDecodeIfPresent(.browserVersion)
-        self.ipAddress = try container.sdkDecodeIfPresent(.ipAddress)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.country = try container.sdkDecodeIfPresent(.country)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        isMobile = try container.sdkDecodeRequired(.isMobile)
+        deviceType = try container.sdkDecodeIfPresent(.deviceType)
+        browserName = try container.sdkDecodeIfPresent(.browserName)
+        browserVersion = try container.sdkDecodeIfPresent(.browserVersion)
+        ipAddress = try container.sdkDecodeIfPresent(.ipAddress)
+        city = try container.sdkDecodeIfPresent(.city)
+        country = try container.sdkDecodeIfPresent(.country)
     }
 }
 
@@ -90,10 +90,10 @@ public struct SessionTask: Codable {
     }
 }
 
-extension SessionTask {
-    public init(from decoder: Decoder) throws {
+public extension SessionTask {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
+        key = try container.sdkDecodeRequired(.key)
     }
 }
 
@@ -179,23 +179,23 @@ public struct Session: Codable, SdkResource {
     }
 }
 
-extension Session {
-    public init(from decoder: Decoder) throws {
+public extension Session {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.lastActiveAt = try container.sdkDecodeRequired(.lastActiveAt)
-        self.expireAt = try container.sdkDecodeRequired(.expireAt)
-        self.abandonAt = try container.sdkDecodeRequired(.abandonAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.actor = try container.sdkDecodeIfPresent(.actor)
-        self.lastActiveOrganizationId = try container.sdkDecodeIfPresent(.lastActiveOrganizationId)
-        self.latestActivity = try container.sdkDecodeIfPresent(.latestActivity)
-        self.tasks = try container.sdkDecodeIfPresent(.tasks)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        userId = try container.sdkDecodeRequired(.userId)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        status = try container.sdkDecodeRequired(.status)
+        lastActiveAt = try container.sdkDecodeRequired(.lastActiveAt)
+        expireAt = try container.sdkDecodeRequired(.expireAt)
+        abandonAt = try container.sdkDecodeRequired(.abandonAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        actor = try container.sdkDecodeIfPresent(.actor)
+        lastActiveOrganizationId = try container.sdkDecodeIfPresent(.lastActiveOrganizationId)
+        latestActivity = try container.sdkDecodeIfPresent(.latestActivity)
+        tasks = try container.sdkDecodeIfPresent(.tasks)
     }
 }
 

@@ -22,11 +22,11 @@ public struct VerifyTOTPResponse: Codable {
     }
 }
 
-extension VerifyTOTPResponse {
-    public init(from decoder: Decoder) throws {
+public extension VerifyTOTPResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verified = try container.sdkDecodeIfPresent(.verified)
-        self.codeType = try container.sdkDecodeIfPresent(.codeType)
+        verified = try container.sdkDecodeIfPresent(.verified)
+        codeType = try container.sdkDecodeIfPresent(.codeType)
     }
 }
 
@@ -51,10 +51,10 @@ public struct VerifyPasswordResponse: Codable {
     }
 }
 
-extension VerifyPasswordResponse {
-    public init(from decoder: Decoder) throws {
+public extension VerifyPasswordResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.verified = try container.sdkDecodeIfPresent(.verified)
+        verified = try container.sdkDecodeIfPresent(.verified)
     }
 }
 
@@ -70,10 +70,10 @@ public struct DeleteTOTPResponse: Codable {
     }
 }
 
-extension DeleteTOTPResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteTOTPResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -89,10 +89,10 @@ public struct DisableMFAResponse: Codable {
     }
 }
 
-extension DisableMFAResponse {
-    public init(from decoder: Decoder) throws {
+public extension DisableMFAResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -108,9 +108,9 @@ public struct DeleteBackupCodeResponse: Codable {
     }
 }
 
-extension DeleteBackupCodeResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteBackupCodeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }

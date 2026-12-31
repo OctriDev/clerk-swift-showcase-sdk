@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaFeaturesMethods {
+public extension BetaFeaturesMethods {
     /// Change the domain of a production instance. Changing the domain requires updating the [DNS
     /// records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
     /// certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social
@@ -23,7 +23,7 @@ extension BetaFeaturesMethods {
     ///     any subdomain provided is significant and will be stored as part of the
     ///     domain. This is useful for supporting multiple apps (one primary and
     ///     multiple secondaries) on the same root domain (eTLD+1).
-    public static func changeProductionInstanceDomain(
+    static func changeProductionInstanceDomain(
         config: ClientConfig,
         homeUrl: String? = nil,
         isSecondary: Bool? = nil,
@@ -51,7 +51,7 @@ struct ChangeProductionInstanceDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.homeUrl, forKey: SdkCodingKey("home_url"))
-        try keyedContainer.encodeIfPresent(self.isSecondary, forKey: SdkCodingKey("is_secondary"))
+        try keyedContainer.encodeIfPresent(homeUrl, forKey: SdkCodingKey("home_url"))
+        try keyedContainer.encodeIfPresent(isSecondary, forKey: SdkCodingKey("is_secondary"))
     }
 }

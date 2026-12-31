@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InvitationsMethods {
+public extension InvitationsMethods {
     /// Revokes the given invitation. Revoking an invitation will prevent the user from using the invitation link that
     /// was sent to them. However, it doesn't prevent the user from signing up if they follow the sign up flow. Only
     /// active (i.e. non-revoked) invitations can be revoked.
     ///
     /// - Parameters:
     ///   - invitationId: The ID of the invitation to be revoked
-    public static func revokeInvitation(
+    static func revokeInvitation(
         config: ClientConfig,
         invitationId: String,
         requestOptions: RequestOptions? = nil

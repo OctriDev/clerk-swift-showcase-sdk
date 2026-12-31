@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("AdjustUserBillingCreditBalance")
         let actual = try await client.users.adjustBillingCreditBalance(
-                    userId: "user-1",
-                    amount: 100,
-                    action: example.argument("action"),
-                    idempotencyKey: "idempotency_key",
-                    currency: "currency",
-                    note: "note"
-                )
+            userId: "user-1",
+            amount: 100,
+            action: example.argument("action"),
+            idempotencyKey: "idempotency_key",
+            currency: "currency",
+            note: "note"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("AdjustUserBillingCreditBalance", "400")
         await example.expectError(400) {
-        try await client.users.adjustBillingCreditBalance(
-                    userId: "user-1",
-                    amount: 100,
-                    action: example.argument("action"),
-                    idempotencyKey: "idempotency_key",
-                    currency: "currency",
-                    note: "note"
-                )
+            try await client.users.adjustBillingCreditBalance(
+                userId: "user-1",
+                amount: 100,
+                action: example.argument("action"),
+                idempotencyKey: "idempotency_key",
+                currency: "currency",
+                note: "note"
+            )
         }
     }
 }

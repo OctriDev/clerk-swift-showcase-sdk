@@ -36,13 +36,13 @@ public struct SignUpVerifications: Codable {
     }
 }
 
-extension SignUpVerifications {
-    public init(from decoder: Decoder) throws {
+public extension SignUpVerifications {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.web3Wallet = try container.sdkDecodeIfPresent(.web3Wallet)
-        self.externalAccount = try container.sdkDecodeIfPresent(.externalAccount)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        web3Wallet = try container.sdkDecodeIfPresent(.web3Wallet)
+        externalAccount = try container.sdkDecodeIfPresent(.externalAccount)
     }
 }
 
@@ -66,17 +66,17 @@ public struct SignUpVerification: Codable {
     }
 }
 
-extension SignUpVerification {
-    public init(from decoder: Decoder) throws {
+public extension SignUpVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.nextAction = try container.sdkDecodeIfPresent(.nextAction)
-        self.supportedStrategies = try container.sdkDecodeIfPresent(.supportedStrategies)
+        nextAction = try container.sdkDecodeIfPresent(.nextAction)
+        supportedStrategies = try container.sdkDecodeIfPresent(.supportedStrategies)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension SignUpVerification {
-    public func encode(to encoder: Encoder) throws {
+public extension SignUpVerification {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(nextAction, forKey: .nextAction)
@@ -230,35 +230,35 @@ public struct SignUp: Codable, SdkResource {
     }
 }
 
-extension SignUp {
-    public init(from decoder: Decoder) throws {
+public extension SignUp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.requiredFields = try container.sdkDecodeRequired(.requiredFields)
-        self.optionalFields = try container.sdkDecodeRequired(.optionalFields)
-        self.missingFields = try container.sdkDecodeRequired(.missingFields)
-        self.unverifiedFields = try container.sdkDecodeRequired(.unverifiedFields)
-        self.verifications = try container.sdkDecodeRequired(.verifications)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.web3Wallet = try container.sdkDecodeIfPresent(.web3Wallet)
-        self.passwordEnabled = try container.sdkDecodeRequired(.passwordEnabled)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.customAction = try container.sdkDecodeRequired(.customAction)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.createdSessionId = try container.sdkDecodeIfPresent(.createdSessionId)
-        self.createdUserId = try container.sdkDecodeIfPresent(.createdUserId)
-        self.abandonAt = try container.sdkDecodeRequired(.abandonAt)
-        self.legalAcceptedAt = try container.sdkDecodeIfPresent(.legalAcceptedAt)
-        self.unsafeMetadata = try container.sdkDecodeIfPresent(.unsafeMetadata)
-        self.publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.externalAccount = try container.sdkDecodeIfPresent(.externalAccount)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
+        requiredFields = try container.sdkDecodeRequired(.requiredFields)
+        optionalFields = try container.sdkDecodeRequired(.optionalFields)
+        missingFields = try container.sdkDecodeRequired(.missingFields)
+        unverifiedFields = try container.sdkDecodeRequired(.unverifiedFields)
+        verifications = try container.sdkDecodeRequired(.verifications)
+        username = try container.sdkDecodeIfPresent(.username)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        web3Wallet = try container.sdkDecodeIfPresent(.web3Wallet)
+        passwordEnabled = try container.sdkDecodeRequired(.passwordEnabled)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        customAction = try container.sdkDecodeRequired(.customAction)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        createdSessionId = try container.sdkDecodeIfPresent(.createdSessionId)
+        createdUserId = try container.sdkDecodeIfPresent(.createdUserId)
+        abandonAt = try container.sdkDecodeRequired(.abandonAt)
+        legalAcceptedAt = try container.sdkDecodeIfPresent(.legalAcceptedAt)
+        unsafeMetadata = try container.sdkDecodeIfPresent(.unsafeMetadata)
+        publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        externalAccount = try container.sdkDecodeIfPresent(.externalAccount)
     }
 }
 

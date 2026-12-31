@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SessionsMethods {
+public extension SessionsMethods {
     /// Retrieves the details and current status of a session identified by its session ID. Use `session_id` to look up
     /// the session and inspect its user, client, activity timestamps, expiry, and latest activity when available.
     ///
@@ -15,7 +15,7 @@ extension SessionsMethods {
     ///
     /// - Parameters:
     ///   - sessionId: The ID of the session
-    public static func getSession(
+    static func getSession(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil

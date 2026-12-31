@@ -13,15 +13,17 @@ public class OAuthAccessTokensNamespace {
         self.config = config
     }
 
-/// Verifies an OAuth access token and returns its token details or active status. Supply the token in `access_token`;
-/// the legacy `secret` field is deprecated. Use this endpoint to check whether an access token is active and retrieve
-/// its associated client, subject, and scopes when available.
+    /// Verifies an OAuth access token and returns its token details or active status. Supply the token in
+    /// `access_token`;
+    /// the legacy `secret` field is deprecated. Use this endpoint to check whether an access token is active and
+    /// retrieve
+    /// its associated client, subject, and scopes when available.
     public func verify(
         accessToken: String? = nil,
         secret: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerifyOAuthAccessTokenResponse {
-        return try await OAuthAccessTokensMethods.verifyOAuthAccessToken(
+        try await OAuthAccessTokensMethods.verifyOAuthAccessToken(
             config: config,
             accessToken: accessToken,
             secret: secret,

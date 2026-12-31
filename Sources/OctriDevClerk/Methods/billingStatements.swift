@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
     /// with the newest statements appearing first. Pagination is supported.
     ///
@@ -18,18 +18,18 @@ extension BillingMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func getBillingStatementList(
+    static func getBillingStatementList(
         config: ClientConfig,
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedBillingStatementResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -49,8 +49,9 @@ extension BillingMethods {
                 "400": ClerkErrors.self,
                 "401": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
-            ])
+                "500": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension BillingMethods {
     ///
     /// - Parameters:
     ///   - statementId: The ID of the statement to retrieve.
-    public static func getBillingStatement(
+    static func getBillingStatement(
         config: ClientConfig,
         statementId: String,
         requestOptions: RequestOptions? = nil
@@ -78,7 +79,7 @@ extension BillingMethods {
                 "401": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()

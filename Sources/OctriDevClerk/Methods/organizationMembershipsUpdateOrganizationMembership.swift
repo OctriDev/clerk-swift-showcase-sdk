@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationMembershipsMethods {
+public extension OrganizationMembershipsMethods {
     /// Updates the properties of an existing organization membership
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension OrganizationMembershipsMethods {
     ///     belongs
     ///   - userId: The ID of the user to which this membership belongs
     ///   - role: The new role of the given membership.
-    public static func updateOrganizationMembership(
+    static func updateOrganizationMembership(
         config: ClientConfig,
         organizationId: String,
         userId: String,
@@ -30,7 +30,7 @@ extension OrganizationMembershipsMethods {
                 "/organizations/",
                 sdkPathParameter("organization_id", organizationId),
                 "/memberships/",
-                sdkPathParameter("user_id", userId)
+                sdkPathParameter("user_id", userId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -48,7 +48,7 @@ extension OrganizationMembershipsMethods {
     ///   - organizationId: The ID of the organization to which this membership
     ///     belongs
     ///   - userId: The ID of the user to which this membership belongs
-    public static func deleteOrganizationMembership(
+    static func deleteOrganizationMembership(
         config: ClientConfig,
         organizationId: String,
         userId: String,
@@ -60,7 +60,7 @@ extension OrganizationMembershipsMethods {
                 "/organizations/",
                 sdkPathParameter("organization_id", organizationId),
                 "/memberships/",
-                sdkPathParameter("user_id", userId)
+                sdkPathParameter("user_id", userId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -77,6 +77,6 @@ struct UpdateOrganizationMembershipRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

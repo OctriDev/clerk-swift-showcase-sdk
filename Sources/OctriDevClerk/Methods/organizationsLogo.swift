@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Uploads an image file as the logo for an organization. Send the request as `multipart/form-data`; files must be
     /// no larger than 10 MB and use a supported image content type. A 200 response returns the organization with its
     /// logo URL.
@@ -20,7 +20,7 @@ extension OrganizationsMethods {
     ///   - organizationId: The ID of the organization for which to upload a logo
     ///   - uploaderUserId: The ID of the user that will be credited with the image
     ///     upload.
-    public static func uploadOrganizationLogo(
+    static func uploadOrganizationLogo(
         config: ClientConfig,
         organizationId: String,
         file: SdkUploadFile,
@@ -29,7 +29,7 @@ extension OrganizationsMethods {
     ) async throws -> OrganizationWithLogo {
         var multipartParts: [SdkMultipartField] = []
         multipartParts.append(.file("file", file))
-        if let uploaderUserId = uploaderUserId {
+        if let uploaderUserId {
             multipartParts.append(.scalar("uploader_user_id", uploaderUserId))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -56,7 +56,7 @@ extension OrganizationsMethods {
     /// - Parameters:
     ///   - organizationId: The ID of the organization for which the logo will be
     ///     deleted.
-    public static func deleteOrganizationLogo(
+    static func deleteOrganizationLogo(
         config: ClientConfig,
         organizationId: String,
         requestOptions: RequestOptions? = nil

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ScimDirectoriesMethods {
+public extension ScimDirectoriesMethods {
     /// Retrieves the configuration for a SCIM directory. Use its identifier to look up details such as its provider,
     /// endpoint URL, enabled state, and attribute mappings.
     ///
@@ -15,7 +15,7 @@ extension ScimDirectoriesMethods {
     ///
     /// - Parameters:
     ///   - scimDirectoryId: The ID of the directory to retrieve
-    public static func getScimDirectory(
+    static func getScimDirectory(
         config: ClientConfig,
         scimDirectoryId: String,
         requestOptions: RequestOptions? = nil

@@ -40,11 +40,11 @@ extension M2mTokensMethods {
         minRemainingTtlSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateM2MTokenResponse {
-        if let secondsUntilExpiration = secondsUntilExpiration {
+        if let secondsUntilExpiration {
             try validateRange("seconds_until_expiration", Double(secondsUntilExpiration), exclusiveMin: 0)
         }
 
-        if let minRemainingTtlSeconds = minRemainingTtlSeconds {
+        if let minRemainingTtlSeconds {
             try validateRange("min_remaining_ttl_seconds", Double(minRemainingTtlSeconds), min: 0)
         }
 
@@ -81,14 +81,14 @@ extension M2mTokensMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.tokenFormat, forKey: SdkCodingKey("token_format"))
+            try keyedContainer.encodeIfPresent(tokenFormat, forKey: SdkCodingKey("token_format"))
             try keyedContainer.encodeIfPresent(
-                self.secondsUntilExpiration,
+                secondsUntilExpiration,
                 forKey: SdkCodingKey("seconds_until_expiration")
             )
-            try keyedContainer.encodeIfPresent(self.claims, forKey: SdkCodingKey("claims"))
+            try keyedContainer.encodeIfPresent(claims, forKey: SdkCodingKey("claims"))
             try keyedContainer.encodeIfPresent(
-                self.minRemainingTtlSeconds,
+                minRemainingTtlSeconds,
                 forKey: SdkCodingKey("min_remaining_ttl_seconds")
             )
         }

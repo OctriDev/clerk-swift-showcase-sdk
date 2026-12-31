@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationInvitationsMethods {
+public extension OrganizationInvitationsMethods {
     /// This request returns the list of organization invitations. Results can be paginated using the optional `limit`
     /// and `offset` query parameters. You can filter them by providing the 'status' query parameter, that accepts
     /// multiple values. The organization invitations are ordered by descending creation date. Most recent invitations
@@ -30,7 +30,7 @@ extension OrganizationInvitationsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listOrganizationInvitations(
+    static func listOrganizationInvitations(
         config: ClientConfig,
         organizationId: String,
         status: ListOrganizationInvitationsStatus? = nil,
@@ -40,11 +40,11 @@ extension OrganizationInvitationsMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitations {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -62,7 +62,8 @@ extension OrganizationInvitationsMethods {
             decoder: .json,
             operationId: "ListOrganizationInvitations",
             options: requestOptions,
-            errors: ["400": ClerkErrors.self, "404": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["400": ClerkErrors.self, "404": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

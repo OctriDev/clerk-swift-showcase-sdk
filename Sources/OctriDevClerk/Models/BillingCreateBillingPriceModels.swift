@@ -57,20 +57,20 @@ public struct CreateBillingPriceRequest: Codable {
     }
 }
 
-extension CreateBillingPriceRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateBillingPriceRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.planId = try container.sdkDecodeRequired(.planId)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.currency = try container.sdkDecodeIfPresent(.currency)
-        self.annualMonthlyAmount = try container.sdkDecodeIfPresent(.annualMonthlyAmount)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.supportedBillingPeriods = try container.sdkDecodeIfPresent(.supportedBillingPeriods)
+        planId = try container.sdkDecodeRequired(.planId)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        currency = try container.sdkDecodeIfPresent(.currency)
+        annualMonthlyAmount = try container.sdkDecodeIfPresent(.annualMonthlyAmount)
+        description = try container.sdkDecodeIfPresent(.description)
+        supportedBillingPeriods = try container.sdkDecodeIfPresent(.supportedBillingPeriods)
     }
 }
 
-extension CreateBillingPriceRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateBillingPriceRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(planId, forKey: .planId)
         try container.encode(amount, forKey: .amount)

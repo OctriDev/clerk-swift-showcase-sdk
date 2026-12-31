@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SamlConnectionsMethods {
+public extension SamlConnectionsMethods {
     /// Fetches the SAML Connection whose ID matches the provided `saml_connection_id` in the path. Deprecated: Use the
     /// Enterprise Connections API instead. This endpoint will be removed in future versions.
     ///
@@ -15,7 +15,7 @@ extension SamlConnectionsMethods {
     ///   - samlConnectionId: The ID of the SAML Connection
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func getSamlConnection(
+    static func getSamlConnection(
         config: ClientConfig,
         samlConnectionId: String,
         requestOptions: RequestOptions? = nil

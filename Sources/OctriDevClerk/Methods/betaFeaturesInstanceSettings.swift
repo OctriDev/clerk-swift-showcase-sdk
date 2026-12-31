@@ -73,12 +73,12 @@ extension BetaFeaturesMethods {
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
             try keyedContainer.encodeIfPresent(
-                self.restrictedToAllowlist,
+                restrictedToAllowlist,
                 forKey: SdkCodingKey("restricted_to_allowlist")
             )
-            try keyedContainer.encodeIfPresent(self.fromEmailAddress, forKey: SdkCodingKey("from_email_address"))
-            try keyedContainer.encodeIfPresent(self.progressiveSignUp, forKey: SdkCodingKey("progressive_sign_up"))
-            try keyedContainer.encodeIfPresent(self.testMode, forKey: SdkCodingKey("test_mode"))
+            try keyedContainer.encodeIfPresent(fromEmailAddress, forKey: SdkCodingKey("from_email_address"))
+            try keyedContainer.encodeIfPresent(progressiveSignUp, forKey: SdkCodingKey("progressive_sign_up"))
+            try keyedContainer.encodeIfPresent(testMode, forKey: SdkCodingKey("test_mode"))
         }
     }
 }

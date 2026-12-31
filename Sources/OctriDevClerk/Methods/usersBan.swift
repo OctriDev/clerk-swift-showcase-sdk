@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Marks the given user as banned, which means that all their sessions are revoked and they are not allowed to sign
     /// in again.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to ban
-    public static func banUser(
+    static func banUser(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userIds: Array of user IDs to ban
-    public static func banUsersBulk(
+    static func banUsersBulk(
         config: ClientConfig,
         userIds: [String],
         requestOptions: RequestOptions? = nil
@@ -63,6 +63,6 @@ struct BanUsersBulkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.userIds, forKey: SdkCodingKey("user_ids"))
+        try keyedContainer.encode(userIds, forKey: SdkCodingKey("user_ids"))
     }
 }

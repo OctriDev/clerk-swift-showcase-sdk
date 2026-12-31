@@ -13,10 +13,12 @@ public class OrganizationMembershipsNamespace {
         self.config = config
     }
 
-/// Adds a user as a member to the given organization. Only users in the same instance as the organization can be added
-/// as members. This organization will be the user's [active organization]
-/// (https://clerk.com/docs/organizations/overview#active-organization) the next time they create a session, presuming
-/// they don't explicitly set a different organization as active before then.
+    /// Adds a user as a member to the given organization. Only users in the same instance as the organization can be
+    /// added
+    /// as members. This organization will be the user's [active organization]
+    /// (https://clerk.com/docs/organizations/overview#active-organization) the next time they create a session,
+    /// presuming
+    /// they don't explicitly set a different organization as active before then.
     public func create(
         organizationId: String,
         userId: String,
@@ -25,7 +27,7 @@ public class OrganizationMembershipsNamespace {
         privateMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMembership {
-        return try await OrganizationMembershipsMethods.createOrganizationMembership(
+        try await OrganizationMembershipsMethods.createOrganizationMembership(
             config: config,
             organizationId: organizationId,
             userId: userId,
@@ -36,26 +38,26 @@ public class OrganizationMembershipsNamespace {
         )
     }
 
-/// Retrieves all user memberships for the given organization
+    /// Retrieves all user memberships for the given organization
     public func list(
         options: OrganizationMembershipsMethods.ListOrganizationMembershipsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMemberships {
-        return try await OrganizationMembershipsMethods.listOrganizationMemberships(
+        try await OrganizationMembershipsMethods.listOrganizationMemberships(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the properties of an existing organization membership
+    /// Updates the properties of an existing organization membership
     public func update(
         organizationId: String,
         userId: String,
         role: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMembership {
-        return try await OrganizationMembershipsMethods.updateOrganizationMembership(
+        try await OrganizationMembershipsMethods.updateOrganizationMembership(
             config: config,
             organizationId: organizationId,
             userId: userId,
@@ -64,13 +66,13 @@ public class OrganizationMembershipsNamespace {
         )
     }
 
-/// Removes the given membership from the organization
+    /// Removes the given membership from the organization
     public func delete(
         organizationId: String,
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMembership {
-        return try await OrganizationMembershipsMethods.deleteOrganizationMembership(
+        try await OrganizationMembershipsMethods.deleteOrganizationMembership(
             config: config,
             organizationId: organizationId,
             userId: userId,
@@ -78,9 +80,10 @@ public class OrganizationMembershipsNamespace {
         )
     }
 
-/// Update an organization membership's metadata attributes by merging existing values with the provided parameters.
-/// Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be merged as well.
-/// You can remove metadata keys at any level by setting their value to `null`.
+    /// Update an organization membership's metadata attributes by merging existing values with the provided parameters.
+    /// Metadata values will be updated via a deep merge. Deep means that any nested JSON objects will be merged as
+    /// well.
+    /// You can remove metadata keys at any level by setting their value to `null`.
     public func updateMetadata(
         organizationId: String,
         userId: String,
@@ -88,7 +91,7 @@ public class OrganizationMembershipsNamespace {
         privateMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMembership {
-        return try await OrganizationMembershipsMethods.updateOrganizationMembershipMetadata(
+        try await OrganizationMembershipsMethods.updateOrganizationMembershipMetadata(
             config: config,
             organizationId: organizationId,
             userId: userId,
@@ -98,14 +101,14 @@ public class OrganizationMembershipsNamespace {
         )
     }
 
-/// Retrieves all organization user memberships for the given instance.
+    /// Retrieves all organization user memberships for the given instance.
     public func listAll(
         orderBy: String? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMemberships {
-        return try await OrganizationMembershipsMethods.listOrganizationMembershipsAll(
+        try await OrganizationMembershipsMethods.listOrganizationMembershipsAll(
             config: config,
             orderBy: orderBy,
             limit: limit,

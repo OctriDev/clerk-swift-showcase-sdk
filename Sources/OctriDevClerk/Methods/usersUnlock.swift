@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Removes the lock from a user account. Use `user_id` to identify the user whose lock you want to remove. A 200
     /// response returns the updated user object.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to unlock
-    public static func unlockUser(
+    static func unlockUser(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil

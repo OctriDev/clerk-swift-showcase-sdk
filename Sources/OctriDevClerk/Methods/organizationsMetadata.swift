@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Update organization metadata attributes by merging existing values with the provided parameters. Metadata values
     /// will be updated via a deep merge. Deep meaning that any nested JSON objects will be merged as well. You can
     /// remove metadata keys at any level by setting their value to `null`.
@@ -20,7 +20,7 @@ extension OrganizationsMethods {
     ///     existing value.
     ///   - privateMetadata: Metadata saved on the organization that is only visible
     ///     to your backend. The new object will be merged with the existing value.
-    public static func mergeOrganizationMetadata(
+    static func mergeOrganizationMetadata(
         config: ClientConfig,
         organizationId: String,
         publicMetadata: [String: JSONValue]? = nil,
@@ -52,7 +52,7 @@ struct MergeOrganizationMetadataRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-        try keyedContainer.encodeIfPresent(self.privateMetadata, forKey: SdkCodingKey("private_metadata"))
+        try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+        try keyedContainer.encodeIfPresent(privateMetadata, forKey: SdkCodingKey("private_metadata"))
     }
 }

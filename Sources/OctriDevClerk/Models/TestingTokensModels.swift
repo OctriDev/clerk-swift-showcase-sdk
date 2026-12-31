@@ -31,12 +31,12 @@ public struct TestingToken: Codable, SdkResource {
     }
 }
 
-extension TestingToken {
-    public init(from decoder: Decoder) throws {
+public extension TestingToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        object = try container.sdkDecodeRequired(.object)
+        token = try container.sdkDecodeRequired(.token)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
     }
 }
 

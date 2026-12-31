@@ -13,8 +13,9 @@ public class MiscellaneousNamespace {
         self.config = config
     }
 
-/// The Clerk interstitial endpoint serves an html page that loads clerk.js in order to check the user's authentication
-/// state. It is used by Clerk SDKs when the user's authentication state cannot be immediately determined.
+    /// The Clerk interstitial endpoint serves an html page that loads clerk.js in order to check the user's
+    /// authentication
+    /// state. It is used by Clerk SDKs when the user's authentication state cannot be immediately determined.
     @discardableResult
     public func getPublicInterstitial(
         frontendApi: String? = nil,
@@ -26,7 +27,7 @@ public class MiscellaneousNamespace {
         useDomainForScript: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MiscellaneousMethods.getPublicInterstitial(
+        try await MiscellaneousMethods.getPublicInterstitial(
             config: config,
             frontendApi: frontendApi,
             frontendApi2: frontendApi2,

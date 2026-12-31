@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetClient")
         let actual = try await client.clients.get(
-                    clientId: "client-1"
-                )
+            clientId: "client-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetClient", "400")
         await example.expectError(400) {
-        try await client.clients.get(
-                    clientId: "client-1"
-                )
+            try await client.clients.get(
+                clientId: "client-1"
+            )
         }
     }
 
@@ -29,10 +29,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listClients")
         let actual = try await client.clients.list(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -40,11 +40,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listClients", "400")
         await example.expectError(400) {
-        try await client.clients.list(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.clients.list(
+                paginated: false,
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -52,8 +52,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("VerifyClient")
         let actual = try await client.clients.verify(
-                    token: "token"
-                )
+            token: "token"
+        )
         try example.expect(actual)
     }
 
@@ -61,9 +61,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("VerifyClient", "400")
         await example.expectError(400) {
-        try await client.clients.verify(
-                    token: "token"
-                )
+            try await client.clients.verify(
+                token: "token"
+            )
         }
     }
 }

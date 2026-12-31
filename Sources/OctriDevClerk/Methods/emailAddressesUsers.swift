@@ -63,7 +63,7 @@ extension EmailAddressesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -80,10 +80,10 @@ extension EmailAddressesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.emailAddress, forKey: SdkCodingKey("email_address"))
-            try keyedContainer.encodeIfPresent(self.identificationStatus, forKey: SdkCodingKey("identification_status"))
+            try keyedContainer.encode(emailAddress, forKey: SdkCodingKey("email_address"))
+            try keyedContainer.encodeIfPresent(identificationStatus, forKey: SdkCodingKey("identification_status"))
             try keyedContainer.encodeIfPresent(
-                self.notifyPrimaryEmailAddressChanged,
+                notifyPrimaryEmailAddressChanged,
                 forKey: SdkCodingKey("notify_primary_email_address_changed")
             )
         }

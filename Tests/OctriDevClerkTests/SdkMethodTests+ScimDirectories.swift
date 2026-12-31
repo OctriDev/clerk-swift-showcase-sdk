@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSCIMDirectory")
         let actual = try await client.scimDirectories.create(
-                    enterpriseConnectionId: "enterprise_connection-1",
-                    provider: "provider",
-                    name: "Example Name",
-                    groupRoleMappings: example.argument("groupRoleMappings")
-                )
+            enterpriseConnectionId: "enterprise_connection-1",
+            provider: "provider",
+            name: "Example Name",
+            groupRoleMappings: example.argument("groupRoleMappings")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateSCIMDirectory", "400")
         await example.expectError(400) {
-        try await client.scimDirectories.create(
-                    enterpriseConnectionId: "enterprise_connection-1",
-                    provider: "provider",
-                    name: "Example Name",
-                    groupRoleMappings: example.argument("groupRoleMappings")
-                )
+            try await client.scimDirectories.create(
+                enterpriseConnectionId: "enterprise_connection-1",
+                provider: "provider",
+                name: "Example Name",
+                groupRoleMappings: example.argument("groupRoleMappings")
+            )
         }
     }
 
@@ -35,11 +35,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSCIMGroupRoleMapping")
         let actual = try await client.scimDirectories.createScimGroupRoleMapping(
-                    scimDirectoryId: "scim_directory-1",
-                    scimGroupId: "scim_group-1",
-                    roleId: "role-1",
-                    precedence: 1
-                )
+            scimDirectoryId: "scim_directory-1",
+            scimGroupId: "scim_group-1",
+            roleId: "role-1",
+            precedence: 1
+        )
         try example.expect(actual)
     }
 
@@ -47,12 +47,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateSCIMGroupRoleMapping", "400")
         await example.expectError(400) {
-        try await client.scimDirectories.createScimGroupRoleMapping(
-                    scimDirectoryId: "scim_directory-1",
-                    scimGroupId: "scim_group-1",
-                    roleId: "role-1",
-                    precedence: 1
-                )
+            try await client.scimDirectories.createScimGroupRoleMapping(
+                scimDirectoryId: "scim_directory-1",
+                scimGroupId: "scim_group-1",
+                roleId: "role-1",
+                precedence: 1
+            )
         }
     }
 
@@ -60,8 +60,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteSCIMDirectory")
         let actual = try await client.scimDirectories.delete(
-                    scimDirectoryId: "scim_directory-1"
-                )
+            scimDirectoryId: "scim_directory-1"
+        )
         try example.expect(actual)
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("DeleteSCIMDirectory", "401")
         await example.expectError(401) {
-        try await client.scimDirectories.delete(
-                    scimDirectoryId: "scim_directory-1"
-                )
+            try await client.scimDirectories.delete(
+                scimDirectoryId: "scim_directory-1"
+            )
         }
     }
 
@@ -79,9 +79,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteSCIMGroupRoleMapping")
         let actual = try await client.scimDirectories.deleteScimGroupRoleMapping(
-                    scimDirectoryId: "scim_directory-1",
-                    mappingId: "mapping-1"
-                )
+            scimDirectoryId: "scim_directory-1",
+            mappingId: "mapping-1"
+        )
         try example.expect(actual)
     }
 
@@ -89,10 +89,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteSCIMGroupRoleMapping", "400")
         await example.expectError(400) {
-        try await client.scimDirectories.deleteScimGroupRoleMapping(
-                    scimDirectoryId: "scim_directory-1",
-                    mappingId: "mapping-1"
-                )
+            try await client.scimDirectories.deleteScimGroupRoleMapping(
+                scimDirectoryId: "scim_directory-1",
+                mappingId: "mapping-1"
+            )
         }
     }
 
@@ -100,8 +100,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetSCIMDirectory")
         let actual = try await client.scimDirectories.get(
-                    scimDirectoryId: "scim_directory-1"
-                )
+            scimDirectoryId: "scim_directory-1"
+        )
         try example.expect(actual)
     }
 
@@ -109,9 +109,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("GetSCIMDirectory", "401")
         await example.expectError(401) {
-        try await client.scimDirectories.get(
-                    scimDirectoryId: "scim_directory-1"
-                )
+            try await client.scimDirectories.get(
+                scimDirectoryId: "scim_directory-1"
+            )
         }
     }
 
@@ -119,9 +119,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListSCIMDirectories")
         let actual = try await client.scimDirectories.list(
-                    limit: 10,
-                    offset: 0
-                )
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -129,10 +129,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListSCIMDirectories", "401")
         await example.expectError(401) {
-        try await client.scimDirectories.list(
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.scimDirectories.list(
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -140,8 +140,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListSCIMGroupRoleMappings")
         let actual = try await client.scimDirectories.listScimGroupRoleMappings(
-                    scimDirectoryId: "scim_directory-1"
-                )
+            scimDirectoryId: "scim_directory-1"
+        )
         try example.expect(actual)
     }
 
@@ -149,9 +149,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListSCIMGroupRoleMappings", "401")
         await example.expectError(401) {
-        try await client.scimDirectories.listScimGroupRoleMappings(
-                    scimDirectoryId: "scim_directory-1"
-                )
+            try await client.scimDirectories.listScimGroupRoleMappings(
+                scimDirectoryId: "scim_directory-1"
+            )
         }
     }
 
@@ -159,9 +159,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ReplaceSCIMGroupRoleMappings")
         let actual = try await client.scimDirectories.replaceScimGroupRoleMappings(
-                    scimDirectoryId: "scim_directory-1",
-                    mappings: example.argument("mappings")
-                )
+            scimDirectoryId: "scim_directory-1",
+            mappings: example.argument("mappings")
+        )
         try example.expect(actual)
     }
 
@@ -169,10 +169,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ReplaceSCIMGroupRoleMappings", "400")
         await example.expectError(400) {
-        try await client.scimDirectories.replaceScimGroupRoleMappings(
-                    scimDirectoryId: "scim_directory-1",
-                    mappings: example.argument("mappings")
-                )
+            try await client.scimDirectories.replaceScimGroupRoleMappings(
+                scimDirectoryId: "scim_directory-1",
+                mappings: example.argument("mappings")
+            )
         }
     }
 
@@ -180,8 +180,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RotateSCIMDirectoryAPIKey")
         let actual = try await client.scimDirectories.rotateApiKey(
-                    scimDirectoryId: "scim_directory-1"
-                )
+            scimDirectoryId: "scim_directory-1"
+        )
         try example.expect(actual)
     }
 
@@ -189,9 +189,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("RotateSCIMDirectoryAPIKey", "401")
         await example.expectError(401) {
-        try await client.scimDirectories.rotateApiKey(
-                    scimDirectoryId: "scim_directory-1"
-                )
+            try await client.scimDirectories.rotateApiKey(
+                scimDirectoryId: "scim_directory-1"
+            )
         }
     }
 
@@ -199,13 +199,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateSCIMDirectory")
         let actual = try await client.scimDirectories.update(
-                    scimDirectoryId: "scim_directory-1",
-                    name: "Example Name",
-                    enabled: false,
-                    provider: "provider",
-                    attributeMapping: example.argument("attributeMapping"),
-                    groupRoleMappingEnabled: false
-                )
+            scimDirectoryId: "scim_directory-1",
+            name: "Example Name",
+            enabled: false,
+            provider: "provider",
+            attributeMapping: example.argument("attributeMapping"),
+            groupRoleMappingEnabled: false
+        )
         try example.expect(actual)
     }
 
@@ -213,14 +213,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateSCIMDirectory", "400")
         await example.expectError(400) {
-        try await client.scimDirectories.update(
-                    scimDirectoryId: "scim_directory-1",
-                    name: "Example Name",
-                    enabled: false,
-                    provider: "provider",
-                    attributeMapping: example.argument("attributeMapping"),
-                    groupRoleMappingEnabled: false
-                )
+            try await client.scimDirectories.update(
+                scimDirectoryId: "scim_directory-1",
+                name: "Example Name",
+                enabled: false,
+                provider: "provider",
+                attributeMapping: example.argument("attributeMapping"),
+                groupRoleMappingEnabled: false
+            )
         }
     }
 }

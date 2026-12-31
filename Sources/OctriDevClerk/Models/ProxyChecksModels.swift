@@ -57,17 +57,17 @@ public struct ProxyCheck: Codable, SdkResource {
     }
 }
 
-extension ProxyCheck {
-    public init(from decoder: Decoder) throws {
+public extension ProxyCheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.domainId = try container.sdkDecodeRequired(.domainId)
-        self.lastRunAt = try container.sdkDecodeIfPresent(.lastRunAt)
-        self.proxyUrl = try container.sdkDecodeRequired(.proxyUrl)
-        self.successful = try container.sdkDecodeRequired(.successful)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        domainId = try container.sdkDecodeRequired(.domainId)
+        lastRunAt = try container.sdkDecodeIfPresent(.lastRunAt)
+        proxyUrl = try container.sdkDecodeRequired(.proxyUrl)
+        successful = try container.sdkDecodeRequired(.successful)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 

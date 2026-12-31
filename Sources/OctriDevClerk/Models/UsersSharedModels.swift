@@ -14,18 +14,16 @@ public indirect enum EnterpriseAccountVerification {
 }
 
 extension EnterpriseAccountVerification: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "object"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -54,19 +52,25 @@ extension EnterpriseAccountVerification: Codable {
 extension EnterpriseAccountVerification {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "verification_ticket": return .verificationTicket(try VerificationTicket(from: decoder))
-        case "verification_saml": return .verificationSaml(try VerificationSaml(from: decoder))
-        case "verification_oauth": return .verificationOauth(try VerificationOauth(from: decoder))
-        default: return nil
+        case "verification_ticket": try .verificationTicket(VerificationTicket(from: decoder))
+        case "verification_saml": try .verificationSaml(VerificationSaml(from: decoder))
+        case "verification_oauth": try .verificationOauth(VerificationOauth(from: decoder))
+        default: nil
         }
     }
 }
 
 extension EnterpriseAccountVerification {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VerificationTicket.self) { return .verificationTicket(value) }
-        if let value = try? container.decode(VerificationSaml.self) { return .verificationSaml(value) }
-        if let value = try? container.decode(VerificationOauth.self) { return .verificationOauth(value) }
+        if let value = try? container.decode(VerificationTicket.self) {
+            return .verificationTicket(value)
+        }
+        if let value = try? container.decode(VerificationSaml.self) {
+            return .verificationSaml(value)
+        }
+        if let value = try? container.decode(VerificationOauth.self) {
+            return .verificationOauth(value)
+        }
         return nil
     }
 }
@@ -79,18 +83,16 @@ public indirect enum ExternalAccountWithVerificationVerification {
 }
 
 extension ExternalAccountWithVerificationVerification: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "object"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -118,19 +120,23 @@ extension ExternalAccountWithVerificationVerification: Codable {
 extension ExternalAccountWithVerificationVerification {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "verification_oauth": return .verificationOauth(try VerificationOauth(from: decoder))
-        case "verification_google_one_tap": return .verificationGoogleOneTap(
-            try VerificationGoogleOneTap(from: decoder)
-        )
-        default: return nil
+        case "verification_oauth": try .verificationOauth(VerificationOauth(from: decoder))
+        case "verification_google_one_tap": try .verificationGoogleOneTap(
+                VerificationGoogleOneTap(from: decoder)
+            )
+        default: nil
         }
     }
 }
 
 extension ExternalAccountWithVerificationVerification {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VerificationOauth.self) { return .verificationOauth(value) }
-        if let value = try? container.decode(VerificationGoogleOneTap.self) { return .verificationGoogleOneTap(value) }
+        if let value = try? container.decode(VerificationOauth.self) {
+            return .verificationOauth(value)
+        }
+        if let value = try? container.decode(VerificationGoogleOneTap.self) {
+            return .verificationGoogleOneTap(value)
+        }
         return nil
     }
 }
@@ -145,18 +151,16 @@ public indirect enum SAMLAccountVerification {
 }
 
 extension SAMLAccountVerification: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "object"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -184,17 +188,21 @@ extension SAMLAccountVerification: Codable {
 extension SAMLAccountVerification {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "verification_saml": return .verificationSaml(try VerificationSaml(from: decoder))
-        case "verification_ticket": return .verificationTicket(try VerificationTicket(from: decoder))
-        default: return nil
+        case "verification_saml": try .verificationSaml(VerificationSaml(from: decoder))
+        case "verification_ticket": try .verificationTicket(VerificationTicket(from: decoder))
+        default: nil
         }
     }
 }
 
 extension SAMLAccountVerification {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VerificationSaml.self) { return .verificationSaml(value) }
-        if let value = try? container.decode(VerificationTicket.self) { return .verificationTicket(value) }
+        if let value = try? container.decode(VerificationSaml.self) {
+            return .verificationSaml(value)
+        }
+        if let value = try? container.decode(VerificationTicket.self) {
+            return .verificationTicket(value)
+        }
         return nil
     }
 }
@@ -207,18 +215,16 @@ public indirect enum Web3WalletVerification {
 }
 
 extension Web3WalletVerification: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "object"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -246,17 +252,21 @@ extension Web3WalletVerification: Codable {
 extension Web3WalletVerification {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "verification_web3": return .verificationWeb3(try VerificationWeb3(from: decoder))
-        case "verification_admin": return .verificationAdmin(try VerificationAdmin(from: decoder))
-        default: return nil
+        case "verification_web3": try .verificationWeb3(VerificationWeb3(from: decoder))
+        case "verification_admin": try .verificationAdmin(VerificationAdmin(from: decoder))
+        default: nil
         }
     }
 }
 
 extension Web3WalletVerification {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VerificationWeb3.self) { return .verificationWeb3(value) }
-        if let value = try? container.decode(VerificationAdmin.self) { return .verificationAdmin(value) }
+        if let value = try? container.decode(VerificationWeb3.self) {
+            return .verificationWeb3(value)
+        }
+        if let value = try? container.decode(VerificationAdmin.self) {
+            return .verificationAdmin(value)
+        }
         return nil
     }
 }
@@ -266,7 +276,6 @@ public indirect enum PasskeyVerification {
 }
 
 extension PasskeyVerification: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(VerificationPasskey.self) {
@@ -351,20 +360,20 @@ public struct BiometricCredential: Codable, SdkResource {
     }
 }
 
-extension BiometricCredential {
-    public init(from decoder: Decoder) throws {
+public extension BiometricCredential {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.platform = try container.sdkDecodeRequired(.platform)
-        self.appIdentifier = try container.sdkDecodeRequired(.appIdentifier)
-        self.algorithm = try container.sdkDecodeRequired(.algorithm)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        platform = try container.sdkDecodeRequired(.platform)
+        appIdentifier = try container.sdkDecodeRequired(.appIdentifier)
+        algorithm = try container.sdkDecodeRequired(.algorithm)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
     }
 }
 
@@ -416,26 +425,26 @@ public struct VerificationOauth: Codable {
         self.externalVerificationRedirectUrl = externalVerificationRedirectUrl
         self.error = error
         self.verifiedAtClient = verifiedAtClient
-            try sdkValidatePattern("strategy", self.strategy, #"^oauth_(?:(?:token_)|(?:custom_))?[a-z]+$"#)
+        try sdkValidatePattern("strategy", self.strategy, #"^oauth_(?:(?:token_)|(?:custom_))?[a-z]+$"#)
         if let value = self.object {
             try sdkValidateRawEnum("object", value, VerificationOauthObject.allCases.map(\.rawValue))
         }
     }
 }
 
-extension VerificationOauth {
-    public init(from decoder: Decoder) throws {
+public extension VerificationOauth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.expireAt = try container.sdkDecodeRequired(.expireAt)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.externalVerificationRedirectUrl = try container.sdkDecodeIfPresent(.externalVerificationRedirectUrl)
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        expireAt = try container.sdkDecodeRequired(.expireAt)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        object = try container.sdkDecodeIfPresent(.object)
+        externalVerificationRedirectUrl = try container.sdkDecodeIfPresent(.externalVerificationRedirectUrl)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-            try sdkValidatePattern("strategy", self.strategy, #"^oauth_(?:(?:token_)|(?:custom_))?[a-z]+$"#)
-        if let value = self.object {
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        try sdkValidatePattern("strategy", strategy, #"^oauth_(?:(?:token_)|(?:custom_))?[a-z]+$"#)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationOauthObject.allCases.map(\.rawValue))
         }
     }
@@ -459,11 +468,11 @@ public struct SCIMUserMetadataGroupsItem: Codable {
     }
 }
 
-extension SCIMUserMetadataGroupsItem {
-    public init(from decoder: Decoder) throws {
+public extension SCIMUserMetadataGroupsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
+        id = try container.sdkDecodeRequired(.id)
+        displayName = try container.sdkDecodeRequired(.displayName)
     }
 }
 
@@ -472,7 +481,6 @@ public indirect enum SAMLAccountSamlConnection {
 }
 
 extension SAMLAccountSamlConnection: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(SAMLAccountConnection.self) {
@@ -531,15 +539,15 @@ public struct Web3Wallet: Codable {
     }
 }
 
-extension Web3Wallet {
-    public init(from decoder: Decoder) throws {
+public extension Web3Wallet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.web3Wallet = try container.sdkDecodeRequired(.web3Wallet)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeRequired(.object)
+        web3Wallet = try container.sdkDecodeRequired(.web3Wallet)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -548,7 +556,6 @@ public indirect enum EnterpriseAccountEnterpriseConnection {
 }
 
 extension EnterpriseAccountEnterpriseConnection: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(EnterpriseAccountConnection.self) {

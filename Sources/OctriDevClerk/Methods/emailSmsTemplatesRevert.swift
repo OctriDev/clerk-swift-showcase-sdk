@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailSmsTemplatesMethods {
+public extension EmailSmsTemplatesMethods {
     /// Reverts an email or SMS template to its corresponding system default. Use `template_type` and `slug` to identify
     /// the template to restore.
     ///
@@ -18,7 +18,7 @@ extension EmailSmsTemplatesMethods {
     ///   - slug: The slug of the template to revert
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func revertTemplate(
+    static func revertTemplate(
         config: ClientConfig,
         templateType: RevertTemplateTemplateType,
         slug: String,
@@ -31,7 +31,7 @@ extension EmailSmsTemplatesMethods {
                 sdkPathParameter("template_type", templateType),
                 "/",
                 sdkPathParameter("slug", slug),
-                "/revert"
+                "/revert",
             ].joined(),
             config: config,
             decoder: .json,

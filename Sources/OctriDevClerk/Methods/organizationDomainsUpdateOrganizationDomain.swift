@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationDomainsMethods {
+public extension OrganizationDomainsMethods {
     /// Updates the properties of an existing organization domain.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension OrganizationDomainsMethods {
     ///     `automatic_invitation`, `automatic_suggestion`, `manual_invitation` or
     ///     `enterprise_sso`
     ///   - verified: The status of the domain's verification
-    public static func updateOrganizationDomain(
+    static func updateOrganizationDomain(
         config: ClientConfig,
         organizationId: String,
         domainId: String,
@@ -33,7 +33,7 @@ extension OrganizationDomainsMethods {
                 "/organizations/",
                 sdkPathParameter("organization_id", organizationId),
                 "/domains/",
-                sdkPathParameter("domain_id", domainId)
+                sdkPathParameter("domain_id", domainId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,8 +56,8 @@ extension OrganizationDomainsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.enrollmentMode, forKey: SdkCodingKey("enrollment_mode"))
-            try keyedContainer.encodeIfPresent(self.verified, forKey: SdkCodingKey("verified"))
+            try keyedContainer.encodeIfPresent(enrollmentMode, forKey: SdkCodingKey("enrollment_mode"))
+            try keyedContainer.encodeIfPresent(verified, forKey: SdkCodingKey("verified"))
         }
     }
 
@@ -69,7 +69,7 @@ extension OrganizationDomainsMethods {
     /// - Parameters:
     ///   - organizationId: The ID of the organization to which the domain belongs
     ///   - domainId: The ID of the domain
-    public static func deleteOrganizationDomain(
+    static func deleteOrganizationDomain(
         config: ClientConfig,
         organizationId: String,
         domainId: String,
@@ -81,7 +81,7 @@ extension OrganizationDomainsMethods {
                 "/organizations/",
                 sdkPathParameter("organization_id", organizationId),
                 "/domains/",
-                sdkPathParameter("domain_id", domainId)
+                sdkPathParameter("domain_id", domainId),
             ].joined(),
             config: config,
             decoder: .json,

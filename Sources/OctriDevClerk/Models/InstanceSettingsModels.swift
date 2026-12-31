@@ -50,15 +50,15 @@ public struct InstanceProtect: Codable, SdkResource {
     }
 }
 
-extension InstanceProtect {
-    public init(from decoder: Decoder) throws {
+public extension InstanceProtect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.rulesEnabled = try container.sdkDecodeRequired(.rulesEnabled)
-        self.specterEnabled = try container.sdkDecodeRequired(.specterEnabled)
-        self.checksBypassed = try container.sdkDecodeRequired(.checksBypassed)
-        self.checksVerified = try container.sdkDecodeRequired(.checksVerified)
-        self.checksExempt = try container.sdkDecodeRequired(.checksExempt)
+        object = try container.sdkDecodeRequired(.object)
+        rulesEnabled = try container.sdkDecodeRequired(.rulesEnabled)
+        specterEnabled = try container.sdkDecodeRequired(.specterEnabled)
+        checksBypassed = try container.sdkDecodeRequired(.checksBypassed)
+        checksVerified = try container.sdkDecodeRequired(.checksVerified)
+        checksExempt = try container.sdkDecodeRequired(.checksExempt)
     }
 }
 
@@ -144,23 +144,23 @@ public struct OrganizationSettings: Codable, SdkResource {
     }
 }
 
-extension OrganizationSettings {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.maxAllowedMemberships = try container.sdkDecodeRequired(.maxAllowedMemberships)
-        self.maxAllowedRoles = try container.sdkDecodeRequired(.maxAllowedRoles)
-        self.maxAllowedDomains = try container.sdkDecodeRequired(.maxAllowedDomains)
-        self.creatorRole = try container.sdkDecodeRequired(.creatorRole)
-        self.adminDeleteEnabled = try container.sdkDecodeRequired(.adminDeleteEnabled)
-        self.domainsEnabled = try container.sdkDecodeRequired(.domainsEnabled)
-        self.domainsEnrollmentModes = try container.sdkDecodeRequired(.domainsEnrollmentModes)
-        self.domainsDefaultRole = try container.sdkDecodeRequired(.domainsDefaultRole)
-        self.maxRoleSetsAllowed = try container.sdkDecodeIfPresent(.maxRoleSetsAllowed)
-        self.maxAllowedPermissions = try container.sdkDecodeIfPresent(.maxAllowedPermissions)
-        self.slugDisabled = try container.sdkDecodeIfPresent(.slugDisabled)
-        self.initialRoleSetKey = try container.sdkDecodeIfPresent(.initialRoleSetKey)
+        object = try container.sdkDecodeRequired(.object)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        maxAllowedMemberships = try container.sdkDecodeRequired(.maxAllowedMemberships)
+        maxAllowedRoles = try container.sdkDecodeRequired(.maxAllowedRoles)
+        maxAllowedDomains = try container.sdkDecodeRequired(.maxAllowedDomains)
+        creatorRole = try container.sdkDecodeRequired(.creatorRole)
+        adminDeleteEnabled = try container.sdkDecodeRequired(.adminDeleteEnabled)
+        domainsEnabled = try container.sdkDecodeRequired(.domainsEnabled)
+        domainsEnrollmentModes = try container.sdkDecodeRequired(.domainsEnrollmentModes)
+        domainsDefaultRole = try container.sdkDecodeRequired(.domainsDefaultRole)
+        maxRoleSetsAllowed = try container.sdkDecodeIfPresent(.maxRoleSetsAllowed)
+        maxAllowedPermissions = try container.sdkDecodeIfPresent(.maxAllowedPermissions)
+        slugDisabled = try container.sdkDecodeIfPresent(.slugDisabled)
+        initialRoleSetKey = try container.sdkDecodeIfPresent(.initialRoleSetKey)
     }
 }
 
@@ -219,16 +219,16 @@ public struct Instance: Codable, SdkResource {
     }
 }
 
-extension Instance {
-    public init(from decoder: Decoder) throws {
+public extension Instance {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.environmentType = try container.sdkDecodeRequired(.environmentType)
-        self.allowedOrigins = try container.sdkDecodeIfPresent(.allowedOrigins)
-        self.allowedSubdomains = try container.sdkDecodeRequired(.allowedSubdomains)
-        self.subdomainAllowlistEnabled = try container.sdkDecodeRequired(.subdomainAllowlistEnabled)
-        self.workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        environmentType = try container.sdkDecodeRequired(.environmentType)
+        allowedOrigins = try container.sdkDecodeIfPresent(.allowedOrigins)
+        allowedSubdomains = try container.sdkDecodeRequired(.allowedSubdomains)
+        subdomainAllowlistEnabled = try container.sdkDecodeRequired(.subdomainAllowlistEnabled)
+        workspaceId = try container.sdkDecodeIfPresent(.workspaceId)
     }
 }
 
@@ -252,11 +252,11 @@ public struct InstanceCommunication: Codable, SdkResource {
     }
 }
 
-extension InstanceCommunication {
-    public init(from decoder: Decoder) throws {
+public extension InstanceCommunication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.blockedCountryCodes = try container.sdkDecodeRequired(.blockedCountryCodes)
+        object = try container.sdkDecodeRequired(.object)
+        blockedCountryCodes = try container.sdkDecodeRequired(.blockedCountryCodes)
     }
 }
 
@@ -338,24 +338,24 @@ public struct OAuthApplicationSettings: Codable, SdkResource {
     }
 }
 
-extension OAuthApplicationSettings {
-    public init(from decoder: Decoder) throws {
+public extension OAuthApplicationSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.dynamicOauthClientRegistration = try container.sdkDecodeRequired(.dynamicOauthClientRegistration)
-        self.defaultScopes = try container.sdkDecodeIfPresent(.defaultScopes)
-        self.oauthJwtAccessTokens = try container.sdkDecodeRequired(.oauthJwtAccessTokens)
-        self.audClaimEnabled = try container.sdkDecodeRequired(.audClaimEnabled)
-        self.audClaimRefreshBackfillEnabled = try container.sdkDecodeRequired(.audClaimRefreshBackfillEnabled)
-        self.pkceRequired = try container.sdkDecodeRequired(.pkceRequired)
-        self.clientIdMetadataDocumentsAdvertised = try container.sdkDecodeRequired(.clientIdMetadataDocumentsAdvertised)
-        self.clientIdMetadataDocumentsOnlyAllowPreRegisteredClients = try container.sdkDecodeRequired(
+        object = try container.sdkDecodeRequired(.object)
+        dynamicOauthClientRegistration = try container.sdkDecodeRequired(.dynamicOauthClientRegistration)
+        defaultScopes = try container.sdkDecodeIfPresent(.defaultScopes)
+        oauthJwtAccessTokens = try container.sdkDecodeRequired(.oauthJwtAccessTokens)
+        audClaimEnabled = try container.sdkDecodeRequired(.audClaimEnabled)
+        audClaimRefreshBackfillEnabled = try container.sdkDecodeRequired(.audClaimRefreshBackfillEnabled)
+        pkceRequired = try container.sdkDecodeRequired(.pkceRequired)
+        clientIdMetadataDocumentsAdvertised = try container.sdkDecodeRequired(.clientIdMetadataDocumentsAdvertised)
+        clientIdMetadataDocumentsOnlyAllowPreRegisteredClients = try container.sdkDecodeRequired(
             .clientIdMetadataDocumentsOnlyAllowPreRegisteredClients
         )
-        self.clientIdMetadataDocumentsBlockImplicitlyAllowedClients = try container.sdkDecodeRequired(
+        clientIdMetadataDocumentsBlockImplicitlyAllowedClients = try container.sdkDecodeRequired(
             .clientIdMetadataDocumentsBlockImplicitlyAllowedClients
         )
-        self.dynamicClientAllowedScopes = try container.sdkDecodeIfPresent(.dynamicClientAllowedScopes)
+        dynamicClientAllowedScopes = try container.sdkDecodeIfPresent(.dynamicClientAllowedScopes)
     }
 }
 
@@ -401,15 +401,15 @@ public struct InstanceRestrictions: Codable, SdkResource {
     }
 }
 
-extension InstanceRestrictions {
-    public init(from decoder: Decoder) throws {
+public extension InstanceRestrictions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.allowlist = try container.sdkDecodeRequired(.allowlist)
-        self.blocklist = try container.sdkDecodeRequired(.blocklist)
-        self.allowlistBlocklistDisabledOnSignIn = try container.sdkDecodeRequired(.allowlistBlocklistDisabledOnSignIn)
-        self.blockEmailSubaddresses = try container.sdkDecodeRequired(.blockEmailSubaddresses)
-        self.blockDisposableEmailDomains = try container.sdkDecodeRequired(.blockDisposableEmailDomains)
+        object = try container.sdkDecodeRequired(.object)
+        allowlist = try container.sdkDecodeRequired(.allowlist)
+        blocklist = try container.sdkDecodeRequired(.blocklist)
+        allowlistBlocklistDisabledOnSignIn = try container.sdkDecodeRequired(.allowlistBlocklistDisabledOnSignIn)
+        blockEmailSubaddresses = try container.sdkDecodeRequired(.blockEmailSubaddresses)
+        blockDisposableEmailDomains = try container.sdkDecodeRequired(.blockDisposableEmailDomains)
     }
 }
 

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InvitationsMethods {
+public extension InvitationsMethods {
     /// Permanently deletes the given invitation and the copies of the invitation email Clerk stored for its recipient.
     /// Unlike revoking, deleting removes the invitation record itself, which helps honor a data erasure request from
     /// someone who was invited but never signed up. Other records that contain the same email address, such as users or
@@ -15,7 +15,7 @@ extension InvitationsMethods {
     ///
     /// - Parameters:
     ///   - invitationId: The ID of the invitation to delete
-    public static func deleteInvitation(
+    static func deleteInvitation(
         config: ClientConfig,
         invitationId: String,
         requestOptions: RequestOptions? = nil

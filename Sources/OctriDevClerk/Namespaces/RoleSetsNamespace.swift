@@ -13,8 +13,9 @@ public class RoleSetsNamespace {
         self.config = config
     }
 
-/// Returns a list of role sets for the instance. Results can be paginated using the optional `limit` and `offset` query
-/// parameters. The role sets are ordered by descending creation date by default.
+    /// Returns a list of role sets for the instance. Results can be paginated using the optional `limit` and `offset`
+    /// query
+    /// parameters. The role sets are ordered by descending creation date by default.
     public func list(
         query: String? = nil,
         orderBy: String? = nil,
@@ -22,7 +23,7 @@ public class RoleSetsNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSets {
-        return try await RoleSetsMethods.listRoleSets(
+        try await RoleSetsMethods.listRoleSets(
             config: config,
             query: query,
             orderBy: orderBy,
@@ -32,9 +33,10 @@ public class RoleSetsNamespace {
         )
     }
 
-/// Creates a new role set with the given name and roles. The key must be unique for the instance and start with the
-/// 'role_set:' prefix, followed by lowercase alphanumeric characters and underscores only. You must provide at least
-/// one role and specify a default role key and creator role key.
+    /// Creates a new role set with the given name and roles. The key must be unique for the instance and start with the
+    /// 'role_set:' prefix, followed by lowercase alphanumeric characters and underscores only. You must provide at
+    /// least
+    /// one role and specify a default role key and creator role key.
     public func create(
         name: String,
         defaultRoleKey: String,
@@ -45,7 +47,7 @@ public class RoleSetsNamespace {
         type: CreateRoleSetRequestBodyType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSet {
-        return try await RoleSetsMethods.createRoleSet(
+        try await RoleSetsMethods.createRoleSet(
             config: config,
             name: name,
             defaultRoleKey: defaultRoleKey,
@@ -58,21 +60,22 @@ public class RoleSetsNamespace {
         )
     }
 
-/// Retrieves a role set by its key or ID, including its roles and organization-member defaults. Use
-/// `role_set_key_or_id` to identify the role set; the response also includes its type and creation and update
-/// timestamps.
+    /// Retrieves a role set by its key or ID, including its roles and organization-member defaults. Use
+    /// `role_set_key_or_id` to identify the role set; the response also includes its type and creation and update
+    /// timestamps.
     ///
     /// Retrieves an existing role set by its key or ID.
     public func get(roleSetKeyOrId: String, requestOptions: RequestOptions? = nil) async throws -> RoleSet {
-        return try await RoleSetsMethods.getRoleSet(
+        try await RoleSetsMethods.getRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates an existing role set. You can update the name, key, description, type, default role, or creator role. All
-/// parameters are optional - you can update only the fields you want to change.
+    /// Updates an existing role set. You can update the name, key, description, type, default role, or creator role.
+    /// All
+    /// parameters are optional - you can update only the fields you want to change.
     public func update(
         roleSetKeyOrId: String,
         name: String? = nil,
@@ -83,7 +86,7 @@ public class RoleSetsNamespace {
         creatorRoleKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSet {
-        return try await RoleSetsMethods.updateRoleSet(
+        try await RoleSetsMethods.updateRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             name: name,
@@ -96,16 +99,17 @@ public class RoleSetsNamespace {
         )
     }
 
-/// Replaces a role set with another role set. This is functionally equivalent to deleting the role set but allows for
-/// atomic replacement with migration support. Organizations using this role set will be migrated to the destination
-/// role set.
+    /// Replaces a role set with another role set. This is functionally equivalent to deleting the role set but allows
+    /// for
+    /// atomic replacement with migration support. Organizations using this role set will be migrated to the destination
+    /// role set.
     public func replace(
         roleSetKeyOrId: String,
         destRoleSetKey: String,
         reassignmentMappings: ReassignmentMappings? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await RoleSetsMethods.replaceRoleSet(
+        try await RoleSetsMethods.replaceRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             destRoleSetKey: destRoleSetKey,
@@ -114,8 +118,8 @@ public class RoleSetsNamespace {
         )
     }
 
-/// Adds one or more roles to an existing role set. You can optionally update the default role or creator role when
-/// adding new roles.
+    /// Adds one or more roles to an existing role set. You can optionally update the default role or creator role when
+    /// adding new roles.
     public func addRolesTo(
         roleSetKeyOrId: String,
         roleKeys: [String],
@@ -123,7 +127,7 @@ public class RoleSetsNamespace {
         creatorRoleKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSet {
-        return try await RoleSetsMethods.addRolesToRoleSet(
+        try await RoleSetsMethods.addRolesToRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             roleKeys: roleKeys,
@@ -133,15 +137,16 @@ public class RoleSetsNamespace {
         )
     }
 
-/// Replaces a role in a role set with another role. This atomically removes the source role and reassigns any members
-/// to the destination role.
+    /// Replaces a role in a role set with another role. This atomically removes the source role and reassigns any
+    /// members
+    /// to the destination role.
     public func replaceRoleIn(
         roleSetKeyOrId: String,
         roleKey: String,
         toRoleKey: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSet {
-        return try await RoleSetsMethods.replaceRoleInRoleSet(
+        try await RoleSetsMethods.replaceRoleInRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             roleKey: roleKey,

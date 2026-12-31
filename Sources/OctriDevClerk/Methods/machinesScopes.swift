@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MachinesMethods {
+public extension MachinesMethods {
     /// Creates a new machine scope, allowing the specified machine to access another machine. Maximum of 150 scopes per
     /// machine.
     ///
@@ -15,7 +15,7 @@ extension MachinesMethods {
     ///   - machineId: The ID of the machine that will have access to another machine
     ///   - toMachineId: The ID of the machine that will be scoped to the current
     ///     machine
-    public static func createMachineScope(
+    static func createMachineScope(
         config: ClientConfig,
         machineId: String,
         toMachineId: String,
@@ -37,7 +37,7 @@ extension MachinesMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,7 +48,7 @@ extension MachinesMethods {
     /// - Parameters:
     ///   - machineId: The ID of the machine that has access to another machine
     ///   - otherMachineId: The ID of the machine that is being accessed
-    public static func deleteMachineScope(
+    static func deleteMachineScope(
         config: ClientConfig,
         machineId: String,
         otherMachineId: String,
@@ -60,7 +60,7 @@ extension MachinesMethods {
                 "/machines/",
                 sdkPathParameter("machine_id", machineId),
                 "/scopes/",
-                sdkPathParameter("other_machine_id", otherMachineId)
+                sdkPathParameter("other_machine_id", otherMachineId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -71,7 +71,7 @@ extension MachinesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -83,6 +83,6 @@ struct CreateMachineScopeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.toMachineId, forKey: SdkCodingKey("to_machine_id"))
+        try keyedContainer.encode(toMachineId, forKey: SdkCodingKey("to_machine_id"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DirectoriesMethods {
+public extension DirectoriesMethods {
     /// Replaces the entire set of directory group role mappings for a directory. The position of each item in the
     /// `mappings` array determines its precedence (the first item gets precedence 1). Passing an empty array removes
     /// all mappings. Mappings can be replaced while group role mapping is disabled on the directory, but they only take
@@ -17,7 +17,7 @@ extension DirectoriesMethods {
     ///   - directoryId: The ID of the directory.
     ///   - mappings: The desired set of mappings. Array order sets precedence
     ///     (1-indexed). An empty array clears all mappings.
-    public static func replaceDirectoryGroupRoleMappings(
+    static func replaceDirectoryGroupRoleMappings(
         config: ClientConfig,
         directoryId: String,
         mappings: [ReplaceDirectoryGroupRoleMappingsRequestBodyMappingsItem],
@@ -38,7 +38,7 @@ extension DirectoriesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ extension DirectoriesMethods {
     /// - Parameters:
     ///   - directoryId: The ID of the directory.
     ///   - mappingId: The ID of the directory group role mapping to delete.
-    public static func deleteDirectoryGroupRoleMapping(
+    static func deleteDirectoryGroupRoleMapping(
         config: ClientConfig,
         directoryId: String,
         mappingId: String,
@@ -62,7 +62,7 @@ extension DirectoriesMethods {
                 "/directories/",
                 sdkPathParameter("directory_id", directoryId),
                 "/group_role_mappings/",
-                sdkPathParameter("mapping_id", mappingId)
+                sdkPathParameter("mapping_id", mappingId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -79,6 +79,6 @@ struct ReplaceDirectoryGroupRoleMappingsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.mappings, forKey: SdkCodingKey("mappings"))
+        try keyedContainer.encode(mappings, forKey: SdkCodingKey("mappings"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MachinesMethods {
+public extension MachinesMethods {
     /// Updates an existing machine. Only the provided fields will be updated.
     ///
     /// - Parameters:
@@ -15,19 +15,19 @@ extension MachinesMethods {
     ///   - name: The name of the machine
     ///   - defaultTokenTtl: The default time-to-live (TTL) in seconds for tokens
     ///     created by this machine. Must be at least 1 second.
-    public static func updateMachine(
+    static func updateMachine(
         config: ClientConfig,
         machineId: String,
         name: String? = nil,
         defaultTokenTtl: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Machine {
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1, max: 255)
         }
 
-        if let defaultTokenTtl = defaultTokenTtl {
-            try validateRange("default_token_ttl", Double(defaultTokenTtl), min: 1, max: 315360000)
+        if let defaultTokenTtl {
+            try validateRange("default_token_ttl", Double(defaultTokenTtl), min: 1, max: 315_360_000)
         }
 
         let requestBody = UpdateMachineRequestBody(name: name, defaultTokenTtl: defaultTokenTtl)
@@ -45,7 +45,7 @@ extension MachinesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -58,7 +58,7 @@ extension MachinesMethods {
     ///
     /// - Parameters:
     ///   - machineId: The ID of the machine to delete
-    public static func deleteMachine(
+    static func deleteMachine(
         config: ClientConfig,
         machineId: String,
         requestOptions: RequestOptions? = nil
@@ -75,7 +75,7 @@ extension MachinesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -88,7 +88,7 @@ struct UpdateMachineRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.defaultTokenTtl, forKey: SdkCodingKey("default_token_ttl"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(defaultTokenTtl, forKey: SdkCodingKey("default_token_ttl"))
     }
 }

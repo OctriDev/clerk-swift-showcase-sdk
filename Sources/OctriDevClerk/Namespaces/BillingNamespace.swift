@@ -13,8 +13,8 @@ public class BillingNamespace {
         self.config = config
     }
 
-/// Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
-/// newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+    /// Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
+    /// newest plans appearing first. This includes both free and paid plans. Pagination is supported.
     public func getCommercePlanList(
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -22,7 +22,7 @@ public class BillingNamespace {
         payerType: GetCommercePlanListPayerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedCommercePlanResponse {
-        return try await BillingMethods.getCommercePlanList(
+        try await BillingMethods.getCommercePlanList(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -32,8 +32,9 @@ public class BillingNamespace {
         )
     }
 
-/// Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by creation
-/// date descending. This includes both default and custom prices. Pagination is supported.
+    /// Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
+    /// creation
+    /// date descending. This includes both default and custom prices. Pagination is supported.
     public func getPriceList(
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -41,7 +42,7 @@ public class BillingNamespace {
         planId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedBillingPriceResponse {
-        return try await BillingMethods.getBillingPriceList(
+        try await BillingMethods.getBillingPriceList(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -51,8 +52,9 @@ public class BillingNamespace {
         )
     }
 
-/// Creates a custom price for a billing plan. Custom prices allow you to offer different pricing to specific customers
-/// while maintaining the same plan structure.
+    /// Creates a custom price for a billing plan. Custom prices allow you to offer different pricing to specific
+    /// customers
+    /// while maintaining the same plan structure.
     public func createPrice(
         planId: String,
         amount: Int?,
@@ -62,7 +64,7 @@ public class BillingNamespace {
         supportedBillingPeriods: CreateBillingPriceRequestSupportedBillingPeriods? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BillingPriceResponse {
-        return try await BillingMethods.createBillingPrice(
+        try await BillingMethods.createBillingPrice(
             config: config,
             planId: planId,
             amount: amount,
@@ -74,28 +76,31 @@ public class BillingNamespace {
         )
     }
 
-/// Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation
-/// date, with the newest appearing first. This includes subscriptions for both users and organizations. Pagination is
-/// supported.
+    /// Returns a list of all subscription items for the instance. The subscription items are returned sorted by
+    /// creation
+    /// date, with the newest appearing first. This includes subscriptions for both users and organizations. Pagination
+    /// is
+    /// supported.
     public func getCommerceSubscriptionItemList(
         options: BillingMethods.GetCommerceSubscriptionItemListOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedCommerceSubscriptionItemResponse {
-        return try await BillingMethods.getCommerceSubscriptionItemList(
+        try await BillingMethods.getCommerceSubscriptionItemList(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the current
-/// billing period.
+    /// Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the
+    /// current
+    /// billing period.
     public func cancelCommerceSubscriptionItem(
         subscriptionItemId: String,
         endNow: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceSubscriptionItem {
-        return try await BillingMethods.cancelCommerceSubscriptionItem(
+        try await BillingMethods.cancelCommerceSubscriptionItem(
             config: config,
             subscriptionItemId: subscriptionItemId,
             endNow: endNow,
@@ -103,16 +108,18 @@ public class BillingNamespace {
         )
     }
 
-/// Extends the free trial period for a specific subscription item to the specified timestamp. The subscription item
-/// must be currently in a free trial period, and the plan must support free trials. The timestamp must be in the future
-/// and not more than 365 days from the end of the current trial period This operation is idempotent - repeated requests
-/// with the same timestamp will not change the trial period.
+    /// Extends the free trial period for a specific subscription item to the specified timestamp. The subscription item
+    /// must be currently in a free trial period, and the plan must support free trials. The timestamp must be in the
+    /// future
+    /// and not more than 365 days from the end of the current trial period This operation is idempotent - repeated
+    /// requests
+    /// with the same timestamp will not change the trial period.
     public func extendSubscriptionItemFreeTrial(
         subscriptionItemId: String,
         extendTo: Date,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceSubscriptionItem2 {
-        return try await BillingMethods.extendBillingSubscriptionItemFreeTrial(
+        try await BillingMethods.extendBillingSubscriptionItemFreeTrial(
             config: config,
             subscriptionItemId: subscriptionItemId,
             extendTo: extendTo,
@@ -120,15 +127,15 @@ public class BillingNamespace {
         )
     }
 
-/// Creates a price transition for the specified subscription item. This may create an upcoming subscription item or
-/// activate immediately depending on plan and payer rules.
+    /// Creates a price transition for the specified subscription item. This may create an upcoming subscription item or
+    /// activate immediately depending on plan and payer rules.
     public func createPriceTransition(
         subscriptionItemId: String,
         fromPriceId: String,
         toPriceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommercePriceTransitionResponse {
-        return try await BillingMethods.createBillingPriceTransition(
+        try await BillingMethods.createBillingPriceTransition(
             config: config,
             subscriptionItemId: subscriptionItemId,
             fromPriceId: fromPriceId,
@@ -137,15 +144,17 @@ public class BillingNamespace {
         )
     }
 
-/// Applies an existing discount to a subscription item. Manual application is an override path: self-serve distribution
-/// rules are not enforced. At most one active discount is allowed per subscription item; applying a different discount
-/// replaces the currently active one. Re-applying the same active discount returns a conflict.
+    /// Applies an existing discount to a subscription item. Manual application is an override path: self-serve
+    /// distribution
+    /// rules are not enforced. At most one active discount is allowed per subscription item; applying a different
+    /// discount
+    /// replaces the currently active one. Re-applying the same active discount returns a conflict.
     public func applySubscriptionItemDiscount(
         subscriptionItemId: String,
         discountId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceDiscountRedemptionResponse {
-        return try await BillingMethods.applyBillingSubscriptionItemDiscount(
+        try await BillingMethods.applyBillingSubscriptionItemDiscount(
             config: config,
             subscriptionItemId: subscriptionItemId,
             discountId: discountId,
@@ -154,15 +163,16 @@ public class BillingNamespace {
     }
 }
 
-extension BillingNamespace {
-/// Removes the active discount from a subscription item. The discount_id must match the subscription item's currently
-/// active discount.
-    public func removeSubscriptionItemDiscount(
+public extension BillingNamespace {
+    /// Removes the active discount from a subscription item. The discount_id must match the subscription item's
+    /// currently
+    /// active discount.
+    func removeSubscriptionItemDiscount(
         subscriptionItemId: String,
         discountId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceDiscountRedemptionResponse {
-        return try await BillingMethods.removeBillingSubscriptionItemDiscount(
+        try await BillingMethods.removeBillingSubscriptionItemDiscount(
             config: config,
             subscriptionItemId: subscriptionItemId,
             discountId: discountId,
@@ -170,15 +180,16 @@ extension BillingNamespace {
         )
     }
 
-/// Returns a list of all billing statements for the instance. The statements are returned sorted by creation date, with
-/// the newest statements appearing first. Pagination is supported.
-    public func getStatementList(
+    /// Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
+    /// with
+    /// the newest statements appearing first. Pagination is supported.
+    func getStatementList(
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedBillingStatementResponse {
-        return try await BillingMethods.getBillingStatementList(
+        try await BillingMethods.getBillingStatementList(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -187,31 +198,33 @@ extension BillingNamespace {
         )
     }
 
-/// Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the statement’s payer, current
-/// status, totals, and grouped items.
+    /// Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the statement’s payer,
+    /// current
+    /// status, totals, and grouped items.
     ///
     /// Retrieves the details of a billing statement.
-    public func getStatement(
+    func getStatement(
         statementId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BillingStatement {
-        return try await BillingMethods.getBillingStatement(
+        try await BillingMethods.getBillingStatement(
             config: config,
             statementId: statementId,
             requestOptions: requestOptions
         )
     }
 
-/// Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned sorted by
-/// creation date, with the newest payment attempts appearing first. Pagination is supported.
-    public func getStatementPaymentAttempts(
+    /// Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned
+    /// sorted by
+    /// creation date, with the newest payment attempts appearing first. Pagination is supported.
+    func getStatementPaymentAttempts(
         statementId: String,
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedBillingPaymentAttemptResponse {
-        return try await BillingMethods.getBillingStatementPaymentAttempts(
+        try await BillingMethods.getBillingStatementPaymentAttempts(
             config: config,
             statementId: statementId,
             paginated: paginated,

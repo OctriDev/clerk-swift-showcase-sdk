@@ -13,8 +13,9 @@ public class SignInTokensNamespace {
         self.config = config
     }
 
-/// Creates a new sign-in token and associates it with the given user. By default, sign-in tokens expire in 30 days. You
-/// can optionally supply a different duration in seconds using the `expires_in_seconds` property.
+    /// Creates a new sign-in token and associates it with the given user. By default, sign-in tokens expire in 30 days.
+    /// You
+    /// can optionally supply a different duration in seconds using the `expires_in_seconds` property.
     public func create(
         userId: String,
         orgId: String? = nil,
@@ -22,7 +23,7 @@ public class SignInTokensNamespace {
         secondFactorVerification: CreateSignInTokenRequestBodySecondFactorVerification? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SignInToken {
-        return try await SignInTokensMethods.createSignInToken(
+        try await SignInTokensMethods.createSignInToken(
             config: config,
             userId: userId,
             orgId: orgId,
@@ -32,12 +33,12 @@ public class SignInTokensNamespace {
         )
     }
 
-/// Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify the token; a successful
-/// response returns the token with its updated status.
+    /// Revokes a pending sign-in token. Use the `sign_in_token_id` path parameter to identify the token; a successful
+    /// response returns the token with its updated status.
     ///
     /// Revokes a pending sign-in token
     public func revoke(signInTokenId: String, requestOptions: RequestOptions? = nil) async throws -> SignInToken {
-        return try await SignInTokensMethods.revokeSignInToken(
+        try await SignInTokensMethods.revokeSignInToken(
             config: config,
             signInTokenId: signInTokenId,
             requestOptions: requestOptions

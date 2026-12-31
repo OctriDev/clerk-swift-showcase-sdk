@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnterpriseConnectionsMethods {
+public extension EnterpriseConnectionsMethods {
     /// Returns a paginated list of SAML or OIDC debug test runs for an enterprise connection.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension EnterpriseConnectionsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listEnterpriseConnectionTestRuns(
+    static func listEnterpriseConnectionTestRuns(
         config: ClientConfig,
         enterpriseConnectionId: String,
         status: [ListEnterpriseConnectionTestRunsStatu]? = nil,
@@ -25,11 +25,11 @@ extension EnterpriseConnectionsMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnectionTestRuns {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -38,7 +38,7 @@ extension EnterpriseConnectionsMethods {
             [
                 "/enterprise_connections/",
                 sdkPathParameter("enterprise_connection_id", enterpriseConnectionId),
-                "/test_runs"
+                "/test_runs",
             ].joined(),
             config: config,
             query: [
@@ -53,8 +53,9 @@ extension EnterpriseConnectionsMethods {
                 "402": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
-            ])
+                "422": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension EnterpriseConnectionsMethods {
     ///
     /// - Parameters:
     ///   - enterpriseConnectionId: The ID of the enterprise connection
-    public static func createEnterpriseConnectionTestRun(
+    static func createEnterpriseConnectionTestRun(
         config: ClientConfig,
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil
@@ -72,7 +73,7 @@ extension EnterpriseConnectionsMethods {
             [
                 "/enterprise_connections/",
                 sdkPathParameter("enterprise_connection_id", enterpriseConnectionId),
-                "/test_runs"
+                "/test_runs",
             ].joined(),
             config: config,
             decoder: .json,

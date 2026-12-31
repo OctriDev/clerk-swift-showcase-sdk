@@ -24,11 +24,11 @@ public struct Organizations: Codable, SdkResource {
     }
 }
 
-extension Organizations {
-    public init(from decoder: Decoder) throws {
+public extension Organizations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -146,30 +146,30 @@ public struct OrganizationWithLogo: Codable, SdkResource {
     }
 }
 
-extension OrganizationWithLogo {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationWithLogo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.imageUrl = try container.sdkDecodeRequired(.imageUrl)
-        self.hasImage = try container.sdkDecodeRequired(.hasImage)
-        self.maxAllowedMemberships = try container.sdkDecodeRequired(.maxAllowedMemberships)
-        self.adminDeleteEnabled = try container.sdkDecodeRequired(.adminDeleteEnabled)
-        self.publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.membersCount = try container.sdkDecodeIfPresent(.membersCount)
-        self.missingMemberWithElevatedPermissions =
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        imageUrl = try container.sdkDecodeRequired(.imageUrl)
+        hasImage = try container.sdkDecodeRequired(.hasImage)
+        maxAllowedMemberships = try container.sdkDecodeRequired(.maxAllowedMemberships)
+        adminDeleteEnabled = try container.sdkDecodeRequired(.adminDeleteEnabled)
+        publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        membersCount = try container.sdkDecodeIfPresent(.membersCount)
+        missingMemberWithElevatedPermissions =
             try container.sdkDecodeIfPresent(.missingMemberWithElevatedPermissions)
-        self.pendingInvitationsCount = try container.sdkDecodeIfPresent(.pendingInvitationsCount)
-        self.selfServeSsoEnabled = try container.sdkDecodeIfPresent(.selfServeSsoEnabled)
-        self.selfServeDirectorySyncEnabled = try container.sdkDecodeIfPresent(.selfServeDirectorySyncEnabled)
-        self.privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.lastActiveAt = try container.sdkDecodeIfPresent(.lastActiveAt)
-        self.roleSetKey = try container.sdkDecodeIfPresent(.roleSetKey)
-        self.logoUrl = try container.sdkDecodeIfPresent(.logoUrl)
+        pendingInvitationsCount = try container.sdkDecodeIfPresent(.pendingInvitationsCount)
+        selfServeSsoEnabled = try container.sdkDecodeIfPresent(.selfServeSsoEnabled)
+        selfServeDirectorySyncEnabled = try container.sdkDecodeIfPresent(.selfServeDirectorySyncEnabled)
+        privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        lastActiveAt = try container.sdkDecodeIfPresent(.lastActiveAt)
+        roleSetKey = try container.sdkDecodeIfPresent(.roleSetKey)
+        logoUrl = try container.sdkDecodeIfPresent(.logoUrl)
     }
 }

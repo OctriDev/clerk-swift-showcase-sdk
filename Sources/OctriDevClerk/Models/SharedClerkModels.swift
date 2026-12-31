@@ -27,12 +27,12 @@ public struct ClerkErrors: Codable {
     }
 }
 
-extension ClerkErrors {
-    public init(from decoder: Decoder) throws {
+public extension ClerkErrors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.clerkTraceId = try container.sdkDecodeIfPresent(.clerkTraceId)
+        errors = try container.sdkDecodeRequired(.errors)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        clerkTraceId = try container.sdkDecodeIfPresent(.clerkTraceId)
     }
 }
 
@@ -62,12 +62,12 @@ public struct ClerkError: Codable {
     }
 }
 
-extension ClerkError {
-    public init(from decoder: Decoder) throws {
+public extension ClerkError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

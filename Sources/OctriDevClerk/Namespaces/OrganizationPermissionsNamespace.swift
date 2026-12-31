@@ -13,7 +13,7 @@ public class OrganizationPermissionsNamespace {
         self.config = config
     }
 
-/// Retrieves all organization permissions for the given instance.
+    /// Retrieves all organization permissions for the given instance.
     public func list(
         query: String? = nil,
         orderBy: String? = nil,
@@ -21,7 +21,7 @@ public class OrganizationPermissionsNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Permissions {
-        return try await OrganizationPermissionsMethods.listOrganizationPermissions(
+        try await OrganizationPermissionsMethods.listOrganizationPermissions(
             config: config,
             query: query,
             orderBy: orderBy,
@@ -31,14 +31,14 @@ public class OrganizationPermissionsNamespace {
         )
     }
 
-/// Creates a new organization permission for the given instance.
+    /// Creates a new organization permission for the given instance.
     public func create(
         name: String,
         key: String,
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Permission {
-        return try await OrganizationPermissionsMethods.createOrganizationPermission(
+        try await OrganizationPermissionsMethods.createOrganizationPermission(
             config: config,
             name: name,
             key: key,
@@ -47,16 +47,16 @@ public class OrganizationPermissionsNamespace {
         )
     }
 
-/// Retrieves the details of an organization permission.
+    /// Retrieves the details of an organization permission.
     public func get(permissionId: String, requestOptions: RequestOptions? = nil) async throws -> Permission {
-        return try await OrganizationPermissionsMethods.getOrganizationPermission(
+        try await OrganizationPermissionsMethods.getOrganizationPermission(
             config: config,
             permissionId: permissionId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the properties of an existing organization permission. System permissions cannot be updated.
+    /// Updates the properties of an existing organization permission. System permissions cannot be updated.
     public func update(
         permissionId: String,
         name: String? = nil,
@@ -64,7 +64,7 @@ public class OrganizationPermissionsNamespace {
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Permission {
-        return try await OrganizationPermissionsMethods.updateOrganizationPermission(
+        try await OrganizationPermissionsMethods.updateOrganizationPermission(
             config: config,
             permissionId: permissionId,
             name: name,
@@ -74,9 +74,9 @@ public class OrganizationPermissionsNamespace {
         )
     }
 
-/// Deletes an organization permission. System permissions cannot be deleted.
+    /// Deletes an organization permission. System permissions cannot be deleted.
     public func delete(permissionId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await OrganizationPermissionsMethods.deleteOrganizationPermission(
+        try await OrganizationPermissionsMethods.deleteOrganizationPermission(
             config: config,
             permissionId: permissionId,
             requestOptions: requestOptions

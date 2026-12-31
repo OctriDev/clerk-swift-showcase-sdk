@@ -22,11 +22,11 @@ public struct CreateSessionTokenFromTemplateResponse: Codable {
     }
 }
 
-extension CreateSessionTokenFromTemplateResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateSessionTokenFromTemplateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.jwt = try container.sdkDecodeIfPresent(.jwt)
+        object = try container.sdkDecodeIfPresent(.object)
+        jwt = try container.sdkDecodeIfPresent(.jwt)
     }
 }
 
@@ -53,11 +53,11 @@ public struct CreateSessionTokenResponse: Codable {
     }
 }
 
-extension CreateSessionTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateSessionTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.jwt = try container.sdkDecodeIfPresent(.jwt)
+        object = try container.sdkDecodeIfPresent(.object)
+        jwt = try container.sdkDecodeIfPresent(.jwt)
     }
 }
 

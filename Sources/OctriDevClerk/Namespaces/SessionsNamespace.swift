@@ -13,11 +13,13 @@ public class SessionsNamespace {
         self.config = config
     }
 
-/// Returns a list of sessions matching the provided criteria. The sessions are returned sorted by creation date, with
-/// the newest sessions appearing first. Note: This endpoint does not return all sessions that have ever existed. Old
-/// and inactive sessions are periodically cleaned up and will not be included in the results. **Deprecation Notice
-/// (2024-01-01):** All parameters were initially considered optional, however moving forward at least one of
-/// `client_id` or `user_id` parameters should be provided.
+    /// Returns a list of sessions matching the provided criteria. The sessions are returned sorted by creation date,
+    /// with
+    /// the newest sessions appearing first. Note: This endpoint does not return all sessions that have ever existed.
+    /// Old
+    /// and inactive sessions are periodically cleaned up and will not be included in the results. **Deprecation Notice
+    /// (2024-01-01):** All parameters were initially considered optional, however moving forward at least one of
+    /// `client_id` or `user_id` parameters should be provided.
     public func list(
         clientId: String? = nil,
         userId: String? = nil,
@@ -27,7 +29,7 @@ public class SessionsNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Session] {
-        return try await SessionsMethods.listSessions(
+        try await SessionsMethods.listSessions(
             config: config,
             clientId: clientId,
             userId: userId,
@@ -39,15 +41,16 @@ public class SessionsNamespace {
         )
     }
 
-/// Create a new active session for the provided user ID. **This operation is intended only for use in testing, and is
-/// not available for production instances.** If you are looking to generate a user session from the backend, we
-/// recommend using the Sign-in Tokens resource instead.
+    /// Create a new active session for the provided user ID. **This operation is intended only for use in testing, and
+    /// is
+    /// not available for production instances.** If you are looking to generate a user session from the backend, we
+    /// recommend using the Sign-in Tokens resource instead.
     public func create(
         userId: String,
         activeOrganizationId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Session {
-        return try await SessionsMethods.createSession(
+        try await SessionsMethods.createSession(
             config: config,
             userId: userId,
             activeOrganizationId: activeOrganizationId,
@@ -55,20 +58,21 @@ public class SessionsNamespace {
         )
     }
 
-/// Retrieves the details and current status of a session identified by its session ID. Use `session_id` to look up the
-/// session and inspect its user, client, activity timestamps, expiry, and latest activity when available.
+    /// Retrieves the details and current status of a session identified by its session ID. Use `session_id` to look up
+    /// the
+    /// session and inspect its user, client, activity timestamps, expiry, and latest activity when available.
     ///
     /// Retrieve the details of a session
     public func get(sessionId: String, requestOptions: RequestOptions? = nil) async throws -> Session {
-        return try await SessionsMethods.getSession(
+        try await SessionsMethods.getSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
         )
     }
 
-/// Refreshes a session by creating a new session token. A 401 is returned when there are validation errors, which
-/// signals the SDKs to fall back to the handshake flow.
+    /// Refreshes a session by creating a new session token. A 401 is returned when there are validation errors, which
+    /// signals the SDKs to fall back to the handshake flow.
     public func refresh(
         sessionId: String,
         expiredToken: String,
@@ -79,7 +83,7 @@ public class SessionsNamespace {
         requestOriginatingIp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionRefresh {
-        return try await SessionsMethods.refreshSession(
+        try await SessionsMethods.refreshSession(
             config: config,
             sessionId: sessionId,
             expiredToken: expiredToken,
@@ -92,16 +96,18 @@ public class SessionsNamespace {
         )
     }
 
-/// Retrieve a reverification scoped to a session. A resource server can use this to validate a reverification id it
-/// received from its client: confirm it is real, scoped to the expected session, completed, and how fresh each factor
-/// is. Single-use / replay detection is the caller's responsibility (the id is stable, so the caller dedups consumed
-/// ids).
+    /// Retrieve a reverification scoped to a session. A resource server can use this to validate a reverification id it
+    /// received from its client: confirm it is real, scoped to the expected session, completed, and how fresh each
+    /// factor
+    /// is. Single-use / replay detection is the caller's responsibility (the id is stable, so the caller dedups
+    /// consumed
+    /// ids).
     public func getReverification(
         sessionId: String,
         reverificationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reverification {
-        return try await SessionsMethods.getReverification(
+        try await SessionsMethods.getReverification(
             config: config,
             sessionId: sessionId,
             reverificationId: reverificationId,
@@ -109,18 +115,18 @@ public class SessionsNamespace {
         )
     }
 
-/// Sets the status of a session as "revoked", which is an unauthenticated state. In multi-session mode, a revoked
-/// session will still be returned along with its client object, however the user will need to sign in again.
+    /// Sets the status of a session as "revoked", which is an unauthenticated state. In multi-session mode, a revoked
+    /// session will still be returned along with its client object, however the user will need to sign in again.
     public func revoke(sessionId: String, requestOptions: RequestOptions? = nil) async throws -> Session {
-        return try await SessionsMethods.revokeSession(
+        try await SessionsMethods.revokeSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a session JSON Web Token (JWT) for the specified session. You can optionally set `expires_in_seconds` to
-/// override the default token lifetime; the value must be between 30 and 315360000 seconds.
+    /// Creates a session JSON Web Token (JWT) for the specified session. You can optionally set `expires_in_seconds` to
+    /// override the default token lifetime; the value must be between 30 and 315360000 seconds.
     ///
     /// Creates a session JSON Web Token (JWT) based on a session.
     public func createToken(
@@ -128,7 +134,7 @@ public class SessionsNamespace {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSessionTokenResponse {
-        return try await SessionsMethods.createSessionToken(
+        try await SessionsMethods.createSessionToken(
             config: config,
             sessionId: sessionId,
             expiresInSeconds: expiresInSeconds,
@@ -136,9 +142,9 @@ public class SessionsNamespace {
         )
     }
 
-/// Creates a JSON Web Token (JWT) for the specified session using a JWT template defined for your instance. Use
-/// `template_name` to select the template and optionally set `expires_in_seconds` to override the token lifetime,
-/// between 30 and 315360000 seconds.
+    /// Creates a JSON Web Token (JWT) for the specified session using a JWT template defined for your instance. Use
+    /// `template_name` to select the template and optionally set `expires_in_seconds` to override the token lifetime,
+    /// between 30 and 315360000 seconds.
     ///
     /// Creates a JSON Web Token (JWT) based on a session and a JWT Template name defined for your instance
     public func createTokenFromTemplate(
@@ -147,7 +153,7 @@ public class SessionsNamespace {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSessionTokenFromTemplateResponse {
-        return try await SessionsMethods.createSessionTokenFromTemplate(
+        try await SessionsMethods.createSessionTokenFromTemplate(
             config: config,
             sessionId: sessionId,
             templateName: templateName,

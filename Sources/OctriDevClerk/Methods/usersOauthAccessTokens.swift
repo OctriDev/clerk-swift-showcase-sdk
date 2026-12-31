@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth
     /// provider. For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access
     /// token will be refreshed transparently the new one will be returned.
@@ -21,7 +21,7 @@ extension UsersMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func getOAuthAccessToken(
+    static func getOAuthAccessToken(
         config: ClientConfig,
         userId: String,
         provider: String,
@@ -30,11 +30,11 @@ extension UsersMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthAccessToken {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -44,7 +44,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("user_id", userId),
                 "/oauth_access_tokens/",
-                sdkPathParameter("provider", provider)
+                sdkPathParameter("provider", provider),
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "GetOAuthAccessToken",
             options: requestOptions,
-            errors: ["400": ClerkErrors.self, "404": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["400": ClerkErrors.self, "404": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.data
     }
 }

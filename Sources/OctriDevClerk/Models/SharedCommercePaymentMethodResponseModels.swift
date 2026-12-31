@@ -101,26 +101,26 @@ public struct CommercePaymentMethodResponse: Codable {
     }
 }
 
-extension CommercePaymentMethodResponse {
-    public init(from decoder: Decoder) throws {
+public extension CommercePaymentMethodResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.payerId = try container.sdkDecodeRequired(.payerId)
-        self.paymentType = try container.sdkDecodeRequired(.paymentType)
-        self.gateway = try container.sdkDecodeRequired(.gateway)
-        self.gatewayExternalId = try container.sdkDecodeRequired(.gatewayExternalId)
-        self.gatewayExternalAccountId = try container.sdkDecodeIfPresent(.gatewayExternalAccountId)
-        self.last4 = try container.sdkDecodeIfPresent(.last4)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.cardType = try container.sdkDecodeIfPresent(.cardType)
-        self.isDefault = try container.sdkDecodeIfPresent(.isDefault)
-        self.walletType = try container.sdkDecodeIfPresent(.walletType)
-        self.expiryYear = try container.sdkDecodeIfPresent(.expiryYear)
-        self.expiryMonth = try container.sdkDecodeIfPresent(.expiryMonth)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.isRemovable = try container.sdkDecodeIfPresent(.isRemovable)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        payerId = try container.sdkDecodeRequired(.payerId)
+        paymentType = try container.sdkDecodeRequired(.paymentType)
+        gateway = try container.sdkDecodeRequired(.gateway)
+        gatewayExternalId = try container.sdkDecodeRequired(.gatewayExternalId)
+        gatewayExternalAccountId = try container.sdkDecodeIfPresent(.gatewayExternalAccountId)
+        last4 = try container.sdkDecodeIfPresent(.last4)
+        status = try container.sdkDecodeRequired(.status)
+        cardType = try container.sdkDecodeIfPresent(.cardType)
+        isDefault = try container.sdkDecodeIfPresent(.isDefault)
+        walletType = try container.sdkDecodeIfPresent(.walletType)
+        expiryYear = try container.sdkDecodeIfPresent(.expiryYear)
+        expiryMonth = try container.sdkDecodeIfPresent(.expiryMonth)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        isRemovable = try container.sdkDecodeIfPresent(.isRemovable)
     }
 }
 
@@ -150,13 +150,13 @@ public struct CommerceMoneyResponse: Codable {
     }
 }
 
-extension CommerceMoneyResponse {
-    public init(from decoder: Decoder) throws {
+public extension CommerceMoneyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.amountFormatted = try container.sdkDecodeRequired(.amountFormatted)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.currencySymbol = try container.sdkDecodeRequired(.currencySymbol)
+        amount = try container.sdkDecodeRequired(.amount)
+        amountFormatted = try container.sdkDecodeRequired(.amountFormatted)
+        currency = try container.sdkDecodeRequired(.currency)
+        currencySymbol = try container.sdkDecodeRequired(.currencySymbol)
     }
 }
 
@@ -182,12 +182,12 @@ public struct CommercePlanUnitPriceTier: Codable {
     }
 }
 
-extension CommercePlanUnitPriceTier {
-    public init(from decoder: Decoder) throws {
+public extension CommercePlanUnitPriceTier {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startsAtBlock = try container.sdkDecodeRequired(.startsAtBlock)
-        self.feePerBlock = try container.sdkDecodeRequired(.feePerBlock)
-        self.endsAfterBlock = try container.sdkDecodeIfPresent(.endsAfterBlock)
+        startsAtBlock = try container.sdkDecodeRequired(.startsAtBlock)
+        feePerBlock = try container.sdkDecodeRequired(.feePerBlock)
+        endsAfterBlock = try container.sdkDecodeIfPresent(.endsAfterBlock)
     }
 }
 
@@ -224,13 +224,13 @@ public struct CommerceSubscriptionNextPayment: Codable {
     }
 }
 
-extension CommerceSubscriptionNextPayment {
-    public init(from decoder: Decoder) throws {
+public extension CommerceSubscriptionNextPayment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.date = try container.sdkDecodeRequired(.date)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.perUnitTotals = try container.sdkDecodeIfPresent(.perUnitTotals)
-        self.totals = try container.sdkDecodeIfPresent(.totals)
+        date = try container.sdkDecodeRequired(.date)
+        amount = try container.sdkDecodeRequired(.amount)
+        perUnitTotals = try container.sdkDecodeIfPresent(.perUnitTotals)
+        totals = try container.sdkDecodeIfPresent(.totals)
     }
 }
 
@@ -310,22 +310,22 @@ public struct CommercePayerResponse: Codable {
     }
 }
 
-extension CommercePayerResponse {
-    public init(from decoder: Decoder) throws {
+public extension CommercePayerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.organizationName = try container.sdkDecodeIfPresent(.organizationName)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.creditsBalance = try container.sdkDecodeIfPresent(.creditsBalance)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        email = try container.sdkDecodeIfPresent(.email)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        organizationName = try container.sdkDecodeIfPresent(.organizationName)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        creditsBalance = try container.sdkDecodeIfPresent(.creditsBalance)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -435,28 +435,28 @@ public struct CommercePlan: Codable {
     }
 }
 
-extension CommercePlan {
-    public init(from decoder: Decoder) throws {
+public extension CommercePlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.fee = try container.sdkDecodeIfPresent(.fee)
-        self.annualMonthlyFee = try container.sdkDecodeIfPresent(.annualMonthlyFee)
-        self.annualFee = try container.sdkDecodeIfPresent(.annualFee)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.productId = try container.sdkDecodeRequired(.productId)
-        self.isDefault = try container.sdkDecodeRequired(.isDefault)
-        self.isRecurring = try container.sdkDecodeRequired(.isRecurring)
-        self.publiclyVisible = try container.sdkDecodeRequired(.publiclyVisible)
-        self.hasBaseFee = try container.sdkDecodeRequired(.hasBaseFee)
-        self.forPayerType = try container.sdkDecodeRequired(.forPayerType)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.freeTrialEnabled = try container.sdkDecodeRequired(.freeTrialEnabled)
-        self.freeTrialDays = try container.sdkDecodeIfPresent(.freeTrialDays)
-        self.features = try container.sdkDecodeIfPresent(.features)
-        self.unitPrices = try container.sdkDecodeIfPresent(.unitPrices)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        fee = try container.sdkDecodeIfPresent(.fee)
+        annualMonthlyFee = try container.sdkDecodeIfPresent(.annualMonthlyFee)
+        annualFee = try container.sdkDecodeIfPresent(.annualFee)
+        description = try container.sdkDecodeIfPresent(.description)
+        productId = try container.sdkDecodeRequired(.productId)
+        isDefault = try container.sdkDecodeRequired(.isDefault)
+        isRecurring = try container.sdkDecodeRequired(.isRecurring)
+        publiclyVisible = try container.sdkDecodeRequired(.publiclyVisible)
+        hasBaseFee = try container.sdkDecodeRequired(.hasBaseFee)
+        forPayerType = try container.sdkDecodeRequired(.forPayerType)
+        slug = try container.sdkDecodeRequired(.slug)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        freeTrialEnabled = try container.sdkDecodeRequired(.freeTrialEnabled)
+        freeTrialDays = try container.sdkDecodeIfPresent(.freeTrialDays)
+        features = try container.sdkDecodeIfPresent(.features)
+        unitPrices = try container.sdkDecodeIfPresent(.unitPrices)
     }
 }
 
@@ -482,12 +482,12 @@ public struct CommercePlanUnitPrice: Codable {
     }
 }
 
-extension CommercePlanUnitPrice {
-    public init(from decoder: Decoder) throws {
+public extension CommercePlanUnitPrice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.blockSize = try container.sdkDecodeRequired(.blockSize)
-        self.tiers = try container.sdkDecodeRequired(.tiers)
+        name = try container.sdkDecodeRequired(.name)
+        blockSize = try container.sdkDecodeRequired(.blockSize)
+        tiers = try container.sdkDecodeRequired(.tiers)
     }
 }
 
@@ -524,13 +524,13 @@ public struct CommerceSubscriptionItemNextPaymentResponse: Codable {
     }
 }
 
-extension CommerceSubscriptionItemNextPaymentResponse {
-    public init(from decoder: Decoder) throws {
+public extension CommerceSubscriptionItemNextPaymentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        self.perUnitTotals = try container.sdkDecodeIfPresent(.perUnitTotals)
-        self.totals = try container.sdkDecodeIfPresent(.totals)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        date = try container.sdkDecodeIfPresent(.date)
+        perUnitTotals = try container.sdkDecodeIfPresent(.perUnitTotals)
+        totals = try container.sdkDecodeIfPresent(.totals)
     }
 }
 
@@ -552,11 +552,11 @@ public struct CommerceDiscountsResponse: Codable {
     }
 }
 
-extension CommerceDiscountsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CommerceDiscountsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.proration = try container.sdkDecodeIfPresent(.proration)
-        self.total = try container.sdkDecodeRequired(.total)
+        proration = try container.sdkDecodeIfPresent(.proration)
+        total = try container.sdkDecodeRequired(.total)
     }
 }
 
@@ -606,15 +606,15 @@ public struct CommerceTotalsResponse: Codable {
     }
 }
 
-extension CommerceTotalsResponse {
-    public init(from decoder: Decoder) throws {
+public extension CommerceTotalsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subtotal = try container.sdkDecodeRequired(.subtotal)
-        self.baseFee = try container.sdkDecodeRequired(.baseFee)
-        self.taxTotal = try container.sdkDecodeRequired(.taxTotal)
-        self.grandTotal = try container.sdkDecodeRequired(.grandTotal)
-        self.perUnitTotals = try container.sdkDecodeIfPresent(.perUnitTotals)
-        self.credits = try container.sdkDecodeIfPresent(.credits)
-        self.discounts = try container.sdkDecodeIfPresent(.discounts)
+        subtotal = try container.sdkDecodeRequired(.subtotal)
+        baseFee = try container.sdkDecodeRequired(.baseFee)
+        taxTotal = try container.sdkDecodeRequired(.taxTotal)
+        grandTotal = try container.sdkDecodeRequired(.grandTotal)
+        perUnitTotals = try container.sdkDecodeIfPresent(.perUnitTotals)
+        credits = try container.sdkDecodeIfPresent(.credits)
+        discounts = try container.sdkDecodeIfPresent(.discounts)
     }
 }

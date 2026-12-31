@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Update a user's metadata attributes by merging existing values with the provided parameters. This endpoint
     /// behaves differently than the *Update a user* endpoint. Metadata values will not be replaced entirely. Instead, a
     /// deep merge will be performed. Deep means that any nested JSON objects will be merged as well. You can remove
@@ -23,7 +23,7 @@ extension UsersMethods {
     ///     the Frontend and Backend APIs. The new object will be merged with the
     ///     existing value. Note: Since this data can be modified from the frontend, it
     ///     is not guaranteed to be safe.
-    public static func updateUserMetadata(
+    static func updateUserMetadata(
         config: ClientConfig,
         userId: String,
         publicMetadata: [String: JSONValue]? = nil,
@@ -58,8 +58,8 @@ struct UpdateUserMetadataRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-        try keyedContainer.encodeIfPresent(self.privateMetadata, forKey: SdkCodingKey("private_metadata"))
-        try keyedContainer.encodeIfPresent(self.unsafeMetadata, forKey: SdkCodingKey("unsafe_metadata"))
+        try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+        try keyedContainer.encodeIfPresent(privateMetadata, forKey: SdkCodingKey("private_metadata"))
+        try keyedContainer.encodeIfPresent(unsafeMetadata, forKey: SdkCodingKey("unsafe_metadata"))
     }
 }

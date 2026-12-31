@@ -13,7 +13,7 @@ public class EmailSmsTemplatesNamespace {
         self.config = config
     }
 
-/// Returns a list of all templates. The templates are returned sorted by position.
+    /// Returns a list of all templates. The templates are returned sorted by position.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func getTemplateList(
@@ -23,7 +23,7 @@ public class EmailSmsTemplatesNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Template] {
-        return try await EmailSmsTemplatesMethods.getTemplateList(
+        try await EmailSmsTemplatesMethods.getTemplateList(
             config: config,
             templateType: templateType,
             paginated: paginated,
@@ -33,8 +33,9 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Retrieves the details of an email or SMS template by its slug. Use `template_type` to select the template category
-/// and `slug` to identify the template. This operation is deprecated.
+    /// Retrieves the details of an email or SMS template by its slug. Use `template_type` to select the template
+    /// category
+    /// and `slug` to identify the template. This operation is deprecated.
     ///
     /// Returns the details of a template
     ///
@@ -44,7 +45,7 @@ public class EmailSmsTemplatesNamespace {
         slug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Template {
-        return try await EmailSmsTemplatesMethods.getTemplate(
+        try await EmailSmsTemplatesMethods.getTemplate(
             config: config,
             templateType: templateType,
             slug: slug,
@@ -52,22 +53,23 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Updates the existing template of the given type and slug
+    /// Updates the existing template of the given type and slug
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func upsertTemplate(
         options: EmailSmsTemplatesMethods.UpsertTemplateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Template {
-        return try await EmailSmsTemplatesMethods.upsertTemplate(
+        try await EmailSmsTemplatesMethods.upsertTemplate(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Reverts an email or SMS template to its corresponding system default. Use `template_type` and `slug` to identify the
-/// template to restore.
+    /// Reverts an email or SMS template to its corresponding system default. Use `template_type` and `slug` to identify
+    /// the
+    /// template to restore.
     ///
     /// Reverts an updated template to its default state
     ///
@@ -77,7 +79,7 @@ public class EmailSmsTemplatesNamespace {
         slug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Template {
-        return try await EmailSmsTemplatesMethods.revertTemplate(
+        try await EmailSmsTemplatesMethods.revertTemplate(
             config: config,
             templateType: templateType,
             slug: slug,
@@ -85,8 +87,9 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Returns a preview of a template using the specified template type, slug, and optional body values. Use the body
-/// fields to preview changes; `subject`, `from_email_name`, and `reply_to_email_name` apply only to email templates.
+    /// Returns a preview of a template using the specified template type, slug, and optional body values. Use the body
+    /// fields to preview changes; `subject`, `from_email_name`, and `reply_to_email_name` apply only to email
+    /// templates.
     ///
     /// Returns a preview of a template for a given template_type, slug and body
     ///
@@ -100,7 +103,7 @@ public class EmailSmsTemplatesNamespace {
         replyToEmailName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await EmailSmsTemplatesMethods.previewTemplate(
+        try await EmailSmsTemplatesMethods.previewTemplate(
             config: config,
             templateType: templateType,
             slug: slug,
@@ -112,9 +115,10 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk will not deliver the
-/// resulting email or SMS. The app developer will need to listen to the `email.created` or `sms.created` webhooks in
-/// order to handle delivery themselves.
+    /// Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk will not deliver the
+    /// resulting email or SMS. The app developer will need to listen to the `email.created` or `sms.created` webhooks
+    /// in
+    /// order to handle delivery themselves.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func toggleTemplateDelivery(
@@ -123,7 +127,7 @@ public class EmailSmsTemplatesNamespace {
         deliveredByClerk: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Template {
-        return try await EmailSmsTemplatesMethods.toggleTemplateDelivery(
+        try await EmailSmsTemplatesMethods.toggleTemplateDelivery(
             config: config,
             templateType: templateType,
             slug: slug,

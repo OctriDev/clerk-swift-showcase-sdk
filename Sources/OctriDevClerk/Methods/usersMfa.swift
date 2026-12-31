@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at once.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user whose MFA methods are to be disabled
-    public static func disableMfa(
+    static func disableMfa(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateActorToken")
         let actual = try await client.actorTokens.create(
-                    userId: "user-1",
-                    actor: example.argument("actor"),
-                    expiresInSeconds: 3600,
-                    sessionMaxDurationInSeconds: 1800
-                )
+            userId: "user-1",
+            actor: example.argument("actor"),
+            expiresInSeconds: 3600,
+            sessionMaxDurationInSeconds: 1800
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateActorToken", "400")
         await example.expectError(400) {
-        try await client.actorTokens.create(
-                    userId: "user-1",
-                    actor: example.argument("actor"),
-                    expiresInSeconds: 3600,
-                    sessionMaxDurationInSeconds: 1800
-                )
+            try await client.actorTokens.create(
+                userId: "user-1",
+                actor: example.argument("actor"),
+                expiresInSeconds: 3600,
+                sessionMaxDurationInSeconds: 1800
+            )
         }
     }
 
@@ -35,8 +35,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RevokeActorToken")
         let actual = try await client.actorTokens.revoke(
-                    actorTokenId: "actor_token-1"
-                )
+            actorTokenId: "actor_token-1"
+        )
         try example.expect(actual)
     }
 
@@ -44,9 +44,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevokeActorToken", "400")
         await example.expectError(400) {
-        try await client.actorTokens.revoke(
-                    actorTokenId: "actor_token-1"
-                )
+            try await client.actorTokens.revoke(
+                actorTokenId: "actor_token-1"
+            )
         }
     }
 }

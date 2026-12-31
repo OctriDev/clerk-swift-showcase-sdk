@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateDirectory")
         let actual = try await client.directories.create(
-                    enterpriseConnectionId: "enterprise_connection-1",
-                    provider: "provider",
-                    name: "Example Name",
-                    groupRoleMappings: example.argument("groupRoleMappings")
-                )
+            enterpriseConnectionId: "enterprise_connection-1",
+            provider: "provider",
+            name: "Example Name",
+            groupRoleMappings: example.argument("groupRoleMappings")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateDirectory", "400")
         await example.expectError(400) {
-        try await client.directories.create(
-                    enterpriseConnectionId: "enterprise_connection-1",
-                    provider: "provider",
-                    name: "Example Name",
-                    groupRoleMappings: example.argument("groupRoleMappings")
-                )
+            try await client.directories.create(
+                enterpriseConnectionId: "enterprise_connection-1",
+                provider: "provider",
+                name: "Example Name",
+                groupRoleMappings: example.argument("groupRoleMappings")
+            )
         }
     }
 
@@ -35,12 +35,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateDirectoryGroupRoleMapping")
         let actual = try await client.directories.createGroupRoleMapping(
-                    directoryId: "directory-1",
-                    roleId: "role-1",
-                    directoryGroupId: "directory_group-1",
-                    scimGroupId: "scim_group-1",
-                    precedence: 1
-                )
+            directoryId: "directory-1",
+            roleId: "role-1",
+            directoryGroupId: "directory_group-1",
+            scimGroupId: "scim_group-1",
+            precedence: 1
+        )
         try example.expect(actual)
     }
 
@@ -48,13 +48,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateDirectoryGroupRoleMapping", "400")
         await example.expectError(400) {
-        try await client.directories.createGroupRoleMapping(
-                    directoryId: "directory-1",
-                    roleId: "role-1",
-                    directoryGroupId: "directory_group-1",
-                    scimGroupId: "scim_group-1",
-                    precedence: 1
-                )
+            try await client.directories.createGroupRoleMapping(
+                directoryId: "directory-1",
+                roleId: "role-1",
+                directoryGroupId: "directory_group-1",
+                scimGroupId: "scim_group-1",
+                precedence: 1
+            )
         }
     }
 
@@ -62,8 +62,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteDirectory")
         let actual = try await client.directories.delete(
-                    directoryId: "directory-1"
-                )
+            directoryId: "directory-1"
+        )
         try example.expect(actual)
     }
 
@@ -71,9 +71,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("DeleteDirectory", "401")
         await example.expectError(401) {
-        try await client.directories.delete(
-                    directoryId: "directory-1"
-                )
+            try await client.directories.delete(
+                directoryId: "directory-1"
+            )
         }
     }
 
@@ -81,9 +81,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteDirectoryGroupRoleMapping")
         let actual = try await client.directories.deleteGroupRoleMapping(
-                    directoryId: "directory-1",
-                    mappingId: "mapping-1"
-                )
+            directoryId: "directory-1",
+            mappingId: "mapping-1"
+        )
         try example.expect(actual)
     }
 
@@ -91,10 +91,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteDirectoryGroupRoleMapping", "400")
         await example.expectError(400) {
-        try await client.directories.deleteGroupRoleMapping(
-                    directoryId: "directory-1",
-                    mappingId: "mapping-1"
-                )
+            try await client.directories.deleteGroupRoleMapping(
+                directoryId: "directory-1",
+                mappingId: "mapping-1"
+            )
         }
     }
 
@@ -102,8 +102,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetDirectory")
         let actual = try await client.directories.get(
-                    directoryId: "directory-1"
-                )
+            directoryId: "directory-1"
+        )
         try example.expect(actual)
     }
 
@@ -111,9 +111,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("GetDirectory", "401")
         await example.expectError(401) {
-        try await client.directories.get(
-                    directoryId: "directory-1"
-                )
+            try await client.directories.get(
+                directoryId: "directory-1"
+            )
         }
     }
 
@@ -121,9 +121,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListDirectories")
         let actual = try await client.directories.list(
-                    limit: 10,
-                    offset: 0
-                )
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -131,10 +131,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListDirectories", "401")
         await example.expectError(401) {
-        try await client.directories.list(
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.directories.list(
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -142,8 +142,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListDirectoryGroupRoleMappings")
         let actual = try await client.directories.listGroupRoleMappings(
-                    directoryId: "directory-1"
-                )
+            directoryId: "directory-1"
+        )
         try example.expect(actual)
     }
 
@@ -151,9 +151,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListDirectoryGroupRoleMappings", "401")
         await example.expectError(401) {
-        try await client.directories.listGroupRoleMappings(
-                    directoryId: "directory-1"
-                )
+            try await client.directories.listGroupRoleMappings(
+                directoryId: "directory-1"
+            )
         }
     }
 
@@ -161,9 +161,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ReplaceDirectoryGroupRoleMappings")
         let actual = try await client.directories.replaceGroupRoleMappings(
-                    directoryId: "directory-1",
-                    mappings: example.argument("mappings")
-                )
+            directoryId: "directory-1",
+            mappings: example.argument("mappings")
+        )
         try example.expect(actual)
     }
 
@@ -171,10 +171,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ReplaceDirectoryGroupRoleMappings", "400")
         await example.expectError(400) {
-        try await client.directories.replaceGroupRoleMappings(
-                    directoryId: "directory-1",
-                    mappings: example.argument("mappings")
-                )
+            try await client.directories.replaceGroupRoleMappings(
+                directoryId: "directory-1",
+                mappings: example.argument("mappings")
+            )
         }
     }
 
@@ -182,8 +182,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RotateDirectoryAPIKey")
         let actual = try await client.directories.rotateApiKey(
-                    directoryId: "directory-1"
-                )
+            directoryId: "directory-1"
+        )
         try example.expect(actual)
     }
 
@@ -191,9 +191,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("RotateDirectoryAPIKey", "401")
         await example.expectError(401) {
-        try await client.directories.rotateApiKey(
-                    directoryId: "directory-1"
-                )
+            try await client.directories.rotateApiKey(
+                directoryId: "directory-1"
+            )
         }
     }
 
@@ -201,13 +201,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateDirectory")
         let actual = try await client.directories.update(
-                    directoryId: "directory-1",
-                    name: "Example Name",
-                    enabled: false,
-                    provider: "provider",
-                    attributeMapping: example.argument("attributeMapping"),
-                    groupRoleMappingEnabled: false
-                )
+            directoryId: "directory-1",
+            name: "Example Name",
+            enabled: false,
+            provider: "provider",
+            attributeMapping: example.argument("attributeMapping"),
+            groupRoleMappingEnabled: false
+        )
         try example.expect(actual)
     }
 
@@ -215,14 +215,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateDirectory", "400")
         await example.expectError(400) {
-        try await client.directories.update(
-                    directoryId: "directory-1",
-                    name: "Example Name",
-                    enabled: false,
-                    provider: "provider",
-                    attributeMapping: example.argument("attributeMapping"),
-                    groupRoleMappingEnabled: false
-                )
+            try await client.directories.update(
+                directoryId: "directory-1",
+                name: "Example Name",
+                enabled: false,
+                provider: "provider",
+                attributeMapping: example.argument("attributeMapping"),
+                groupRoleMappingEnabled: false
+            )
         }
     }
 }

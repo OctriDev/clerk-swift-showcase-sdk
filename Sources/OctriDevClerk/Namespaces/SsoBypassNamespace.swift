@@ -13,38 +13,40 @@ public class SsoBypassNamespace {
         self.config = config
     }
 
-/// Returns the users who may verify an email code instead of reaching their identity provider when enterprise SSO is
-/// unreachable.
+    /// Returns the users who may verify an email code instead of reaching their identity provider when enterprise SSO
+    /// is
+    /// unreachable.
     public func listAllowlistUsers(
         enterpriseConnectionId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SSOBypassAllowlistUsers {
-        return try await SsoBypassMethods.listSsoBypassAllowlistUsers(
+        try await SsoBypassMethods.listSsoBypassAllowlistUsers(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             requestOptions: requestOptions
         )
     }
 
-/// Puts a user on the allowlist. The request is rejected unless the user holds a verified email address on a domain one
-/// of the instance's enterprise connections serves.
+    /// Puts a user on the allowlist. The request is rejected unless the user holds a verified email address on a domain
+    /// one
+    /// of the instance's enterprise connections serves.
     public func createAllowlistUser(
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SSOBypassAllowlistUser {
-        return try await SsoBypassMethods.createSsoBypassAllowlistUser(
+        try await SsoBypassMethods.createSsoBypassAllowlistUser(
             config: config,
             userId: userId,
             requestOptions: requestOptions
         )
     }
 
-/// Removes the user from the allowlist, across every enterprise connection that serves them.
+    /// Removes the user from the allowlist, across every enterprise connection that serves them.
     public func deleteAllowlistUser(
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await SsoBypassMethods.deleteSsoBypassAllowlistUser(
+        try await SsoBypassMethods.deleteSsoBypassAllowlistUser(
             config: config,
             userId: userId,
             requestOptions: requestOptions

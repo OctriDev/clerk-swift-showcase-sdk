@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Deletes the given organization. Please note that deleting an organization will also delete all memberships and
     /// invitations. This is not reversible. After the organization is deleted, any user's active sessions that contain
     /// the deleted organization will be cleared.
     ///
     /// - Parameters:
     ///   - organizationId: The ID of the organization to delete
-    public static func deleteOrganization(
+    static func deleteOrganization(
         config: ClientConfig,
         organizationId: String,
         requestOptions: RequestOptions? = nil

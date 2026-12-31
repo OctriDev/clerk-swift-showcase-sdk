@@ -47,7 +47,7 @@ struct VerifyDomainProxyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.domainId, forKey: SdkCodingKey("domain_id"))
-        try keyedContainer.encodeIfPresent(self.proxyUrl, forKey: SdkCodingKey("proxy_url"))
+        try keyedContainer.encodeIfPresent(domainId, forKey: SdkCodingKey("domain_id"))
+        try keyedContainer.encodeIfPresent(proxyUrl, forKey: SdkCodingKey("proxy_url"))
     }
 }

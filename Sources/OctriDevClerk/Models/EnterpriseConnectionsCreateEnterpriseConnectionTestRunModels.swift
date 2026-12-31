@@ -20,9 +20,9 @@ public struct EnterpriseConnectionTestRunResponse: Codable, SdkResource {
     }
 }
 
-extension EnterpriseConnectionTestRunResponse {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionTestRunResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
+        url = try container.sdkDecodeRequired(.url)
     }
 }

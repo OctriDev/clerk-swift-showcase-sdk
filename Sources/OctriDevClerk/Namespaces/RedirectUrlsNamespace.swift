@@ -13,14 +13,14 @@ public class RedirectUrlsNamespace {
         self.config = config
     }
 
-/// Lists all whitelisted redirect_urls for the instance
+    /// Lists all whitelisted redirect_urls for the instance
     public func list(
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RedirectURL] {
-        return try await RedirectUrlsMethods.listRedirectUrls(
+        try await RedirectUrlsMethods.listRedirectUrls(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -29,21 +29,22 @@ public class RedirectUrlsNamespace {
         )
     }
 
-/// Creates a redirect URL. When you provide a request body, include `url` as a full URL prefixed with `https://` or a
-/// URL using a custom scheme. The response includes the created redirect URL and its timestamps.
+    /// Creates a redirect URL. When you provide a request body, include `url` as a full URL prefixed with `https://` or
+    /// a
+    /// URL using a custom scheme. The response includes the created redirect URL and its timestamps.
     ///
     /// Create a redirect URL
     public func create(url: String, requestOptions: RequestOptions? = nil) async throws -> RedirectURL {
-        return try await RedirectUrlsMethods.createRedirectUrl(config: config, url: url, requestOptions: requestOptions)
+        try await RedirectUrlsMethods.createRedirectUrl(config: config, url: url, requestOptions: requestOptions)
     }
 
-/// Retrieve the details of the redirect URL with the given ID
+    /// Retrieve the details of the redirect URL with the given ID
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> RedirectURL {
-        return try await RedirectUrlsMethods.getRedirectUrl(config: config, id: id, requestOptions: requestOptions)
+        try await RedirectUrlsMethods.getRedirectUrl(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Remove the selected redirect URL from the whitelist of the instance
+    /// Remove the selected redirect URL from the whitelist of the instance
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await RedirectUrlsMethods.deleteRedirectUrl(config: config, id: id, requestOptions: requestOptions)
+        try await RedirectUrlsMethods.deleteRedirectUrl(config: config, id: id, requestOptions: requestOptions)
     }
 }

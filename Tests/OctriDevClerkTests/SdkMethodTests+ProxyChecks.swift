@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("VerifyDomainProxy")
         let actual = try await client.proxyChecks.verifyDomainProxy(
-                    domainId: "domain-1",
-                    proxyUrl: "https://example.com"
-                )
+            domainId: "domain-1",
+            proxyUrl: "https://example.com"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("VerifyDomainProxy", "400")
         await example.expectError(400) {
-        try await client.proxyChecks.verifyDomainProxy(
-                    domainId: "domain-1",
-                    proxyUrl: "https://example.com"
-                )
+            try await client.proxyChecks.verifyDomainProxy(
+                domainId: "domain-1",
+                proxyUrl: "https://example.com"
+            )
         }
     }
 }

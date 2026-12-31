@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnterpriseConnectionsMethods {
-    public struct UpdateEnterpriseConnectionOptions: Codable {
+public extension EnterpriseConnectionsMethods {
+    struct UpdateEnterpriseConnectionOptions: Codable {
         public var enterpriseConnectionId: String
         public var name: String?
         public var domains: [String]?
@@ -79,7 +79,7 @@ extension EnterpriseConnectionsMethods {
     ///   - customAttributes: Custom attributes to map from the IdP to the user's
     ///     profile via SSO or SCIM provisioning. Requires the custom attributes feature
     ///     to be enabled for the instance.
-    public static func updateEnterpriseConnection(
+    static func updateEnterpriseConnection(
         config: ClientConfig,
         options: UpdateEnterpriseConnectionOptions,
         requestOptions: RequestOptions? = nil
@@ -90,7 +90,7 @@ extension EnterpriseConnectionsMethods {
             "PATCH",
             [
                 "/enterprise_connections/",
-                sdkPathParameter("enterprise_connection_id", options.enterpriseConnectionId)
+                sdkPathParameter("enterprise_connection_id", options.enterpriseConnectionId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -102,7 +102,7 @@ extension EnterpriseConnectionsMethods {
                 "402": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -135,35 +135,35 @@ extension EnterpriseConnectionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.domains, forKey: SdkCodingKey("domains"))
-            try keyedContainer.encodeIfPresent(self.active, forKey: SdkCodingKey("active"))
-            try keyedContainer.encodeIfPresent(self.syncUserAttributes, forKey: SdkCodingKey("sync_user_attributes"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(domains, forKey: SdkCodingKey("domains"))
+            try keyedContainer.encodeIfPresent(active, forKey: SdkCodingKey("active"))
+            try keyedContainer.encodeIfPresent(syncUserAttributes, forKey: SdkCodingKey("sync_user_attributes"))
             try keyedContainer.encodeIfPresent(
-                self.disableAdditionalIdentifications,
+                disableAdditionalIdentifications,
                 forKey: SdkCodingKey("disable_additional_identifications")
             )
             try keyedContainer.encodeIfPresent(
-                self.allowOrganizationAccountLinking,
+                allowOrganizationAccountLinking,
                 forKey: SdkCodingKey("allow_organization_account_linking")
             )
-            try keyedContainer.encodeIfPresent(self.organizationId, forKey: SdkCodingKey("organization_id"))
-            try keyedContainer.encodeIfPresent(self.saml, forKey: SdkCodingKey("saml"))
-            try keyedContainer.encodeIfPresent(self.oidc, forKey: SdkCodingKey("oidc"))
-            try keyedContainer.encodeIfPresent(self.customAttributes, forKey: SdkCodingKey("custom_attributes"))
+            try keyedContainer.encodeIfPresent(organizationId, forKey: SdkCodingKey("organization_id"))
+            try keyedContainer.encodeIfPresent(saml, forKey: SdkCodingKey("saml"))
+            try keyedContainer.encodeIfPresent(oidc, forKey: SdkCodingKey("oidc"))
+            try keyedContainer.encodeIfPresent(customAttributes, forKey: SdkCodingKey("custom_attributes"))
         }
 
         init(options: UpdateEnterpriseConnectionOptions) {
-            self.name = options.name
-            self.domains = options.domains
-            self.active = options.active
-            self.syncUserAttributes = options.syncUserAttributes
-            self.disableAdditionalIdentifications = options.disableAdditionalIdentifications
-            self.allowOrganizationAccountLinking = options.allowOrganizationAccountLinking
-            self.organizationId = options.organizationId
-            self.saml = options.saml
-            self.oidc = options.oidc
-            self.customAttributes = options.customAttributes
+            name = options.name
+            domains = options.domains
+            active = options.active
+            syncUserAttributes = options.syncUserAttributes
+            disableAdditionalIdentifications = options.disableAdditionalIdentifications
+            allowOrganizationAccountLinking = options.allowOrganizationAccountLinking
+            organizationId = options.organizationId
+            saml = options.saml
+            oidc = options.oidc
+            customAttributes = options.customAttributes
         }
     }
 }

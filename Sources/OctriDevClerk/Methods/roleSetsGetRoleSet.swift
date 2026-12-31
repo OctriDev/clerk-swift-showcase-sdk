@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RoleSetsMethods {
+public extension RoleSetsMethods {
     /// Retrieves a role set by its key or ID, including its roles and organization-member defaults. Use
     /// `role_set_key_or_id` to identify the role set; the response also includes its type and creation and update
     /// timestamps.
@@ -16,7 +16,7 @@ extension RoleSetsMethods {
     ///
     /// - Parameters:
     ///   - roleSetKeyOrId: The key or ID of the role set
-    public static func getRoleSet(
+    static func getRoleSet(
         config: ClientConfig,
         roleSetKeyOrId: String,
         requestOptions: RequestOptions? = nil

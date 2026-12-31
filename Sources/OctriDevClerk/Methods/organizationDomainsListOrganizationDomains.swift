@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationDomainsMethods {
+public extension OrganizationDomainsMethods {
     /// Lists domains associated with an organization. Filter the results by verification status or enrollment mode, and
     /// use `limit` and `offset` to control the result window. The response includes the matching domains and their
     /// total count.
@@ -26,7 +26,7 @@ extension OrganizationDomainsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listOrganizationDomains(
+    static func listOrganizationDomains(
         config: ClientConfig,
         organizationId: String,
         verified: String? = nil,
@@ -35,11 +35,11 @@ extension OrganizationDomainsMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomains {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -56,7 +56,8 @@ extension OrganizationDomainsMethods {
             decoder: .json,
             operationId: "ListOrganizationDomains",
             options: requestOptions,
-            errors: ["401": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["401": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

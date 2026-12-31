@@ -19,9 +19,9 @@ public struct ApplyCommerceDiscountRequest: Codable {
     }
 }
 
-extension ApplyCommerceDiscountRequest {
-    public init(from decoder: Decoder) throws {
+public extension ApplyCommerceDiscountRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.discountId = try container.sdkDecodeRequired(.discountId)
+        discountId = try container.sdkDecodeRequired(.discountId)
     }
 }

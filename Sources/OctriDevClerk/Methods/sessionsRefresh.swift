@@ -70,13 +70,13 @@ extension SessionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.expiredToken, forKey: SdkCodingKey("expired_token"))
-            try keyedContainer.encode(self.refreshToken, forKey: SdkCodingKey("refresh_token"))
-            try keyedContainer.encode(self.requestOrigin, forKey: SdkCodingKey("request_origin"))
-            try keyedContainer.encodeIfPresent(self.requestHeaders, forKey: SdkCodingKey("request_headers"))
-            try keyedContainer.encodeIfPresent(self.format, forKey: SdkCodingKey("format"))
+            try keyedContainer.encode(expiredToken, forKey: SdkCodingKey("expired_token"))
+            try keyedContainer.encode(refreshToken, forKey: SdkCodingKey("refresh_token"))
+            try keyedContainer.encode(requestOrigin, forKey: SdkCodingKey("request_origin"))
+            try keyedContainer.encodeIfPresent(requestHeaders, forKey: SdkCodingKey("request_headers"))
+            try keyedContainer.encodeIfPresent(format, forKey: SdkCodingKey("format"))
             try keyedContainer.encodeIfPresent(
-                self.requestOriginatingIp,
+                requestOriginatingIp,
                 forKey: SdkCodingKey("request_originating_ip")
             )
         }

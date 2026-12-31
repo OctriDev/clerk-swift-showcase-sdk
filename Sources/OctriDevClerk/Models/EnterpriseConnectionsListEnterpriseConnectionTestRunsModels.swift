@@ -31,13 +31,13 @@ public struct EnterpriseConnectionTestRunParsedUserInfo: Codable {
     }
 }
 
-extension EnterpriseConnectionTestRunParsedUserInfo {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionTestRunParsedUserInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -67,13 +67,13 @@ public struct EnterpriseConnectionTestRunLogsItem: Codable {
     }
 }
 
-extension EnterpriseConnectionTestRunLogsItem {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionTestRunLogsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.level = try container.sdkDecodeRequired(.level)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.shortMessage = try container.sdkDecodeIfPresent(.shortMessage)
+        level = try container.sdkDecodeRequired(.level)
+        message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeIfPresent(.code)
+        shortMessage = try container.sdkDecodeIfPresent(.shortMessage)
     }
 }
 
@@ -99,12 +99,12 @@ public struct EnterpriseConnectionTestRunOauth: Codable {
     }
 }
 
-extension EnterpriseConnectionTestRunOauth {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionTestRunOauth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.idToken = try container.sdkDecodeIfPresent(.idToken)
-        self.accessToken = try container.sdkDecodeIfPresent(.accessToken)
-        self.userInfo = try container.sdkDecodeIfPresent(.userInfo)
+        idToken = try container.sdkDecodeIfPresent(.idToken)
+        accessToken = try container.sdkDecodeIfPresent(.accessToken)
+        userInfo = try container.sdkDecodeIfPresent(.userInfo)
     }
 }
 
@@ -127,11 +127,11 @@ public struct EnterpriseConnectionTestRuns: Codable, SdkResource {
     }
 }
 
-extension EnterpriseConnectionTestRuns {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionTestRuns {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -157,12 +157,12 @@ public struct EnterpriseConnectionTestRunSaml: Codable {
     }
 }
 
-extension EnterpriseConnectionTestRunSaml {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionTestRunSaml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.samlRequest = try container.sdkDecodeIfPresent(.samlRequest)
-        self.samlResponse = try container.sdkDecodeIfPresent(.samlResponse)
-        self.relayState = try container.sdkDecodeIfPresent(.relayState)
+        samlRequest = try container.sdkDecodeIfPresent(.samlRequest)
+        samlResponse = try container.sdkDecodeIfPresent(.samlResponse)
+        relayState = try container.sdkDecodeIfPresent(.relayState)
     }
 }
 
@@ -217,17 +217,17 @@ public struct EnterpriseConnectionTestRun: Codable {
     }
 }
 
-extension EnterpriseConnectionTestRun {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionTestRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.connectionType = try container.sdkDecodeRequired(.connectionType)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.parsedUserInfo = try container.sdkDecodeIfPresent(.parsedUserInfo)
-        self.logs = try container.sdkDecodeIfPresent(.logs)
-        self.saml = try container.sdkDecodeIfPresent(.saml)
-        self.oauth = try container.sdkDecodeIfPresent(.oauth)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
+        connectionType = try container.sdkDecodeRequired(.connectionType)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        parsedUserInfo = try container.sdkDecodeIfPresent(.parsedUserInfo)
+        logs = try container.sdkDecodeIfPresent(.logs)
+        saml = try container.sdkDecodeIfPresent(.saml)
+        oauth = try container.sdkDecodeIfPresent(.oauth)
     }
 }
 

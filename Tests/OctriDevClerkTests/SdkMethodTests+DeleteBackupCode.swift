@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteBackupCode")
         let actual = try await client.users.deleteBackupCode(
-                    userId: "user-1"
-                )
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("DeleteBackupCode", "404")
         await example.expectError(404) {
-        try await client.users.deleteBackupCode(
-                    userId: "user-1"
-                )
+            try await client.users.deleteBackupCode(
+                userId: "user-1"
+            )
         }
     }
 }

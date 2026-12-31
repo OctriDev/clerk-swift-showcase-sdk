@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Delete the passkey identification for a given user. The user is notified through email or SMS unless the passkey
     /// registration was never completed.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user that owns the passkey identity
     ///   - passkeyIdentificationId: The ID of the passkey identity to be deleted
-    public static func deleteUserPasskey(
+    static func deleteUserPasskey(
         config: ClientConfig,
         userId: String,
         passkeyIdentificationId: String,
@@ -26,7 +26,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("user_id", userId),
                 "/passkeys/",
-                sdkPathParameter("passkey_identification_id", passkeyIdentificationId)
+                sdkPathParameter("passkey_identification_id", passkeyIdentificationId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -26,8 +26,8 @@ extension SessionsMethods {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSessionTokenFromTemplateResponse {
-        if let expiresInSeconds = expiresInSeconds {
-            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 30, max: 315360000)
+        if let expiresInSeconds {
+            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 30, max: 315_360_000)
         }
 
         let requestBody = CreateSessionTokenFromTemplateRequestBody(expiresInSeconds: expiresInSeconds)
@@ -38,7 +38,7 @@ extension SessionsMethods {
                 "/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/tokens/",
-                sdkPathParameter("template_name", templateName)
+                sdkPathParameter("template_name", templateName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -59,7 +59,7 @@ extension SessionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
+            try keyedContainer.encodeIfPresent(expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
         }
     }
 }

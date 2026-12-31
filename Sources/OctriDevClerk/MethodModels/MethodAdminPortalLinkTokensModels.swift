@@ -89,36 +89,36 @@ public struct CreateAdminPortalLinkTokenResponse: Codable {
         self.expiration = expiration
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidatePattern("id", self.id, #"^aplt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("admin_portal_link_id", self.adminPortalLinkId, #"^apl_\w{27}$"#)
-            try sdkValidatePattern("instance_id", self.instanceId, #"^ins_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^aplt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("admin_portal_link_id", self.adminPortalLinkId, #"^apl_\w{27}$"#)
+        try sdkValidatePattern("instance_id", self.instanceId, #"^ins_\w{27}$"#)
         if let value = self.organizationId {
             try sdkValidatePattern("organization_id", value, #"^org_\w{27}$"#)
         }
     }
 }
 
-extension CreateAdminPortalLinkTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateAdminPortalLinkTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.adminPortalLinkId = try container.sdkDecodeRequired(.adminPortalLinkId)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.itContactId = try container.sdkDecodeIfPresent(.itContactId)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidatePattern("id", self.id, #"^aplt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("admin_portal_link_id", self.adminPortalLinkId, #"^apl_\w{27}$"#)
-            try sdkValidatePattern("instance_id", self.instanceId, #"^ins_\w{27}$"#)
-        if let value = self.organizationId {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        adminPortalLinkId = try container.sdkDecodeRequired(.adminPortalLinkId)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        itContactId = try container.sdkDecodeIfPresent(.itContactId)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        token = try container.sdkDecodeRequired(.token)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidatePattern("id", id, #"^aplt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("admin_portal_link_id", adminPortalLinkId, #"^apl_\w{27}$"#)
+        try sdkValidatePattern("instance_id", instanceId, #"^ins_\w{27}$"#)
+        if let value = organizationId {
             try sdkValidatePattern("organization_id", value, #"^org_\w{27}$"#)
         }
     }
@@ -208,35 +208,35 @@ public struct RevokeAdminPortalLinkTokenResponse: Codable {
         self.expiration = expiration
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidatePattern("id", self.id, #"^aplt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("admin_portal_link_id", self.adminPortalLinkId, #"^apl_\w{27}$"#)
-            try sdkValidatePattern("instance_id", self.instanceId, #"^ins_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^aplt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("admin_portal_link_id", self.adminPortalLinkId, #"^apl_\w{27}$"#)
+        try sdkValidatePattern("instance_id", self.instanceId, #"^ins_\w{27}$"#)
         if let value = self.organizationId {
             try sdkValidatePattern("organization_id", value, #"^org_\w{27}$"#)
         }
     }
 }
 
-extension RevokeAdminPortalLinkTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension RevokeAdminPortalLinkTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.adminPortalLinkId = try container.sdkDecodeRequired(.adminPortalLinkId)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.itContactId = try container.sdkDecodeIfPresent(.itContactId)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidatePattern("id", self.id, #"^aplt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("admin_portal_link_id", self.adminPortalLinkId, #"^apl_\w{27}$"#)
-            try sdkValidatePattern("instance_id", self.instanceId, #"^ins_\w{27}$"#)
-        if let value = self.organizationId {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        adminPortalLinkId = try container.sdkDecodeRequired(.adminPortalLinkId)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        itContactId = try container.sdkDecodeIfPresent(.itContactId)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidatePattern("id", id, #"^aplt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("admin_portal_link_id", adminPortalLinkId, #"^apl_\w{27}$"#)
+        try sdkValidatePattern("instance_id", instanceId, #"^ins_\w{27}$"#)
+        if let value = organizationId {
             try sdkValidatePattern("organization_id", value, #"^org_\w{27}$"#)
         }
     }

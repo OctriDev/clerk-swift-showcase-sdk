@@ -54,17 +54,17 @@ public struct VerificationGoogleOneTap: Codable {
     }
 }
 
-extension VerificationGoogleOneTap {
-    public init(from decoder: Decoder) throws {
+public extension VerificationGoogleOneTap {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        object = try container.sdkDecodeIfPresent(.object)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
         self.error = try container.sdkDecodeIfPresent(.error)
-        if let value = self.object {
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationGoogleOneTapObject.allCases.map(\.rawValue))
         }
     }
@@ -125,7 +125,7 @@ public struct EnterpriseAccount: Codable {
         active: Bool,
         emailAddress: String,
         verification: EnterpriseAccountVerification?,
-        `protocol`: EnterpriseAccountProtocol? = nil,
+        protocol: EnterpriseAccountProtocol? = nil,
         firstName: String? = nil,
         lastName: String? = nil,
         providerUserId: String? = nil,
@@ -140,7 +140,7 @@ public struct EnterpriseAccount: Codable {
         self.active = active
         self.emailAddress = emailAddress
         self.verification = verification
-        self.`protocol` = `protocol`
+        self.protocol = `protocol`
         self.firstName = firstName
         self.lastName = lastName
         self.providerUserId = providerUserId
@@ -151,23 +151,23 @@ public struct EnterpriseAccount: Codable {
     }
 }
 
-extension EnterpriseAccount {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.`protocol` = try container.sdkDecodeIfPresent(.`protocol`)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.providerUserId = try container.sdkDecodeIfPresent(.providerUserId)
-        self.enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
-        self.publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
-        self.enterpriseConnection = try container.sdkDecodeIfPresent(.enterpriseConnection)
-        self.lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        provider = try container.sdkDecodeRequired(.provider)
+        active = try container.sdkDecodeRequired(.active)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        self.protocol = try container.sdkDecodeIfPresent(.protocol)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        providerUserId = try container.sdkDecodeIfPresent(.providerUserId)
+        enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
+        publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
+        enterpriseConnection = try container.sdkDecodeIfPresent(.enterpriseConnection)
+        lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
     }
 }
 
@@ -207,14 +207,14 @@ public struct Passkey: Codable {
     }
 }
 
-extension Passkey {
-    public init(from decoder: Decoder) throws {
+public extension Passkey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeRequired(.object)
+        name = try container.sdkDecodeRequired(.name)
+        lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -223,7 +223,6 @@ public indirect enum VerificationGoogleOneTapError {
 }
 
 extension VerificationGoogleOneTapError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ClerkError.self) {

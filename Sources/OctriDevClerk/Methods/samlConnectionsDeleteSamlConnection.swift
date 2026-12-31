@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SamlConnectionsMethods {
+public extension SamlConnectionsMethods {
     /// Deletes the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
     /// Connections API instead. This endpoint will be removed in future versions.
     ///
@@ -15,7 +15,7 @@ extension SamlConnectionsMethods {
     ///   - samlConnectionId: The ID of the SAML Connection to delete
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func deleteSamlConnection(
+    static func deleteSamlConnection(
         config: ClientConfig,
         samlConnectionId: String,
         requestOptions: RequestOptions? = nil

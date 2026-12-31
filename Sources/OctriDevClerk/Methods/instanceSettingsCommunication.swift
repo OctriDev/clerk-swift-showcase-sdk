@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InstanceSettingsMethods {
+public extension InstanceSettingsMethods {
     /// Retrieves the per-instance SMS communication settings, including the SMS country blocklist.
-    public static func getInstanceCommunication(
+    static func getInstanceCommunication(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceCommunication {
@@ -32,12 +32,12 @@ extension InstanceSettingsMethods {
     ///   - blockedCountryCodes: ISO 3166-1 alpha-2 country codes to block for SMS
     ///     delivery. Whole-list replacement. Codes must be uppercase, 2-letter, and
     ///     unique within the array.
-    public static func updateInstanceCommunication(
+    static func updateInstanceCommunication(
         config: ClientConfig,
         blockedCountryCodes: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceCommunication {
-        if let blockedCountryCodes = blockedCountryCodes {
+        if let blockedCountryCodes {
             try validateItems("blocked_country_codes", blockedCountryCodes, max: 250)
         }
 
@@ -65,7 +65,7 @@ extension InstanceSettingsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.blockedCountryCodes, forKey: SdkCodingKey("blocked_country_codes"))
+            try keyedContainer.encodeIfPresent(blockedCountryCodes, forKey: SdkCodingKey("blocked_country_codes"))
         }
     }
 }

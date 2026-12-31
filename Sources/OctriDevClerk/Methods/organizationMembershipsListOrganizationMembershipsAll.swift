@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationMembershipsMethods {
+public extension OrganizationMembershipsMethods {
     /// Retrieves all organization user memberships for the given instance.
     ///
     /// - Parameters:
@@ -19,18 +19,18 @@ extension OrganizationMembershipsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listOrganizationMembershipsAll(
+    static func listOrganizationMembershipsAll(
         config: ClientConfig,
         orderBy: String? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMemberships {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -50,8 +50,9 @@ extension OrganizationMembershipsMethods {
                 "400": ClerkErrors.self,
                 "401": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
-            ])
+                "500": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationRolesMethods {
+public extension OrganizationRolesMethods {
     /// Assigns a permission to an organization role. Use the `organization_role_id` and `permission_id` path parameters
     /// to identify the role and permission to link. The response contains the updated role and its permissions.
     ///
@@ -16,7 +16,7 @@ extension OrganizationRolesMethods {
     /// - Parameters:
     ///   - organizationRoleId: The ID of the organization role
     ///   - permissionId: The ID of the permission to assign
-    public static func assignPermissionToOrganizationRole(
+    static func assignPermissionToOrganizationRole(
         config: ClientConfig,
         organizationRoleId: String,
         permissionId: String,
@@ -28,7 +28,7 @@ extension OrganizationRolesMethods {
                 "/organization_roles/",
                 sdkPathParameter("organization_role_id", organizationRoleId),
                 "/permissions/",
-                sdkPathParameter("permission_id", permissionId)
+                sdkPathParameter("permission_id", permissionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -48,7 +48,7 @@ extension OrganizationRolesMethods {
     /// - Parameters:
     ///   - organizationRoleId: The ID of the organization role
     ///   - permissionId: The ID of the permission to remove
-    public static func removePermissionFromOrganizationRole(
+    static func removePermissionFromOrganizationRole(
         config: ClientConfig,
         organizationRoleId: String,
         permissionId: String,
@@ -60,7 +60,7 @@ extension OrganizationRolesMethods {
                 "/organization_roles/",
                 sdkPathParameter("organization_role_id", organizationRoleId),
                 "/permissions/",
-                sdkPathParameter("permission_id", permissionId)
+                sdkPathParameter("permission_id", permissionId),
             ].joined(),
             config: config,
             decoder: .json,

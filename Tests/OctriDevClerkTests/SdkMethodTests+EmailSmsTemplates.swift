@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetTemplate")
         let actual = try await client.emailSmsTemplates.getTemplate(
-                    templateType: example.argument("templateType"),
-                    slug: "slug"
-                )
+            templateType: example.argument("templateType"),
+            slug: "slug"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetTemplate", "400")
         await example.expectError(400) {
-        try await client.emailSmsTemplates.getTemplate(
-                    templateType: example.argument("templateType"),
-                    slug: "slug"
-                )
+            try await client.emailSmsTemplates.getTemplate(
+                templateType: example.argument("templateType"),
+                slug: "slug"
+            )
         }
     }
 
@@ -31,11 +31,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetTemplateList")
         let actual = try await client.emailSmsTemplates.getTemplateList(
-                    templateType: example.argument("templateType"),
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            templateType: example.argument("templateType"),
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -43,12 +43,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetTemplateList", "400")
         await example.expectError(400) {
-        try await client.emailSmsTemplates.getTemplateList(
-                    templateType: example.argument("templateType"),
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.emailSmsTemplates.getTemplateList(
+                templateType: example.argument("templateType"),
+                paginated: false,
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -56,13 +56,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("PreviewTemplate")
         let actual = try await client.emailSmsTemplates.previewTemplate(
-                    templateType: "template_type",
-                    slug: "slug",
-                    subject: "subject",
-                    body: "body",
-                    fromEmailName: "user@example.com",
-                    replyToEmailName: "user@example.com"
-                )
+            templateType: "template_type",
+            slug: "slug",
+            subject: "subject",
+            body: "body",
+            fromEmailName: "user@example.com",
+            replyToEmailName: "user@example.com"
+        )
         try example.expect(actual)
     }
 
@@ -70,14 +70,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("PreviewTemplate", "400")
         await example.expectError(400) {
-        try await client.emailSmsTemplates.previewTemplate(
-                    templateType: "template_type",
-                    slug: "slug",
-                    subject: "subject",
-                    body: "body",
-                    fromEmailName: "user@example.com",
-                    replyToEmailName: "user@example.com"
-                )
+            try await client.emailSmsTemplates.previewTemplate(
+                templateType: "template_type",
+                slug: "slug",
+                subject: "subject",
+                body: "body",
+                fromEmailName: "user@example.com",
+                replyToEmailName: "user@example.com"
+            )
         }
     }
 
@@ -85,9 +85,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RevertTemplate")
         let actual = try await client.emailSmsTemplates.revertTemplate(
-                    templateType: example.argument("templateType"),
-                    slug: "slug"
-                )
+            templateType: example.argument("templateType"),
+            slug: "slug"
+        )
         try example.expect(actual)
     }
 
@@ -95,10 +95,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevertTemplate", "400")
         await example.expectError(400) {
-        try await client.emailSmsTemplates.revertTemplate(
-                    templateType: example.argument("templateType"),
-                    slug: "slug"
-                )
+            try await client.emailSmsTemplates.revertTemplate(
+                templateType: example.argument("templateType"),
+                slug: "slug"
+            )
         }
     }
 
@@ -106,10 +106,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ToggleTemplateDelivery")
         let actual = try await client.emailSmsTemplates.toggleTemplateDelivery(
-                    templateType: example.argument("templateType"),
-                    slug: "slug",
-                    deliveredByClerk: false
-                )
+            templateType: example.argument("templateType"),
+            slug: "slug",
+            deliveredByClerk: false
+        )
         try example.expect(actual)
     }
 
@@ -117,11 +117,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ToggleTemplateDelivery", "400")
         await example.expectError(400) {
-        try await client.emailSmsTemplates.toggleTemplateDelivery(
-                    templateType: example.argument("templateType"),
-                    slug: "slug",
-                    deliveredByClerk: false
-                )
+            try await client.emailSmsTemplates.toggleTemplateDelivery(
+                templateType: example.argument("templateType"),
+                slug: "slug",
+                deliveredByClerk: false
+            )
         }
     }
 
@@ -129,18 +129,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpsertTemplate")
         let actual = try await client.emailSmsTemplates.upsertTemplate(
-                    options: EmailSmsTemplatesMethods.UpsertTemplateOptions(
-                        templateType: example.argument("templateType"),
-                        slug: "slug",
-                        name: "Example Name",
-                        subject: "subject",
-                        markup: "markup",
-                        body: "body",
-                        deliveredByClerk: false,
-                        fromEmailName: "user@example.com",
-                        replyToEmailName: "user@example.com"
-                    )
-                )
+            options: EmailSmsTemplatesMethods.UpsertTemplateOptions(
+                templateType: example.argument("templateType"),
+                slug: "slug",
+                name: "Example Name",
+                subject: "subject",
+                markup: "markup",
+                body: "body",
+                deliveredByClerk: false,
+                fromEmailName: "user@example.com",
+                replyToEmailName: "user@example.com"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -148,19 +148,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpsertTemplate", "400")
         await example.expectError(400) {
-        try await client.emailSmsTemplates.upsertTemplate(
-                    options: EmailSmsTemplatesMethods.UpsertTemplateOptions(
-                        templateType: example.argument("templateType"),
-                        slug: "slug",
-                        name: "Example Name",
-                        subject: "subject",
-                        markup: "markup",
-                        body: "body",
-                        deliveredByClerk: false,
-                        fromEmailName: "user@example.com",
-                        replyToEmailName: "user@example.com"
-                    )
+            try await client.emailSmsTemplates.upsertTemplate(
+                options: EmailSmsTemplatesMethods.UpsertTemplateOptions(
+                    templateType: example.argument("templateType"),
+                    slug: "slug",
+                    name: "Example Name",
+                    subject: "subject",
+                    markup: "markup",
+                    body: "body",
+                    deliveredByClerk: false,
+                    fromEmailName: "user@example.com",
+                    replyToEmailName: "user@example.com"
                 )
+            )
         }
     }
 }

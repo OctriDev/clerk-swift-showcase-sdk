@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
-    public struct CreateOrganizationOptions: Codable {
+public extension OrganizationsMethods {
+    struct CreateOrganizationOptions: Codable {
         public var name: String
         public var createdBy: String?
         public var privateMetadata: [String: JSONValue]?
@@ -68,7 +68,7 @@ extension OrganizationsMethods {
     ///   - roleSetKey: The key of the [role
     ///     set](https://clerk.com/docs/guides/organizations/control-access/role-sets)
     ///     to assign to this organization.
-    public static func createOrganization(
+    static func createOrganization(
         config: ClientConfig,
         options: CreateOrganizationOptions,
         requestOptions: RequestOptions? = nil
@@ -114,28 +114,28 @@ extension OrganizationsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.createdBy, forKey: SdkCodingKey("created_by"))
-            try keyedContainer.encodeIfPresent(self.privateMetadata, forKey: SdkCodingKey("private_metadata"))
-            try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-            try keyedContainer.encodeIfPresent(self.slug, forKey: SdkCodingKey("slug"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(createdBy, forKey: SdkCodingKey("created_by"))
+            try keyedContainer.encodeIfPresent(privateMetadata, forKey: SdkCodingKey("private_metadata"))
+            try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+            try keyedContainer.encodeIfPresent(slug, forKey: SdkCodingKey("slug"))
             try keyedContainer.encodeIfPresent(
-                self.maxAllowedMemberships,
+                maxAllowedMemberships,
                 forKey: SdkCodingKey("max_allowed_memberships")
             )
-            try keyedContainer.encodeIfPresent(self.createdAt, forKey: SdkCodingKey("created_at"))
-            try keyedContainer.encodeIfPresent(self.roleSetKey, forKey: SdkCodingKey("role_set_key"))
+            try keyedContainer.encodeIfPresent(createdAt, forKey: SdkCodingKey("created_at"))
+            try keyedContainer.encodeIfPresent(roleSetKey, forKey: SdkCodingKey("role_set_key"))
         }
 
         init(options: CreateOrganizationOptions) {
-            self.name = options.name
-            self.createdBy = options.createdBy
-            self.privateMetadata = options.privateMetadata
-            self.publicMetadata = options.publicMetadata
-            self.slug = options.slug
-            self.maxAllowedMemberships = options.maxAllowedMemberships
-            self.createdAt = options.createdAt
-            self.roleSetKey = options.roleSetKey
+            name = options.name
+            createdBy = options.createdBy
+            privateMetadata = options.privateMetadata
+            publicMetadata = options.publicMetadata
+            slug = options.slug
+            maxAllowedMemberships = options.maxAllowedMemberships
+            createdAt = options.createdAt
+            roleSetKey = options.roleSetKey
         }
     }
 }

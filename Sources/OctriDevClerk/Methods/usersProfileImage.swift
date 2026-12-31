@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Sets or replaces a user's profile image. Send the image in the `file` field as multipart form data, and use
     /// `user_id` to identify the account to update. A 200 response returns the updated user object.
     ///
@@ -15,14 +15,14 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to update the profile image for
-    public static func setUserProfileImage(
+    static func setUserProfileImage(
         config: ClientConfig,
         userId: String,
         file: SdkUploadFile? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
         var multipartParts: [SdkMultipartField] = []
-        if let file = file {
+        if let file {
             multipartParts.append(.file("file", file))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -48,7 +48,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to delete the profile image for
-    public static func deleteUserProfileImage(
+    static func deleteUserProfileImage(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil

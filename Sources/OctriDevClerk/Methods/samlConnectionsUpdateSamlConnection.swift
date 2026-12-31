@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SamlConnectionsMethods {
-    public struct UpdateSAMLConnectionOptions: Codable {
+public extension SamlConnectionsMethods {
+    struct UpdateSAMLConnectionOptions: Codable {
         public var samlConnectionId: String
         public var name: String?
         public var domain: String?
@@ -122,7 +122,7 @@ extension SamlConnectionsMethods {
     ///     false or omitted, the request fails when any such verified domain exists.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func updateSamlConnection(
+    static func updateSamlConnection(
         config: ClientConfig,
         options: UpdateSAMLConnectionOptions,
         requestOptions: RequestOptions? = nil
@@ -146,7 +146,7 @@ extension SamlConnectionsMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -197,58 +197,58 @@ extension SamlConnectionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.domain, forKey: SdkCodingKey("domain"))
-            try keyedContainer.encodeIfPresent(self.domains, forKey: SdkCodingKey("domains"))
-            try keyedContainer.encodeIfPresent(self.idpEntityId, forKey: SdkCodingKey("idp_entity_id"))
-            try keyedContainer.encodeIfPresent(self.idpSsoUrl, forKey: SdkCodingKey("idp_sso_url"))
-            try keyedContainer.encodeIfPresent(self.idpCertificate, forKey: SdkCodingKey("idp_certificate"))
-            try keyedContainer.encodeIfPresent(self.idpCertificates, forKey: SdkCodingKey("idp_certificates"))
-            try keyedContainer.encodeIfPresent(self.idpMetadataUrl, forKey: SdkCodingKey("idp_metadata_url"))
-            try keyedContainer.encodeIfPresent(self.idpMetadata, forKey: SdkCodingKey("idp_metadata"))
-            try keyedContainer.encodeIfPresent(self.organizationId, forKey: SdkCodingKey("organization_id"))
-            try keyedContainer.encodeIfPresent(self.attributeMapping, forKey: SdkCodingKey("attribute_mapping"))
-            try keyedContainer.encodeIfPresent(self.active, forKey: SdkCodingKey("active"))
-            try keyedContainer.encodeIfPresent(self.syncUserAttributes, forKey: SdkCodingKey("sync_user_attributes"))
-            try keyedContainer.encodeIfPresent(self.allowSubdomains, forKey: SdkCodingKey("allow_subdomains"))
-            try keyedContainer.encodeIfPresent(self.allowIdpInitiated, forKey: SdkCodingKey("allow_idp_initiated"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(domain, forKey: SdkCodingKey("domain"))
+            try keyedContainer.encodeIfPresent(domains, forKey: SdkCodingKey("domains"))
+            try keyedContainer.encodeIfPresent(idpEntityId, forKey: SdkCodingKey("idp_entity_id"))
+            try keyedContainer.encodeIfPresent(idpSsoUrl, forKey: SdkCodingKey("idp_sso_url"))
+            try keyedContainer.encodeIfPresent(idpCertificate, forKey: SdkCodingKey("idp_certificate"))
+            try keyedContainer.encodeIfPresent(idpCertificates, forKey: SdkCodingKey("idp_certificates"))
+            try keyedContainer.encodeIfPresent(idpMetadataUrl, forKey: SdkCodingKey("idp_metadata_url"))
+            try keyedContainer.encodeIfPresent(idpMetadata, forKey: SdkCodingKey("idp_metadata"))
+            try keyedContainer.encodeIfPresent(organizationId, forKey: SdkCodingKey("organization_id"))
+            try keyedContainer.encodeIfPresent(attributeMapping, forKey: SdkCodingKey("attribute_mapping"))
+            try keyedContainer.encodeIfPresent(active, forKey: SdkCodingKey("active"))
+            try keyedContainer.encodeIfPresent(syncUserAttributes, forKey: SdkCodingKey("sync_user_attributes"))
+            try keyedContainer.encodeIfPresent(allowSubdomains, forKey: SdkCodingKey("allow_subdomains"))
+            try keyedContainer.encodeIfPresent(allowIdpInitiated, forKey: SdkCodingKey("allow_idp_initiated"))
             try keyedContainer.encodeIfPresent(
-                self.disableAdditionalIdentifications,
+                disableAdditionalIdentifications,
                 forKey: SdkCodingKey("disable_additional_identifications")
             )
             try keyedContainer.encodeIfPresent(
-                self.allowOrganizationAccountLinking,
+                allowOrganizationAccountLinking,
                 forKey: SdkCodingKey("allow_organization_account_linking")
             )
-            try keyedContainer.encodeIfPresent(self.forceAuthn, forKey: SdkCodingKey("force_authn"))
-            try keyedContainer.encodeIfPresent(self.loginHint, forKey: SdkCodingKey("login_hint"))
+            try keyedContainer.encodeIfPresent(forceAuthn, forKey: SdkCodingKey("force_authn"))
+            try keyedContainer.encodeIfPresent(loginHint, forKey: SdkCodingKey("login_hint"))
             try keyedContainer.encodeIfPresent(
-                self.consentVerifiedDomainsDeletion,
+                consentVerifiedDomainsDeletion,
                 forKey: SdkCodingKey("consent_verified_domains_deletion")
             )
         }
 
         init(options: UpdateSAMLConnectionOptions) {
-            self.name = options.name
-            self.domain = options.domain
-            self.domains = options.domains
-            self.idpEntityId = options.idpEntityId
-            self.idpSsoUrl = options.idpSsoUrl
-            self.idpCertificate = options.idpCertificate
-            self.idpCertificates = options.idpCertificates
-            self.idpMetadataUrl = options.idpMetadataUrl
-            self.idpMetadata = options.idpMetadata
-            self.organizationId = options.organizationId
-            self.attributeMapping = options.attributeMapping
-            self.active = options.active
-            self.syncUserAttributes = options.syncUserAttributes
-            self.allowSubdomains = options.allowSubdomains
-            self.allowIdpInitiated = options.allowIdpInitiated
-            self.disableAdditionalIdentifications = options.disableAdditionalIdentifications
-            self.allowOrganizationAccountLinking = options.allowOrganizationAccountLinking
-            self.forceAuthn = options.forceAuthn
-            self.loginHint = options.loginHint
-            self.consentVerifiedDomainsDeletion = options.consentVerifiedDomainsDeletion
+            name = options.name
+            domain = options.domain
+            domains = options.domains
+            idpEntityId = options.idpEntityId
+            idpSsoUrl = options.idpSsoUrl
+            idpCertificate = options.idpCertificate
+            idpCertificates = options.idpCertificates
+            idpMetadataUrl = options.idpMetadataUrl
+            idpMetadata = options.idpMetadata
+            organizationId = options.organizationId
+            attributeMapping = options.attributeMapping
+            active = options.active
+            syncUserAttributes = options.syncUserAttributes
+            allowSubdomains = options.allowSubdomains
+            allowIdpInitiated = options.allowIdpInitiated
+            disableAdditionalIdentifications = options.disableAdditionalIdentifications
+            allowOrganizationAccountLinking = options.allowOrganizationAccountLinking
+            forceAuthn = options.forceAuthn
+            loginHint = options.loginHint
+            consentVerifiedDomainsDeletion = options.consentVerifiedDomainsDeletion
         }
     }
 }

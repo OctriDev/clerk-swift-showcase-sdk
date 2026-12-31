@@ -43,7 +43,8 @@ public enum MiscellaneousMethods {
                 SdkQueryParameter("domain", value: domain),
                 SdkQueryParameter("sign_in_url", value: signInUrl),
                 SdkQueryParameter("use_domain_for_script", value: useDomainForScript),
-            ], decoder: .empty, operationId: "GetPublicInterstitial", options: requestOptions)
+            ], decoder: .empty, operationId: "GetPublicInterstitial", options: requestOptions
+        )
         return responseEnvelope.data
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the
     /// current billing period.
     ///
@@ -15,7 +15,7 @@ extension BillingMethods {
     ///   - subscriptionItemId: The ID of the subscription item to cancel
     ///   - endNow: Whether to cancel the subscription immediately (true) or at the
     ///     end of the current billing period (false, default)
-    public static func cancelCommerceSubscriptionItem(
+    static func cancelCommerceSubscriptionItem(
         config: ClientConfig,
         subscriptionItemId: String,
         endNow: Bool? = nil,
@@ -37,8 +37,9 @@ extension BillingMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
-            ])
+                "500": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension BillingMethods {
     ///     trial for
     ///   - extendTo: RFC3339 timestamp to extend the free trial to. Must be in the
     ///     future and not more than 365 days from now.
-    public static func extendBillingSubscriptionItemFreeTrial(
+    static func extendBillingSubscriptionItemFreeTrial(
         config: ClientConfig,
         subscriptionItemId: String,
         extendTo: Date,
@@ -67,7 +68,7 @@ extension BillingMethods {
             [
                 "/billing/subscription_items/",
                 sdkPathParameter("subscription_item_id", subscriptionItemId),
-                "/extend_free_trial"
+                "/extend_free_trial",
             ].joined(),
             config: config,
             body: requestBody,
@@ -80,7 +81,7 @@ extension BillingMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -92,6 +93,6 @@ struct ExtendBillingSubscriptionItemFreeTrialRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.extendTo, forKey: SdkCodingKey("extend_to"))
+        try keyedContainer.encode(extendTo, forKey: SdkCodingKey("extend_to"))
     }
 }

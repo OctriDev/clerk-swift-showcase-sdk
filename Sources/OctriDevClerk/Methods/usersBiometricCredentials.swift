@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Returns the active biometric credentials enrolled by the user.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user whose biometric credentials are returned
-    public static func listUserBiometricCredentials(
+    static func listUserBiometricCredentials(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension UsersMethods {
     /// - Parameters:
     ///   - userId: The ID of the user that owns the biometric credential
     ///   - biometricCredentialId: The ID of the biometric credential to revoke
-    public static func revokeUserBiometricCredential(
+    static func revokeUserBiometricCredential(
         config: ClientConfig,
         userId: String,
         biometricCredentialId: String,
@@ -46,7 +46,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("user_id", userId),
                 "/biometric_credentials/",
-                sdkPathParameter("biometric_credential_id", biometricCredentialId)
+                sdkPathParameter("biometric_credential_id", biometricCredentialId),
             ].joined(),
             config: config,
             decoder: .json,

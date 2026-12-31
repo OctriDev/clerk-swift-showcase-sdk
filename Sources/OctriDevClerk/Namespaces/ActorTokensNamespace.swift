@@ -13,8 +13,8 @@ public class ActorTokensNamespace {
         self.config = config
     }
 
-/// Create an actor token that can be used to impersonate the given user. The `actor` parameter needs to include at
-/// least a "sub" key whose value is the ID of the actor (impersonating) user.
+    /// Create an actor token that can be used to impersonate the given user. The `actor` parameter needs to include at
+    /// least a "sub" key whose value is the ID of the actor (impersonating) user.
     public func create(
         userId: String,
         actor: CreateActorTokenRequestBodyActor,
@@ -22,7 +22,7 @@ public class ActorTokensNamespace {
         sessionMaxDurationInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActorToken {
-        return try await ActorTokensMethods.createActorToken(
+        try await ActorTokensMethods.createActorToken(
             config: config,
             userId: userId,
             actor: actor,
@@ -32,12 +32,12 @@ public class ActorTokensNamespace {
         )
     }
 
-/// Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to identify the token; the
-/// response includes its resulting status and associated actor and user details.
+    /// Revokes a pending actor token, changing its status to revoked. Use `actor_token_id` to identify the token; the
+    /// response includes its resulting status and associated actor and user details.
     ///
     /// Revokes a pending actor token.
     public func revoke(actorTokenId: String, requestOptions: RequestOptions? = nil) async throws -> ActorToken {
-        return try await ActorTokensMethods.revokeActorToken(
+        try await ActorTokensMethods.revokeActorToken(
             config: config,
             actorTokenId: actorTokenId,
             requestOptions: requestOptions

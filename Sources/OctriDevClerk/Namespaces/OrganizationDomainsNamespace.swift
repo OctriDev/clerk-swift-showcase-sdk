@@ -13,7 +13,7 @@ public class OrganizationDomainsNamespace {
         self.config = config
     }
 
-/// Creates a new organization domain. By default the domain is verified, but can be optionally set to unverified.
+    /// Creates a new organization domain. By default the domain is verified, but can be optionally set to unverified.
     public func create(
         organizationId: String,
         name: String? = nil,
@@ -21,7 +21,7 @@ public class OrganizationDomainsNamespace {
         verified: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomain {
-        return try await OrganizationDomainsMethods.createOrganizationDomain(
+        try await OrganizationDomainsMethods.createOrganizationDomain(
             config: config,
             organizationId: organizationId,
             name: name,
@@ -31,8 +31,10 @@ public class OrganizationDomainsNamespace {
         )
     }
 
-/// Lists domains associated with an organization. Filter the results by verification status or enrollment mode, and use
-/// `limit` and `offset` to control the result window. The response includes the matching domains and their total count.
+    /// Lists domains associated with an organization. Filter the results by verification status or enrollment mode, and
+    /// use
+    /// `limit` and `offset` to control the result window. The response includes the matching domains and their total
+    /// count.
     ///
     /// Get a list of all domains of an organization.
     public func list(
@@ -43,7 +45,7 @@ public class OrganizationDomainsNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomains {
-        return try await OrganizationDomainsMethods.listOrganizationDomains(
+        try await OrganizationDomainsMethods.listOrganizationDomains(
             config: config,
             organizationId: organizationId,
             verified: verified,
@@ -54,7 +56,7 @@ public class OrganizationDomainsNamespace {
         )
     }
 
-/// Updates the properties of an existing organization domain.
+    /// Updates the properties of an existing organization domain.
     public func update(
         organizationId: String,
         domainId: String,
@@ -62,7 +64,7 @@ public class OrganizationDomainsNamespace {
         verified: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomain {
-        return try await OrganizationDomainsMethods.updateOrganizationDomain(
+        try await OrganizationDomainsMethods.updateOrganizationDomain(
             config: config,
             organizationId: organizationId,
             domainId: domainId,
@@ -72,8 +74,8 @@ public class OrganizationDomainsNamespace {
         )
     }
 
-/// Deletes a domain from an organization. Use the `organization_id` and `domain_id` path parameters to identify the
-/// organization and domain to remove. A successful response indicates that the domain was deleted.
+    /// Deletes a domain from an organization. Use the `organization_id` and `domain_id` path parameters to identify the
+    /// organization and domain to remove. A successful response indicates that the domain was deleted.
     ///
     /// Removes the given domain from the organization.
     public func delete(
@@ -81,7 +83,7 @@ public class OrganizationDomainsNamespace {
         domainId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await OrganizationDomainsMethods.deleteOrganizationDomain(
+        try await OrganizationDomainsMethods.deleteOrganizationDomain(
             config: config,
             organizationId: organizationId,
             domainId: domainId,
@@ -89,16 +91,18 @@ public class OrganizationDomainsNamespace {
         )
     }
 
-/// Flips the organization domain's ownership state to verified via the manual override path, bypassing the self-serve
-/// TXT DNS challenge. The domain row records strategy=`manual_override` and an `organization_domain.ownership_verified`
-/// audit event is emitted with the same strategy. Idempotent: re-calling on an already-verified domain returns the
-/// current ownership state without re-emitting the audit event.
+    /// Flips the organization domain's ownership state to verified via the manual override path, bypassing the
+    /// self-serve
+    /// TXT DNS challenge. The domain row records strategy=`manual_override` and an
+    /// `organization_domain.ownership_verified`
+    /// audit event is emitted with the same strategy. Idempotent: re-calling on an already-verified domain returns the
+    /// current ownership state without re-emitting the audit event.
     public func verifyOwnership(
         organizationId: String,
         domainId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomain {
-        return try await OrganizationDomainsMethods.verifyOrganizationDomainOwnership(
+        try await OrganizationDomainsMethods.verifyOrganizationDomainOwnership(
             config: config,
             organizationId: organizationId,
             domainId: domainId,
@@ -106,15 +110,17 @@ public class OrganizationDomainsNamespace {
         )
     }
 
-/// Retrieves a list of all organization domains within the current instance. This endpoint can be used to list all
-/// domains across all organizations or filter domains by organization, verification status, enrollment mode, or search
-/// query. The response includes pagination information and details about each domain including its verification status,
-/// enrollment mode, and associated counts.
+    /// Retrieves a list of all organization domains within the current instance. This endpoint can be used to list all
+    /// domains across all organizations or filter domains by organization, verification status, enrollment mode, or
+    /// search
+    /// query. The response includes pagination information and details about each domain including its verification
+    /// status,
+    /// enrollment mode, and associated counts.
     public func listAll(
         options: OrganizationDomainsMethods.ListAllOrganizationDomainsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomains {
-        return try await OrganizationDomainsMethods.listAllOrganizationDomains(
+        try await OrganizationDomainsMethods.listAllOrganizationDomains(
             config: config,
             options: options,
             requestOptions: requestOptions

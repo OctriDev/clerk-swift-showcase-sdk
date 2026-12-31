@@ -13,9 +13,11 @@ public class BetaFeaturesNamespace {
         self.config = config
     }
 
-/// Updates instance authentication settings, including allowlist restrictions, the sender address for authentication
-/// emails, progressive sign-up, and test mode. Set `from_email_address` to an alphanumeric local part only;
-/// `restricted_to_allowlist` defaults to false when omitted, and test mode defaults to true for development instances.
+    /// Updates instance authentication settings, including allowlist restrictions, the sender address for
+    /// authentication
+    /// emails, progressive sign-up, and test mode. Set `from_email_address` to an alphanumeric local part only;
+    /// `restricted_to_allowlist` defaults to false when omitted, and test mode defaults to true for development
+    /// instances.
     ///
     /// Updates the settings of an instance
     public func updateInstanceAuthConfig(
@@ -25,7 +27,7 @@ public class BetaFeaturesNamespace {
         testMode: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceSettings {
-        return try await BetaFeaturesMethods.updateInstanceAuthConfig(
+        try await BetaFeaturesMethods.updateInstanceAuthConfig(
             config: config,
             restrictedToAllowlist: restrictedToAllowlist,
             fromEmailAddress: fromEmailAddress,
@@ -35,13 +37,15 @@ public class BetaFeaturesNamespace {
         )
     }
 
-/// Change the domain of a production instance. Changing the domain requires updating the [DNS
-/// records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
-/// certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social Connection's
-/// redirect URLs and setting the new keys in your code. WARNING: Changing your domain will invalidate all current user
-/// sessions (i.e. users will be logged out). Also, while your application is being deployed, a small downtime is
-/// expected to occur. Returns 403 `domain_managed_by_integration` for applications in a Vercel-managed workspace;
-/// change the domain from the Vercel integration instead.
+    /// Change the domain of a production instance. Changing the domain requires updating the [DNS
+    /// records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
+    /// certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social
+    /// Connection's
+    /// redirect URLs and setting the new keys in your code. WARNING: Changing your domain will invalidate all current
+    /// user
+    /// sessions (i.e. users will be logged out). Also, while your application is being deployed, a small downtime is
+    /// expected to occur. Returns 403 `domain_managed_by_integration` for applications in a Vercel-managed workspace;
+    /// change the domain from the Vercel integration instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
@@ -50,7 +54,7 @@ public class BetaFeaturesNamespace {
         isSecondary: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BetaFeaturesMethods.updateProductionInstanceDomain(
+        try await BetaFeaturesMethods.updateProductionInstanceDomain(
             config: config,
             homeUrl: homeUrl,
             isSecondary: isSecondary,
@@ -58,20 +62,22 @@ public class BetaFeaturesNamespace {
         )
     }
 
-/// Change the domain of a production instance. Changing the domain requires updating the [DNS
-/// records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
-/// certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social Connection's
-/// redirect URLs and setting the new keys in your code. WARNING: Changing your domain will invalidate all current user
-/// sessions (i.e. users will be logged out). Also, while your application is being deployed, a small downtime is
-/// expected to occur. Returns 403 `domain_managed_by_integration` for applications in a Vercel-managed workspace;
-/// change the domain from the Vercel integration instead.
+    /// Change the domain of a production instance. Changing the domain requires updating the [DNS
+    /// records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
+    /// certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social
+    /// Connection's
+    /// redirect URLs and setting the new keys in your code. WARNING: Changing your domain will invalidate all current
+    /// user
+    /// sessions (i.e. users will be logged out). Also, while your application is being deployed, a small downtime is
+    /// expected to occur. Returns 403 `domain_managed_by_integration` for applications in a Vercel-managed workspace;
+    /// change the domain from the Vercel integration instead.
     @discardableResult
     public func changeProductionInstanceDomain(
         homeUrl: String? = nil,
         isSecondary: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BetaFeaturesMethods.changeProductionInstanceDomain(
+        try await BetaFeaturesMethods.changeProductionInstanceDomain(
             config: config,
             homeUrl: homeUrl,
             isSecondary: isSecondary,

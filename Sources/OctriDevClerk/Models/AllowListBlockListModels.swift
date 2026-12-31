@@ -24,11 +24,11 @@ public struct BlocklistIdentifiers: Codable, SdkResource {
     }
 }
 
-extension BlocklistIdentifiers {
-    public init(from decoder: Decoder) throws {
+public extension BlocklistIdentifiers {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -84,17 +84,17 @@ public struct AllowlistIdentifier: Codable, SdkResource {
     }
 }
 
-extension AllowlistIdentifier {
-    public init(from decoder: Decoder) throws {
+public extension AllowlistIdentifier {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.invitationId = try container.sdkDecodeIfPresent(.invitationId)
-        self.identifier = try container.sdkDecodeIfPresent(.identifier)
-        self.identifierType = try container.sdkDecodeIfPresent(.identifierType)
-        self.instanceId = try container.sdkDecodeIfPresent(.instanceId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        invitationId = try container.sdkDecodeIfPresent(.invitationId)
+        identifier = try container.sdkDecodeIfPresent(.identifier)
+        identifierType = try container.sdkDecodeIfPresent(.identifierType)
+        instanceId = try container.sdkDecodeIfPresent(.instanceId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -145,16 +145,16 @@ public struct BlocklistIdentifier: Codable, SdkResource {
     }
 }
 
-extension BlocklistIdentifier {
-    public init(from decoder: Decoder) throws {
+public extension BlocklistIdentifier {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.identifier = try container.sdkDecodeIfPresent(.identifier)
-        self.identifierType = try container.sdkDecodeIfPresent(.identifierType)
-        self.instanceId = try container.sdkDecodeIfPresent(.instanceId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        identifier = try container.sdkDecodeIfPresent(.identifier)
+        identifierType = try container.sdkDecodeIfPresent(.identifierType)
+        instanceId = try container.sdkDecodeIfPresent(.instanceId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 

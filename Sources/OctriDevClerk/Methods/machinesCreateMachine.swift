@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MachinesMethods {
+public extension MachinesMethods {
     /// Creates a new machine. Provide a `name` and optionally configure its machine scopes and default token TTL. The
     /// response includes the machine's secret key, so store it securely.
     ///
@@ -19,7 +19,7 @@ extension MachinesMethods {
     ///     to. Maximum of 150 scopes per machine.
     ///   - defaultTokenTtl: The default time-to-live (TTL) in seconds for tokens
     ///     created by this machine. Must be at least 1 second.
-    public static func createMachine(
+    static func createMachine(
         config: ClientConfig,
         name: String,
         scopedMachines: [String]? = nil,
@@ -28,12 +28,12 @@ extension MachinesMethods {
     ) async throws -> MachineCreated {
         try validateLength("name", name, min: 1, max: 255)
 
-        if let scopedMachines = scopedMachines {
+        if let scopedMachines {
             try validateItems("scoped_machines", scopedMachines, max: 150)
         }
 
-        if let defaultTokenTtl = defaultTokenTtl {
-            try validateRange("default_token_ttl", Double(defaultTokenTtl), min: 1, max: 315360000)
+        if let defaultTokenTtl {
+            try validateRange("default_token_ttl", Double(defaultTokenTtl), min: 1, max: 315_360_000)
         }
 
         let requestBody = CreateMachineRequestBody(
@@ -62,7 +62,7 @@ extension MachinesMethods {
     ///
     /// - Parameters:
     ///   - machineId: The ID of the machine to retrieve
-    public static func getMachine(
+    static func getMachine(
         config: ClientConfig,
         machineId: String,
         requestOptions: RequestOptions? = nil
@@ -79,7 +79,7 @@ extension MachinesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,8 +93,8 @@ struct CreateMachineRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.scopedMachines, forKey: SdkCodingKey("scoped_machines"))
-        try keyedContainer.encodeIfPresent(self.defaultTokenTtl, forKey: SdkCodingKey("default_token_ttl"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(scopedMachines, forKey: SdkCodingKey("scoped_machines"))
+        try keyedContainer.encodeIfPresent(defaultTokenTtl, forKey: SdkCodingKey("default_token_ttl"))
     }
 }

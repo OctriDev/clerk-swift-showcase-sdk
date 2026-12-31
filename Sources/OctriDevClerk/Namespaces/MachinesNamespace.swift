@@ -13,8 +13,8 @@ public class MachinesNamespace {
         self.config = config
     }
 
-/// This request returns the list of machines for an instance. The machines are ordered by descending creation date
-/// (i.e. most recent machines will be returned first)
+    /// This request returns the list of machines for an instance. The machines are ordered by descending creation date
+    /// (i.e. most recent machines will be returned first)
     public func list(
         limit: Int? = nil,
         offset: Int? = nil,
@@ -22,7 +22,7 @@ public class MachinesNamespace {
         orderBy: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineList {
-        return try await MachinesMethods.listMachines(
+        try await MachinesMethods.listMachines(
             config: config,
             limit: limit,
             offset: offset,
@@ -32,8 +32,8 @@ public class MachinesNamespace {
         )
     }
 
-/// Creates a new machine. Provide a `name` and optionally configure its machine scopes and default token TTL. The
-/// response includes the machine's secret key, so store it securely.
+    /// Creates a new machine. Provide a `name` and optionally configure its machine scopes and default token TTL. The
+    /// response includes the machine's secret key, so store it securely.
     ///
     /// Creates a new machine.
     public func create(
@@ -42,7 +42,7 @@ public class MachinesNamespace {
         defaultTokenTtl: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineCreated {
-        return try await MachinesMethods.createMachine(
+        try await MachinesMethods.createMachine(
             config: config,
             name: name,
             scopedMachines: scopedMachines,
@@ -51,26 +51,27 @@ public class MachinesNamespace {
         )
     }
 
-/// Retrieves the details of a machine. Use its `machine_id` to identify the machine whose configuration and scopes you
-/// need to inspect.
+    /// Retrieves the details of a machine. Use its `machine_id` to identify the machine whose configuration and scopes
+    /// you
+    /// need to inspect.
     ///
     /// Returns the details of a machine.
     public func get(machineId: String, requestOptions: RequestOptions? = nil) async throws -> Machine {
-        return try await MachinesMethods.getMachine(
+        try await MachinesMethods.getMachine(
             config: config,
             machineId: machineId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates an existing machine. Only the provided fields will be updated.
+    /// Updates an existing machine. Only the provided fields will be updated.
     public func update(
         machineId: String,
         name: String? = nil,
         defaultTokenTtl: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Machine {
-        return try await MachinesMethods.updateMachine(
+        try await MachinesMethods.updateMachine(
             config: config,
             machineId: machineId,
             name: name,
@@ -79,41 +80,43 @@ public class MachinesNamespace {
         )
     }
 
-/// Deletes a machine. Use its `machine_id` to identify the machine you want to remove. The response confirms deletion
-/// with the machine ID and a `deleted` value.
+    /// Deletes a machine. Use its `machine_id` to identify the machine you want to remove. The response confirms
+    /// deletion
+    /// with the machine ID and a `deleted` value.
     ///
     /// Deletes a machine.
     public func delete(machineId: String, requestOptions: RequestOptions? = nil) async throws -> MachineDeleted {
-        return try await MachinesMethods.deleteMachine(
+        try await MachinesMethods.deleteMachine(
             config: config,
             machineId: machineId,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the secret key for a machine. Use the `machine_id` to identify which machine's key you need.
+    /// Retrieves the secret key for a machine. Use the `machine_id` to identify which machine's key you need.
     ///
     /// Returns the secret key for a machine.
     public func getSecretKey(
         machineId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineSecretKey {
-        return try await MachinesMethods.getMachineSecretKey(
+        try await MachinesMethods.getMachineSecretKey(
             config: config,
             machineId: machineId,
             requestOptions: requestOptions
         )
     }
 
-/// Rotates the machine's secret key. When the secret key is rotated, make sure to update it in your
-/// machine/application. The previous secret key will remain valid for the duration specified by the previous_token_ttl
-/// parameter.
+    /// Rotates the machine's secret key. When the secret key is rotated, make sure to update it in your
+    /// machine/application. The previous secret key will remain valid for the duration specified by the
+    /// previous_token_ttl
+    /// parameter.
     public func rotateSecretKey(
         machineId: String,
         previousTokenTtl: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineSecretKey {
-        return try await MachinesMethods.rotateMachineSecretKey(
+        try await MachinesMethods.rotateMachineSecretKey(
             config: config,
             machineId: machineId,
             previousTokenTtl: previousTokenTtl,
@@ -121,14 +124,14 @@ public class MachinesNamespace {
         )
     }
 
-/// Creates a new machine scope, allowing the specified machine to access another machine. Maximum of 150 scopes per
-/// machine.
+    /// Creates a new machine scope, allowing the specified machine to access another machine. Maximum of 150 scopes per
+    /// machine.
     public func createScope(
         machineId: String,
         toMachineId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineScope {
-        return try await MachinesMethods.createMachineScope(
+        try await MachinesMethods.createMachineScope(
             config: config,
             machineId: machineId,
             toMachineId: toMachineId,
@@ -137,14 +140,14 @@ public class MachinesNamespace {
     }
 }
 
-extension MachinesNamespace {
-/// Deletes a machine scope, removing access from one machine to another.
-    public func deleteScope(
+public extension MachinesNamespace {
+    /// Deletes a machine scope, removing access from one machine to another.
+    func deleteScope(
         machineId: String,
         otherMachineId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineScopeDeleted {
-        return try await MachinesMethods.deleteMachineScope(
+        try await MachinesMethods.deleteMachineScope(
             config: config,
             machineId: machineId,
             otherMachineId: otherMachineId,

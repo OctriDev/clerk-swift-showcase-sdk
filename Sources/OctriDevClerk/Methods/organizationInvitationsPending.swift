@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationInvitationsMethods {
+public extension OrganizationInvitationsMethods {
     /// This request returns the list of organization invitations with "pending" status. These are the organization
     /// invitations that can still be used to join the organization, but have not been accepted by the invited user yet.
     /// Results can be paginated using the optional `limit` and `offset` query parameters. The organization invitations
@@ -22,18 +22,18 @@ extension OrganizationInvitationsMethods {
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listPendingOrganizationInvitations(
+    static func listPendingOrganizationInvitations(
         config: ClientConfig,
         organizationId: String,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitations {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -48,7 +48,8 @@ extension OrganizationInvitationsMethods {
             decoder: .json,
             operationId: "ListPendingOrganizationInvitations",
             options: requestOptions,
-            errors: ["400": ClerkErrors.self, "404": ClerkErrors.self])
+            errors: ["400": ClerkErrors.self, "404": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

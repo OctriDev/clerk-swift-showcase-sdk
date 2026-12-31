@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetSignUp")
         let actual = try await client.signUps.get(
-                    id: "id-1"
-                )
+            id: "id-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("GetSignUp", "403")
         await example.expectError(403) {
-        try await client.signUps.get(
-                    id: "id-1"
-                )
+            try await client.signUps.get(
+                id: "id-1"
+            )
         }
     }
 
@@ -29,10 +29,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateSignUp")
         let actual = try await client.signUps.update(
-                    id: "id-1",
-                    externalId: "external-1",
-                    customAction: false
-                )
+            id: "id-1",
+            externalId: "external-1",
+            customAction: false
+        )
         try example.expect(actual)
     }
 
@@ -40,11 +40,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("UpdateSignUp", "403")
         await example.expectError(403) {
-        try await client.signUps.update(
-                    id: "id-1",
-                    externalId: "external-1",
-                    customAction: false
-                )
+            try await client.signUps.update(
+                id: "id-1",
+                externalId: "external-1",
+                customAction: false
+            )
         }
     }
 }
