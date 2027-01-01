@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationRolesMethods {
+public extension OrganizationRolesMethods {
     /// Updates an existing organization role. You can update the name, key, description, and permissions of the role.
     /// All parameters are optional - you can update only the fields you want to change. If the role is used as a
     /// creator role or domain default role, updating the key will cascade the update to the organization settings.
@@ -20,7 +20,7 @@ extension OrganizationRolesMethods {
     ///   - description: Optional description for the role
     ///   - permissions: Array of permission IDs to assign to the role. If provided,
     ///     this will replace the existing permissions.
-    public static func updateOrganizationRole(
+    static func updateOrganizationRole(
         config: ClientConfig,
         organizationRoleId: String,
         name: String? = nil,
@@ -49,7 +49,7 @@ extension OrganizationRolesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -70,10 +70,10 @@ extension OrganizationRolesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.key, forKey: SdkCodingKey("key"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("permissions"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(key, forKey: SdkCodingKey("key"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("permissions"))
         }
     }
 
@@ -82,7 +82,7 @@ extension OrganizationRolesMethods {
     ///
     /// - Parameters:
     ///   - organizationRoleId: The ID of the organization role to delete
-    public static func deleteOrganizationRole(
+    static func deleteOrganizationRole(
         config: ClientConfig,
         organizationRoleId: String,
         requestOptions: RequestOptions? = nil

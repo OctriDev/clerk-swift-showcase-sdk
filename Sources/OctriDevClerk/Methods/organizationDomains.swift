@@ -58,9 +58,9 @@ extension OrganizationDomainsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.enrollmentMode, forKey: SdkCodingKey("enrollment_mode"))
-            try keyedContainer.encodeIfPresent(self.verified, forKey: SdkCodingKey("verified"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(enrollmentMode, forKey: SdkCodingKey("enrollment_mode"))
+            try keyedContainer.encodeIfPresent(verified, forKey: SdkCodingKey("verified"))
         }
     }
 }

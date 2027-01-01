@@ -100,29 +100,29 @@ public struct UpdateEnterpriseConnectionRequestBodySaml: Codable, Sendable {
     }
 }
 
-extension UpdateEnterpriseConnectionRequestBodySaml {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEnterpriseConnectionRequestBodySaml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.idpEntityId = try container.sdkDecodeIfPresent(.idpEntityId)
-        self.idpSsoUrl = try container.sdkDecodeIfPresent(.idpSsoUrl)
-        self.idpCertificate = try container.sdkDecodeIfPresent(.idpCertificate)
-        self.idpCertificates = try container.sdkDecodeIfPresent(.idpCertificates)
-        self.idpMetadataUrl = try container.sdkDecodeIfPresent(.idpMetadataUrl)
-        self.idpMetadata = try container.sdkDecodeIfPresent(.idpMetadata)
-        self.attributeMapping = try container.sdkDecodeIfPresent(.attributeMapping)
-        self.allowSubdomains = try container.sdkDecodeIfPresent(.allowSubdomains)
-        self.allowIdpInitiated = try container.sdkDecodeIfPresent(.allowIdpInitiated)
-        self.forceAuthn = try container.sdkDecodeIfPresent(.forceAuthn)
-        self.loginHint = try container.sdkDecodeIfPresent(.loginHint)
-        if let value = self.idpCertificates {
+        name = try container.sdkDecodeIfPresent(.name)
+        idpEntityId = try container.sdkDecodeIfPresent(.idpEntityId)
+        idpSsoUrl = try container.sdkDecodeIfPresent(.idpSsoUrl)
+        idpCertificate = try container.sdkDecodeIfPresent(.idpCertificate)
+        idpCertificates = try container.sdkDecodeIfPresent(.idpCertificates)
+        idpMetadataUrl = try container.sdkDecodeIfPresent(.idpMetadataUrl)
+        idpMetadata = try container.sdkDecodeIfPresent(.idpMetadata)
+        attributeMapping = try container.sdkDecodeIfPresent(.attributeMapping)
+        allowSubdomains = try container.sdkDecodeIfPresent(.allowSubdomains)
+        allowIdpInitiated = try container.sdkDecodeIfPresent(.allowIdpInitiated)
+        forceAuthn = try container.sdkDecodeIfPresent(.forceAuthn)
+        loginHint = try container.sdkDecodeIfPresent(.loginHint)
+        if let value = idpCertificates {
             try validateItems("idp_certificates", value, min: 1, max: 5)
         }
     }
 }
 
-extension UpdateEnterpriseConnectionRequestBodySaml {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateEnterpriseConnectionRequestBodySaml {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(idpEntityId, forKey: .idpEntityId)
@@ -202,21 +202,21 @@ public struct CreateEnterpriseConnectionRequestBodyOidc: Codable, Sendable {
     }
 }
 
-extension CreateEnterpriseConnectionRequestBodyOidc {
-    public init(from decoder: Decoder) throws {
+public extension CreateEnterpriseConnectionRequestBodyOidc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.discoveryUrl = try container.sdkDecodeIfPresent(.discoveryUrl)
-        self.authUrl = try container.sdkDecodeIfPresent(.authUrl)
-        self.tokenUrl = try container.sdkDecodeIfPresent(.tokenUrl)
-        self.userInfoUrl = try container.sdkDecodeIfPresent(.userInfoUrl)
-        self.requiresPkce = try container.sdkDecodeIfPresent(.requiresPkce)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        discoveryUrl = try container.sdkDecodeIfPresent(.discoveryUrl)
+        authUrl = try container.sdkDecodeIfPresent(.authUrl)
+        tokenUrl = try container.sdkDecodeIfPresent(.tokenUrl)
+        userInfoUrl = try container.sdkDecodeIfPresent(.userInfoUrl)
+        requiresPkce = try container.sdkDecodeIfPresent(.requiresPkce)
     }
 }
 
-extension CreateEnterpriseConnectionRequestBodyOidc {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEnterpriseConnectionRequestBodyOidc {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(clientId, forKey: .clientId)
         try container.encodeIfPresent(clientSecret, forKey: .clientSecret)
@@ -291,21 +291,21 @@ public struct UpdateEnterpriseConnectionRequestBodyOidc: Codable, Sendable {
     }
 }
 
-extension UpdateEnterpriseConnectionRequestBodyOidc {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEnterpriseConnectionRequestBodyOidc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.discoveryUrl = try container.sdkDecodeIfPresent(.discoveryUrl)
-        self.authUrl = try container.sdkDecodeIfPresent(.authUrl)
-        self.tokenUrl = try container.sdkDecodeIfPresent(.tokenUrl)
-        self.userInfoUrl = try container.sdkDecodeIfPresent(.userInfoUrl)
-        self.requiresPkce = try container.sdkDecodeIfPresent(.requiresPkce)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        discoveryUrl = try container.sdkDecodeIfPresent(.discoveryUrl)
+        authUrl = try container.sdkDecodeIfPresent(.authUrl)
+        tokenUrl = try container.sdkDecodeIfPresent(.tokenUrl)
+        userInfoUrl = try container.sdkDecodeIfPresent(.userInfoUrl)
+        requiresPkce = try container.sdkDecodeIfPresent(.requiresPkce)
     }
 }
 
-extension UpdateEnterpriseConnectionRequestBodyOidc {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateEnterpriseConnectionRequestBodyOidc {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(clientId, forKey: .clientId)
         try container.encodeIfPresent(clientSecret, forKey: .clientSecret)
@@ -336,11 +336,11 @@ public struct CreateEnterpriseConnectionRequestBodySamlLoginHint: Codable, Senda
     }
 }
 
-extension CreateEnterpriseConnectionRequestBodySamlLoginHint {
-    public init(from decoder: Decoder) throws {
+public extension CreateEnterpriseConnectionRequestBodySamlLoginHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        mode = try container.sdkDecodeRequired(.mode)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 
@@ -394,18 +394,18 @@ public struct UpdateEnterpriseConnectionRequestBodySamlAttributeMapping: Codable
     }
 }
 
-extension UpdateEnterpriseConnectionRequestBodySamlAttributeMapping {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEnterpriseConnectionRequestBodySamlAttributeMapping {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
     }
 }
 
-extension UpdateEnterpriseConnectionRequestBodySamlAttributeMapping {
-    public func encode(to encoder: Encoder) throws {
+public extension UpdateEnterpriseConnectionRequestBodySamlAttributeMapping {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(userId, forKey: .userId)
         try container.encodeIfPresent(emailAddress, forKey: .emailAddress)
@@ -454,24 +454,24 @@ public struct CreateEnterpriseConnectionRequestBodyCustomAttributesItem: Codable
         self.scimPath = scimPath
         self.directoryPath = directoryPath
         self.multiValued = multiValued
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateLength("key", self.key, min: 1, max: nil)
-            try sdkValidatePattern("key", self.key, #"^[^_][A-Za-z0-9_-]*$"#)
+        try validateLength("name", self.name, min: 1, max: nil)
+        try validateLength("key", self.key, min: 1, max: nil)
+        try sdkValidatePattern("key", self.key, #"^[^_][A-Za-z0-9_-]*$"#)
     }
 }
 
-extension CreateEnterpriseConnectionRequestBodyCustomAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateEnterpriseConnectionRequestBodyCustomAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.ssoPath = try container.sdkDecodeIfPresent(.ssoPath)
-        self.scimPath = try container.sdkDecodeIfPresent(.scimPath)
-        self.directoryPath = try container.sdkDecodeIfPresent(.directoryPath)
-        self.multiValued = try container.sdkDecodeIfPresent(.multiValued)
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateLength("key", self.key, min: 1, max: nil)
-            try sdkValidatePattern("key", self.key, #"^[^_][A-Za-z0-9_-]*$"#)
+        name = try container.sdkDecodeRequired(.name)
+        key = try container.sdkDecodeRequired(.key)
+        ssoPath = try container.sdkDecodeIfPresent(.ssoPath)
+        scimPath = try container.sdkDecodeIfPresent(.scimPath)
+        directoryPath = try container.sdkDecodeIfPresent(.directoryPath)
+        multiValued = try container.sdkDecodeIfPresent(.multiValued)
+        try validateLength("name", name, min: 1, max: nil)
+        try validateLength("key", key, min: 1, max: nil)
+        try sdkValidatePattern("key", key, #"^[^_][A-Za-z0-9_-]*$"#)
     }
 }
 
@@ -514,24 +514,24 @@ public struct UpdateEnterpriseConnectionRequestBodyCustomAttributesItem: Codable
         self.scimPath = scimPath
         self.directoryPath = directoryPath
         self.multiValued = multiValued
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateLength("key", self.key, min: 1, max: nil)
-            try sdkValidatePattern("key", self.key, #"^[^_][A-Za-z0-9_-]*$"#)
+        try validateLength("name", self.name, min: 1, max: nil)
+        try validateLength("key", self.key, min: 1, max: nil)
+        try sdkValidatePattern("key", self.key, #"^[^_][A-Za-z0-9_-]*$"#)
     }
 }
 
-extension UpdateEnterpriseConnectionRequestBodyCustomAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEnterpriseConnectionRequestBodyCustomAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.ssoPath = try container.sdkDecodeIfPresent(.ssoPath)
-        self.scimPath = try container.sdkDecodeIfPresent(.scimPath)
-        self.directoryPath = try container.sdkDecodeIfPresent(.directoryPath)
-        self.multiValued = try container.sdkDecodeIfPresent(.multiValued)
-            try validateLength("name", self.name, min: 1, max: nil)
-            try validateLength("key", self.key, min: 1, max: nil)
-            try sdkValidatePattern("key", self.key, #"^[^_][A-Za-z0-9_-]*$"#)
+        name = try container.sdkDecodeRequired(.name)
+        key = try container.sdkDecodeRequired(.key)
+        ssoPath = try container.sdkDecodeIfPresent(.ssoPath)
+        scimPath = try container.sdkDecodeIfPresent(.scimPath)
+        directoryPath = try container.sdkDecodeIfPresent(.directoryPath)
+        multiValued = try container.sdkDecodeIfPresent(.multiValued)
+        try validateLength("name", name, min: 1, max: nil)
+        try validateLength("key", key, min: 1, max: nil)
+        try sdkValidatePattern("key", key, #"^[^_][A-Za-z0-9_-]*$"#)
     }
 }
 
@@ -553,11 +553,11 @@ public struct UpdateEnterpriseConnectionRequestBodySamlLoginHint: Codable, Senda
     }
 }
 
-extension UpdateEnterpriseConnectionRequestBodySamlLoginHint {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEnterpriseConnectionRequestBodySamlLoginHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        mode = try container.sdkDecodeRequired(.mode)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 

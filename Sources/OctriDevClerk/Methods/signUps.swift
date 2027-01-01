@@ -28,6 +28,7 @@ public enum SignUpsMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Updates an existing sign-up with the fields you provide. Use `external_id` to associate the sign-up with an
     /// identifier from your external system, or set `custom_action` to mark it as a custom action. The response
     /// includes the sign-up's current status and verification details.
@@ -73,8 +74,8 @@ public enum SignUpsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("external_id"))
-            try keyedContainer.encodeIfPresent(self.customAction, forKey: SdkCodingKey("custom_action"))
+            try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("external_id"))
+            try keyedContainer.encodeIfPresent(customAction, forKey: SdkCodingKey("custom_action"))
         }
     }
 }

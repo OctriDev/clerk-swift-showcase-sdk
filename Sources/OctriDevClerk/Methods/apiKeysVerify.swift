@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ApiKeysMethods {
+public extension ApiKeysMethods {
     /// Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its metadata and status.
     /// The response includes whether the key is revoked or expired and its associated subject and scopes.
-    public static func verifyApiKey(
+    static func verifyApiKey(
         config: ClientConfig,
         secret: String,
         requestOptions: RequestOptions? = nil
@@ -36,6 +36,6 @@ struct VerifyApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.secret, forKey: SdkCodingKey("secret"))
+        try keyedContainer.encode(secret, forKey: SdkCodingKey("secret"))
     }
 }

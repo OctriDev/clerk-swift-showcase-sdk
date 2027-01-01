@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Removes the ban mark from a user account. Use `user_id` to identify the user whose ban you want to remove. A 200
     /// response returns the updated user object.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to unban
-    public static func unbanUser(
+    static func unbanUser(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userIds: Array of user IDs to unban
-    public static func unbanUsersBulk(
+    static func unbanUsersBulk(
         config: ClientConfig,
         userIds: [String],
         requestOptions: RequestOptions? = nil
@@ -67,6 +67,6 @@ struct UnbanUsersBulkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.userIds, forKey: SdkCodingKey("user_ids"))
+        try keyedContainer.encode(userIds, forKey: SdkCodingKey("user_ids"))
     }
 }

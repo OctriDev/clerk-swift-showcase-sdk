@@ -24,12 +24,12 @@ public struct SAMLConnectionIdpCertificatesItem: Codable, Sendable {
     }
 }
 
-extension SAMLConnectionIdpCertificatesItem {
-    public init(from decoder: Decoder) throws {
+public extension SAMLConnectionIdpCertificatesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.certificate = try container.sdkDecodeRequired(.certificate)
-        self.issuedAt = try container.sdkDecodeIfPresent(.issuedAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        certificate = try container.sdkDecodeRequired(.certificate)
+        issuedAt = try container.sdkDecodeIfPresent(.issuedAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -50,11 +50,11 @@ public struct SAMLConnections: Codable, Sendable, SdkResource {
     }
 }
 
-extension SAMLConnections {
-    public init(from decoder: Decoder) throws {
+public extension SAMLConnections {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -79,13 +79,13 @@ public struct SAMLConnectionAttributeMapping: Codable, Sendable {
     }
 }
 
-extension SAMLConnectionAttributeMapping {
-    public init(from decoder: Decoder) throws {
+public extension SAMLConnectionAttributeMapping {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.firstName = try container.sdkDecodeRequired(.firstName)
-        self.lastName = try container.sdkDecodeRequired(.lastName)
+        userId = try container.sdkDecodeRequired(.userId)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        firstName = try container.sdkDecodeRequired(.firstName)
+        lastName = try container.sdkDecodeRequired(.lastName)
     }
 }
 
@@ -234,40 +234,40 @@ public struct SAMLConnection: Codable, Sendable, SdkResource {
     }
 }
 
-extension SAMLConnection {
-    public init(from decoder: Decoder) throws {
+public extension SAMLConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.idpEntityId = try container.sdkDecodeIfPresent(.idpEntityId)
-        self.idpSsoUrl = try container.sdkDecodeIfPresent(.idpSsoUrl)
-        self.idpCertificate = try container.sdkDecodeIfPresent(.idpCertificate)
-        self.idpCertificateIssuedAt = try container.sdkDecodeIfPresent(.idpCertificateIssuedAt)
-        self.idpCertificateExpiresAt = try container.sdkDecodeIfPresent(.idpCertificateExpiresAt)
-        self.idpCertificates = try container.sdkDecodeRequired(.idpCertificates)
-        self.acsUrl = try container.sdkDecodeRequired(.acsUrl)
-        self.spEntityId = try container.sdkDecodeRequired(.spEntityId)
-        self.spMetadataUrl = try container.sdkDecodeRequired(.spMetadataUrl)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.userCount = try container.sdkDecodeRequired(.userCount)
-        self.syncUserAttributes = try container.sdkDecodeRequired(.syncUserAttributes)
-        self.allowSubdomains = try container.sdkDecodeRequired(.allowSubdomains)
-        self.allowIdpInitiated = try container.sdkDecodeRequired(.allowIdpInitiated)
-        self.disableAdditionalIdentifications = try container.sdkDecodeRequired(.disableAdditionalIdentifications)
-        self.allowOrganizationAccountLinking = try container.sdkDecodeRequired(.allowOrganizationAccountLinking)
-        self.forceAuthn = try container.sdkDecodeRequired(.forceAuthn)
-        self.loginHint = try container.sdkDecodeRequired(.loginHint)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
-        self.idpMetadataUrl = try container.sdkDecodeIfPresent(.idpMetadataUrl)
-        self.idpMetadata = try container.sdkDecodeIfPresent(.idpMetadata)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.attributeMapping = try container.sdkDecodeIfPresent(.attributeMapping)
-        self.enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        idpEntityId = try container.sdkDecodeIfPresent(.idpEntityId)
+        idpSsoUrl = try container.sdkDecodeIfPresent(.idpSsoUrl)
+        idpCertificate = try container.sdkDecodeIfPresent(.idpCertificate)
+        idpCertificateIssuedAt = try container.sdkDecodeIfPresent(.idpCertificateIssuedAt)
+        idpCertificateExpiresAt = try container.sdkDecodeIfPresent(.idpCertificateExpiresAt)
+        idpCertificates = try container.sdkDecodeRequired(.idpCertificates)
+        acsUrl = try container.sdkDecodeRequired(.acsUrl)
+        spEntityId = try container.sdkDecodeRequired(.spEntityId)
+        spMetadataUrl = try container.sdkDecodeRequired(.spMetadataUrl)
+        active = try container.sdkDecodeRequired(.active)
+        provider = try container.sdkDecodeRequired(.provider)
+        userCount = try container.sdkDecodeRequired(.userCount)
+        syncUserAttributes = try container.sdkDecodeRequired(.syncUserAttributes)
+        allowSubdomains = try container.sdkDecodeRequired(.allowSubdomains)
+        allowIdpInitiated = try container.sdkDecodeRequired(.allowIdpInitiated)
+        disableAdditionalIdentifications = try container.sdkDecodeRequired(.disableAdditionalIdentifications)
+        allowOrganizationAccountLinking = try container.sdkDecodeRequired(.allowOrganizationAccountLinking)
+        forceAuthn = try container.sdkDecodeRequired(.forceAuthn)
+        loginHint = try container.sdkDecodeRequired(.loginHint)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        domain = try container.sdkDecodeIfPresent(.domain)
+        domains = try container.sdkDecodeIfPresent(.domains)
+        idpMetadataUrl = try container.sdkDecodeIfPresent(.idpMetadataUrl)
+        idpMetadata = try container.sdkDecodeIfPresent(.idpMetadata)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        attributeMapping = try container.sdkDecodeIfPresent(.attributeMapping)
+        enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
     }
 }
 
@@ -289,11 +289,11 @@ public struct SAMLConnectionLoginHint: Codable, Sendable {
     }
 }
 
-extension SAMLConnectionLoginHint {
-    public init(from decoder: Decoder) throws {
+public extension SAMLConnectionLoginHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        mode = try container.sdkDecodeRequired(.mode)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 

@@ -81,17 +81,17 @@ public struct CreateBulkInvitationsRequestBodyItem: Codable, Sendable {
     }
 }
 
-extension CreateBulkInvitationsRequestBodyItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateBulkInvitationsRequestBodyItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
-        self.redirectUrl = try container.sdkDecodeIfPresent(.redirectUrl)
-        self.notify = try container.sdkDecodeIfPresent(.notify)
-        self.ignoreExisting = try container.sdkDecodeIfPresent(.ignoreExisting)
-        self.expiresInDays = try container.sdkDecodeIfPresent(.expiresInDays)
-        self.templateSlug = try container.sdkDecodeIfPresent(.templateSlug)
-        if let value = self.expiresInDays {
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
+        redirectUrl = try container.sdkDecodeIfPresent(.redirectUrl)
+        notify = try container.sdkDecodeIfPresent(.notify)
+        ignoreExisting = try container.sdkDecodeIfPresent(.ignoreExisting)
+        expiresInDays = try container.sdkDecodeIfPresent(.expiresInDays)
+        templateSlug = try container.sdkDecodeIfPresent(.templateSlug)
+        if let value = expiresInDays {
             try validateRange(
                 "expires_in_days",
                 Double(value),
@@ -105,8 +105,8 @@ extension CreateBulkInvitationsRequestBodyItem {
     }
 }
 
-extension CreateBulkInvitationsRequestBodyItem {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateBulkInvitationsRequestBodyItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(emailAddress, forKey: .emailAddress)
         try container.encodeIfPresent(publicMetadata, forKey: .publicMetadata)

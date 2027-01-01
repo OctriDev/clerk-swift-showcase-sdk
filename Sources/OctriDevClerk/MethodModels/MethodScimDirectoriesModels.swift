@@ -51,17 +51,17 @@ public struct CreateSCIMDirectoryRequestBodyGroupRoleMappingsItem: Codable, Send
     }
 }
 
-extension CreateSCIMDirectoryRequestBodyGroupRoleMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateSCIMDirectoryRequestBodyGroupRoleMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scimGroupId = try container.sdkDecodeRequired(.scimGroupId)
-        self.roleId = try container.sdkDecodeRequired(.roleId)
-        self.scimGroupDisplayName = try container.sdkDecodeIfPresent(.scimGroupDisplayName)
-        self.precedence = try container.sdkDecodeIfPresent(.precedence)
-        if let value = self.scimGroupDisplayName {
+        scimGroupId = try container.sdkDecodeRequired(.scimGroupId)
+        roleId = try container.sdkDecodeRequired(.roleId)
+        scimGroupDisplayName = try container.sdkDecodeIfPresent(.scimGroupDisplayName)
+        precedence = try container.sdkDecodeIfPresent(.precedence)
+        if let value = scimGroupDisplayName {
             try validateLength("scim_group_display_name", value, min: nil, max: 255)
         }
-        if let value = self.precedence {
+        if let value = precedence {
             try validateRange(
                 "precedence",
                 Double(value),
@@ -92,10 +92,10 @@ public struct ReplaceSCIMGroupRoleMappingsRequestBodyMappingsItem: Codable, Send
     }
 }
 
-extension ReplaceSCIMGroupRoleMappingsRequestBodyMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension ReplaceSCIMGroupRoleMappingsRequestBodyMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scimGroupId = try container.sdkDecodeRequired(.scimGroupId)
-        self.roleId = try container.sdkDecodeRequired(.roleId)
+        scimGroupId = try container.sdkDecodeRequired(.scimGroupId)
+        roleId = try container.sdkDecodeRequired(.roleId)
     }
 }

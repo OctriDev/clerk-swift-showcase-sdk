@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Replace a user's metadata attributes with the provided values. Unlike `PATCH /v1/users/{user_id}/metadata`
     /// (merge semantics), this endpoint replaces the supplied metadata fields entirely — the prior contents of each
     /// supplied field are discarded. Fields omitted from the request body are left unchanged. Prefer the `PATCH`
@@ -24,7 +24,7 @@ extension UsersMethods {
     ///     the Frontend and Backend APIs. The existing value will be replaced entirely
     ///     with the new object. Note: Since this data can be modified from the
     ///     frontend, it is not guaranteed to be safe.
-    public static func replaceUserMetadata(
+    static func replaceUserMetadata(
         config: ClientConfig,
         userId: String,
         publicMetadata: [String: JSONValue]? = nil,
@@ -59,8 +59,8 @@ struct ReplaceUserMetadataRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-        try keyedContainer.encodeIfPresent(self.privateMetadata, forKey: SdkCodingKey("private_metadata"))
-        try keyedContainer.encodeIfPresent(self.unsafeMetadata, forKey: SdkCodingKey("unsafe_metadata"))
+        try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+        try keyedContainer.encodeIfPresent(privateMetadata, forKey: SdkCodingKey("private_metadata"))
+        try keyedContainer.encodeIfPresent(unsafeMetadata, forKey: SdkCodingKey("unsafe_metadata"))
     }
 }

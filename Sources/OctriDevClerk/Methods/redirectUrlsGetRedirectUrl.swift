@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RedirectUrlsMethods {
+public extension RedirectUrlsMethods {
     /// Retrieve the details of the redirect URL with the given ID
     ///
     /// - Parameters:
     ///   - id: The ID of the redirect URL
-    public static func getRedirectUrl(
+    static func getRedirectUrl(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension RedirectUrlsMethods {
     ///
     /// - Parameters:
     ///   - id: The ID of the redirect URL
-    public static func deleteRedirectUrl(
+    static func deleteRedirectUrl(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil

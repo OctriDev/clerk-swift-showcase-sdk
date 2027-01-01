@@ -26,7 +26,7 @@ public final class BetaFeaturesNamespace: Sendable {
         testMode: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceSettings {
-        return try await BetaFeaturesMethods.updateInstanceAuthConfig(
+        try await BetaFeaturesMethods.updateInstanceAuthConfig(
             config: config,
             restrictedToAllowlist: restrictedToAllowlist,
             fromEmailAddress: fromEmailAddress,
@@ -52,7 +52,7 @@ public final class BetaFeaturesNamespace: Sendable {
         isSecondary: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BetaFeaturesMethods.updateProductionInstanceDomain(
+        try await BetaFeaturesMethods.updateProductionInstanceDomain(
             config: config,
             homeUrl: homeUrl,
             isSecondary: isSecondary,
@@ -73,7 +73,7 @@ public final class BetaFeaturesNamespace: Sendable {
         isSecondary: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BetaFeaturesMethods.changeProductionInstanceDomain(
+        try await BetaFeaturesMethods.changeProductionInstanceDomain(
             config: config,
             homeUrl: homeUrl,
             isSecondary: isSecondary,

@@ -9,7 +9,7 @@ import Foundation
 
 public enum ScimDirectoriesMethods {}
 
-extension ScimDirectoriesMethods {
+public extension ScimDirectoriesMethods {
     /// Returns a list of all directories for the instance.
     ///
     /// - Parameters:
@@ -17,17 +17,17 @@ extension ScimDirectoriesMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listScimDirectories(
+    static func listScimDirectories(
         config: ClientConfig,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SCIMDirectoryList {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -42,7 +42,8 @@ extension ScimDirectoriesMethods {
             decoder: .json,
             operationId: "ListSCIMDirectories",
             options: requestOptions,
-            errors: ["401": ClerkErrors.self, "403": ClerkErrors.self])
+            errors: ["401": ClerkErrors.self, "403": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension ScimDirectoriesMethods {
     ///   - name: A human-friendly name for the directory.
     ///   - groupRoleMappings: Optional SCIM group to organization role mappings to
     ///     create with the directory.
-    public static func createScimDirectory(
+    static func createScimDirectory(
         config: ClientConfig,
         enterpriseConnectionId: String,
         provider: String,
@@ -96,9 +97,9 @@ struct CreateScimDirectoryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enterpriseConnectionId, forKey: SdkCodingKey("enterprise_connection_id"))
-        try keyedContainer.encode(self.provider, forKey: SdkCodingKey("provider"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.groupRoleMappings, forKey: SdkCodingKey("group_role_mappings"))
+        try keyedContainer.encode(enterpriseConnectionId, forKey: SdkCodingKey("enterprise_connection_id"))
+        try keyedContainer.encode(provider, forKey: SdkCodingKey("provider"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(groupRoleMappings, forKey: SdkCodingKey("group_role_mappings"))
     }
 }

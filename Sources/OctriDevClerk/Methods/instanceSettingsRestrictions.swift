@@ -60,18 +60,18 @@ extension InstanceSettingsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.allowlist, forKey: SdkCodingKey("allowlist"))
-            try keyedContainer.encodeIfPresent(self.blocklist, forKey: SdkCodingKey("blocklist"))
+            try keyedContainer.encodeIfPresent(allowlist, forKey: SdkCodingKey("allowlist"))
+            try keyedContainer.encodeIfPresent(blocklist, forKey: SdkCodingKey("blocklist"))
             try keyedContainer.encodeIfPresent(
-                self.allowlistBlocklistDisabledOnSignIn,
+                allowlistBlocklistDisabledOnSignIn,
                 forKey: SdkCodingKey("allowlist_blocklist_disabled_on_sign_in")
             )
             try keyedContainer.encodeIfPresent(
-                self.blockEmailSubaddresses,
+                blockEmailSubaddresses,
                 forKey: SdkCodingKey("block_email_subaddresses")
             )
             try keyedContainer.encodeIfPresent(
-                self.blockDisposableEmailDomains,
+                blockDisposableEmailDomains,
                 forKey: SdkCodingKey("block_disposable_email_domains")
             )
         }

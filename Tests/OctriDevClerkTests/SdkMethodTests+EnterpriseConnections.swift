@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateEnterpriseConnection")
         let actual = try await client.enterpriseConnections.create(
-                    options: EnterpriseConnectionsMethods.CreateEnterpriseConnectionOptions(
-                        name: "Example Name",
-                        provider: example.argument("provider"),
-                        domains: ["domains"],
-                        organizationId: "organization-1",
-                        allowOrganizationAccountLinking: false,
-                        active: false,
-                        saml: example.argument("saml"),
-                        oidc: example.argument("oidc"),
-                        customAttributes: example.argument("customAttributes")
-                    )
-                )
+            options: EnterpriseConnectionsMethods.CreateEnterpriseConnectionOptions(
+                name: "Example Name",
+                provider: example.argument("provider"),
+                domains: ["domains"],
+                organizationId: "organization-1",
+                allowOrganizationAccountLinking: false,
+                active: false,
+                saml: example.argument("saml"),
+                oidc: example.argument("oidc"),
+                customAttributes: example.argument("customAttributes")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("CreateEnterpriseConnection", "402")
         await example.expectError(402) {
-        try await client.enterpriseConnections.create(
-                    options: EnterpriseConnectionsMethods.CreateEnterpriseConnectionOptions(
-                        name: "Example Name",
-                        provider: example.argument("provider"),
-                        domains: ["domains"],
-                        organizationId: "organization-1",
-                        allowOrganizationAccountLinking: false,
-                        active: false,
-                        saml: example.argument("saml"),
-                        oidc: example.argument("oidc"),
-                        customAttributes: example.argument("customAttributes")
-                    )
+            try await client.enterpriseConnections.create(
+                options: EnterpriseConnectionsMethods.CreateEnterpriseConnectionOptions(
+                    name: "Example Name",
+                    provider: example.argument("provider"),
+                    domains: ["domains"],
+                    organizationId: "organization-1",
+                    allowOrganizationAccountLinking: false,
+                    active: false,
+                    saml: example.argument("saml"),
+                    oidc: example.argument("oidc"),
+                    customAttributes: example.argument("customAttributes")
                 )
+            )
         }
     }
 
@@ -49,8 +49,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateEnterpriseConnectionTestRun")
         let actual = try await client.enterpriseConnections.createTestRun(
-                    enterpriseConnectionId: "enterprise_connection-1"
-                )
+            enterpriseConnectionId: "enterprise_connection-1"
+        )
         try example.expect(actual)
     }
 
@@ -58,9 +58,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("CreateEnterpriseConnectionTestRun", "402")
         await example.expectError(402) {
-        try await client.enterpriseConnections.createTestRun(
-                    enterpriseConnectionId: "enterprise_connection-1"
-                )
+            try await client.enterpriseConnections.createTestRun(
+                enterpriseConnectionId: "enterprise_connection-1"
+            )
         }
     }
 
@@ -68,8 +68,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteEnterpriseConnection")
         let actual = try await client.enterpriseConnections.delete(
-                    enterpriseConnectionId: "enterprise_connection-1"
-                )
+            enterpriseConnectionId: "enterprise_connection-1"
+        )
         try example.expect(actual)
     }
 
@@ -77,9 +77,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("DeleteEnterpriseConnection", "402")
         await example.expectError(402) {
-        try await client.enterpriseConnections.delete(
-                    enterpriseConnectionId: "enterprise_connection-1"
-                )
+            try await client.enterpriseConnections.delete(
+                enterpriseConnectionId: "enterprise_connection-1"
+            )
         }
     }
 
@@ -87,8 +87,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetEnterpriseConnection")
         let actual = try await client.enterpriseConnections.get(
-                    enterpriseConnectionId: "enterprise_connection-1"
-                )
+            enterpriseConnectionId: "enterprise_connection-1"
+        )
         try example.expect(actual)
     }
 
@@ -96,9 +96,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("GetEnterpriseConnection", "402")
         await example.expectError(402) {
-        try await client.enterpriseConnections.get(
-                    enterpriseConnectionId: "enterprise_connection-1"
-                )
+            try await client.enterpriseConnections.get(
+                enterpriseConnectionId: "enterprise_connection-1"
+            )
         }
     }
 
@@ -106,11 +106,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListEnterpriseConnections")
         let actual = try await client.enterpriseConnections.list(
-                    limit: 10,
-                    offset: 0,
-                    organizationId: "organization-1",
-                    active: false
-                )
+            limit: 10,
+            offset: 0,
+            organizationId: "organization-1",
+            active: false
+        )
         try example.expect(actual)
     }
 
@@ -118,12 +118,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("ListEnterpriseConnections", "402")
         await example.expectError(402) {
-        try await client.enterpriseConnections.list(
-                    limit: 10,
-                    offset: 0,
-                    organizationId: "organization-1",
-                    active: false
-                )
+            try await client.enterpriseConnections.list(
+                limit: 10,
+                offset: 0,
+                organizationId: "organization-1",
+                active: false
+            )
         }
     }
 
@@ -131,11 +131,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListEnterpriseConnectionTestRuns")
         let actual = try await client.enterpriseConnections.listTestRuns(
-                    enterpriseConnectionId: "enterprise_connection-1",
-                    status: example.argument("status"),
-                    limit: 10,
-                    offset: 0
-                )
+            enterpriseConnectionId: "enterprise_connection-1",
+            status: example.argument("status"),
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -143,12 +143,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("ListEnterpriseConnectionTestRuns", "402")
         await example.expectError(402) {
-        try await client.enterpriseConnections.listTestRuns(
-                    enterpriseConnectionId: "enterprise_connection-1",
-                    status: example.argument("status"),
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.enterpriseConnections.listTestRuns(
+                enterpriseConnectionId: "enterprise_connection-1",
+                status: example.argument("status"),
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -156,20 +156,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateEnterpriseConnection")
         let actual = try await client.enterpriseConnections.update(
-                    options: EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOptions(
-                        enterpriseConnectionId: "enterprise_connection-1",
-                        name: "Example Name",
-                        domains: ["domains"],
-                        active: false,
-                        syncUserAttributes: false,
-                        disableAdditionalIdentifications: false,
-                        allowOrganizationAccountLinking: false,
-                        organizationId: "organization-1",
-                        saml: example.argument("saml"),
-                        oidc: example.argument("oidc"),
-                        customAttributes: example.argument("customAttributes")
-                    )
-                )
+            options: EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOptions(
+                enterpriseConnectionId: "enterprise_connection-1",
+                name: "Example Name",
+                domains: ["domains"],
+                active: false,
+                syncUserAttributes: false,
+                disableAdditionalIdentifications: false,
+                allowOrganizationAccountLinking: false,
+                organizationId: "organization-1",
+                saml: example.argument("saml"),
+                oidc: example.argument("oidc"),
+                customAttributes: example.argument("customAttributes")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -177,21 +177,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateEnterpriseConnection", "400")
         await example.expectError(400) {
-        try await client.enterpriseConnections.update(
-                    options: EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOptions(
-                        enterpriseConnectionId: "enterprise_connection-1",
-                        name: "Example Name",
-                        domains: ["domains"],
-                        active: false,
-                        syncUserAttributes: false,
-                        disableAdditionalIdentifications: false,
-                        allowOrganizationAccountLinking: false,
-                        organizationId: "organization-1",
-                        saml: example.argument("saml"),
-                        oidc: example.argument("oidc"),
-                        customAttributes: example.argument("customAttributes")
-                    )
+            try await client.enterpriseConnections.update(
+                options: EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOptions(
+                    enterpriseConnectionId: "enterprise_connection-1",
+                    name: "Example Name",
+                    domains: ["domains"],
+                    active: false,
+                    syncUserAttributes: false,
+                    disableAdditionalIdentifications: false,
+                    allowOrganizationAccountLinking: false,
+                    organizationId: "organization-1",
+                    saml: example.argument("saml"),
+                    oidc: example.argument("oidc"),
+                    customAttributes: example.argument("customAttributes")
                 )
+            )
         }
     }
 }

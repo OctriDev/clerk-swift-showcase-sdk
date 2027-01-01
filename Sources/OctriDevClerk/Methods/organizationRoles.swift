@@ -9,7 +9,7 @@ import Foundation
 
 public enum OrganizationRolesMethods {}
 
-extension OrganizationRolesMethods {
+public extension OrganizationRolesMethods {
     /// This request returns the list of organization roles for the instance. Results can be paginated using the
     /// optional `limit` and `offset` query parameters. The organization roles are ordered by descending creation date.
     /// Most recent roles will be returned first.
@@ -29,7 +29,7 @@ extension OrganizationRolesMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listOrganizationRoles(
+    static func listOrganizationRoles(
         config: ClientConfig,
         query: String? = nil,
         orderBy: String? = nil,
@@ -37,11 +37,11 @@ extension OrganizationRolesMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Roles {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -62,8 +62,9 @@ extension OrganizationRolesMethods {
                 "400": ClerkErrors.self,
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
-                "422": ClerkErrors.self
-            ])
+                "422": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

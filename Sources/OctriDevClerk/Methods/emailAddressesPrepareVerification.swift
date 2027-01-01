@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailAddressesMethods {
+public extension EmailAddressesMethods {
     /// Sends a one-time code to the given email address so that a backend can verify the user controls it (for example,
     /// in a custom, backend-driven sign-in flow). The code is tracked on its own verification; confirm it with
     /// attempt_verification.
@@ -15,7 +15,7 @@ extension EmailAddressesMethods {
     /// - Parameters:
     ///   - emailAddressId: The ID of the email address to send the verification code
     ///     to
-    public static func prepareEmailAddressVerification(
+    static func prepareEmailAddressVerification(
         config: ClientConfig,
         emailAddressId: String,
         requestOptions: RequestOptions? = nil
@@ -25,7 +25,7 @@ extension EmailAddressesMethods {
             [
                 "/email_addresses/",
                 sdkPathParameter("email_address_id", emailAddressId),
-                "/prepare_verification"
+                "/prepare_verification",
             ].joined(),
             config: config,
             decoder: .json,
@@ -37,7 +37,7 @@ extension EmailAddressesMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "429": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()

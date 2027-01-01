@@ -9,8 +9,8 @@ import Foundation
 
 public enum ApiKeysMethods {}
 
-extension ApiKeysMethods {
-    public struct CreateApiKeyOptions: Codable, Sendable {
+public extension ApiKeysMethods {
+    struct CreateApiKeyOptions: Codable, Sendable {
         public var name: String
         public var subject: String
         public var type: String?
@@ -43,7 +43,7 @@ extension ApiKeysMethods {
 
     /// Creates an API key for the specified subject. Supply `name` and `subject`, and provide optional claims, scopes,
     /// creator, and expiration settings as needed. The response includes the key secret, so handle it as a credential.
-    public static func createApiKey(
+    static func createApiKey(
         config: ClientConfig,
         options: CreateApiKeyOptions,
         requestOptions: RequestOptions? = nil
@@ -103,34 +103,34 @@ extension ApiKeysMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.subject, forKey: SdkCodingKey("subject"))
-            try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.claims, forKey: SdkCodingKey("claims"))
-            try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
-            try keyedContainer.encodeIfPresent(self.createdBy, forKey: SdkCodingKey("created_by"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(subject, forKey: SdkCodingKey("subject"))
+            try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(claims, forKey: SdkCodingKey("claims"))
+            try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
+            try keyedContainer.encodeIfPresent(createdBy, forKey: SdkCodingKey("created_by"))
             try keyedContainer.encodeIfPresent(
-                self.secondsUntilExpiration,
+                secondsUntilExpiration,
                 forKey: SdkCodingKey("seconds_until_expiration")
             )
         }
 
         init(options: CreateApiKeyOptions) {
-            self.name = options.name
-            self.subject = options.subject
-            self.type = options.type
-            self.description = options.description
-            self.claims = options.claims
-            self.scopes = options.scopes
-            self.createdBy = options.createdBy
-            self.secondsUntilExpiration = options.secondsUntilExpiration
+            name = options.name
+            subject = options.subject
+            type = options.type
+            description = options.description
+            claims = options.claims
+            scopes = options.scopes
+            createdBy = options.createdBy
+            secondsUntilExpiration = options.secondsUntilExpiration
         }
     }
 
     /// Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
     /// included, and use `query` to filter the results. Use `limit` and `offset` to paginate the results.
-    public static func listApiKeys(
+    static func listApiKeys(
         config: ClientConfig,
         subject: String,
         type: String? = nil,
@@ -142,15 +142,15 @@ extension ApiKeysMethods {
     ) async throws -> ListApiKeysResponse {
         try sdkValidatePattern("subject", subject, #"^(user|org|mch|scim)_\w{27}$"#)
 
-        if let type = type {
+        if let type {
             try validateLength("type", type, min: 3)
         }
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -169,7 +169,8 @@ extension ApiKeysMethods {
             decoder: .json,
             operationId: "listApiKeys",
             options: requestOptions,
-            errors: ["400": ListApiKeysBadRequestError.self, "404": ListApiKeysNotFoundError.self])
+            errors: ["400": ListApiKeysBadRequestError.self, "404": ListApiKeysNotFoundError.self]
+        )
         return responseEnvelope.data
     }
 }

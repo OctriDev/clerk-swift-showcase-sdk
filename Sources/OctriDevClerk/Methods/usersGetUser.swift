@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Retrieves the details of a user by their identifier. Use `user_id` to select the user whose account details you
     /// need.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to retrieve
-    public static func getUser(
+    static func getUser(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil

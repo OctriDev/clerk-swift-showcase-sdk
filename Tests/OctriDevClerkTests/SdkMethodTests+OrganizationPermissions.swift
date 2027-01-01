@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateOrganizationPermission")
         let actual = try await client.organizationPermissions.create(
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text"
-                )
+            name: "Example Name",
+            key: "key",
+            description: "example text"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateOrganizationPermission", "400")
         await example.expectError(400) {
-        try await client.organizationPermissions.create(
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text"
-                )
+            try await client.organizationPermissions.create(
+                name: "Example Name",
+                key: "key",
+                description: "example text"
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteOrganizationPermission")
         let actual = try await client.organizationPermissions.delete(
-                    permissionId: "permission-1"
-                )
+            permissionId: "permission-1"
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("DeleteOrganizationPermission", "401")
         await example.expectError(401) {
-        try await client.organizationPermissions.delete(
-                    permissionId: "permission-1"
-                )
+            try await client.organizationPermissions.delete(
+                permissionId: "permission-1"
+            )
         }
     }
 
@@ -52,8 +52,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetOrganizationPermission")
         let actual = try await client.organizationPermissions.get(
-                    permissionId: "permission-1"
-                )
+            permissionId: "permission-1"
+        )
         try example.expect(actual)
     }
 
@@ -61,9 +61,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("GetOrganizationPermission", "401")
         await example.expectError(401) {
-        try await client.organizationPermissions.get(
-                    permissionId: "permission-1"
-                )
+            try await client.organizationPermissions.get(
+                permissionId: "permission-1"
+            )
         }
     }
 
@@ -71,11 +71,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListOrganizationPermissions")
         let actual = try await client.organizationPermissions.list(
-                    query: "query",
-                    orderBy: "order_by",
-                    limit: 10,
-                    offset: 0
-                )
+            query: "query",
+            orderBy: "order_by",
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -83,12 +83,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListOrganizationPermissions", "401")
         await example.expectError(401) {
-        try await client.organizationPermissions.list(
-                    query: "query",
-                    orderBy: "order_by",
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.organizationPermissions.list(
+                query: "query",
+                orderBy: "order_by",
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -96,11 +96,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateOrganizationPermission")
         let actual = try await client.organizationPermissions.update(
-                    permissionId: "permission-1",
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text"
-                )
+            permissionId: "permission-1",
+            name: "Example Name",
+            key: "key",
+            description: "example text"
+        )
         try example.expect(actual)
     }
 
@@ -108,12 +108,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateOrganizationPermission", "400")
         await example.expectError(400) {
-        try await client.organizationPermissions.update(
-                    permissionId: "permission-1",
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text"
-                )
+            try await client.organizationPermissions.update(
+                permissionId: "permission-1",
+                name: "Example Name",
+                key: "key",
+                description: "example text"
+            )
         }
     }
 }

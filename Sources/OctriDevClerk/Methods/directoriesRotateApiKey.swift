@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DirectoriesMethods {
+public extension DirectoriesMethods {
     /// Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to obtain
     /// the key after creation, so make sure to update it in your identity provider. The previous key remains valid for
     /// a short grace period before it expires.
     ///
     /// - Parameters:
     ///   - directoryId: The ID of the directory whose API key to rotate
-    public static func rotateDirectoryApiKey(
+    static func rotateDirectoryApiKey(
         config: ClientConfig,
         directoryId: String,
         requestOptions: RequestOptions? = nil

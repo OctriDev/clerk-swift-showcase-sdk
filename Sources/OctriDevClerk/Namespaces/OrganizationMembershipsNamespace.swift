@@ -25,7 +25,7 @@ public final class OrganizationMembershipsNamespace: Sendable {
         privateMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMembership {
-        return try await OrganizationMembershipsMethods.createOrganizationMembership(
+        try await OrganizationMembershipsMethods.createOrganizationMembership(
             config: config,
             organizationId: organizationId,
             userId: userId,
@@ -41,7 +41,7 @@ public final class OrganizationMembershipsNamespace: Sendable {
         options: OrganizationMembershipsMethods.ListOrganizationMembershipsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMemberships {
-        return try await OrganizationMembershipsMethods.listOrganizationMemberships(
+        try await OrganizationMembershipsMethods.listOrganizationMemberships(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -55,7 +55,7 @@ public final class OrganizationMembershipsNamespace: Sendable {
         role: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMembership {
-        return try await OrganizationMembershipsMethods.updateOrganizationMembership(
+        try await OrganizationMembershipsMethods.updateOrganizationMembership(
             config: config,
             organizationId: organizationId,
             userId: userId,
@@ -70,7 +70,7 @@ public final class OrganizationMembershipsNamespace: Sendable {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMembership {
-        return try await OrganizationMembershipsMethods.deleteOrganizationMembership(
+        try await OrganizationMembershipsMethods.deleteOrganizationMembership(
             config: config,
             organizationId: organizationId,
             userId: userId,
@@ -88,7 +88,7 @@ public final class OrganizationMembershipsNamespace: Sendable {
         privateMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMembership {
-        return try await OrganizationMembershipsMethods.updateOrganizationMembershipMetadata(
+        try await OrganizationMembershipsMethods.updateOrganizationMembershipMetadata(
             config: config,
             organizationId: organizationId,
             userId: userId,
@@ -105,7 +105,7 @@ public final class OrganizationMembershipsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMemberships {
-        return try await OrganizationMembershipsMethods.listOrganizationMembershipsAll(
+        try await OrganizationMembershipsMethods.listOrganizationMembershipsAll(
             config: config,
             orderBy: orderBy,
             limit: limit,

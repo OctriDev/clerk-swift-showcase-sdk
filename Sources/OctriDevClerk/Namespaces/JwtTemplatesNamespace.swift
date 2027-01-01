@@ -21,7 +21,7 @@ public final class JwtTemplatesNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [JWTTemplate] {
-        return try await JwtTemplatesMethods.listJwtTemplates(
+        try await JwtTemplatesMethods.listJwtTemplates(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -45,7 +45,7 @@ public final class JwtTemplatesNamespace: Sendable {
         signingKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> JWTTemplate {
-        return try await JwtTemplatesMethods.createJwtTemplate(
+        try await JwtTemplatesMethods.createJwtTemplate(
             config: config,
             name: name,
             claims: claims,
@@ -63,7 +63,7 @@ public final class JwtTemplatesNamespace: Sendable {
     ///
     /// Retrieve the details of a given JWT template
     public func get(templateId: String, requestOptions: RequestOptions? = nil) async throws -> JWTTemplate {
-        return try await JwtTemplatesMethods.getJwtTemplate(
+        try await JwtTemplatesMethods.getJwtTemplate(
             config: config,
             templateId: templateId,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class JwtTemplatesNamespace: Sendable {
         options: JwtTemplatesMethods.UpdateJWTTemplateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> JWTTemplate {
-        return try await JwtTemplatesMethods.updateJwtTemplate(
+        try await JwtTemplatesMethods.updateJwtTemplate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -89,7 +89,7 @@ public final class JwtTemplatesNamespace: Sendable {
     /// Deletes a JWT template by its identifier. Use `template_id` to select the template to remove. The response
     /// indicates whether the template was deleted.
     public func delete(templateId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await JwtTemplatesMethods.deleteJwtTemplate(
+        try await JwtTemplatesMethods.deleteJwtTemplate(
             config: config,
             templateId: templateId,
             requestOptions: requestOptions

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationInvitationsMethods {
+public extension OrganizationInvitationsMethods {
     /// Use this request to get an existing organization invitation by ID.
     ///
     /// - Parameters:
     ///   - organizationId: The organization ID.
     ///   - invitationId: The organization invitation ID.
-    public static func getOrganizationInvitation(
+    static func getOrganizationInvitation(
         config: ClientConfig,
         organizationId: String,
         invitationId: String,
@@ -25,7 +25,7 @@ extension OrganizationInvitationsMethods {
                 "/organizations/",
                 sdkPathParameter("organization_id", organizationId),
                 "/invitations/",
-                sdkPathParameter("invitation_id", invitationId)
+                sdkPathParameter("invitation_id", invitationId),
             ].joined(),
             config: config,
             decoder: .json,

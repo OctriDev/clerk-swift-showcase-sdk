@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailAddressesMethods {
+public extension EmailAddressesMethods {
     /// Checks a one-time code against the verification identified by verification_id, and returns the verification with
     /// its updated status (`verified`, `unverified`, `expired`, or `failed`) and attempt count, so a backend driving
     /// its own frontend can react on every attempt — an incorrect or expired code is reported through the status, not
@@ -22,7 +22,7 @@ extension EmailAddressesMethods {
     ///   - verificationId: The ID of the verification to check, such as one returned
     ///     by prepare_verification
     ///   - code: The verification code that was sent to the email address
-    public static func attemptEmailAddressVerification(
+    static func attemptEmailAddressVerification(
         config: ClientConfig,
         emailAddressId: String,
         verificationId: String,
@@ -36,7 +36,7 @@ extension EmailAddressesMethods {
             [
                 "/email_addresses/",
                 sdkPathParameter("email_address_id", emailAddressId),
-                "/attempt_verification"
+                "/attempt_verification",
             ].joined(),
             config: config,
             body: requestBody,
@@ -48,7 +48,7 @@ extension EmailAddressesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,7 +61,7 @@ struct AttemptEmailAddressVerificationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.verificationId, forKey: SdkCodingKey("verification_id"))
-        try keyedContainer.encode(self.code, forKey: SdkCodingKey("code"))
+        try keyedContainer.encode(verificationId, forKey: SdkCodingKey("verification_id"))
+        try keyedContainer.encode(code, forKey: SdkCodingKey("code"))
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum ClientsMethods {}
 
-extension ClientsMethods {
+public extension ClientsMethods {
     /// Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients
     /// appearing first. Warning: the endpoint is being deprecated and will be removed in future versions.
     ///
@@ -23,30 +23,35 @@ extension ClientsMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func listClients(
+    static func listClients(
         config: ClientConfig,
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Client] {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
-        let responseEnvelope: SdkResponse<[Client]> = try await sdkRequest("GET", "/clients", config: config, query: [
-            SdkQueryParameter("paginated", value: paginated),
-            SdkQueryParameter("limit", value: limit),
-            SdkQueryParameter("offset", value: offset),
-        ],
-        decoder: .json,
-        operationId: "listClients",
-        options: requestOptions,
-        errors: ["400": ClerkErrors.self, "401": ClerkErrors.self, "410": ClerkErrors.self, "422": ClerkErrors.self])
+        let responseEnvelope: SdkResponse<[Client]> = try await sdkRequest(
+            "GET",
+            "/clients",
+            config: config,
+            query: [
+                SdkQueryParameter("paginated", value: paginated),
+                SdkQueryParameter("limit", value: limit),
+                SdkQueryParameter("offset", value: offset),
+            ],
+            decoder: .json,
+            operationId: "listClients",
+            options: requestOptions,
+            errors: ["400": ClerkErrors.self, "401": ClerkErrors.self, "410": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -57,7 +62,7 @@ extension ClientsMethods {
     ///
     /// - Parameters:
     ///   - clientId: Client ID.
-    public static func getClient(
+    static func getClient(
         config: ClientConfig,
         clientId: String,
         requestOptions: RequestOptions? = nil

@@ -9,11 +9,11 @@ import Foundation
 
 public enum DomainsMethods {}
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// Use this endpoint to get a list of all domains for an instance. The response will contain the primary domain for
     /// the instance and any satellite domains. Each domain in the response contains information about the URLs where
     /// Clerk operates and the required CNAME targets.
-    public static func listDomains(
+    static func listDomains(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> Domains {
@@ -45,7 +45,7 @@ extension DomainsMethods {
     ///     domain.
     ///   - proxyUrl: The full URL of the proxy which will forward requests to the
     ///     Clerk Frontend API for this domain. Applicable only to production instances.
-    public static func addDomain(
+    static func addDomain(
         config: ClientConfig,
         name: String,
         isSatellite: Bool,
@@ -78,9 +78,9 @@ extension DomainsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.isSatellite, forKey: SdkCodingKey("is_satellite"))
-            try keyedContainer.encodeIfPresent(self.proxyUrl, forKey: SdkCodingKey("proxy_url"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(isSatellite, forKey: SdkCodingKey("is_satellite"))
+            try keyedContainer.encodeIfPresent(proxyUrl, forKey: SdkCodingKey("proxy_url"))
         }
     }
 
@@ -90,7 +90,7 @@ extension DomainsMethods {
     ///
     /// - Parameters:
     ///   - domainId: The ID of the domain that will be deleted.
-    public static func deleteDomain(
+    static func deleteDomain(
         config: ClientConfig,
         domainId: String,
         requestOptions: RequestOptions? = nil

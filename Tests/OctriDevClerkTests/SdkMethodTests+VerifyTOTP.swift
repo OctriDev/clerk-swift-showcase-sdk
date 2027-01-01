@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("VerifyTOTP")
         let actual = try await client.users.verifyTotp(
-                    userId: "user-1",
-                    code: "code"
-                )
+            userId: "user-1",
+            code: "code"
+        )
         try example.expect(actual)
     }
 }

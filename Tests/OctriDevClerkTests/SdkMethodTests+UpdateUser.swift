@@ -10,35 +10,35 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateUser")
         let actual = try await client.users.update(
-                    options: UsersMethods.UpdateUserOptions(
-                        userId: "user-1",
-                        externalId: "external-1",
-                        firstName: "Example Name",
-                        lastName: "Example Name",
-                        locale: "locale",
-                        timezone: "2024-01-01T00:00:00Z",
-                        primaryEmailAddressId: "primary_email_address-1",
-                        notifyPrimaryEmailAddressChanged: false,
-                        primaryPhoneNumberId: "primary_phone_number-1",
-                        primaryWeb3WalletId: "primary_web3_wallet-1",
-                        username: "Example Name",
-                        profileImageId: "profile_image-1",
-                        password: "password",
-                        passwordDigest: "password_digest",
-                        passwordHasher: example.argument("passwordHasher"),
-                        skipPasswordChecks: false,
-                        signOutOfOtherSessions: false,
-                        totpSecret: "totp_secret",
-                        backupCodes: ["backup_codes"],
-                        deleteSelfEnabled: false,
-                        createOrganizationEnabled: false,
-                        legalAcceptedAt: "2024-01-01T00:00:00Z",
-                        skipLegalChecks: false,
-                        createOrganizationsLimit: 1,
-                        createdAt: "2024-01-01T00:00:00Z",
-                        bypassClientTrust: false
-                    )
-                )
+            options: UsersMethods.UpdateUserOptions(
+                userId: "user-1",
+                externalId: "external-1",
+                firstName: "Example Name",
+                lastName: "Example Name",
+                locale: "locale",
+                timezone: "2024-01-01T00:00:00Z",
+                primaryEmailAddressId: "primary_email_address-1",
+                notifyPrimaryEmailAddressChanged: false,
+                primaryPhoneNumberId: "primary_phone_number-1",
+                primaryWeb3WalletId: "primary_web3_wallet-1",
+                username: "Example Name",
+                profileImageId: "profile_image-1",
+                password: "password",
+                passwordDigest: "password_digest",
+                passwordHasher: example.argument("passwordHasher"),
+                skipPasswordChecks: false,
+                signOutOfOtherSessions: false,
+                totpSecret: "totp_secret",
+                backupCodes: ["backup_codes"],
+                deleteSelfEnabled: false,
+                createOrganizationEnabled: false,
+                legalAcceptedAt: "2024-01-01T00:00:00Z",
+                skipLegalChecks: false,
+                createOrganizationsLimit: 1,
+                createdAt: "2024-01-01T00:00:00Z",
+                bypassClientTrust: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -46,36 +46,36 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateUser", "400")
         await example.expectError(400) {
-        try await client.users.update(
-                    options: UsersMethods.UpdateUserOptions(
-                        userId: "user-1",
-                        externalId: "external-1",
-                        firstName: "Example Name",
-                        lastName: "Example Name",
-                        locale: "locale",
-                        timezone: "2024-01-01T00:00:00Z",
-                        primaryEmailAddressId: "primary_email_address-1",
-                        notifyPrimaryEmailAddressChanged: false,
-                        primaryPhoneNumberId: "primary_phone_number-1",
-                        primaryWeb3WalletId: "primary_web3_wallet-1",
-                        username: "Example Name",
-                        profileImageId: "profile_image-1",
-                        password: "password",
-                        passwordDigest: "password_digest",
-                        passwordHasher: example.argument("passwordHasher"),
-                        skipPasswordChecks: false,
-                        signOutOfOtherSessions: false,
-                        totpSecret: "totp_secret",
-                        backupCodes: ["backup_codes"],
-                        deleteSelfEnabled: false,
-                        createOrganizationEnabled: false,
-                        legalAcceptedAt: "2024-01-01T00:00:00Z",
-                        skipLegalChecks: false,
-                        createOrganizationsLimit: 1,
-                        createdAt: "2024-01-01T00:00:00Z",
-                        bypassClientTrust: false
-                    )
+            try await client.users.update(
+                options: UsersMethods.UpdateUserOptions(
+                    userId: "user-1",
+                    externalId: "external-1",
+                    firstName: "Example Name",
+                    lastName: "Example Name",
+                    locale: "locale",
+                    timezone: "2024-01-01T00:00:00Z",
+                    primaryEmailAddressId: "primary_email_address-1",
+                    notifyPrimaryEmailAddressChanged: false,
+                    primaryPhoneNumberId: "primary_phone_number-1",
+                    primaryWeb3WalletId: "primary_web3_wallet-1",
+                    username: "Example Name",
+                    profileImageId: "profile_image-1",
+                    password: "password",
+                    passwordDigest: "password_digest",
+                    passwordHasher: example.argument("passwordHasher"),
+                    skipPasswordChecks: false,
+                    signOutOfOtherSessions: false,
+                    totpSecret: "totp_secret",
+                    backupCodes: ["backup_codes"],
+                    deleteSelfEnabled: false,
+                    createOrganizationEnabled: false,
+                    legalAcceptedAt: "2024-01-01T00:00:00Z",
+                    skipLegalChecks: false,
+                    createOrganizationsLimit: 1,
+                    createdAt: "2024-01-01T00:00:00Z",
+                    bypassClientTrust: false
                 )
+            )
         }
     }
 }

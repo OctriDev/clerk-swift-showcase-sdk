@@ -45,7 +45,7 @@ extension InvitationsMethods {
         templateSlug: CreateInvitationRequestBodyTemplateSlug? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Invitation {
-        if let expiresInDays = expiresInDays {
+        if let expiresInDays {
             try validateRange("expires_in_days", Double(expiresInDays), min: 1, max: 365)
         }
 
@@ -89,13 +89,13 @@ extension InvitationsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.emailAddress, forKey: SdkCodingKey("email_address"))
-            try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-            try keyedContainer.encodeIfPresent(self.redirectUrl, forKey: SdkCodingKey("redirect_url"))
-            try keyedContainer.encodeIfPresent(self.notify, forKey: SdkCodingKey("notify"))
-            try keyedContainer.encodeIfPresent(self.ignoreExisting, forKey: SdkCodingKey("ignore_existing"))
-            try keyedContainer.encodeIfPresent(self.expiresInDays, forKey: SdkCodingKey("expires_in_days"))
-            try keyedContainer.encodeIfPresent(self.templateSlug, forKey: SdkCodingKey("template_slug"))
+            try keyedContainer.encode(emailAddress, forKey: SdkCodingKey("email_address"))
+            try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+            try keyedContainer.encodeIfPresent(redirectUrl, forKey: SdkCodingKey("redirect_url"))
+            try keyedContainer.encodeIfPresent(notify, forKey: SdkCodingKey("notify"))
+            try keyedContainer.encodeIfPresent(ignoreExisting, forKey: SdkCodingKey("ignore_existing"))
+            try keyedContainer.encodeIfPresent(expiresInDays, forKey: SdkCodingKey("expires_in_days"))
+            try keyedContainer.encodeIfPresent(templateSlug, forKey: SdkCodingKey("template_slug"))
         }
     }
 }

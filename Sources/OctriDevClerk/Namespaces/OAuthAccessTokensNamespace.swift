@@ -21,7 +21,7 @@ public final class OAuthAccessTokensNamespace: Sendable {
         secret: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerifyOAuthAccessTokenResponse {
-        return try await OAuthAccessTokensMethods.verifyOAuthAccessToken(
+        try await OAuthAccessTokensMethods.verifyOAuthAccessToken(
             config: config,
             accessToken: accessToken,
             secret: secret,

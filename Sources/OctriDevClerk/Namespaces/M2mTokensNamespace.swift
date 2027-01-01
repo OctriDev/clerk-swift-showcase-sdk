@@ -25,7 +25,7 @@ public final class M2mTokensNamespace: Sendable {
         minRemainingTtlSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateM2MTokenResponse {
-        return try await M2mTokensMethods.createM2mToken(
+        try await M2mTokensMethods.createM2mToken(
             config: config,
             tokenFormat: tokenFormat,
             secondsUntilExpiration: secondsUntilExpiration,
@@ -53,7 +53,7 @@ public final class M2mTokensNamespace: Sendable {
         offset: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetM2MTokensResponse {
-        return try await M2mTokensMethods.getM2mTokens(
+        try await M2mTokensMethods.getM2mTokens(
             config: config,
             subject: subject,
             revoked: revoked,
@@ -78,7 +78,7 @@ public final class M2mTokensNamespace: Sendable {
         revocationReason: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RevokeM2MTokenResponse {
-        return try await M2mTokensMethods.revokeM2mToken(
+        try await M2mTokensMethods.revokeM2mToken(
             config: config,
             m2mTokenId: m2mTokenId,
             revocationReason: revocationReason,
@@ -95,6 +95,6 @@ public final class M2mTokensNamespace: Sendable {
     /// associated with the Machine Secret Key. - When verifying a M2M Token with a Clerk Secret Key, any token on the
     /// Instance can be verified.
     public func verify(token: String, requestOptions: RequestOptions? = nil) async throws -> VerifyM2MTokenResponse {
-        return try await M2mTokensMethods.verifyM2mToken(config: config, token: token, requestOptions: requestOptions)
+        try await M2mTokensMethods.verifyM2mToken(config: config, token: token, requestOptions: requestOptions)
     }
 }

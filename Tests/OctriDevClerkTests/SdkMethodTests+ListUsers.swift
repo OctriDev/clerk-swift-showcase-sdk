@@ -10,35 +10,35 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listUsers")
         let actual = try await client.users.list(
-                    options: UsersMethods.ListUsersOptions(
-                        emailAddress: ["user@example.com"],
-                        phoneNumber: ["+15555550100"],
-                        externalId: ["external-1"],
-                        username: ["Example Name"],
-                        web3Wallet: ["web3_wallet"],
-                        userId: ["user-1"],
-                        organizationId: ["organization-1"],
-                        query: "query",
-                        emailAddressQuery: "user@example.com",
-                        phoneNumberQuery: "+15555550100",
-                        usernameQuery: "Example Name",
-                        nameQuery: "Example Name",
-                        banned: false,
-                        lastActiveAtBefore: 1700690400000,
-                        lastActiveAtAfter: 1700690400000,
-                        lastActiveAtSince: 1700690400000,
-                        createdAtBefore: 1730160000000,
-                        createdAtAfter: 1730160000000,
-                        lastSignInAtBefore: 1700690400000,
-                        lastSignInAtAfter: 1700690400000,
-                        provider: "provider",
-                        providerUserId: ["provider_user-1"],
-                        limit: 10,
-                        offset: 0,
-                        startingAfter: "starting_after",
-                        orderBy: "-created_at"
-                    )
-                )
+            options: UsersMethods.ListUsersOptions(
+                emailAddress: ["user@example.com"],
+                phoneNumber: ["+15555550100"],
+                externalId: ["external-1"],
+                username: ["Example Name"],
+                web3Wallet: ["web3_wallet"],
+                userId: ["user-1"],
+                organizationId: ["organization-1"],
+                query: "query",
+                emailAddressQuery: "user@example.com",
+                phoneNumberQuery: "+15555550100",
+                usernameQuery: "Example Name",
+                nameQuery: "Example Name",
+                banned: false,
+                lastActiveAtBefore: 1_700_690_400_000,
+                lastActiveAtAfter: 1_700_690_400_000,
+                lastActiveAtSince: 1_700_690_400_000,
+                createdAtBefore: 1_730_160_000_000,
+                createdAtAfter: 1_730_160_000_000,
+                lastSignInAtBefore: 1_700_690_400_000,
+                lastSignInAtAfter: 1_700_690_400_000,
+                provider: "provider",
+                providerUserId: ["provider_user-1"],
+                limit: 10,
+                offset: 0,
+                startingAfter: "starting_after",
+                orderBy: "-created_at"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -46,36 +46,36 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listUsers", "400")
         await example.expectError(400) {
-        try await client.users.list(
-                    options: UsersMethods.ListUsersOptions(
-                        emailAddress: ["user@example.com"],
-                        phoneNumber: ["+15555550100"],
-                        externalId: ["external-1"],
-                        username: ["Example Name"],
-                        web3Wallet: ["web3_wallet"],
-                        userId: ["user-1"],
-                        organizationId: ["organization-1"],
-                        query: "query",
-                        emailAddressQuery: "user@example.com",
-                        phoneNumberQuery: "+15555550100",
-                        usernameQuery: "Example Name",
-                        nameQuery: "Example Name",
-                        banned: false,
-                        lastActiveAtBefore: 1700690400000,
-                        lastActiveAtAfter: 1700690400000,
-                        lastActiveAtSince: 1700690400000,
-                        createdAtBefore: 1730160000000,
-                        createdAtAfter: 1730160000000,
-                        lastSignInAtBefore: 1700690400000,
-                        lastSignInAtAfter: 1700690400000,
-                        provider: "provider",
-                        providerUserId: ["provider_user-1"],
-                        limit: 10,
-                        offset: 0,
-                        startingAfter: "starting_after",
-                        orderBy: "-created_at"
-                    )
+            try await client.users.list(
+                options: UsersMethods.ListUsersOptions(
+                    emailAddress: ["user@example.com"],
+                    phoneNumber: ["+15555550100"],
+                    externalId: ["external-1"],
+                    username: ["Example Name"],
+                    web3Wallet: ["web3_wallet"],
+                    userId: ["user-1"],
+                    organizationId: ["organization-1"],
+                    query: "query",
+                    emailAddressQuery: "user@example.com",
+                    phoneNumberQuery: "+15555550100",
+                    usernameQuery: "Example Name",
+                    nameQuery: "Example Name",
+                    banned: false,
+                    lastActiveAtBefore: 1_700_690_400_000,
+                    lastActiveAtAfter: 1_700_690_400_000,
+                    lastActiveAtSince: 1_700_690_400_000,
+                    createdAtBefore: 1_730_160_000_000,
+                    createdAtAfter: 1_730_160_000_000,
+                    lastSignInAtBefore: 1_700_690_400_000,
+                    lastSignInAtAfter: 1_700_690_400_000,
+                    provider: "provider",
+                    providerUserId: ["provider_user-1"],
+                    limit: 10,
+                    offset: 0,
+                    startingAfter: "starting_after",
+                    orderBy: "-created_at"
                 )
+            )
         }
     }
 }

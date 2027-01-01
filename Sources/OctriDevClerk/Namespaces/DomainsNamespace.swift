@@ -17,7 +17,7 @@ public final class DomainsNamespace: Sendable {
     /// the instance and any satellite domains. Each domain in the response contains information about the URLs where
     /// Clerk operates and the required CNAME targets.
     public func list(requestOptions: RequestOptions? = nil) async throws -> Domains {
-        return try await DomainsMethods.listDomains(config: config, requestOptions: requestOptions)
+        try await DomainsMethods.listDomains(config: config, requestOptions: requestOptions)
     }
 
     /// Add a new domain for your instance. Useful in the case of multi-domain instances, allows adding satellite
@@ -35,7 +35,7 @@ public final class DomainsNamespace: Sendable {
         proxyUrl: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Domain {
-        return try await DomainsMethods.addDomain(
+        try await DomainsMethods.addDomain(
             config: config,
             name: name,
             isSatellite: isSatellite,
@@ -48,7 +48,7 @@ public final class DomainsNamespace: Sendable {
     /// domain returns 403 `domain_managed_by_integration` for applications in a Vercel-managed workspace; change the
     /// domain from the Vercel integration instead.
     public func delete(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await DomainsMethods.deleteDomain(config: config, domainId: domainId, requestOptions: requestOptions)
+        try await DomainsMethods.deleteDomain(config: config, domainId: domainId, requestOptions: requestOptions)
     }
 
     /// The `proxy_url` can be updated only for production instances. Update one of the instance's domains. Both primary
@@ -66,7 +66,7 @@ public final class DomainsNamespace: Sendable {
         isSecondary: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Domain {
-        return try await DomainsMethods.updateDomain(
+        try await DomainsMethods.updateDomain(
             config: config,
             domainId: domainId,
             name: name,

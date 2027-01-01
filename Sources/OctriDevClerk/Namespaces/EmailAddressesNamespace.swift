@@ -26,7 +26,7 @@ public final class EmailAddressesNamespace: Sendable {
         notifyPrimaryEmailAddressChanged: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmailAddress {
-        return try await EmailAddressesMethods.createEmailAddress(
+        try await EmailAddressesMethods.createEmailAddress(
             config: config,
             userId: userId,
             emailAddress: emailAddress,
@@ -45,7 +45,7 @@ public final class EmailAddressesNamespace: Sendable {
         emailAddressId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmailAddress {
-        return try await EmailAddressesMethods.getEmailAddress(
+        try await EmailAddressesMethods.getEmailAddress(
             config: config,
             emailAddressId: emailAddressId,
             requestOptions: requestOptions
@@ -60,7 +60,7 @@ public final class EmailAddressesNamespace: Sendable {
         emailAddressId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await EmailAddressesMethods.deleteEmailAddress(
+        try await EmailAddressesMethods.deleteEmailAddress(
             config: config,
             emailAddressId: emailAddressId,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class EmailAddressesNamespace: Sendable {
         notifyPrimaryEmailAddressChanged: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmailAddress {
-        return try await EmailAddressesMethods.updateEmailAddress(
+        try await EmailAddressesMethods.updateEmailAddress(
             config: config,
             emailAddressId: emailAddressId,
             verified: verified,
@@ -96,7 +96,7 @@ public final class EmailAddressesNamespace: Sendable {
         emailAddressId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerificationResponse {
-        return try await EmailAddressesMethods.prepareEmailAddressVerification(
+        try await EmailAddressesMethods.prepareEmailAddressVerification(
             config: config,
             emailAddressId: emailAddressId,
             requestOptions: requestOptions
@@ -117,7 +117,7 @@ public final class EmailAddressesNamespace: Sendable {
         code: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerificationResponse {
-        return try await EmailAddressesMethods.attemptEmailAddressVerification(
+        try await EmailAddressesMethods.attemptEmailAddressVerification(
             config: config,
             emailAddressId: emailAddressId,
             verificationId: verificationId,
@@ -142,7 +142,7 @@ public final class EmailAddressesNamespace: Sendable {
         notifyPrimaryEmailAddressChanged: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmailAddress {
-        return try await EmailAddressesMethods.replaceUserEmailAddress(
+        try await EmailAddressesMethods.replaceUserEmailAddress(
             config: config,
             userId: userId,
             emailAddress: emailAddress,

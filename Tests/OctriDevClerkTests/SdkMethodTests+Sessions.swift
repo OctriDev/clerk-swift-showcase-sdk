@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSession")
         let actual = try await client.sessions.create(
-                    userId: "user-1",
-                    activeOrganizationId: "active_organization-1"
-                )
+            userId: "user-1",
+            activeOrganizationId: "active_organization-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createSession", "400")
         await example.expectError(400) {
-        try await client.sessions.create(
-                    userId: "user-1",
-                    activeOrganizationId: "active_organization-1"
-                )
+            try await client.sessions.create(
+                userId: "user-1",
+                activeOrganizationId: "active_organization-1"
+            )
         }
     }
 
@@ -31,9 +31,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSessionToken")
         let actual = try await client.sessions.createToken(
-                    sessionId: "session-1",
-                    expiresInSeconds: 30
-                )
+            sessionId: "session-1",
+            expiresInSeconds: 30
+        )
         try example.expect(actual)
     }
 
@@ -41,10 +41,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("CreateSessionToken", "401")
         await example.expectError(401) {
-        try await client.sessions.createToken(
-                    sessionId: "session-1",
-                    expiresInSeconds: 30
-                )
+            try await client.sessions.createToken(
+                sessionId: "session-1",
+                expiresInSeconds: 30
+            )
         }
     }
 
@@ -52,10 +52,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSessionTokenFromTemplate")
         let actual = try await client.sessions.createTokenFromTemplate(
-                    sessionId: "session-1",
-                    templateName: "Example Name",
-                    expiresInSeconds: 30
-                )
+            sessionId: "session-1",
+            templateName: "Example Name",
+            expiresInSeconds: 30
+        )
         try example.expect(actual)
     }
 
@@ -63,11 +63,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("CreateSessionTokenFromTemplate", "401")
         await example.expectError(401) {
-        try await client.sessions.createTokenFromTemplate(
-                    sessionId: "session-1",
-                    templateName: "Example Name",
-                    expiresInSeconds: 30
-                )
+            try await client.sessions.createTokenFromTemplate(
+                sessionId: "session-1",
+                templateName: "Example Name",
+                expiresInSeconds: 30
+            )
         }
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetReverification")
         let actual = try await client.sessions.getReverification(
-                    sessionId: "session-1",
-                    reverificationId: "reverification-1"
-                )
+            sessionId: "session-1",
+            reverificationId: "reverification-1"
+        )
         try example.expect(actual)
     }
 
@@ -85,10 +85,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetReverification", "400")
         await example.expectError(400) {
-        try await client.sessions.getReverification(
-                    sessionId: "session-1",
-                    reverificationId: "reverification-1"
-                )
+            try await client.sessions.getReverification(
+                sessionId: "session-1",
+                reverificationId: "reverification-1"
+            )
         }
     }
 
@@ -96,8 +96,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetSession")
         let actual = try await client.sessions.get(
-                    sessionId: "session-1"
-                )
+            sessionId: "session-1"
+        )
         try example.expect(actual)
     }
 
@@ -105,9 +105,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetSession", "400")
         await example.expectError(400) {
-        try await client.sessions.get(
-                    sessionId: "session-1"
-                )
+            try await client.sessions.get(
+                sessionId: "session-1"
+            )
         }
     }
 
@@ -115,13 +115,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSessions")
         let actual = try await client.sessions.list(
-                    clientId: "client-1",
-                    userId: "user-1",
-                    status: example.argument("status"),
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            clientId: "client-1",
+            userId: "user-1",
+            status: example.argument("status"),
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -129,14 +129,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listSessions", "400")
         await example.expectError(400) {
-        try await client.sessions.list(
-                    clientId: "client-1",
-                    userId: "user-1",
-                    status: example.argument("status"),
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.sessions.list(
+                clientId: "client-1",
+                userId: "user-1",
+                status: example.argument("status"),
+                paginated: false,
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -144,14 +144,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RefreshSession")
         let actual = try await client.sessions.refresh(
-                    sessionId: "session-1",
-                    expiredToken: "expired_token",
-                    refreshToken: "refresh_token",
-                    requestOrigin: "request_origin",
-                    requestHeaders: example.argument("requestHeaders"),
-                    format: example.argument("format"),
-                    requestOriginatingIp: "request_originating_ip"
-                )
+            sessionId: "session-1",
+            expiredToken: "expired_token",
+            refreshToken: "refresh_token",
+            requestOrigin: "request_origin",
+            requestHeaders: example.argument("requestHeaders"),
+            format: example.argument("format"),
+            requestOriginatingIp: "request_originating_ip"
+        )
         try example.expect(actual)
     }
 
@@ -159,15 +159,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RefreshSession", "400")
         await example.expectError(400) {
-        try await client.sessions.refresh(
-                    sessionId: "session-1",
-                    expiredToken: "expired_token",
-                    refreshToken: "refresh_token",
-                    requestOrigin: "request_origin",
-                    requestHeaders: example.argument("requestHeaders"),
-                    format: example.argument("format"),
-                    requestOriginatingIp: "request_originating_ip"
-                )
+            try await client.sessions.refresh(
+                sessionId: "session-1",
+                expiredToken: "expired_token",
+                refreshToken: "refresh_token",
+                requestOrigin: "request_origin",
+                requestHeaders: example.argument("requestHeaders"),
+                format: example.argument("format"),
+                requestOriginatingIp: "request_originating_ip"
+            )
         }
     }
 
@@ -175,8 +175,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RevokeSession")
         let actual = try await client.sessions.revoke(
-                    sessionId: "session-1"
-                )
+            sessionId: "session-1"
+        )
         try example.expect(actual)
     }
 
@@ -184,9 +184,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevokeSession", "400")
         await example.expectError(400) {
-        try await client.sessions.revoke(
-                    sessionId: "session-1"
-                )
+            try await client.sessions.revoke(
+                sessionId: "session-1"
+            )
         }
     }
 }

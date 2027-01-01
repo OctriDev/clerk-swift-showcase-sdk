@@ -24,16 +24,16 @@ public struct CreateActorTokenRequestBodyActor: Codable, Sendable {
     }
 }
 
-extension CreateActorTokenRequestBodyActor {
-    public init(from decoder: Decoder) throws {
+public extension CreateActorTokenRequestBodyActor {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sub = try container.sdkDecodeRequired(.sub)
+        sub = try container.sdkDecodeRequired(.sub)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension CreateActorTokenRequestBodyActor {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateActorTokenRequestBodyActor {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(sub, forKey: .sub)

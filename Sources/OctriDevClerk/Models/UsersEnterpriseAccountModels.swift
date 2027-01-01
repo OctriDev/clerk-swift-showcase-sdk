@@ -47,7 +47,7 @@ public struct EnterpriseAccount: Codable, Sendable {
         active: Bool,
         emailAddress: String,
         verification: EnterpriseAccountVerification?,
-        `protocol`: EnterpriseAccountProtocol? = nil,
+        protocol: EnterpriseAccountProtocol? = nil,
         firstName: String? = nil,
         lastName: String? = nil,
         providerUserId: String? = nil,
@@ -62,7 +62,7 @@ public struct EnterpriseAccount: Codable, Sendable {
         self.active = active
         self.emailAddress = emailAddress
         self.verification = verification
-        self.`protocol` = `protocol`
+        self.protocol = `protocol`
         self.firstName = firstName
         self.lastName = lastName
         self.providerUserId = providerUserId
@@ -73,23 +73,23 @@ public struct EnterpriseAccount: Codable, Sendable {
     }
 }
 
-extension EnterpriseAccount {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.`protocol` = try container.sdkDecodeIfPresent(.`protocol`)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.providerUserId = try container.sdkDecodeIfPresent(.providerUserId)
-        self.enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
-        self.publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
-        self.enterpriseConnection = try container.sdkDecodeIfPresent(.enterpriseConnection)
-        self.lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        provider = try container.sdkDecodeRequired(.provider)
+        active = try container.sdkDecodeRequired(.active)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        self.protocol = try container.sdkDecodeIfPresent(.protocol)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        providerUserId = try container.sdkDecodeIfPresent(.providerUserId)
+        enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
+        publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
+        enterpriseConnection = try container.sdkDecodeIfPresent(.enterpriseConnection)
+        lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
     }
 }
 
@@ -125,14 +125,14 @@ public struct Passkey: Codable, Sendable {
     }
 }
 
-extension Passkey {
-    public init(from decoder: Decoder) throws {
+public extension Passkey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        object = try container.sdkDecodeRequired(.object)
+        name = try container.sdkDecodeRequired(.name)
+        lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -141,7 +141,6 @@ public indirect enum VerificationGoogleOneTapError: Sendable {
 }
 
 extension VerificationGoogleOneTapError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ClerkError.self) {
@@ -369,67 +368,67 @@ extension User {
     }
 }
 
-extension User {
+public extension User {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            sdkRequiredFields: try container.sdkDecodeRequired(.id),
-            object: try container.sdkDecodeRequired(.object),
-            externalId: try container.sdkDecodeIfPresent(.externalId),
-            primaryEmailAddressId: try container.sdkDecodeIfPresent(.primaryEmailAddressId),
-            primaryPhoneNumberId: try container.sdkDecodeIfPresent(.primaryPhoneNumberId),
-            primaryWeb3WalletId: try container.sdkDecodeIfPresent(.primaryWeb3WalletId),
-            username: try container.sdkDecodeIfPresent(.username),
-            firstName: try container.sdkDecodeIfPresent(.firstName),
-            lastName: try container.sdkDecodeIfPresent(.lastName),
-            hasImage: try container.sdkDecodeRequired(.hasImage),
-            publicMetadata: try container.sdkDecodeRequired(.publicMetadata),
-            emailAddresses: try container.sdkDecodeRequired(.emailAddresses),
-            phoneNumbers: try container.sdkDecodeRequired(.phoneNumbers),
-            web3Wallets: try container.sdkDecodeRequired(.web3Wallets),
-            passkeys: try container.sdkDecodeRequired(.passkeys),
-            passwordEnabled: try container.sdkDecodeRequired(.passwordEnabled),
-            twoFactorEnabled: try container.sdkDecodeRequired(.twoFactorEnabled),
-            totpEnabled: try container.sdkDecodeRequired(.totpEnabled),
-            backupCodeEnabled: try container.sdkDecodeRequired(.backupCodeEnabled),
-            mfaEnabledAt: try container.sdkDecodeIfPresent(.mfaEnabledAt),
-            mfaDisabledAt: try container.sdkDecodeIfPresent(.mfaDisabledAt),
-            externalAccounts: try container.sdkDecodeRequired(.externalAccounts),
-            samlAccounts: try container.sdkDecodeRequired(.samlAccounts),
-            enterpriseAccounts: try container.sdkDecodeRequired(.enterpriseAccounts),
-            lastSignInAt: try container.sdkDecodeIfPresent(.lastSignInAt),
-            banned: try container.sdkDecodeRequired(.banned),
-            locked: try container.sdkDecodeRequired(.locked),
-            lockoutExpiresInSeconds: try container.sdkDecodeIfPresent(.lockoutExpiresInSeconds),
-            verificationAttemptsRemaining: try container.sdkDecodeIfPresent(.verificationAttemptsRemaining),
-            updatedAt: try container.sdkDecodeRequired(.updatedAt),
-            createdAt: try container.sdkDecodeRequired(.createdAt),
-            deleteSelfEnabled: try container.sdkDecodeRequired(.deleteSelfEnabled),
-            createOrganizationEnabled: try container.sdkDecodeRequired(.createOrganizationEnabled),
-            lastActiveAt: try container.sdkDecodeIfPresent(.lastActiveAt),
-            legalAcceptedAt: try container.sdkDecodeIfPresent(.legalAcceptedAt)
+        try self.init(
+            sdkRequiredFields: container.sdkDecodeRequired(.id),
+            object: container.sdkDecodeRequired(.object),
+            externalId: container.sdkDecodeIfPresent(.externalId),
+            primaryEmailAddressId: container.sdkDecodeIfPresent(.primaryEmailAddressId),
+            primaryPhoneNumberId: container.sdkDecodeIfPresent(.primaryPhoneNumberId),
+            primaryWeb3WalletId: container.sdkDecodeIfPresent(.primaryWeb3WalletId),
+            username: container.sdkDecodeIfPresent(.username),
+            firstName: container.sdkDecodeIfPresent(.firstName),
+            lastName: container.sdkDecodeIfPresent(.lastName),
+            hasImage: container.sdkDecodeRequired(.hasImage),
+            publicMetadata: container.sdkDecodeRequired(.publicMetadata),
+            emailAddresses: container.sdkDecodeRequired(.emailAddresses),
+            phoneNumbers: container.sdkDecodeRequired(.phoneNumbers),
+            web3Wallets: container.sdkDecodeRequired(.web3Wallets),
+            passkeys: container.sdkDecodeRequired(.passkeys),
+            passwordEnabled: container.sdkDecodeRequired(.passwordEnabled),
+            twoFactorEnabled: container.sdkDecodeRequired(.twoFactorEnabled),
+            totpEnabled: container.sdkDecodeRequired(.totpEnabled),
+            backupCodeEnabled: container.sdkDecodeRequired(.backupCodeEnabled),
+            mfaEnabledAt: container.sdkDecodeIfPresent(.mfaEnabledAt),
+            mfaDisabledAt: container.sdkDecodeIfPresent(.mfaDisabledAt),
+            externalAccounts: container.sdkDecodeRequired(.externalAccounts),
+            samlAccounts: container.sdkDecodeRequired(.samlAccounts),
+            enterpriseAccounts: container.sdkDecodeRequired(.enterpriseAccounts),
+            lastSignInAt: container.sdkDecodeIfPresent(.lastSignInAt),
+            banned: container.sdkDecodeRequired(.banned),
+            locked: container.sdkDecodeRequired(.locked),
+            lockoutExpiresInSeconds: container.sdkDecodeIfPresent(.lockoutExpiresInSeconds),
+            verificationAttemptsRemaining: container.sdkDecodeIfPresent(.verificationAttemptsRemaining),
+            updatedAt: container.sdkDecodeRequired(.updatedAt),
+            createdAt: container.sdkDecodeRequired(.createdAt),
+            deleteSelfEnabled: container.sdkDecodeRequired(.deleteSelfEnabled),
+            createOrganizationEnabled: container.sdkDecodeRequired(.createOrganizationEnabled),
+            lastActiveAt: container.sdkDecodeIfPresent(.lastActiveAt),
+            legalAcceptedAt: container.sdkDecodeIfPresent(.legalAcceptedAt)
         )
-        self.locale = try container.sdkDecodeIfPresent(.locale)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
-        self.profileImageUrl = try container.sdkDecodeIfPresent(.profileImageUrl)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
-        self.unsafeMetadata = try container.sdkDecodeIfPresent(.unsafeMetadata)
-        self.passwordLastUpdatedAt = try container.sdkDecodeIfPresent(.passwordLastUpdatedAt)
-        self.organizationMemberships = try container.sdkDecodeIfPresent(.organizationMemberships)
-        self.deprovisioned = try container.sdkDecodeIfPresent(.deprovisioned)
-        self.createOrganizationsLimit = try container.sdkDecodeIfPresent(.createOrganizationsLimit)
-        self.bypassClientTrust = try container.sdkDecodeIfPresent(.bypassClientTrust)
-        self.directories = try container.sdkDecodeIfPresent(.directories)
-        self.directory = try container.sdkDecodeIfPresent(.directory)
-        self.scim = try container.sdkDecodeIfPresent(.scim)
+        locale = try container.sdkDecodeIfPresent(.locale)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
+        profileImageUrl = try container.sdkDecodeIfPresent(.profileImageUrl)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
+        unsafeMetadata = try container.sdkDecodeIfPresent(.unsafeMetadata)
+        passwordLastUpdatedAt = try container.sdkDecodeIfPresent(.passwordLastUpdatedAt)
+        organizationMemberships = try container.sdkDecodeIfPresent(.organizationMemberships)
+        deprovisioned = try container.sdkDecodeIfPresent(.deprovisioned)
+        createOrganizationsLimit = try container.sdkDecodeIfPresent(.createOrganizationsLimit)
+        bypassClientTrust = try container.sdkDecodeIfPresent(.bypassClientTrust)
+        directories = try container.sdkDecodeIfPresent(.directories)
+        directory = try container.sdkDecodeIfPresent(.directory)
+        scim = try container.sdkDecodeIfPresent(.scim)
     }
 }
 
-extension User {
+public extension User {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         id: String,
         object: UserObject,
         externalId: String?,
@@ -584,16 +583,16 @@ public struct SCIMUserMetadata: Codable, Sendable {
     }
 }
 
-extension SCIMUserMetadata {
-    public init(from decoder: Decoder) throws {
+public extension SCIMUserMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.directoryName = try container.sdkDecodeRequired(.directoryName)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
-        self.directoryId = try container.sdkDecodeRequired(.directoryId)
-        self.directoryEnabled = try container.sdkDecodeRequired(.directoryEnabled)
-        self.externalId = try container.sdkDecodeIfPresent(.externalId)
-        self.groups = try container.sdkDecodeIfPresent(.groups)
+        id = try container.sdkDecodeRequired(.id)
+        directoryName = try container.sdkDecodeRequired(.directoryName)
+        provider = try container.sdkDecodeRequired(.provider)
+        enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
+        directoryId = try container.sdkDecodeRequired(.directoryId)
+        directoryEnabled = try container.sdkDecodeRequired(.directoryEnabled)
+        externalId = try container.sdkDecodeIfPresent(.externalId)
+        groups = try container.sdkDecodeIfPresent(.groups)
     }
 }

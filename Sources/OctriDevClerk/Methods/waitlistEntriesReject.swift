@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WaitlistEntriesMethods {
+public extension WaitlistEntriesMethods {
     /// Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id` path parameter to identify
     /// the entry to reject. Entries locked while a batch action is processing are unavailable for other actions.
     ///
@@ -15,7 +15,7 @@ extension WaitlistEntriesMethods {
     ///
     /// - Parameters:
     ///   - waitlistEntryId: The ID of the waitlist entry to reject
-    public static func rejectWaitlistEntry(
+    static func rejectWaitlistEntry(
         config: ClientConfig,
         waitlistEntryId: String,
         requestOptions: RequestOptions? = nil

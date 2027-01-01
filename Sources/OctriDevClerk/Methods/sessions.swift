@@ -9,7 +9,7 @@ import Foundation
 
 public enum SessionsMethods {}
 
-extension SessionsMethods {
+public extension SessionsMethods {
     /// Returns a list of sessions matching the provided criteria. The sessions are returned sorted by creation date,
     /// with the newest sessions appearing first. Note: This endpoint does not return all sessions that have ever
     /// existed. Old and inactive sessions are periodically cleaned up and will not be included in the results.
@@ -26,7 +26,7 @@ extension SessionsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listSessions(
+    static func listSessions(
         config: ClientConfig,
         clientId: String? = nil,
         userId: String? = nil,
@@ -36,26 +36,31 @@ extension SessionsMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Session] {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
-        let responseEnvelope: SdkResponse<[Session]> = try await sdkRequest("GET", "/sessions", config: config, query: [
-            SdkQueryParameter("client_id", value: clientId),
-            SdkQueryParameter("user_id", value: userId),
-            SdkQueryParameter("status", value: status),
-            SdkQueryParameter("paginated", value: paginated),
-            SdkQueryParameter("limit", value: limit),
-            SdkQueryParameter("offset", value: offset),
-        ],
-        decoder: .json,
-        operationId: "listSessions",
-        options: requestOptions,
-        errors: ["400": ClerkErrors.self, "401": ClerkErrors.self, "422": ClerkErrors.self])
+        let responseEnvelope: SdkResponse<[Session]> = try await sdkRequest(
+            "GET",
+            "/sessions",
+            config: config,
+            query: [
+                SdkQueryParameter("client_id", value: clientId),
+                SdkQueryParameter("user_id", value: userId),
+                SdkQueryParameter("status", value: status),
+                SdkQueryParameter("paginated", value: paginated),
+                SdkQueryParameter("limit", value: limit),
+                SdkQueryParameter("offset", value: offset),
+            ],
+            decoder: .json,
+            operationId: "listSessions",
+            options: requestOptions,
+            errors: ["400": ClerkErrors.self, "401": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -67,7 +72,7 @@ extension SessionsMethods {
     ///   - userId: The ID representing the user
     ///   - activeOrganizationId: The ID of the organization to set as active for this
     ///     session
-    public static func createSession(
+    static func createSession(
         config: ClientConfig,
         userId: String,
         activeOrganizationId: String? = nil,
@@ -95,7 +100,7 @@ struct CreateSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
-        try keyedContainer.encodeIfPresent(self.activeOrganizationId, forKey: SdkCodingKey("active_organization_id"))
+        try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encodeIfPresent(activeOrganizationId, forKey: SdkCodingKey("active_organization_id"))
     }
 }

@@ -22,7 +22,7 @@ public final class SignInTokensNamespace: Sendable {
         secondFactorVerification: CreateSignInTokenRequestBodySecondFactorVerification? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SignInToken {
-        return try await SignInTokensMethods.createSignInToken(
+        try await SignInTokensMethods.createSignInToken(
             config: config,
             userId: userId,
             orgId: orgId,
@@ -37,7 +37,7 @@ public final class SignInTokensNamespace: Sendable {
     ///
     /// Revokes a pending sign-in token
     public func revoke(signInTokenId: String, requestOptions: RequestOptions? = nil) async throws -> SignInToken {
-        return try await SignInTokensMethods.revokeSignInToken(
+        try await SignInTokensMethods.revokeSignInToken(
             config: config,
             signInTokenId: signInTokenId,
             requestOptions: requestOptions

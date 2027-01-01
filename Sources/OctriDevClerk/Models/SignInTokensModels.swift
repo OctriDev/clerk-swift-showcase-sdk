@@ -48,17 +48,17 @@ public struct SignInToken: Codable, Sendable, SdkResource {
     }
 }
 
-extension SignInToken {
-    public init(from decoder: Decoder) throws {
+public extension SignInToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.token = try container.sdkDecodeIfPresent(.token)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
+        userId = try container.sdkDecodeRequired(.userId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        token = try container.sdkDecodeIfPresent(.token)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 

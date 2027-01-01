@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InstanceSettingsMethods {
-    public struct UpdateInstanceOptions: Codable, Sendable {
+public extension InstanceSettingsMethods {
+    struct UpdateInstanceOptions: Codable, Sendable {
         public var testMode: Bool?
         public var hibp: Bool?
         public var supportEmail: String?
@@ -96,7 +96,7 @@ extension InstanceSettingsMethods {
     ///     the instance level, sets the preferred sign-in strategy surfaced to Clerk
     ///     components. Has no effect when password is not required. Defaults to
     ///     `password`. Set to an empty string to clear the override.
-    public static func updateInstance(
+    static func updateInstance(
         config: ClientConfig,
         options: UpdateInstanceOptions,
         requestOptions: RequestOptions? = nil
@@ -145,40 +145,40 @@ extension InstanceSettingsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.testMode, forKey: SdkCodingKey("test_mode"))
-            try keyedContainer.encodeIfPresent(self.hibp, forKey: SdkCodingKey("hibp"))
-            try keyedContainer.encodeIfPresent(self.supportEmail, forKey: SdkCodingKey("support_email"))
-            try keyedContainer.encodeIfPresent(self.clerkJsVersion, forKey: SdkCodingKey("clerk_js_version"))
-            try keyedContainer.encodeIfPresent(self.developmentOrigin, forKey: SdkCodingKey("development_origin"))
-            try keyedContainer.encodeIfPresent(self.allowedOrigins, forKey: SdkCodingKey("allowed_origins"))
-            try keyedContainer.encodeIfPresent(self.allowedSubdomains, forKey: SdkCodingKey("allowed_subdomains"))
+            try keyedContainer.encodeIfPresent(testMode, forKey: SdkCodingKey("test_mode"))
+            try keyedContainer.encodeIfPresent(hibp, forKey: SdkCodingKey("hibp"))
+            try keyedContainer.encodeIfPresent(supportEmail, forKey: SdkCodingKey("support_email"))
+            try keyedContainer.encodeIfPresent(clerkJsVersion, forKey: SdkCodingKey("clerk_js_version"))
+            try keyedContainer.encodeIfPresent(developmentOrigin, forKey: SdkCodingKey("development_origin"))
+            try keyedContainer.encodeIfPresent(allowedOrigins, forKey: SdkCodingKey("allowed_origins"))
+            try keyedContainer.encodeIfPresent(allowedSubdomains, forKey: SdkCodingKey("allowed_subdomains"))
             try keyedContainer.encodeIfPresent(
-                self.subdomainAllowlistEnabled,
+                subdomainAllowlistEnabled,
                 forKey: SdkCodingKey("subdomain_allowlist_enabled")
             )
-            try keyedContainer.encodeIfPresent(self.cookielessDev, forKey: SdkCodingKey("cookieless_dev"))
+            try keyedContainer.encodeIfPresent(cookielessDev, forKey: SdkCodingKey("cookieless_dev"))
             try keyedContainer.encodeIfPresent(
-                self.urlBasedSessionSyncing,
+                urlBasedSessionSyncing,
                 forKey: SdkCodingKey("url_based_session_syncing")
             )
             try keyedContainer.encodeIfPresent(
-                self.preferredSignInStrategyWhenPasswordRequired,
+                preferredSignInStrategyWhenPasswordRequired,
                 forKey: SdkCodingKey("preferred_sign_in_strategy_when_password_required")
             )
         }
 
         init(options: UpdateInstanceOptions) {
-            self.testMode = options.testMode
-            self.hibp = options.hibp
-            self.supportEmail = options.supportEmail
-            self.clerkJsVersion = options.clerkJsVersion
-            self.developmentOrigin = options.developmentOrigin
-            self.allowedOrigins = options.allowedOrigins
-            self.allowedSubdomains = options.allowedSubdomains
-            self.subdomainAllowlistEnabled = options.subdomainAllowlistEnabled
-            self.cookielessDev = options.cookielessDev
-            self.urlBasedSessionSyncing = options.urlBasedSessionSyncing
-            self.preferredSignInStrategyWhenPasswordRequired = options.preferredSignInStrategyWhenPasswordRequired
+            testMode = options.testMode
+            hibp = options.hibp
+            supportEmail = options.supportEmail
+            clerkJsVersion = options.clerkJsVersion
+            developmentOrigin = options.developmentOrigin
+            allowedOrigins = options.allowedOrigins
+            allowedSubdomains = options.allowedSubdomains
+            subdomainAllowlistEnabled = options.subdomainAllowlistEnabled
+            cookielessDev = options.cookielessDev
+            urlBasedSessionSyncing = options.urlBasedSessionSyncing
+            preferredSignInStrategyWhenPasswordRequired = options.preferredSignInStrategyWhenPasswordRequired
         }
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 
 public enum WaitlistEntriesMethods {}
 
-extension WaitlistEntriesMethods {
+public extension WaitlistEntriesMethods {
     /// Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending order
     /// by default. Supports filtering by email address or status and pagination with limit and offset parameters.
     ///
@@ -23,7 +23,7 @@ extension WaitlistEntriesMethods {
     ///   - orderBy: Specify the order of results. Supported values are: -
     ///     `created_at` - `email_address` - `invited_at` Use `+` for ascending or `-`
     ///     for descending order. Defaults to `-created_at`.
-    public static func listWaitlistEntries(
+    static func listWaitlistEntries(
         config: ClientConfig,
         limit: Int? = nil,
         offset: Int? = nil,
@@ -32,11 +32,11 @@ extension WaitlistEntriesMethods {
         orderBy: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WaitlistEntries {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -50,7 +50,8 @@ extension WaitlistEntriesMethods {
                 SdkQueryParameter("query", value: query),
                 SdkQueryParameter("status", value: status),
                 SdkQueryParameter("order_by", value: orderBy),
-            ], decoder: .json, operationId: "ListWaitlistEntries", options: requestOptions)
+            ], decoder: .json, operationId: "ListWaitlistEntries", options: requestOptions
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension WaitlistEntriesMethods {
     ///   - emailAddress: The email address to add to the waitlist
     ///   - notify: Optional flag which denotes whether a confirmation email should be
     ///     sent to the given email address. Defaults to `true`.
-    public static func createWaitlistEntry(
+    static func createWaitlistEntry(
         config: ClientConfig,
         emailAddress: String,
         notify: Bool? = nil,
@@ -92,8 +93,8 @@ extension WaitlistEntriesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.emailAddress, forKey: SdkCodingKey("email_address"))
-            try keyedContainer.encodeIfPresent(self.notify, forKey: SdkCodingKey("notify"))
+            try keyedContainer.encode(emailAddress, forKey: SdkCodingKey("email_address"))
+            try keyedContainer.encodeIfPresent(notify, forKey: SdkCodingKey("notify"))
         }
     }
 }

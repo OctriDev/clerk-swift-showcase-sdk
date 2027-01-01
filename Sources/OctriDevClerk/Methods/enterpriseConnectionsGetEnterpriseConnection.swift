@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnterpriseConnectionsMethods {
+public extension EnterpriseConnectionsMethods {
     /// Fetches the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
     ///
     /// - Parameters:
     ///   - enterpriseConnectionId: The ID of the enterprise connection
-    public static func getEnterpriseConnection(
+    static func getEnterpriseConnection(
         config: ClientConfig,
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil

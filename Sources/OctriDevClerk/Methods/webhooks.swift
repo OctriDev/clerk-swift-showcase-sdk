@@ -24,6 +24,7 @@ public enum WebhooksMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Delete a Svix app and disassociate it from the current instance
     public static func deleteSvixApp(
         config: ClientConfig,
@@ -40,6 +41,7 @@ public enum WebhooksMethods {
         )
         return responseEnvelope.data
     }
+
     /// Generate a new URL for accessing the Svix's management dashboard for that particular instance
     public static func generateSvixAuthUrl(
         config: ClientConfig,

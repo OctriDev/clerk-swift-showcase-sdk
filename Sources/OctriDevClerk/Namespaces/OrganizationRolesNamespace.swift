@@ -23,7 +23,7 @@ public final class OrganizationRolesNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Roles {
-        return try await OrganizationRolesMethods.listOrganizationRoles(
+        try await OrganizationRolesMethods.listOrganizationRoles(
             config: config,
             query: query,
             orderBy: orderBy,
@@ -46,7 +46,7 @@ public final class OrganizationRolesNamespace: Sendable {
         includeInInitialRoleSet: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await OrganizationRolesMethods.createOrganizationRole(
+        try await OrganizationRolesMethods.createOrganizationRole(
             config: config,
             name: name,
             key: key,
@@ -59,7 +59,7 @@ public final class OrganizationRolesNamespace: Sendable {
 
     /// Use this request to retrieve an existing organization role by its ID.
     public func get(organizationRoleId: String, requestOptions: RequestOptions? = nil) async throws -> Role {
-        return try await OrganizationRolesMethods.getOrganizationRole(
+        try await OrganizationRolesMethods.getOrganizationRole(
             config: config,
             organizationRoleId: organizationRoleId,
             requestOptions: requestOptions
@@ -77,7 +77,7 @@ public final class OrganizationRolesNamespace: Sendable {
         permissions: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await OrganizationRolesMethods.updateOrganizationRole(
+        try await OrganizationRolesMethods.updateOrganizationRole(
             config: config,
             organizationRoleId: organizationRoleId,
             name: name,
@@ -94,7 +94,7 @@ public final class OrganizationRolesNamespace: Sendable {
         organizationRoleId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await OrganizationRolesMethods.deleteOrganizationRole(
+        try await OrganizationRolesMethods.deleteOrganizationRole(
             config: config,
             organizationRoleId: organizationRoleId,
             requestOptions: requestOptions
@@ -110,7 +110,7 @@ public final class OrganizationRolesNamespace: Sendable {
         permissionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await OrganizationRolesMethods.assignPermissionToOrganizationRole(
+        try await OrganizationRolesMethods.assignPermissionToOrganizationRole(
             config: config,
             organizationRoleId: organizationRoleId,
             permissionId: permissionId,
@@ -128,7 +128,7 @@ public final class OrganizationRolesNamespace: Sendable {
         permissionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Role {
-        return try await OrganizationRolesMethods.removePermissionFromOrganizationRole(
+        try await OrganizationRolesMethods.removePermissionFromOrganizationRole(
             config: config,
             organizationRoleId: organizationRoleId,
             permissionId: permissionId,

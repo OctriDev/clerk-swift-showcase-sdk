@@ -30,21 +30,21 @@ public struct CreateBulkWaitlistEntriesRequestBodyItem: Codable, Sendable {
         self.emailAddress = emailAddress
         self.notify = notify
         self.clear = clear
-            try sdkValidateEmail("email_address", self.emailAddress)
+        try sdkValidateEmail("email_address", self.emailAddress)
     }
 }
 
-extension CreateBulkWaitlistEntriesRequestBodyItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateBulkWaitlistEntriesRequestBodyItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.notify = try container.sdkDecodeIfPresent(.notify)
-            try sdkValidateEmail("email_address", self.emailAddress)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        notify = try container.sdkDecodeIfPresent(.notify)
+        try sdkValidateEmail("email_address", emailAddress)
     }
 }
 
-extension CreateBulkWaitlistEntriesRequestBodyItem {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateBulkWaitlistEntriesRequestBodyItem {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(emailAddress, forKey: .emailAddress)
         try container.encodeIfPresent(notify, forKey: .notify)

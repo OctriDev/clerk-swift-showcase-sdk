@@ -80,24 +80,24 @@ public struct OrganizationInvitation: Codable, Sendable, SdkResource {
     }
 }
 
-extension OrganizationInvitation {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInvitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.roleName = try container.sdkDecodeRequired(.roleName)
-        self.inviterId = try container.sdkDecodeIfPresent(.inviterId)
-        self.publicInviterData = try container.sdkDecodeIfPresent(.publicInviterData)
-        self.publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        role = try container.sdkDecodeRequired(.role)
+        roleName = try container.sdkDecodeRequired(.roleName)
+        inviterId = try container.sdkDecodeIfPresent(.inviterId)
+        publicInviterData = try container.sdkDecodeIfPresent(.publicInviterData)
+        publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
+        url = try container.sdkDecodeIfPresent(.url)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        status = try container.sdkDecodeIfPresent(.status)
+        privateMetadata = try container.sdkDecodeIfPresent(.privateMetadata)
     }
 }
 
@@ -118,11 +118,11 @@ public struct OrganizationInvitations: Codable, Sendable, SdkResource {
     }
 }
 
-extension OrganizationInvitations {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInvitations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 

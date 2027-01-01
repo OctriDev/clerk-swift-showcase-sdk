@@ -23,7 +23,7 @@ public final class OAuthApplicationsNamespace: Sendable {
         nameQuery: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplications {
-        return try await OAuthApplicationsMethods.listOAuthApplications(
+        try await OAuthApplicationsMethods.listOAuthApplications(
             config: config,
             limit: limit,
             offset: offset,
@@ -39,7 +39,7 @@ public final class OAuthApplicationsNamespace: Sendable {
         options: OAuthApplicationsMethods.CreateOAuthApplicationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplicationWithSecret {
-        return try await OAuthApplicationsMethods.createOAuthApplication(
+        try await OAuthApplicationsMethods.createOAuthApplication(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -51,7 +51,7 @@ public final class OAuthApplicationsNamespace: Sendable {
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplication {
-        return try await OAuthApplicationsMethods.getOAuthApplication(
+        try await OAuthApplicationsMethods.getOAuthApplication(
             config: config,
             oauthApplicationId: oauthApplicationId,
             requestOptions: requestOptions
@@ -67,7 +67,7 @@ public final class OAuthApplicationsNamespace: Sendable {
         options: OAuthApplicationsMethods.UpdateOAuthApplicationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplication {
-        return try await OAuthApplicationsMethods.updateOAuthApplication(
+        try await OAuthApplicationsMethods.updateOAuthApplication(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class OAuthApplicationsNamespace: Sendable {
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await OAuthApplicationsMethods.deleteOAuthApplication(
+        try await OAuthApplicationsMethods.deleteOAuthApplication(
             config: config,
             oauthApplicationId: oauthApplicationId,
             requestOptions: requestOptions
@@ -99,7 +99,7 @@ public final class OAuthApplicationsNamespace: Sendable {
         uploaderUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplication {
-        return try await OAuthApplicationsMethods.uploadOAuthApplicationLogo(
+        try await OAuthApplicationsMethods.uploadOAuthApplicationLogo(
             config: config,
             oauthApplicationId: oauthApplicationId,
             file: file,
@@ -114,7 +114,7 @@ public final class OAuthApplicationsNamespace: Sendable {
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplicationWithSecret {
-        return try await OAuthApplicationsMethods.rotateOAuthApplicationSecret(
+        try await OAuthApplicationsMethods.rotateOAuthApplicationSecret(
             config: config,
             oauthApplicationId: oauthApplicationId,
             requestOptions: requestOptions
@@ -129,7 +129,7 @@ public final class OAuthApplicationsNamespace: Sendable {
         token: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OAuthApplicationsMethods.revokeOAuthApplicationToken(
+        try await OAuthApplicationsMethods.revokeOAuthApplicationToken(
             config: config,
             oauthApplicationId: oauthApplicationId,
             token: token,

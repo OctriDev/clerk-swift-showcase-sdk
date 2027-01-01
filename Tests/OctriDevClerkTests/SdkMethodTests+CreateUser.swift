@@ -10,41 +10,41 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateUser")
         let actual = try await client.users.create(
-                    options: UsersMethods.CreateUserOptions(
-                        externalId: "external-1",
-                        firstName: "Example Name",
-                        lastName: "Example Name",
-                        locale: "locale",
-                        timezone: "2024-01-01T00:00:00Z",
-                        emailAddress: ["user@example.com"],
-                        emailAddressIdentificationStatus: example.argument("emailAddressIdentificationStatus"),
-                        phoneNumber: ["+15555550100"],
-                        phoneNumberIdentificationStatus: example.argument("phoneNumberIdentificationStatus"),
-                        web3Wallet: ["web3_wallet"],
-                        username: "Example Name",
-                        password: "password",
-                        passwordDigest: "password_digest",
-                        passwordHasher: example.argument("passwordHasher"),
-                        skipPasswordChecks: false,
-                        skipPasswordRequirement: false,
-                        skipRestrictionChecks: false,
-                        totpSecret: "totp_secret",
-                        backupCodes: ["backup_codes"],
-                        publicMetadata: example.argument("publicMetadata"),
-                        privateMetadata: example.argument("privateMetadata"),
-                        unsafeMetadata: example.argument("unsafeMetadata"),
-                        deleteSelfEnabled: false,
-                        legalAcceptedAt: "2024-01-01T00:00:00Z",
-                        skipLegalChecks: false,
-                        skipUserRequirement: false,
-                        createOrganizationEnabled: false,
-                        createOrganizationsLimit: 1,
-                        createdAt: "2024-01-01T00:00:00Z",
-                        bypassClientTrust: false,
-                        banned: false,
-                        locked: false
-                    )
-                )
+            options: UsersMethods.CreateUserOptions(
+                externalId: "external-1",
+                firstName: "Example Name",
+                lastName: "Example Name",
+                locale: "locale",
+                timezone: "2024-01-01T00:00:00Z",
+                emailAddress: ["user@example.com"],
+                emailAddressIdentificationStatus: example.argument("emailAddressIdentificationStatus"),
+                phoneNumber: ["+15555550100"],
+                phoneNumberIdentificationStatus: example.argument("phoneNumberIdentificationStatus"),
+                web3Wallet: ["web3_wallet"],
+                username: "Example Name",
+                password: "password",
+                passwordDigest: "password_digest",
+                passwordHasher: example.argument("passwordHasher"),
+                skipPasswordChecks: false,
+                skipPasswordRequirement: false,
+                skipRestrictionChecks: false,
+                totpSecret: "totp_secret",
+                backupCodes: ["backup_codes"],
+                publicMetadata: example.argument("publicMetadata"),
+                privateMetadata: example.argument("privateMetadata"),
+                unsafeMetadata: example.argument("unsafeMetadata"),
+                deleteSelfEnabled: false,
+                legalAcceptedAt: "2024-01-01T00:00:00Z",
+                skipLegalChecks: false,
+                skipUserRequirement: false,
+                createOrganizationEnabled: false,
+                createOrganizationsLimit: 1,
+                createdAt: "2024-01-01T00:00:00Z",
+                bypassClientTrust: false,
+                banned: false,
+                locked: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -52,42 +52,42 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateUser", "400")
         await example.expectError(400) {
-        try await client.users.create(
-                    options: UsersMethods.CreateUserOptions(
-                        externalId: "external-1",
-                        firstName: "Example Name",
-                        lastName: "Example Name",
-                        locale: "locale",
-                        timezone: "2024-01-01T00:00:00Z",
-                        emailAddress: ["user@example.com"],
-                        emailAddressIdentificationStatus: example.argument("emailAddressIdentificationStatus"),
-                        phoneNumber: ["+15555550100"],
-                        phoneNumberIdentificationStatus: example.argument("phoneNumberIdentificationStatus"),
-                        web3Wallet: ["web3_wallet"],
-                        username: "Example Name",
-                        password: "password",
-                        passwordDigest: "password_digest",
-                        passwordHasher: example.argument("passwordHasher"),
-                        skipPasswordChecks: false,
-                        skipPasswordRequirement: false,
-                        skipRestrictionChecks: false,
-                        totpSecret: "totp_secret",
-                        backupCodes: ["backup_codes"],
-                        publicMetadata: example.argument("publicMetadata"),
-                        privateMetadata: example.argument("privateMetadata"),
-                        unsafeMetadata: example.argument("unsafeMetadata"),
-                        deleteSelfEnabled: false,
-                        legalAcceptedAt: "2024-01-01T00:00:00Z",
-                        skipLegalChecks: false,
-                        skipUserRequirement: false,
-                        createOrganizationEnabled: false,
-                        createOrganizationsLimit: 1,
-                        createdAt: "2024-01-01T00:00:00Z",
-                        bypassClientTrust: false,
-                        banned: false,
-                        locked: false
-                    )
+            try await client.users.create(
+                options: UsersMethods.CreateUserOptions(
+                    externalId: "external-1",
+                    firstName: "Example Name",
+                    lastName: "Example Name",
+                    locale: "locale",
+                    timezone: "2024-01-01T00:00:00Z",
+                    emailAddress: ["user@example.com"],
+                    emailAddressIdentificationStatus: example.argument("emailAddressIdentificationStatus"),
+                    phoneNumber: ["+15555550100"],
+                    phoneNumberIdentificationStatus: example.argument("phoneNumberIdentificationStatus"),
+                    web3Wallet: ["web3_wallet"],
+                    username: "Example Name",
+                    password: "password",
+                    passwordDigest: "password_digest",
+                    passwordHasher: example.argument("passwordHasher"),
+                    skipPasswordChecks: false,
+                    skipPasswordRequirement: false,
+                    skipRestrictionChecks: false,
+                    totpSecret: "totp_secret",
+                    backupCodes: ["backup_codes"],
+                    publicMetadata: example.argument("publicMetadata"),
+                    privateMetadata: example.argument("privateMetadata"),
+                    unsafeMetadata: example.argument("unsafeMetadata"),
+                    deleteSelfEnabled: false,
+                    legalAcceptedAt: "2024-01-01T00:00:00Z",
+                    skipLegalChecks: false,
+                    skipUserRequirement: false,
+                    createOrganizationEnabled: false,
+                    createOrganizationsLimit: 1,
+                    createdAt: "2024-01-01T00:00:00Z",
+                    bypassClientTrust: false,
+                    banned: false,
+                    locked: false
                 )
+            )
         }
     }
 }

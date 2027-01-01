@@ -27,7 +27,7 @@ public final class MiscellaneousNamespace: Sendable {
         useDomainForScript: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MiscellaneousMethods.getPublicInterstitial(
+        try await MiscellaneousMethods.getPublicInterstitial(
             config: config,
             frontendApi: frontendApi,
             frontendApi2: frontendApi2,

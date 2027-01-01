@@ -40,7 +40,7 @@ public struct EnterpriseAccountConnection: Codable, Sendable {
 
     public init(
         id: String,
-        `protocol`: String,
+        protocol: String,
         provider: String,
         name: String,
         logoPublicUrl: String?,
@@ -55,7 +55,7 @@ public struct EnterpriseAccountConnection: Codable, Sendable {
         domains: [String]? = nil
     ) {
         self.id = id
-        self.`protocol` = `protocol`
+        self.protocol = `protocol`
         self.provider = provider
         self.name = name
         self.logoPublicUrl = logoPublicUrl
@@ -71,23 +71,23 @@ public struct EnterpriseAccountConnection: Codable, Sendable {
     }
 }
 
-extension EnterpriseAccountConnection {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseAccountConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.`protocol` = try container.sdkDecodeRequired(.`protocol`)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.logoPublicUrl = try container.sdkDecodeIfPresent(.logoPublicUrl)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.syncUserAttributes = try container.sdkDecodeRequired(.syncUserAttributes)
-        self.allowSubdomains = try container.sdkDecodeRequired(.allowSubdomains)
-        self.allowIdpInitiated = try container.sdkDecodeRequired(.allowIdpInitiated)
-        self.disableAdditionalIdentifications = try container.sdkDecodeRequired(.disableAdditionalIdentifications)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
+        id = try container.sdkDecodeRequired(.id)
+        self.protocol = try container.sdkDecodeRequired(.protocol)
+        provider = try container.sdkDecodeRequired(.provider)
+        name = try container.sdkDecodeRequired(.name)
+        logoPublicUrl = try container.sdkDecodeIfPresent(.logoPublicUrl)
+        active = try container.sdkDecodeRequired(.active)
+        syncUserAttributes = try container.sdkDecodeRequired(.syncUserAttributes)
+        allowSubdomains = try container.sdkDecodeRequired(.allowSubdomains)
+        allowIdpInitiated = try container.sdkDecodeRequired(.allowIdpInitiated)
+        disableAdditionalIdentifications = try container.sdkDecodeRequired(.disableAdditionalIdentifications)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        domain = try container.sdkDecodeIfPresent(.domain)
+        domains = try container.sdkDecodeIfPresent(.domains)
     }
 }
 
@@ -136,18 +136,18 @@ public struct VerificationPasskey: Codable, Sendable {
     }
 }
 
-extension VerificationPasskey {
-    public init(from decoder: Decoder) throws {
+public extension VerificationPasskey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.nonce = try container.sdkDecodeIfPresent(.nonce)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-        if let value = self.object {
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        nonce = try container.sdkDecodeIfPresent(.nonce)
+        message = try container.sdkDecodeIfPresent(.message)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationPasskeyObject.allCases.map(\.rawValue))
         }
     }
@@ -213,21 +213,21 @@ public struct SAMLAccountConnection: Codable, Sendable {
     }
 }
 
-extension SAMLAccountConnection {
-    public init(from decoder: Decoder) throws {
+public extension SAMLAccountConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.syncUserAttributes = try container.sdkDecodeRequired(.syncUserAttributes)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
-        self.allowSubdomains = try container.sdkDecodeIfPresent(.allowSubdomains)
-        self.allowIdpInitiated = try container.sdkDecodeIfPresent(.allowIdpInitiated)
-        self.disableAdditionalIdentifications = try container.sdkDecodeIfPresent(.disableAdditionalIdentifications)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        active = try container.sdkDecodeRequired(.active)
+        provider = try container.sdkDecodeRequired(.provider)
+        syncUserAttributes = try container.sdkDecodeRequired(.syncUserAttributes)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        domain = try container.sdkDecodeIfPresent(.domain)
+        domains = try container.sdkDecodeIfPresent(.domains)
+        allowSubdomains = try container.sdkDecodeIfPresent(.allowSubdomains)
+        allowIdpInitiated = try container.sdkDecodeIfPresent(.allowIdpInitiated)
+        disableAdditionalIdentifications = try container.sdkDecodeIfPresent(.disableAdditionalIdentifications)
     }
 }
 
@@ -236,7 +236,6 @@ public indirect enum VerificationOauthError: Sendable {
 }
 
 extension VerificationOauthError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ClerkError.self) {
@@ -299,18 +298,18 @@ public struct VerificationWeb3: Codable, Sendable {
     }
 }
 
-extension VerificationWeb3 {
-    public init(from decoder: Decoder) throws {
+public extension VerificationWeb3 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.nonce = try container.sdkDecodeIfPresent(.nonce)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-        if let value = self.object {
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        nonce = try container.sdkDecodeIfPresent(.nonce)
+        message = try container.sdkDecodeIfPresent(.message)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationWeb3Object.allCases.map(\.rawValue))
         }
     }
@@ -376,21 +375,21 @@ public struct SAMLAccount: Codable, Sendable {
     }
 }
 
-extension SAMLAccount {
-    public init(from decoder: Decoder) throws {
+public extension SAMLAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.providerUserId = try container.sdkDecodeIfPresent(.providerUserId)
-        self.lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
-        self.publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
-        self.samlConnection = try container.sdkDecodeIfPresent(.samlConnection)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        provider = try container.sdkDecodeRequired(.provider)
+        active = try container.sdkDecodeRequired(.active)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        providerUserId = try container.sdkDecodeIfPresent(.providerUserId)
+        lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
+        publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
+        samlConnection = try container.sdkDecodeIfPresent(.samlConnection)
     }
 }
 
@@ -490,34 +489,34 @@ public struct ExternalAccountWithVerification: Codable, Sendable {
     }
 }
 
-extension ExternalAccountWithVerification {
-    public init(from decoder: Decoder) throws {
+public extension ExternalAccountWithVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.identificationId = try container.sdkDecodeRequired(.identificationId)
-        self.providerUserId = try container.sdkDecodeRequired(.providerUserId)
-        self.approvedScopes = try container.sdkDecodeRequired(.approvedScopes)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.firstName = try container.sdkDecodeRequired(.firstName)
-        self.lastName = try container.sdkDecodeRequired(.lastName)
-        self.publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.emailAddressVerified = try container.sdkDecodeIfPresent(.emailAddressVerified)
-        self.avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.label = try container.sdkDecodeIfPresent(.label)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        provider = try container.sdkDecodeRequired(.provider)
+        identificationId = try container.sdkDecodeRequired(.identificationId)
+        providerUserId = try container.sdkDecodeRequired(.providerUserId)
+        approvedScopes = try container.sdkDecodeRequired(.approvedScopes)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        firstName = try container.sdkDecodeRequired(.firstName)
+        lastName = try container.sdkDecodeRequired(.lastName)
+        publicMetadata = try container.sdkDecodeRequired(.publicMetadata)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        emailAddressVerified = try container.sdkDecodeIfPresent(.emailAddressVerified)
+        avatarUrl = try container.sdkDecodeIfPresent(.avatarUrl)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        username = try container.sdkDecodeIfPresent(.username)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        label = try container.sdkDecodeIfPresent(.label)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension ExternalAccountWithVerification {
-    public func encode(to encoder: Encoder) throws {
+public extension ExternalAccountWithVerification {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(object, forKey: .object)
@@ -583,17 +582,17 @@ public struct VerificationGoogleOneTap: Codable, Sendable {
     }
 }
 
-extension VerificationGoogleOneTap {
-    public init(from decoder: Decoder) throws {
+public extension VerificationGoogleOneTap {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        object = try container.sdkDecodeIfPresent(.object)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
         self.error = try container.sdkDecodeIfPresent(.error)
-        if let value = self.object {
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationGoogleOneTapObject.allCases.map(\.rawValue))
         }
     }

@@ -22,7 +22,7 @@ public final class EnterpriseConnectionsNamespace: Sendable {
         active: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnections {
-        return try await EnterpriseConnectionsMethods.listEnterpriseConnections(
+        try await EnterpriseConnectionsMethods.listEnterpriseConnections(
             config: config,
             limit: limit,
             offset: offset,
@@ -42,7 +42,7 @@ public final class EnterpriseConnectionsNamespace: Sendable {
         options: EnterpriseConnectionsMethods.CreateEnterpriseConnectionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnection {
-        return try await EnterpriseConnectionsMethods.createEnterpriseConnection(
+        try await EnterpriseConnectionsMethods.createEnterpriseConnection(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class EnterpriseConnectionsNamespace: Sendable {
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnection {
-        return try await EnterpriseConnectionsMethods.getEnterpriseConnection(
+        try await EnterpriseConnectionsMethods.getEnterpriseConnection(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             requestOptions: requestOptions
@@ -69,7 +69,7 @@ public final class EnterpriseConnectionsNamespace: Sendable {
         options: EnterpriseConnectionsMethods.UpdateEnterpriseConnectionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnection {
-        return try await EnterpriseConnectionsMethods.updateEnterpriseConnection(
+        try await EnterpriseConnectionsMethods.updateEnterpriseConnection(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -81,7 +81,7 @@ public final class EnterpriseConnectionsNamespace: Sendable {
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await EnterpriseConnectionsMethods.deleteEnterpriseConnection(
+        try await EnterpriseConnectionsMethods.deleteEnterpriseConnection(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             requestOptions: requestOptions
@@ -96,7 +96,7 @@ public final class EnterpriseConnectionsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnectionTestRuns {
-        return try await EnterpriseConnectionsMethods.listEnterpriseConnectionTestRuns(
+        try await EnterpriseConnectionsMethods.listEnterpriseConnectionTestRuns(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             status: status,
@@ -111,7 +111,7 @@ public final class EnterpriseConnectionsNamespace: Sendable {
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnectionTestRunResponse {
-        return try await EnterpriseConnectionsMethods.createEnterpriseConnectionTestRun(
+        try await EnterpriseConnectionsMethods.createEnterpriseConnectionTestRun(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             requestOptions: requestOptions

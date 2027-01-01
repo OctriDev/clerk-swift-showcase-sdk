@@ -19,7 +19,7 @@ public final class ApiKeysNamespace: Sendable {
         options: ApiKeysMethods.CreateApiKeyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateApiKeyResponse {
-        return try await ApiKeysMethods.createApiKey(config: config, options: options, requestOptions: requestOptions)
+        try await ApiKeysMethods.createApiKey(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists API keys associated with a specified subject. Use `include_invalid` to control whether invalid keys are
@@ -33,7 +33,7 @@ public final class ApiKeysNamespace: Sendable {
         query: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListApiKeysResponse {
-        return try await ApiKeysMethods.listApiKeys(
+        try await ApiKeysMethods.listApiKeys(
             config: config,
             subject: subject,
             type: type,
@@ -48,7 +48,7 @@ public final class ApiKeysNamespace: Sendable {
     /// Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_` or `api_key_`
     /// prefix followed by 32 hexadecimal characters. The response contains the key's configuration and status.
     public func get(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> GetApiKeyResponse {
-        return try await ApiKeysMethods.getApiKey(config: config, apiKeyId: apiKeyId, requestOptions: requestOptions)
+        try await ApiKeysMethods.getApiKey(config: config, apiKeyId: apiKeyId, requestOptions: requestOptions)
     }
 
     /// Updates configurable properties of an API key. Include only the fields you want to change, such as `scopes`,
@@ -62,7 +62,7 @@ public final class ApiKeysNamespace: Sendable {
         secondsUntilExpiration: Double? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateApiKeyResponse {
-        return try await ApiKeysMethods.updateApiKey(
+        try await ApiKeysMethods.updateApiKey(
             config: config,
             apiKeyId: apiKeyId,
             claims: claims,
@@ -77,7 +77,7 @@ public final class ApiKeysNamespace: Sendable {
     /// Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_` prefix followed by
     /// 32 hexadecimal characters. The response confirms that the key was deleted.
     public func delete(apiKeyId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteApiKeyResponse {
-        return try await ApiKeysMethods.deleteApiKey(config: config, apiKeyId: apiKeyId, requestOptions: requestOptions)
+        try await ApiKeysMethods.deleteApiKey(config: config, apiKeyId: apiKeyId, requestOptions: requestOptions)
     }
 
     /// Retrieves the secret for an API key by its identifier. Supply the key ID using the `ak_` or `api_key_` prefix
@@ -86,7 +86,7 @@ public final class ApiKeysNamespace: Sendable {
         apiKeyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetApiKeySecretResponse {
-        return try await ApiKeysMethods.getApiKeySecret(
+        try await ApiKeysMethods.getApiKeySecret(
             config: config,
             apiKeyId: apiKeyId,
             requestOptions: requestOptions
@@ -100,7 +100,7 @@ public final class ApiKeysNamespace: Sendable {
         revocationReason: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RevokeApiKeyResponse {
-        return try await ApiKeysMethods.revokeApiKey(
+        try await ApiKeysMethods.revokeApiKey(
             config: config,
             apiKeyId: apiKeyId,
             revocationReason: revocationReason,
@@ -111,6 +111,6 @@ public final class ApiKeysNamespace: Sendable {
     /// Verifies an API key using its secret. Supply the key in the `secret` field to retrieve its metadata and status.
     /// The response includes whether the key is revoked or expired and its associated subject and scopes.
     public func verify(secret: String, requestOptions: RequestOptions? = nil) async throws -> VerifyApiKeyResponse {
-        return try await ApiKeysMethods.verifyApiKey(config: config, secret: secret, requestOptions: requestOptions)
+        try await ApiKeysMethods.verifyApiKey(config: config, secret: secret, requestOptions: requestOptions)
     }
 }

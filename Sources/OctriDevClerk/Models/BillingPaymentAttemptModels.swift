@@ -128,32 +128,32 @@ public struct BillingPaymentAttempt: Codable, Sendable {
     }
 }
 
-extension BillingPaymentAttempt {
-    public init(from decoder: Decoder) throws {
+public extension BillingPaymentAttempt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.paymentId = try container.sdkDecodeRequired(.paymentId)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.chargeType = try container.sdkDecodeRequired(.chargeType)
-        self.payeeId = try container.sdkDecodeRequired(.payeeId)
-        self.payee = try container.sdkDecodeRequired(.payee)
-        self.payerId = try container.sdkDecodeRequired(.payerId)
-        self.payer = try container.sdkDecodeRequired(.payer)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.paymentMethodId = try container.sdkDecodeRequired(.paymentMethodId)
-        self.paymentMethod = try container.sdkDecodeRequired(.paymentMethod)
-        self.statementId = try container.sdkDecodeRequired(.statementId)
-        self.gatewayExternalId = try container.sdkDecodeIfPresent(.gatewayExternalId)
-        self.gatewayExternalUrl = try container.sdkDecodeIfPresent(.gatewayExternalUrl)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.paidAt = try container.sdkDecodeIfPresent(.paidAt)
-        self.failedAt = try container.sdkDecodeIfPresent(.failedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.subscriptionItemId = try container.sdkDecodeIfPresent(.subscriptionItemId)
-        self.subscriptionItem = try container.sdkDecodeIfPresent(.subscriptionItem)
-        self.totals = try container.sdkDecodeIfPresent(.totals)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        paymentId = try container.sdkDecodeRequired(.paymentId)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        chargeType = try container.sdkDecodeRequired(.chargeType)
+        payeeId = try container.sdkDecodeRequired(.payeeId)
+        payee = try container.sdkDecodeRequired(.payee)
+        payerId = try container.sdkDecodeRequired(.payerId)
+        payer = try container.sdkDecodeRequired(.payer)
+        amount = try container.sdkDecodeRequired(.amount)
+        paymentMethodId = try container.sdkDecodeRequired(.paymentMethodId)
+        paymentMethod = try container.sdkDecodeRequired(.paymentMethod)
+        statementId = try container.sdkDecodeRequired(.statementId)
+        gatewayExternalId = try container.sdkDecodeIfPresent(.gatewayExternalId)
+        gatewayExternalUrl = try container.sdkDecodeIfPresent(.gatewayExternalUrl)
+        status = try container.sdkDecodeRequired(.status)
+        paidAt = try container.sdkDecodeIfPresent(.paidAt)
+        failedAt = try container.sdkDecodeIfPresent(.failedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        subscriptionItemId = try container.sdkDecodeIfPresent(.subscriptionItemId)
+        subscriptionItem = try container.sdkDecodeIfPresent(.subscriptionItem)
+        totals = try container.sdkDecodeIfPresent(.totals)
     }
 }
 
@@ -188,13 +188,13 @@ public struct BillingStatementTotals: Codable, Sendable {
     }
 }
 
-extension BillingStatementTotals {
-    public init(from decoder: Decoder) throws {
+public extension BillingStatementTotals {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.grandTotal = try container.sdkDecodeRequired(.grandTotal)
-        self.subtotal = try container.sdkDecodeRequired(.subtotal)
-        self.baseFee = try container.sdkDecodeRequired(.baseFee)
-        self.taxTotal = try container.sdkDecodeRequired(.taxTotal)
+        grandTotal = try container.sdkDecodeRequired(.grandTotal)
+        subtotal = try container.sdkDecodeRequired(.subtotal)
+        baseFee = try container.sdkDecodeRequired(.baseFee)
+        taxTotal = try container.sdkDecodeRequired(.taxTotal)
     }
 }
 
@@ -238,15 +238,15 @@ public struct FeatureResponse2: Codable, Sendable {
     }
 }
 
-extension FeatureResponse2 {
-    public init(from decoder: Decoder) throws {
+public extension FeatureResponse2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        slug = try container.sdkDecodeRequired(.slug)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
     }
 }
 
@@ -402,38 +402,38 @@ public struct CommercePlan2: Codable, Sendable {
     }
 }
 
-extension CommercePlan2 {
-    public init(from decoder: Decoder) throws {
+public extension CommercePlan2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.fee = try container.sdkDecodeIfPresent(.fee)
-        self.annualMonthlyFee = try container.sdkDecodeIfPresent(.annualMonthlyFee)
-        self.annualFee = try container.sdkDecodeIfPresent(.annualFee)
-        self.amount = try container.sdkDecodeRequired(.amount)
-        self.amountFormatted = try container.sdkDecodeRequired(.amountFormatted)
-        self.annualMonthlyAmount = try container.sdkDecodeRequired(.annualMonthlyAmount)
-        self.annualMonthlyAmountFormatted = try container.sdkDecodeRequired(.annualMonthlyAmountFormatted)
-        self.annualAmount = try container.sdkDecodeRequired(.annualAmount)
-        self.annualAmountFormatted = try container.sdkDecodeRequired(.annualAmountFormatted)
-        self.currencySymbol = try container.sdkDecodeRequired(.currencySymbol)
-        self.currency = try container.sdkDecodeRequired(.currency)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.productId = try container.sdkDecodeRequired(.productId)
-        self.isDefault = try container.sdkDecodeRequired(.isDefault)
-        self.isRecurring = try container.sdkDecodeRequired(.isRecurring)
-        self.publiclyVisible = try container.sdkDecodeRequired(.publiclyVisible)
-        self.hasBaseFee = try container.sdkDecodeRequired(.hasBaseFee)
-        self.payerType = try container.sdkDecodeRequired(.payerType)
-        self.forPayerType = try container.sdkDecodeRequired(.forPayerType)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
-        self.features = try container.sdkDecodeRequired(.features)
-        self.period = try container.sdkDecodeIfPresent(.period)
-        self.interval = try container.sdkDecodeIfPresent(.interval)
-        self.freeTrialEnabled = try container.sdkDecodeIfPresent(.freeTrialEnabled)
-        self.freeTrialDays = try container.sdkDecodeIfPresent(.freeTrialDays)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        fee = try container.sdkDecodeIfPresent(.fee)
+        annualMonthlyFee = try container.sdkDecodeIfPresent(.annualMonthlyFee)
+        annualFee = try container.sdkDecodeIfPresent(.annualFee)
+        amount = try container.sdkDecodeRequired(.amount)
+        amountFormatted = try container.sdkDecodeRequired(.amountFormatted)
+        annualMonthlyAmount = try container.sdkDecodeRequired(.annualMonthlyAmount)
+        annualMonthlyAmountFormatted = try container.sdkDecodeRequired(.annualMonthlyAmountFormatted)
+        annualAmount = try container.sdkDecodeRequired(.annualAmount)
+        annualAmountFormatted = try container.sdkDecodeRequired(.annualAmountFormatted)
+        currencySymbol = try container.sdkDecodeRequired(.currencySymbol)
+        currency = try container.sdkDecodeRequired(.currency)
+        description = try container.sdkDecodeRequired(.description)
+        productId = try container.sdkDecodeRequired(.productId)
+        isDefault = try container.sdkDecodeRequired(.isDefault)
+        isRecurring = try container.sdkDecodeRequired(.isRecurring)
+        publiclyVisible = try container.sdkDecodeRequired(.publiclyVisible)
+        hasBaseFee = try container.sdkDecodeRequired(.hasBaseFee)
+        payerType = try container.sdkDecodeRequired(.payerType)
+        forPayerType = try container.sdkDecodeRequired(.forPayerType)
+        slug = try container.sdkDecodeRequired(.slug)
+        avatarUrl = try container.sdkDecodeRequired(.avatarUrl)
+        features = try container.sdkDecodeRequired(.features)
+        period = try container.sdkDecodeIfPresent(.period)
+        interval = try container.sdkDecodeIfPresent(.interval)
+        freeTrialEnabled = try container.sdkDecodeIfPresent(.freeTrialEnabled)
+        freeTrialDays = try container.sdkDecodeIfPresent(.freeTrialDays)
     }
 }
 
@@ -529,25 +529,25 @@ public struct CommerceDiscountRedemptionResponse: Codable, Sendable, SdkResource
     }
 }
 
-extension CommerceDiscountRedemptionResponse {
-    public init(from decoder: Decoder) throws {
+public extension CommerceDiscountRedemptionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subscriptionItemId = try container.sdkDecodeRequired(.subscriptionItemId)
-        self.discountId = try container.sdkDecodeRequired(.discountId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.cyclesRemaining = try container.sdkDecodeIfPresent(.cyclesRemaining)
-        self.cyclesApplied = try container.sdkDecodeRequired(.cyclesApplied)
-        self.redeemedAt = try container.sdkDecodeRequired(.redeemedAt)
-        self.redeemedBy = try container.sdkDecodeIfPresent(.redeemedBy)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.promoCode = try container.sdkDecodeIfPresent(.promoCode)
-        self.effect = try container.sdkDecodeIfPresent(.effect)
-        self.percentOff = try container.sdkDecodeIfPresent(.percentOff)
-        self.amountOff = try container.sdkDecodeIfPresent(.amountOff)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        subscriptionItemId = try container.sdkDecodeRequired(.subscriptionItemId)
+        discountId = try container.sdkDecodeRequired(.discountId)
+        source = try container.sdkDecodeRequired(.source)
+        cyclesRemaining = try container.sdkDecodeIfPresent(.cyclesRemaining)
+        cyclesApplied = try container.sdkDecodeRequired(.cyclesApplied)
+        redeemedAt = try container.sdkDecodeRequired(.redeemedAt)
+        redeemedBy = try container.sdkDecodeIfPresent(.redeemedBy)
+        name = try container.sdkDecodeIfPresent(.name)
+        promoCode = try container.sdkDecodeIfPresent(.promoCode)
+        effect = try container.sdkDecodeIfPresent(.effect)
+        percentOff = try container.sdkDecodeIfPresent(.percentOff)
+        amountOff = try container.sdkDecodeIfPresent(.amountOff)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 

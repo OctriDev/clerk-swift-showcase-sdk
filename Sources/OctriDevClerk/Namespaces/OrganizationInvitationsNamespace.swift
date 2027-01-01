@@ -26,7 +26,7 @@ public final class OrganizationInvitationsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitationsWithPublicOrganizationData {
-        return try await OrganizationInvitationsMethods.listInstanceOrganizationInvitations(
+        try await OrganizationInvitationsMethods.listInstanceOrganizationInvitations(
             config: config,
             orderBy: orderBy,
             status: status,
@@ -52,7 +52,7 @@ public final class OrganizationInvitationsNamespace: Sendable {
         options: OrganizationInvitationsMethods.CreateOrganizationInvitationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitation {
-        return try await OrganizationInvitationsMethods.createOrganizationInvitation(
+        try await OrganizationInvitationsMethods.createOrganizationInvitation(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -73,7 +73,7 @@ public final class OrganizationInvitationsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitations {
-        return try await OrganizationInvitationsMethods.listOrganizationInvitations(
+        try await OrganizationInvitationsMethods.listOrganizationInvitations(
             config: config,
             organizationId: organizationId,
             status: status,
@@ -107,7 +107,7 @@ public final class OrganizationInvitationsNamespace: Sendable {
         body: [CreateOrganizationInvitationBulkRequestBodyItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitations {
-        return try await OrganizationInvitationsMethods.createOrganizationInvitationBulk(
+        try await OrganizationInvitationsMethods.createOrganizationInvitationBulk(
             config: config,
             organizationId: organizationId,
             body: body,
@@ -129,7 +129,7 @@ public final class OrganizationInvitationsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitations {
-        return try await OrganizationInvitationsMethods.listPendingOrganizationInvitations(
+        try await OrganizationInvitationsMethods.listPendingOrganizationInvitations(
             config: config,
             organizationId: organizationId,
             limit: limit,
@@ -144,7 +144,7 @@ public final class OrganizationInvitationsNamespace: Sendable {
         invitationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitation {
-        return try await OrganizationInvitationsMethods.getOrganizationInvitation(
+        try await OrganizationInvitationsMethods.getOrganizationInvitation(
             config: config,
             organizationId: organizationId,
             invitationId: invitationId,
@@ -162,7 +162,7 @@ public final class OrganizationInvitationsNamespace: Sendable {
         requestingUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitation {
-        return try await OrganizationInvitationsMethods.revokeOrganizationInvitation(
+        try await OrganizationInvitationsMethods.revokeOrganizationInvitation(
             config: config,
             organizationId: organizationId,
             invitationId: invitationId,

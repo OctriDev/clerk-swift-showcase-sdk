@@ -54,7 +54,7 @@ extension BillingMethods {
                 "401": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -74,13 +74,13 @@ extension BillingMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.planId, forKey: SdkCodingKey("plan_id"))
-            try keyedContainer.encode(self.amount, forKey: SdkCodingKey("amount"))
-            try keyedContainer.encodeIfPresent(self.currency, forKey: SdkCodingKey("currency"))
-            try keyedContainer.encodeIfPresent(self.annualMonthlyAmount, forKey: SdkCodingKey("annual_monthly_amount"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encode(planId, forKey: SdkCodingKey("plan_id"))
+            try keyedContainer.encode(amount, forKey: SdkCodingKey("amount"))
+            try keyedContainer.encodeIfPresent(currency, forKey: SdkCodingKey("currency"))
+            try keyedContainer.encodeIfPresent(annualMonthlyAmount, forKey: SdkCodingKey("annual_monthly_amount"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
             try keyedContainer.encodeIfPresent(
-                self.supportedBillingPeriods,
+                supportedBillingPeriods,
                 forKey: SdkCodingKey("supported_billing_periods")
             )
         }

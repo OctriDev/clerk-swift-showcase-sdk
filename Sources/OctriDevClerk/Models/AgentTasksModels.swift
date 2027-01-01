@@ -33,14 +33,14 @@ public struct AgentTask: Codable, Sendable, SdkResource {
     }
 }
 
-extension AgentTask {
-    public init(from decoder: Decoder) throws {
+public extension AgentTask {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.agentId = try container.sdkDecodeRequired(.agentId)
-        self.agentTaskId = try container.sdkDecodeRequired(.agentTaskId)
-        self.taskId = try container.sdkDecodeRequired(.taskId)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        object = try container.sdkDecodeRequired(.object)
+        agentId = try container.sdkDecodeRequired(.agentId)
+        agentTaskId = try container.sdkDecodeRequired(.agentTaskId)
+        taskId = try container.sdkDecodeRequired(.taskId)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 

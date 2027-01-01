@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Retrieves the billing subscription for the specified organization. This includes subscription details, active
     /// plans, billing information, and payment status. The subscription contains subscription items which represent the
     /// individual plans the organization is subscribed to.
     ///
     /// - Parameters:
     ///   - organizationId: The ID of the organization whose subscription to retrieve
-    public static func getOrganizationBillingSubscription(
+    static func getOrganizationBillingSubscription(
         config: ClientConfig,
         organizationId: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension OrganizationsMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension OrganizationsMethods {
     /// - Parameters:
     ///   - organizationId: The ID of the organization whose credit balance to
     ///     retrieve
-    public static func getOrganizationBillingCreditBalance(
+    static func getOrganizationBillingCreditBalance(
         config: ClientConfig,
         organizationId: String,
         requestOptions: RequestOptions? = nil
@@ -62,7 +62,7 @@ extension OrganizationsMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()

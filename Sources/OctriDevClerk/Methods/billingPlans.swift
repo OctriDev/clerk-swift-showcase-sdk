@@ -9,7 +9,7 @@ import Foundation
 
 public enum BillingMethods {}
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
     /// newest plans appearing first. This includes both free and paid plans. Pagination is supported.
     ///
@@ -21,7 +21,7 @@ extension BillingMethods {
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
     ///   - payerType: Filter plans by payer type
-    public static func getCommercePlanList(
+    static func getCommercePlanList(
         config: ClientConfig,
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -29,11 +29,11 @@ extension BillingMethods {
         payerType: GetCommercePlanListPayerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedCommercePlanResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -54,8 +54,9 @@ extension BillingMethods {
                 "400": ClerkErrors.self,
                 "401": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
-            ])
+                "500": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

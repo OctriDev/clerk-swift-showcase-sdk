@@ -16,9 +16,9 @@ public struct SvixURL: Codable, Sendable, SdkResource {
     }
 }
 
-extension SvixURL {
-    public init(from decoder: Decoder) throws {
+public extension SvixURL {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.svixUrl = try container.sdkDecodeRequired(.svixUrl)
+        svixUrl = try container.sdkDecodeRequired(.svixUrl)
     }
 }

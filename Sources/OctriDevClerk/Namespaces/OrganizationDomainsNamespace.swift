@@ -21,7 +21,7 @@ public final class OrganizationDomainsNamespace: Sendable {
         verified: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomain {
-        return try await OrganizationDomainsMethods.createOrganizationDomain(
+        try await OrganizationDomainsMethods.createOrganizationDomain(
             config: config,
             organizationId: organizationId,
             name: name,
@@ -44,7 +44,7 @@ public final class OrganizationDomainsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomains {
-        return try await OrganizationDomainsMethods.listOrganizationDomains(
+        try await OrganizationDomainsMethods.listOrganizationDomains(
             config: config,
             organizationId: organizationId,
             verified: verified,
@@ -63,7 +63,7 @@ public final class OrganizationDomainsNamespace: Sendable {
         verified: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomain {
-        return try await OrganizationDomainsMethods.updateOrganizationDomain(
+        try await OrganizationDomainsMethods.updateOrganizationDomain(
             config: config,
             organizationId: organizationId,
             domainId: domainId,
@@ -82,7 +82,7 @@ public final class OrganizationDomainsNamespace: Sendable {
         domainId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await OrganizationDomainsMethods.deleteOrganizationDomain(
+        try await OrganizationDomainsMethods.deleteOrganizationDomain(
             config: config,
             organizationId: organizationId,
             domainId: domainId,
@@ -99,7 +99,7 @@ public final class OrganizationDomainsNamespace: Sendable {
         domainId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomain {
-        return try await OrganizationDomainsMethods.verifyOrganizationDomainOwnership(
+        try await OrganizationDomainsMethods.verifyOrganizationDomainOwnership(
             config: config,
             organizationId: organizationId,
             domainId: domainId,
@@ -115,7 +115,7 @@ public final class OrganizationDomainsNamespace: Sendable {
         options: OrganizationDomainsMethods.ListAllOrganizationDomainsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationDomains {
-        return try await OrganizationDomainsMethods.listAllOrganizationDomains(
+        try await OrganizationDomainsMethods.listAllOrganizationDomains(
             config: config,
             options: options,
             requestOptions: requestOptions

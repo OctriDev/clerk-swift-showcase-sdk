@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("banUsersBulk")
         let actual = try await client.users.banBulk(
-                    userIds: ["user_ids"]
-                )
+            userIds: ["user_ids"]
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("banUsersBulk", "400")
         await example.expectError(400) {
-        try await client.users.banBulk(
-                    userIds: ["user_ids"]
-                )
+            try await client.users.banBulk(
+                userIds: ["user_ids"]
+            )
         }
     }
 }

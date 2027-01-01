@@ -15,7 +15,7 @@ public final class SignUpsNamespace: Sendable {
 
     /// Retrieve the details of the sign-up with the given ID
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> SignUp {
-        return try await SignUpsMethods.getSignUp(config: config, id: id, requestOptions: requestOptions)
+        try await SignUpsMethods.getSignUp(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Updates an existing sign-up with the fields you provide. Use `external_id` to associate the sign-up with an
@@ -29,7 +29,7 @@ public final class SignUpsNamespace: Sendable {
         customAction: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SignUp {
-        return try await SignUpsMethods.updateSignUp(
+        try await SignUpsMethods.updateSignUp(
             config: config,
             id: id,
             externalId: externalId,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationDomainsMethods {
+public extension OrganizationDomainsMethods {
     /// Flips the organization domain's ownership state to verified via the manual override path, bypassing the
     /// self-serve TXT DNS challenge. The domain row records strategy=`manual_override` and an
     /// `organization_domain.ownership_verified` audit event is emitted with the same strategy. Idempotent: re-calling
@@ -16,7 +16,7 @@ extension OrganizationDomainsMethods {
     /// - Parameters:
     ///   - organizationId: The ID of the organization to which the domain belongs
     ///   - domainId: The ID of the domain
-    public static func verifyOrganizationDomainOwnership(
+    static func verifyOrganizationDomainOwnership(
         config: ClientConfig,
         organizationId: String,
         domainId: String,
@@ -29,7 +29,7 @@ extension OrganizationDomainsMethods {
                 sdkPathParameter("organization_id", organizationId),
                 "/domains/",
                 sdkPathParameter("domain_id", domainId),
-                "/verify_ownership"
+                "/verify_ownership",
             ].joined(),
             config: config,
             decoder: .json,

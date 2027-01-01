@@ -24,7 +24,7 @@ public final class AgentTasksNamespace: Sendable {
         sessionMaxDurationInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentTask {
-        return try await AgentTasksMethods.createAgentTask(
+        try await AgentTasksMethods.createAgentTask(
             config: config,
             onBehalfOf: onBehalfOf,
             permissions: permissions,
@@ -40,7 +40,7 @@ public final class AgentTasksNamespace: Sendable {
     ///
     /// Revokes a pending agent task.
     public func revoke(agentTaskId: String, requestOptions: RequestOptions? = nil) async throws -> AgentTask {
-        return try await AgentTasksMethods.revokeAgentTask(
+        try await AgentTasksMethods.revokeAgentTask(
             config: config,
             agentTaskId: agentTaskId,
             requestOptions: requestOptions

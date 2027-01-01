@@ -41,7 +41,7 @@ extension SignInTokensMethods {
         secondFactorVerification: CreateSignInTokenRequestBodySecondFactorVerification? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SignInToken {
-        if let expiresInSeconds = expiresInSeconds {
+        if let expiresInSeconds {
             try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 1)
         }
 
@@ -79,11 +79,11 @@ extension SignInTokensMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
-            try keyedContainer.encodeIfPresent(self.orgId, forKey: SdkCodingKey("org_id"))
-            try keyedContainer.encodeIfPresent(self.expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
+            try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
+            try keyedContainer.encodeIfPresent(orgId, forKey: SdkCodingKey("org_id"))
+            try keyedContainer.encodeIfPresent(expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
             try keyedContainer.encodeIfPresent(
-                self.secondFactorVerification,
+                secondFactorVerification,
                 forKey: SdkCodingKey("second_factor_verification")
             )
         }

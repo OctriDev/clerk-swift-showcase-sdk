@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RoleSetsMethods {
+public extension RoleSetsMethods {
     /// Replaces a role set with another role set. This is functionally equivalent to deleting the role set but allows
     /// for atomic replacement with migration support. Organizations using this role set will be migrated to the
     /// destination role set.
@@ -17,7 +17,7 @@ extension RoleSetsMethods {
     ///   - destRoleSetKey: The key of the destination role set
     ///   - reassignmentMappings: Mappings from source role keys to destination role
     ///     keys. Required if members have roles that need to be reassigned.
-    public static func replaceRoleSet(
+    static func replaceRoleSet(
         config: ClientConfig,
         roleSetKeyOrId: String,
         destRoleSetKey: String,
@@ -42,7 +42,7 @@ extension RoleSetsMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ struct ReplaceRoleSetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.destRoleSetKey, forKey: SdkCodingKey("dest_role_set_key"))
-        try keyedContainer.encodeIfPresent(self.reassignmentMappings, forKey: SdkCodingKey("reassignment_mappings"))
+        try keyedContainer.encode(destRoleSetKey, forKey: SdkCodingKey("dest_role_set_key"))
+        try keyedContainer.encodeIfPresent(reassignmentMappings, forKey: SdkCodingKey("reassignment_mappings"))
     }
 }

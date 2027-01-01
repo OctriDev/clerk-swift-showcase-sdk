@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateSvixApp", "400")
         await example.expectError(400) {
-        try await client.webhooks.createSvixApp()
+            try await client.webhooks.createSvixApp()
         }
     }
 
@@ -30,7 +30,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteSvixApp", "400")
         await example.expectError(400) {
-        try await client.webhooks.deleteSvixApp()
+            try await client.webhooks.deleteSvixApp()
         }
     }
 
@@ -45,7 +45,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GenerateSvixAuthURL", "400")
         await example.expectError(400) {
-        try await client.webhooks.generateSvixAuthUrl()
+            try await client.webhooks.generateSvixAuthUrl()
         }
     }
 }

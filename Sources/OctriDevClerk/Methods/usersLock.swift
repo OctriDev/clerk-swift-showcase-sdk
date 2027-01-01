@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Marks the given user as locked, which means they are not allowed to sign in again until the lock expires. Lock
     /// duration can be configured in the instance's restrictions settings.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to lock
-    public static func lockUser(
+    static func lockUser(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil

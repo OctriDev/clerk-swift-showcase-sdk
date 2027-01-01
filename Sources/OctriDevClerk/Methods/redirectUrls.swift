@@ -9,7 +9,7 @@ import Foundation
 
 public enum RedirectUrlsMethods {}
 
-extension RedirectUrlsMethods {
+public extension RedirectUrlsMethods {
     /// Lists all whitelisted redirect_urls for the instance
     ///
     /// - Parameters:
@@ -19,18 +19,18 @@ extension RedirectUrlsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listRedirectUrls(
+    static func listRedirectUrls(
         config: ClientConfig,
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RedirectURL] {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -42,7 +42,8 @@ extension RedirectUrlsMethods {
                 SdkQueryParameter("paginated", value: paginated),
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("offset", value: offset),
-            ], decoder: .json, operationId: "ListRedirectURLs", options: requestOptions)
+            ], decoder: .json, operationId: "ListRedirectURLs", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 
@@ -54,7 +55,7 @@ extension RedirectUrlsMethods {
     /// - Parameters:
     ///   - url: The full URL value prefixed with `https://` or a custom scheme e.g.
     ///     `"https://my-app.com/oauth-callback"` or `"my-app://oauth-callback"`
-    public static func createRedirectUrl(
+    static func createRedirectUrl(
         config: ClientConfig,
         url: String,
         requestOptions: RequestOptions? = nil
@@ -80,6 +81,6 @@ struct CreateRedirectUrlRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.url, forKey: SdkCodingKey("url"))
+        try keyedContainer.encode(url, forKey: SdkCodingKey("url"))
     }
 }

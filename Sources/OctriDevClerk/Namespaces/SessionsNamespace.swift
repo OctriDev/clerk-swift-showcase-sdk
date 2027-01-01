@@ -27,7 +27,7 @@ public final class SessionsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Session] {
-        return try await SessionsMethods.listSessions(
+        try await SessionsMethods.listSessions(
             config: config,
             clientId: clientId,
             userId: userId,
@@ -47,7 +47,7 @@ public final class SessionsNamespace: Sendable {
         activeOrganizationId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Session {
-        return try await SessionsMethods.createSession(
+        try await SessionsMethods.createSession(
             config: config,
             userId: userId,
             activeOrganizationId: activeOrganizationId,
@@ -60,7 +60,7 @@ public final class SessionsNamespace: Sendable {
     ///
     /// Retrieve the details of a session
     public func get(sessionId: String, requestOptions: RequestOptions? = nil) async throws -> Session {
-        return try await SessionsMethods.getSession(
+        try await SessionsMethods.getSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class SessionsNamespace: Sendable {
         requestOriginatingIp: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SessionRefresh {
-        return try await SessionsMethods.refreshSession(
+        try await SessionsMethods.refreshSession(
             config: config,
             sessionId: sessionId,
             expiredToken: expiredToken,
@@ -101,7 +101,7 @@ public final class SessionsNamespace: Sendable {
         reverificationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Reverification {
-        return try await SessionsMethods.getReverification(
+        try await SessionsMethods.getReverification(
             config: config,
             sessionId: sessionId,
             reverificationId: reverificationId,
@@ -112,7 +112,7 @@ public final class SessionsNamespace: Sendable {
     /// Sets the status of a session as "revoked", which is an unauthenticated state. In multi-session mode, a revoked
     /// session will still be returned along with its client object, however the user will need to sign in again.
     public func revoke(sessionId: String, requestOptions: RequestOptions? = nil) async throws -> Session {
-        return try await SessionsMethods.revokeSession(
+        try await SessionsMethods.revokeSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
@@ -128,7 +128,7 @@ public final class SessionsNamespace: Sendable {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSessionTokenResponse {
-        return try await SessionsMethods.createSessionToken(
+        try await SessionsMethods.createSessionToken(
             config: config,
             sessionId: sessionId,
             expiresInSeconds: expiresInSeconds,
@@ -147,7 +147,7 @@ public final class SessionsNamespace: Sendable {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSessionTokenFromTemplateResponse {
-        return try await SessionsMethods.createSessionTokenFromTemplate(
+        try await SessionsMethods.createSessionTokenFromTemplate(
             config: config,
             sessionId: sessionId,
             templateName: templateName,

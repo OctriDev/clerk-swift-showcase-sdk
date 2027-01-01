@@ -20,11 +20,11 @@ public struct OrganizationDomains: Codable, Sendable, SdkResource {
     }
 }
 
-extension OrganizationDomains {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationDomains {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -59,14 +59,14 @@ public struct OrganizationDomainVerification: Codable, Sendable {
     }
 }
 
-extension OrganizationDomainVerification {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationDomainVerification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        verifiedAt = try container.sdkDecodeIfPresent(.verifiedAt)
     }
 }
 
@@ -156,23 +156,23 @@ public struct OrganizationDomain: Codable, Sendable, SdkResource {
     }
 }
 
-extension OrganizationDomain {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationDomain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.organizationId = try container.sdkDecodeRequired(.organizationId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.enrollmentMode = try container.sdkDecodeRequired(.enrollmentMode)
-        self.affiliationEmailAddress = try container.sdkDecodeIfPresent(.affiliationEmailAddress)
-        self.affiliationVerification = try container.sdkDecodeIfPresent(.affiliationVerification)
-        self.ownershipVerification = try container.sdkDecodeIfPresent(.ownershipVerification)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.totalPendingInvitations = try container.sdkDecodeRequired(.totalPendingInvitations)
-        self.totalPendingSuggestions = try container.sdkDecodeRequired(.totalPendingSuggestions)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.publicOrganizationData = try container.sdkDecodeIfPresent(.publicOrganizationData)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        organizationId = try container.sdkDecodeRequired(.organizationId)
+        name = try container.sdkDecodeRequired(.name)
+        enrollmentMode = try container.sdkDecodeRequired(.enrollmentMode)
+        affiliationEmailAddress = try container.sdkDecodeIfPresent(.affiliationEmailAddress)
+        affiliationVerification = try container.sdkDecodeIfPresent(.affiliationVerification)
+        ownershipVerification = try container.sdkDecodeIfPresent(.ownershipVerification)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        totalPendingInvitations = try container.sdkDecodeRequired(.totalPendingInvitations)
+        totalPendingSuggestions = try container.sdkDecodeRequired(.totalPendingSuggestions)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        publicOrganizationData = try container.sdkDecodeIfPresent(.publicOrganizationData)
     }
 }
 

@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailSmsTemplatesMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension EmailSmsTemplatesMethods {
     /// Retrieves the details of an email or SMS template by its slug. Use `template_type` to select the template
     /// category and `slug` to identify the template. This operation is deprecated.
     ///
@@ -18,8 +19,7 @@ extension EmailSmsTemplatesMethods {
     ///   - slug: The slug (i.e. machine-friendly name) of the template to retrieve
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func getTemplate(
+    static func getTemplate(
         config: ClientConfig,
         templateType: GetTemplateTemplateType,
         slug: String,
@@ -31,7 +31,7 @@ extension EmailSmsTemplatesMethods {
                 "/templates/",
                 sdkPathParameter("template_type", templateType),
                 "/",
-                sdkPathParameter("slug", slug)
+                sdkPathParameter("slug", slug),
             ].joined(),
             config: config,
             decoder: .json,

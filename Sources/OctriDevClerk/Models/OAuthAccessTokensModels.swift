@@ -9,7 +9,6 @@ public indirect enum VerifyOAuthAccessTokenResponse: Sendable {
 }
 
 extension VerifyOAuthAccessTokenResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension VerifyOAuthAccessTokenResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken.self,
-            as: Self.verifyOAuthAccessTokenResponseClerkIdpOauthAccessToken
+            as: verifyOAuthAccessTokenResponseClerkIdpOauthAccessToken
         )
-        closest.offer(VerifyOAuthAccessTokenResponseWithActive.self, as: Self.verifyOAuthAccessTokenResponseWithActive)
+        closest.offer(VerifyOAuthAccessTokenResponseWithActive.self, as: verifyOAuthAccessTokenResponseWithActive)
     }
 }
 
@@ -50,12 +49,12 @@ extension VerifyOAuthAccessTokenResponse {
         if let value = try? container.decode(
             VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken.self
         ) {
-            return             .verifyOAuthAccessTokenResponseClerkIdpOauthAccessToken(value)
+            return .verifyOAuthAccessTokenResponseClerkIdpOauthAccessToken(value)
         }
         if let value = try? container.decode(
             VerifyOAuthAccessTokenResponseWithActive.self
         ) {
-            return             .verifyOAuthAccessTokenResponseWithActive(value)
+            return .verifyOAuthAccessTokenResponseWithActive(value)
         }
         return nil
     }
@@ -73,10 +72,10 @@ public struct VerifyOAuthAccessTokenBadRequestError: Codable, Sendable {
     }
 }
 
-extension VerifyOAuthAccessTokenBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension VerifyOAuthAccessTokenBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -154,29 +153,29 @@ public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken: Codable, S
         self.updatedAt = updatedAt
         self.aud = aud
         self.act = act
-            try sdkValidatePattern("id", self.id, #"^oat_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^user_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^oat_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", self.subject, #"^user_\w{27}$"#)
     }
 }
 
-extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken {
-    public init(from decoder: Decoder) throws {
+public extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.aud = try container.sdkDecodeIfPresent(.aud)
-        self.act = try container.sdkDecodeIfPresent(.act)
-            try sdkValidatePattern("id", self.id, #"^oat_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^user_\w{27}$"#)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        subject = try container.sdkDecodeRequired(.subject)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        aud = try container.sdkDecodeIfPresent(.aud)
+        act = try container.sdkDecodeIfPresent(.act)
+        try sdkValidatePattern("id", id, #"^oat_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", subject, #"^user_\w{27}$"#)
     }
 }
 
@@ -204,12 +203,12 @@ public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct: Codable
     }
 }
 
-extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct {
-    public init(from decoder: Decoder) throws {
+public extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sub = try container.sdkDecodeRequired(.sub)
-        self.iss = try container.sdkDecodeIfPresent(.iss)
-        self.act = try container.sdkDecodeIfPresent(.act)
+        sub = try container.sdkDecodeRequired(.sub)
+        iss = try container.sdkDecodeIfPresent(.iss)
+        act = try container.sdkDecodeIfPresent(.act)
     }
 }
 
@@ -234,12 +233,12 @@ public struct VerifyOAuthAccessTokenBadRequestErrorErrorsItem: Codable, Sendable
     }
 }
 
-extension VerifyOAuthAccessTokenBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension VerifyOAuthAccessTokenBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -264,12 +263,12 @@ public struct VerifyOAuthAccessTokenNotFoundErrorErrorsItem: Codable, Sendable {
     }
 }
 
-extension VerifyOAuthAccessTokenNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension VerifyOAuthAccessTokenNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -288,11 +287,11 @@ public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct: Coda
     }
 }
 
-extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct {
-    public init(from decoder: Decoder) throws {
+public extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sub = try container.sdkDecodeRequired(.sub)
-        self.iss = try container.sdkDecodeIfPresent(.iss)
+        sub = try container.sdkDecodeRequired(.sub)
+        iss = try container.sdkDecodeIfPresent(.iss)
     }
 }
 
@@ -309,10 +308,10 @@ public struct VerifyOAuthAccessTokenResponseWithActive: Codable, Sendable {
     }
 }
 
-extension VerifyOAuthAccessTokenResponseWithActive {
-    public init(from decoder: Decoder) throws {
+public extension VerifyOAuthAccessTokenResponseWithActive {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.active = try container.sdkDecodeRequired(.active)
+        active = try container.sdkDecodeRequired(.active)
     }
 }
 
@@ -328,10 +327,10 @@ public struct VerifyOAuthAccessTokenNotFoundError: Codable, Sendable {
     }
 }
 
-extension VerifyOAuthAccessTokenNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension VerifyOAuthAccessTokenNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("verifyOAuthAccessToken")
         let actual = try await client.oAuthAccessTokens.verify(
-                    accessToken: "XXXXXXXXXXXXXX",
-                    secret: "XXXXXXXXXXXXXX"
-                )
+            accessToken: "XXXXXXXXXXXXXX",
+            secret: "XXXXXXXXXXXXXX"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("verifyOAuthAccessToken", "400")
         await example.expectError(400) {
-        try await client.oAuthAccessTokens.verify(
-                    accessToken: "XXXXXXXXXXXXXX",
-                    secret: "XXXXXXXXXXXXXX"
-                )
+            try await client.oAuthAccessTokens.verify(
+                accessToken: "XXXXXXXXXXXXXX",
+                secret: "XXXXXXXXXXXXXX"
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PhoneNumbersMethods {
+public extension PhoneNumbersMethods {
     /// Replaces all of the user's phone numbers with a single primary phone number. By default the new phone number is
     /// created verified, with the admin verification strategy. When `identification_status` is `reserved` it is created
     /// reserved instead: unverified but usable for sign-in and locked so no other user can claim it. When it is
@@ -32,7 +32,7 @@ extension PhoneNumbersMethods {
     ///     and unable to verify this number. Prefer `reserved` unless you specifically
     ///     need the number left unclaimed — for example so that another user can also
     ///     hold it until one of them verifies it.
-    public static func replaceUserPhoneNumber(
+    static func replaceUserPhoneNumber(
         config: ClientConfig,
         userId: String,
         phoneNumber: String,
@@ -57,7 +57,7 @@ extension PhoneNumbersMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -85,7 +85,7 @@ struct ReplaceUserPhoneNumberRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.phoneNumber, forKey: SdkCodingKey("phone_number"))
-        try keyedContainer.encodeIfPresent(self.identificationStatus, forKey: SdkCodingKey("identification_status"))
+        try keyedContainer.encode(phoneNumber, forKey: SdkCodingKey("phone_number"))
+        try keyedContainer.encodeIfPresent(identificationStatus, forKey: SdkCodingKey("identification_status"))
     }
 }

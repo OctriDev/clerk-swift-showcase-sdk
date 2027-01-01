@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("AssignPermissionToOrganizationRole")
         let actual = try await client.organizationRoles.assignPermissionTo(
-                    organizationRoleId: "organization_role-1",
-                    permissionId: "permission-1"
-                )
+            organizationRoleId: "organization_role-1",
+            permissionId: "permission-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("AssignPermissionToOrganizationRole", "401")
         await example.expectError(401) {
-        try await client.organizationRoles.assignPermissionTo(
-                    organizationRoleId: "organization_role-1",
-                    permissionId: "permission-1"
-                )
+            try await client.organizationRoles.assignPermissionTo(
+                organizationRoleId: "organization_role-1",
+                permissionId: "permission-1"
+            )
         }
     }
 
@@ -31,12 +31,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateOrganizationRole")
         let actual = try await client.organizationRoles.create(
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text",
-                    permissions: ["permissions"],
-                    includeInInitialRoleSet: false
-                )
+            name: "Example Name",
+            key: "key",
+            description: "example text",
+            permissions: ["permissions"],
+            includeInInitialRoleSet: false
+        )
         try example.expect(actual)
     }
 
@@ -44,13 +44,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateOrganizationRole", "400")
         await example.expectError(400) {
-        try await client.organizationRoles.create(
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text",
-                    permissions: ["permissions"],
-                    includeInInitialRoleSet: false
-                )
+            try await client.organizationRoles.create(
+                name: "Example Name",
+                key: "key",
+                description: "example text",
+                permissions: ["permissions"],
+                includeInInitialRoleSet: false
+            )
         }
     }
 
@@ -58,8 +58,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteOrganizationRole")
         let actual = try await client.organizationRoles.delete(
-                    organizationRoleId: "organization_role-1"
-                )
+            organizationRoleId: "organization_role-1"
+        )
         try example.expect(actual)
     }
 
@@ -67,9 +67,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("DeleteOrganizationRole", "401")
         await example.expectError(401) {
-        try await client.organizationRoles.delete(
-                    organizationRoleId: "organization_role-1"
-                )
+            try await client.organizationRoles.delete(
+                organizationRoleId: "organization_role-1"
+            )
         }
     }
 
@@ -77,8 +77,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetOrganizationRole")
         let actual = try await client.organizationRoles.get(
-                    organizationRoleId: "organization_role-1"
-                )
+            organizationRoleId: "organization_role-1"
+        )
         try example.expect(actual)
     }
 
@@ -86,9 +86,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("GetOrganizationRole", "401")
         await example.expectError(401) {
-        try await client.organizationRoles.get(
-                    organizationRoleId: "organization_role-1"
-                )
+            try await client.organizationRoles.get(
+                organizationRoleId: "organization_role-1"
+            )
         }
     }
 
@@ -96,11 +96,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListOrganizationRoles")
         let actual = try await client.organizationRoles.list(
-                    query: "query",
-                    orderBy: "-created_at",
-                    limit: 10,
-                    offset: 0
-                )
+            query: "query",
+            orderBy: "-created_at",
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -108,12 +108,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListOrganizationRoles", "400")
         await example.expectError(400) {
-        try await client.organizationRoles.list(
-                    query: "query",
-                    orderBy: "-created_at",
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.organizationRoles.list(
+                query: "query",
+                orderBy: "-created_at",
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -121,9 +121,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RemovePermissionFromOrganizationRole")
         let actual = try await client.organizationRoles.removePermissionFrom(
-                    organizationRoleId: "organization_role-1",
-                    permissionId: "permission-1"
-                )
+            organizationRoleId: "organization_role-1",
+            permissionId: "permission-1"
+        )
         try example.expect(actual)
     }
 
@@ -131,10 +131,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("RemovePermissionFromOrganizationRole", "401")
         await example.expectError(401) {
-        try await client.organizationRoles.removePermissionFrom(
-                    organizationRoleId: "organization_role-1",
-                    permissionId: "permission-1"
-                )
+            try await client.organizationRoles.removePermissionFrom(
+                organizationRoleId: "organization_role-1",
+                permissionId: "permission-1"
+            )
         }
     }
 
@@ -142,12 +142,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateOrganizationRole")
         let actual = try await client.organizationRoles.update(
-                    organizationRoleId: "organization_role-1",
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text",
-                    permissions: ["permissions"]
-                )
+            organizationRoleId: "organization_role-1",
+            name: "Example Name",
+            key: "key",
+            description: "example text",
+            permissions: ["permissions"]
+        )
         try example.expect(actual)
     }
 
@@ -155,13 +155,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateOrganizationRole", "400")
         await example.expectError(400) {
-        try await client.organizationRoles.update(
-                    organizationRoleId: "organization_role-1",
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text",
-                    permissions: ["permissions"]
-                )
+            try await client.organizationRoles.update(
+                organizationRoleId: "organization_role-1",
+                name: "Example Name",
+                key: "key",
+                description: "example text",
+                permissions: ["permissions"]
+            )
         }
     }
 }

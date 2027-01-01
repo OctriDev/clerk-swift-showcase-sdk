@@ -5,191 +5,182 @@ import Foundation
 @testable import OctriDevClerk
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testCreateSamlConnection() async throws {
         let client = try mockClient()
         let example = try MethodExample("CreateSAMLConnection")
         let actual = try await client.samlConnections.create(
-                    options: SamlConnectionsMethods.CreateSAMLConnectionOptions(
-                        name: "Example Name",
-                        provider: example.argument("provider"),
-                        domain: "domain",
-                        domains: ["domains"],
-                        idpEntityId: "idp_entity-1",
-                        idpSsoUrl: "https://example.com",
-                        idpCertificate: "idp_certificate",
-                        idpCertificates: ["idp_certificates"],
-                        idpMetadataUrl: "https://example.com",
-                        idpMetadata: "idp_metadata",
-                        organizationId: "organization-1",
-                        attributeMapping: example.argument("attributeMapping"),
-                        forceAuthn: false,
-                        loginHint: example.argument("loginHint")
-                    )
-                )
+            options: SamlConnectionsMethods.CreateSAMLConnectionOptions(
+                name: "Example Name",
+                provider: example.argument("provider"),
+                domain: "domain",
+                domains: ["domains"],
+                idpEntityId: "idp_entity-1",
+                idpSsoUrl: "https://example.com",
+                idpCertificate: "idp_certificate",
+                idpCertificates: ["idp_certificates"],
+                idpMetadataUrl: "https://example.com",
+                idpMetadata: "idp_metadata",
+                organizationId: "organization-1",
+                attributeMapping: example.argument("attributeMapping"),
+                forceAuthn: false,
+                loginHint: example.argument("loginHint")
+            )
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testCreateSamlConnection402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("CreateSAMLConnection", "402")
         await example.expectError(402) {
-        try await client.samlConnections.create(
-                    options: SamlConnectionsMethods.CreateSAMLConnectionOptions(
-                        name: "Example Name",
-                        provider: example.argument("provider"),
-                        domain: "domain",
-                        domains: ["domains"],
-                        idpEntityId: "idp_entity-1",
-                        idpSsoUrl: "https://example.com",
-                        idpCertificate: "idp_certificate",
-                        idpCertificates: ["idp_certificates"],
-                        idpMetadataUrl: "https://example.com",
-                        idpMetadata: "idp_metadata",
-                        organizationId: "organization-1",
-                        attributeMapping: example.argument("attributeMapping"),
-                        forceAuthn: false,
-                        loginHint: example.argument("loginHint")
-                    )
+            try await client.samlConnections.create(
+                options: SamlConnectionsMethods.CreateSAMLConnectionOptions(
+                    name: "Example Name",
+                    provider: example.argument("provider"),
+                    domain: "domain",
+                    domains: ["domains"],
+                    idpEntityId: "idp_entity-1",
+                    idpSsoUrl: "https://example.com",
+                    idpCertificate: "idp_certificate",
+                    idpCertificates: ["idp_certificates"],
+                    idpMetadataUrl: "https://example.com",
+                    idpMetadata: "idp_metadata",
+                    organizationId: "organization-1",
+                    attributeMapping: example.argument("attributeMapping"),
+                    forceAuthn: false,
+                    loginHint: example.argument("loginHint")
                 )
+            )
         }
     }
 
-    @available(*, deprecated)
     func testDeleteSamlConnection() async throws {
         let client = try mockClient()
         let example = try MethodExample("DeleteSAMLConnection")
         let actual = try await client.samlConnections.delete(
-                    samlConnectionId: "saml_connection-1"
-                )
+            samlConnectionId: "saml_connection-1"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testDeleteSamlConnection402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("DeleteSAMLConnection", "402")
         await example.expectError(402) {
-        try await client.samlConnections.delete(
-                    samlConnectionId: "saml_connection-1"
-                )
+            try await client.samlConnections.delete(
+                samlConnectionId: "saml_connection-1"
+            )
         }
     }
 
-    @available(*, deprecated)
     func testGetSamlConnection() async throws {
         let client = try mockClient()
         let example = try MethodExample("GetSAMLConnection")
         let actual = try await client.samlConnections.get(
-                    samlConnectionId: "saml_connection-1"
-                )
+            samlConnectionId: "saml_connection-1"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testGetSamlConnection402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("GetSAMLConnection", "402")
         await example.expectError(402) {
-        try await client.samlConnections.get(
-                    samlConnectionId: "saml_connection-1"
-                )
+            try await client.samlConnections.get(
+                samlConnectionId: "saml_connection-1"
+            )
         }
     }
 
-    @available(*, deprecated)
     func testListSamlConnections() async throws {
         let client = try mockClient()
         let example = try MethodExample("ListSAMLConnections")
         let actual = try await client.samlConnections.list(
-                    limit: 10,
-                    offset: 0,
-                    query: "query",
-                    orderBy: "order_by",
-                    organizationId: ["organization-1"]
-                )
+            limit: 10,
+            offset: 0,
+            query: "query",
+            orderBy: "order_by",
+            organizationId: ["organization-1"]
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testListSamlConnections402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("ListSAMLConnections", "402")
         await example.expectError(402) {
-        try await client.samlConnections.list(
-                    limit: 10,
-                    offset: 0,
-                    query: "query",
-                    orderBy: "order_by",
-                    organizationId: ["organization-1"]
-                )
+            try await client.samlConnections.list(
+                limit: 10,
+                offset: 0,
+                query: "query",
+                orderBy: "order_by",
+                organizationId: ["organization-1"]
+            )
         }
     }
 
-    @available(*, deprecated)
     func testUpdateSamlConnection() async throws {
         let client = try mockClient()
         let example = try MethodExample("UpdateSAMLConnection")
         let actual = try await client.samlConnections.update(
-                    options: SamlConnectionsMethods.UpdateSAMLConnectionOptions(
-                        samlConnectionId: "saml_connection-1",
-                        name: "Example Name",
-                        domain: "domain",
-                        domains: ["domains"],
-                        idpEntityId: "idp_entity-1",
-                        idpSsoUrl: "https://example.com",
-                        idpCertificate: "idp_certificate",
-                        idpCertificates: ["idp_certificates"],
-                        idpMetadataUrl: "https://example.com",
-                        idpMetadata: "idp_metadata",
-                        organizationId: "organization-1",
-                        attributeMapping: example.argument("attributeMapping"),
-                        active: false,
-                        syncUserAttributes: false,
-                        allowSubdomains: false,
-                        allowIdpInitiated: false,
-                        disableAdditionalIdentifications: false,
-                        allowOrganizationAccountLinking: false,
-                        forceAuthn: false,
-                        loginHint: example.argument("loginHint"),
-                        consentVerifiedDomainsDeletion: false
-                    )
-                )
+            options: SamlConnectionsMethods.UpdateSAMLConnectionOptions(
+                samlConnectionId: "saml_connection-1",
+                name: "Example Name",
+                domain: "domain",
+                domains: ["domains"],
+                idpEntityId: "idp_entity-1",
+                idpSsoUrl: "https://example.com",
+                idpCertificate: "idp_certificate",
+                idpCertificates: ["idp_certificates"],
+                idpMetadataUrl: "https://example.com",
+                idpMetadata: "idp_metadata",
+                organizationId: "organization-1",
+                attributeMapping: example.argument("attributeMapping"),
+                active: false,
+                syncUserAttributes: false,
+                allowSubdomains: false,
+                allowIdpInitiated: false,
+                disableAdditionalIdentifications: false,
+                allowOrganizationAccountLinking: false,
+                forceAuthn: false,
+                loginHint: example.argument("loginHint"),
+                consentVerifiedDomainsDeletion: false
+            )
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testUpdateSamlConnection402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("UpdateSAMLConnection", "402")
         await example.expectError(402) {
-        try await client.samlConnections.update(
-                    options: SamlConnectionsMethods.UpdateSAMLConnectionOptions(
-                        samlConnectionId: "saml_connection-1",
-                        name: "Example Name",
-                        domain: "domain",
-                        domains: ["domains"],
-                        idpEntityId: "idp_entity-1",
-                        idpSsoUrl: "https://example.com",
-                        idpCertificate: "idp_certificate",
-                        idpCertificates: ["idp_certificates"],
-                        idpMetadataUrl: "https://example.com",
-                        idpMetadata: "idp_metadata",
-                        organizationId: "organization-1",
-                        attributeMapping: example.argument("attributeMapping"),
-                        active: false,
-                        syncUserAttributes: false,
-                        allowSubdomains: false,
-                        allowIdpInitiated: false,
-                        disableAdditionalIdentifications: false,
-                        allowOrganizationAccountLinking: false,
-                        forceAuthn: false,
-                        loginHint: example.argument("loginHint"),
-                        consentVerifiedDomainsDeletion: false
-                    )
+            try await client.samlConnections.update(
+                options: SamlConnectionsMethods.UpdateSAMLConnectionOptions(
+                    samlConnectionId: "saml_connection-1",
+                    name: "Example Name",
+                    domain: "domain",
+                    domains: ["domains"],
+                    idpEntityId: "idp_entity-1",
+                    idpSsoUrl: "https://example.com",
+                    idpCertificate: "idp_certificate",
+                    idpCertificates: ["idp_certificates"],
+                    idpMetadataUrl: "https://example.com",
+                    idpMetadata: "idp_metadata",
+                    organizationId: "organization-1",
+                    attributeMapping: example.argument("attributeMapping"),
+                    active: false,
+                    syncUserAttributes: false,
+                    allowSubdomains: false,
+                    allowIdpInitiated: false,
+                    disableAdditionalIdentifications: false,
+                    allowOrganizationAccountLinking: false,
+                    forceAuthn: false,
+                    loginHint: example.argument("loginHint"),
+                    consentVerifiedDomainsDeletion: false
                 )
+            )
         }
     }
 }

@@ -80,21 +80,21 @@ public struct SCIMGroupRoleMapping: Codable, Sendable, SdkResource {
     }
 }
 
-extension SCIMGroupRoleMapping {
-    public init(from decoder: Decoder) throws {
+public extension SCIMGroupRoleMapping {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.scimDirectoryId = try container.sdkDecodeRequired(.scimDirectoryId)
-        self.directoryId = try container.sdkDecodeRequired(.directoryId)
-        self.scimGroupId = try container.sdkDecodeRequired(.scimGroupId)
-        self.directoryGroupId = try container.sdkDecodeRequired(.directoryGroupId)
-        self.scimGroupDisplayName = try container.sdkDecodeRequired(.scimGroupDisplayName)
-        self.directoryGroupDisplayName = try container.sdkDecodeRequired(.directoryGroupDisplayName)
-        self.precedence = try container.sdkDecodeRequired(.precedence)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        scimDirectoryId = try container.sdkDecodeRequired(.scimDirectoryId)
+        directoryId = try container.sdkDecodeRequired(.directoryId)
+        scimGroupId = try container.sdkDecodeRequired(.scimGroupId)
+        directoryGroupId = try container.sdkDecodeRequired(.directoryGroupId)
+        scimGroupDisplayName = try container.sdkDecodeRequired(.scimGroupDisplayName)
+        directoryGroupDisplayName = try container.sdkDecodeRequired(.directoryGroupDisplayName)
+        precedence = try container.sdkDecodeRequired(.precedence)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
@@ -177,22 +177,22 @@ public struct SCIMDirectory: Codable, Sendable, SdkResource {
     }
 }
 
-extension SCIMDirectory {
-    public init(from decoder: Decoder) throws {
+public extension SCIMDirectory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.endpointUrl = try container.sdkDecodeRequired(.endpointUrl)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.groupRoleMappingEnabled = try container.sdkDecodeRequired(.groupRoleMappingEnabled)
-        self.attributeMapping = try container.sdkDecodeRequired(.attributeMapping)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.apiKey = try container.sdkDecodeIfPresent(.apiKey)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        endpointUrl = try container.sdkDecodeRequired(.endpointUrl)
+        provider = try container.sdkDecodeRequired(.provider)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        groupRoleMappingEnabled = try container.sdkDecodeRequired(.groupRoleMappingEnabled)
+        attributeMapping = try container.sdkDecodeRequired(.attributeMapping)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        apiKey = try container.sdkDecodeIfPresent(.apiKey)
     }
 }
 
@@ -213,11 +213,11 @@ public struct SCIMDirectoryList: Codable, Sendable, SdkResource {
     }
 }
 
-extension SCIMDirectoryList {
-    public init(from decoder: Decoder) throws {
+public extension SCIMDirectoryList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -243,12 +243,12 @@ public struct SCIMGroupRoleMappingDeleted: Codable, Sendable, SdkResource {
     }
 }
 
-extension SCIMGroupRoleMappingDeleted {
-    public init(from decoder: Decoder) throws {
+public extension SCIMGroupRoleMappingDeleted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -293,15 +293,15 @@ public struct SCIMDirectoryCustomAttributesItem: Codable, Sendable {
     }
 }
 
-extension SCIMDirectoryCustomAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension SCIMDirectoryCustomAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.ssoPath = try container.sdkDecodeIfPresent(.ssoPath)
-        self.scimPath = try container.sdkDecodeIfPresent(.scimPath)
-        self.directoryPath = try container.sdkDecodeIfPresent(.directoryPath)
-        self.multiValued = try container.sdkDecodeIfPresent(.multiValued)
+        name = try container.sdkDecodeIfPresent(.name)
+        key = try container.sdkDecodeIfPresent(.key)
+        ssoPath = try container.sdkDecodeIfPresent(.ssoPath)
+        scimPath = try container.sdkDecodeIfPresent(.scimPath)
+        directoryPath = try container.sdkDecodeIfPresent(.directoryPath)
+        multiValued = try container.sdkDecodeIfPresent(.multiValued)
     }
 }
 
@@ -322,11 +322,11 @@ public struct SCIMGroupRoleMappingList: Codable, Sendable, SdkResource {
     }
 }
 
-extension SCIMGroupRoleMappingList {
-    public init(from decoder: Decoder) throws {
+public extension SCIMGroupRoleMappingList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 

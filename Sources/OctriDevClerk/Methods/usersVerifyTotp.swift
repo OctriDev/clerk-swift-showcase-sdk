@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Verify that the provided TOTP or backup code is valid for the user. Verifying a backup code will result it in
     /// being consumed (i.e. it will become invalid). Useful for custom auth flows and re-verification.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user for whom to verify the TOTP
     ///   - code: The TOTP or backup code to verify
-    public static func verifyTotp(
+    static func verifyTotp(
         config: ClientConfig,
         userId: String,
         code: String,
@@ -41,6 +41,6 @@ struct VerifyTotpRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.code, forKey: SdkCodingKey("code"))
+        try keyedContainer.encode(code, forKey: SdkCodingKey("code"))
     }
 }

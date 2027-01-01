@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnterpriseConnectionsMethods {
+public extension EnterpriseConnectionsMethods {
     /// Deletes the enterprise connection whose ID matches the provided `enterprise_connection_id` in the path.
     ///
     /// - Parameters:
     ///   - enterpriseConnectionId: The ID of the enterprise connection to delete
-    public static func deleteEnterpriseConnection(
+    static func deleteEnterpriseConnection(
         config: ClientConfig,
         enterpriseConnectionId: String,
         requestOptions: RequestOptions? = nil

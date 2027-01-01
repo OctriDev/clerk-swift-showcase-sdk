@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
     /// creation date descending. This includes both default and custom prices. Pagination is supported.
     ///
@@ -19,7 +19,7 @@ extension BillingMethods {
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
     ///   - planId: Filter prices by plan ID
-    public static func getBillingPriceList(
+    static func getBillingPriceList(
         config: ClientConfig,
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -27,11 +27,11 @@ extension BillingMethods {
         planId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedBillingPriceResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -53,8 +53,9 @@ extension BillingMethods {
                 "401": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
-            ])
+                "500": ClerkErrors.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

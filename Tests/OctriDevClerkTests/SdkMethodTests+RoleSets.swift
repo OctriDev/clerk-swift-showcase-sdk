@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("AddRolesToRoleSet")
         let actual = try await client.roleSets.addRolesTo(
-                    roleSetKeyOrId: "role_set_key_or-1",
-                    roleKeys: ["role_keys"],
-                    defaultRoleKey: "default_role_key",
-                    creatorRoleKey: "creator_role_key"
-                )
+            roleSetKeyOrId: "role_set_key_or-1",
+            roleKeys: ["role_keys"],
+            defaultRoleKey: "default_role_key",
+            creatorRoleKey: "creator_role_key"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("AddRolesToRoleSet", "400")
         await example.expectError(400) {
-        try await client.roleSets.addRolesTo(
-                    roleSetKeyOrId: "role_set_key_or-1",
-                    roleKeys: ["role_keys"],
-                    defaultRoleKey: "default_role_key",
-                    creatorRoleKey: "creator_role_key"
-                )
+            try await client.roleSets.addRolesTo(
+                roleSetKeyOrId: "role_set_key_or-1",
+                roleKeys: ["role_keys"],
+                defaultRoleKey: "default_role_key",
+                creatorRoleKey: "creator_role_key"
+            )
         }
     }
 
@@ -35,14 +35,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateRoleSet")
         let actual = try await client.roleSets.create(
-                    name: "Example Name",
-                    defaultRoleKey: "default_role_key",
-                    creatorRoleKey: "creator_role_key",
-                    roles: ["roles"],
-                    key: "key",
-                    description: "example text",
-                    type: example.argument("type")
-                )
+            name: "Example Name",
+            defaultRoleKey: "default_role_key",
+            creatorRoleKey: "creator_role_key",
+            roles: ["roles"],
+            key: "key",
+            description: "example text",
+            type: example.argument("type")
+        )
         try example.expect(actual)
     }
 
@@ -50,15 +50,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateRoleSet", "400")
         await example.expectError(400) {
-        try await client.roleSets.create(
-                    name: "Example Name",
-                    defaultRoleKey: "default_role_key",
-                    creatorRoleKey: "creator_role_key",
-                    roles: ["roles"],
-                    key: "key",
-                    description: "example text",
-                    type: example.argument("type")
-                )
+            try await client.roleSets.create(
+                name: "Example Name",
+                defaultRoleKey: "default_role_key",
+                creatorRoleKey: "creator_role_key",
+                roles: ["roles"],
+                key: "key",
+                description: "example text",
+                type: example.argument("type")
+            )
         }
     }
 
@@ -66,8 +66,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetRoleSet")
         let actual = try await client.roleSets.get(
-                    roleSetKeyOrId: "role_set_key_or-1"
-                )
+            roleSetKeyOrId: "role_set_key_or-1"
+        )
         try example.expect(actual)
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("GetRoleSet", "401")
         await example.expectError(401) {
-        try await client.roleSets.get(
-                    roleSetKeyOrId: "role_set_key_or-1"
-                )
+            try await client.roleSets.get(
+                roleSetKeyOrId: "role_set_key_or-1"
+            )
         }
     }
 
@@ -85,11 +85,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListRoleSets")
         let actual = try await client.roleSets.list(
-                    query: "query",
-                    orderBy: "-created_at",
-                    limit: 10,
-                    offset: 0
-                )
+            query: "query",
+            orderBy: "-created_at",
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -97,12 +97,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListRoleSets", "400")
         await example.expectError(400) {
-        try await client.roleSets.list(
-                    query: "query",
-                    orderBy: "-created_at",
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.roleSets.list(
+                query: "query",
+                orderBy: "-created_at",
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -110,10 +110,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ReplaceRoleInRoleSet")
         let actual = try await client.roleSets.replaceRoleIn(
-                    roleSetKeyOrId: "role_set_key_or-1",
-                    roleKey: "role_key",
-                    toRoleKey: "to_role_key"
-                )
+            roleSetKeyOrId: "role_set_key_or-1",
+            roleKey: "role_key",
+            toRoleKey: "to_role_key"
+        )
         try example.expect(actual)
     }
 
@@ -121,11 +121,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ReplaceRoleInRoleSet", "400")
         await example.expectError(400) {
-        try await client.roleSets.replaceRoleIn(
-                    roleSetKeyOrId: "role_set_key_or-1",
-                    roleKey: "role_key",
-                    toRoleKey: "to_role_key"
-                )
+            try await client.roleSets.replaceRoleIn(
+                roleSetKeyOrId: "role_set_key_or-1",
+                roleKey: "role_key",
+                toRoleKey: "to_role_key"
+            )
         }
     }
 
@@ -133,10 +133,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ReplaceRoleSet")
         let actual = try await client.roleSets.replace(
-                    roleSetKeyOrId: "role_set_key_or-1",
-                    destRoleSetKey: "dest_role_set_key",
-                    reassignmentMappings: example.argument("reassignmentMappings")
-                )
+            roleSetKeyOrId: "role_set_key_or-1",
+            destRoleSetKey: "dest_role_set_key",
+            reassignmentMappings: example.argument("reassignmentMappings")
+        )
         try example.expect(actual)
     }
 
@@ -144,11 +144,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ReplaceRoleSet", "400")
         await example.expectError(400) {
-        try await client.roleSets.replace(
-                    roleSetKeyOrId: "role_set_key_or-1",
-                    destRoleSetKey: "dest_role_set_key",
-                    reassignmentMappings: example.argument("reassignmentMappings")
-                )
+            try await client.roleSets.replace(
+                roleSetKeyOrId: "role_set_key_or-1",
+                destRoleSetKey: "dest_role_set_key",
+                reassignmentMappings: example.argument("reassignmentMappings")
+            )
         }
     }
 
@@ -156,14 +156,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateRoleSet")
         let actual = try await client.roleSets.update(
-                    roleSetKeyOrId: "role_set_key_or-1",
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text",
-                    type: example.argument("type"),
-                    defaultRoleKey: "default_role_key",
-                    creatorRoleKey: "creator_role_key"
-                )
+            roleSetKeyOrId: "role_set_key_or-1",
+            name: "Example Name",
+            key: "key",
+            description: "example text",
+            type: example.argument("type"),
+            defaultRoleKey: "default_role_key",
+            creatorRoleKey: "creator_role_key"
+        )
         try example.expect(actual)
     }
 
@@ -171,15 +171,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateRoleSet", "400")
         await example.expectError(400) {
-        try await client.roleSets.update(
-                    roleSetKeyOrId: "role_set_key_or-1",
-                    name: "Example Name",
-                    key: "key",
-                    description: "example text",
-                    type: example.argument("type"),
-                    defaultRoleKey: "default_role_key",
-                    creatorRoleKey: "creator_role_key"
-                )
+            try await client.roleSets.update(
+                roleSetKeyOrId: "role_set_key_or-1",
+                name: "Example Name",
+                key: "key",
+                description: "example text",
+                type: example.argument("type"),
+                defaultRoleKey: "default_role_key",
+                creatorRoleKey: "creator_role_key"
+            )
         }
     }
 }

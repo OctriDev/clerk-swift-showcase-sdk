@@ -11,18 +11,16 @@ public indirect enum PhoneNumberVerification: Sendable {
 }
 
 extension PhoneNumberVerification: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "object"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -50,17 +48,21 @@ extension PhoneNumberVerification: Codable {
 extension PhoneNumberVerification {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "verification_otp": return .verificationOtp(try VerificationOtp(from: decoder))
-        case "verification_admin": return .verificationAdmin(try VerificationAdmin(from: decoder))
-        default: return nil
+        case "verification_otp": try .verificationOtp(VerificationOtp(from: decoder))
+        case "verification_admin": try .verificationAdmin(VerificationAdmin(from: decoder))
+        default: nil
         }
     }
 }
 
 extension PhoneNumberVerification {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VerificationOtp.self) { return .verificationOtp(value) }
-        if let value = try? container.decode(VerificationAdmin.self) { return .verificationAdmin(value) }
+        if let value = try? container.decode(VerificationOtp.self) {
+            return .verificationOtp(value)
+        }
+        if let value = try? container.decode(VerificationAdmin.self) {
+            return .verificationAdmin(value)
+        }
         return nil
     }
 }
@@ -123,20 +125,20 @@ public struct PhoneNumber: Codable, Sendable, SdkResource {
     }
 }
 
-extension PhoneNumber {
-    public init(from decoder: Decoder) throws {
+public extension PhoneNumber {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.phoneNumber = try container.sdkDecodeRequired(.phoneNumber)
-        self.reserved = try container.sdkDecodeRequired(.reserved)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.linkedTo = try container.sdkDecodeRequired(.linkedTo)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.reservedForSecondFactor = try container.sdkDecodeIfPresent(.reservedForSecondFactor)
-        self.defaultSecondFactor = try container.sdkDecodeIfPresent(.defaultSecondFactor)
-        self.backupCodes = try container.sdkDecodeIfPresent(.backupCodes)
+        object = try container.sdkDecodeRequired(.object)
+        phoneNumber = try container.sdkDecodeRequired(.phoneNumber)
+        reserved = try container.sdkDecodeRequired(.reserved)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        linkedTo = try container.sdkDecodeRequired(.linkedTo)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        reservedForSecondFactor = try container.sdkDecodeIfPresent(.reservedForSecondFactor)
+        defaultSecondFactor = try container.sdkDecodeIfPresent(.defaultSecondFactor)
+        backupCodes = try container.sdkDecodeIfPresent(.backupCodes)
     }
 }
 

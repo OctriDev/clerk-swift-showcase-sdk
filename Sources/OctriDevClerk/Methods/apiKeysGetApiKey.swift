@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ApiKeysMethods {
+public extension ApiKeysMethods {
     /// Retrieves an API key by its identifier. Supply the key ID in the path using either the `ak_` or `api_key_`
     /// prefix followed by 32 hexadecimal characters. The response contains the key's configuration and status.
-    public static func getApiKey(
+    static func getApiKey(
         config: ClientConfig,
         apiKeyId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension ApiKeysMethods {
 
     /// Updates configurable properties of an API key. Include only the fields you want to change, such as `scopes`,
     /// `description`, `subject`, or `seconds_until_expiration`. The response contains the updated API key object.
-    public static func updateApiKey(
+    static func updateApiKey(
         config: ClientConfig,
         apiKeyId: String,
         claims: JSONValue? = nil,
@@ -43,15 +43,15 @@ extension ApiKeysMethods {
     ) async throws -> UpdateApiKeyResponse {
         try sdkValidatePattern("apiKeyID", apiKeyId, #"^(ak|api_key)_[0-9A-Fa-f]{32}$"#)
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 255)
         }
 
-        if let subject = subject {
+        if let subject {
             try sdkValidatePattern("subject", subject, #"^(user|org|mch|scim)_\w{27}$"#)
         }
 
-        if let secondsUntilExpiration = secondsUntilExpiration {
+        if let secondsUntilExpiration {
             try validateRange("seconds_until_expiration", Double(secondsUntilExpiration), exclusiveMin: 0)
         }
 
@@ -91,12 +91,12 @@ extension ApiKeysMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.claims, forKey: SdkCodingKey("claims"))
-            try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.subject, forKey: SdkCodingKey("subject"))
+            try keyedContainer.encodeIfPresent(claims, forKey: SdkCodingKey("claims"))
+            try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(subject, forKey: SdkCodingKey("subject"))
             try keyedContainer.encodeIfPresent(
-                self.secondsUntilExpiration,
+                secondsUntilExpiration,
                 forKey: SdkCodingKey("seconds_until_expiration")
             )
         }
@@ -104,7 +104,7 @@ extension ApiKeysMethods {
 
     /// Deletes an API key identified by its ID. Supply the identifier using the `ak_` or `api_key_` prefix followed by
     /// 32 hexadecimal characters. The response confirms that the key was deleted.
-    public static func deleteApiKey(
+    static func deleteApiKey(
         config: ClientConfig,
         apiKeyId: String,
         requestOptions: RequestOptions? = nil

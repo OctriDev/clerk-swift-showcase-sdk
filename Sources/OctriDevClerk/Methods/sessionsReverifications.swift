@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SessionsMethods {
+public extension SessionsMethods {
     /// Retrieve a reverification scoped to a session. A resource server can use this to validate a reverification id it
     /// received from its client: confirm it is real, scoped to the expected session, completed, and how fresh each
     /// factor is. Single-use / replay detection is the caller's responsibility (the id is stable, so the caller dedups
@@ -16,7 +16,7 @@ extension SessionsMethods {
     /// - Parameters:
     ///   - sessionId: The ID of the session the reverification belongs to
     ///   - reverificationId: The ID of the reverification
-    public static func getReverification(
+    static func getReverification(
         config: ClientConfig,
         sessionId: String,
         reverificationId: String,
@@ -28,7 +28,7 @@ extension SessionsMethods {
                 "/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/reverifications/",
-                sdkPathParameter("reverification_id", reverificationId)
+                sdkPathParameter("reverification_id", reverificationId),
             ].joined(),
             config: config,
             decoder: .json,

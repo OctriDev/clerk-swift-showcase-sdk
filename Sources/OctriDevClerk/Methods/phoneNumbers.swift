@@ -57,7 +57,7 @@ extension PhoneNumbersMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -78,12 +78,12 @@ extension PhoneNumbersMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
-            try keyedContainer.encode(self.phoneNumber, forKey: SdkCodingKey("phone_number"))
-            try keyedContainer.encodeIfPresent(self.verified, forKey: SdkCodingKey("verified"))
-            try keyedContainer.encodeIfPresent(self.primary, forKey: SdkCodingKey("primary"))
+            try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
+            try keyedContainer.encode(phoneNumber, forKey: SdkCodingKey("phone_number"))
+            try keyedContainer.encodeIfPresent(verified, forKey: SdkCodingKey("verified"))
+            try keyedContainer.encodeIfPresent(primary, forKey: SdkCodingKey("primary"))
             try keyedContainer.encodeIfPresent(
-                self.reservedForSecondFactor,
+                reservedForSecondFactor,
                 forKey: SdkCodingKey("reserved_for_second_factor")
             )
         }

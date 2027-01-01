@@ -5,27 +5,26 @@ import Foundation
 @testable import OctriDevClerk
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testRevokeUserTrustedDevice() async throws {
         let client = try mockClient()
         let example = try MethodExample("RevokeUserTrustedDevice")
         let actual = try await client.users.revokeTrustedDevice(
-                    userId: "user-1",
-                    trustedDeviceId: "trusted_device-1"
-                )
+            userId: "user-1",
+            trustedDeviceId: "trusted_device-1"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRevokeUserTrustedDevice403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("RevokeUserTrustedDevice", "403")
         await example.expectError(403) {
-        try await client.users.revokeTrustedDevice(
-                    userId: "user-1",
-                    trustedDeviceId: "trusted_device-1"
-                )
+            try await client.users.revokeTrustedDevice(
+                userId: "user-1",
+                trustedDeviceId: "trusted_device-1"
+            )
         }
     }
 }

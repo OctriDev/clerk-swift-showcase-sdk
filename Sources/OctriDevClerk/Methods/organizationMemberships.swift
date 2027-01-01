@@ -68,10 +68,10 @@ extension OrganizationMembershipsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
-            try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
-            try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-            try keyedContainer.encodeIfPresent(self.privateMetadata, forKey: SdkCodingKey("private_metadata"))
+            try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
+            try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
+            try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+            try keyedContainer.encodeIfPresent(privateMetadata, forKey: SdkCodingKey("private_metadata"))
         }
     }
 }

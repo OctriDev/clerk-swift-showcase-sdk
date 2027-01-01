@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateJWTTemplate")
         let actual = try await client.jwtTemplates.create(
-                    name: "Example Name",
-                    claims: example.argument("claims"),
-                    lifetime: 30,
-                    allowedClockSkew: 0,
-                    customSigningKey: false,
-                    signingAlgorithm: "signing_algorithm",
-                    signingKey: "signing_key"
-                )
+            name: "Example Name",
+            claims: example.argument("claims"),
+            lifetime: 30,
+            allowedClockSkew: 0,
+            customSigningKey: false,
+            signingAlgorithm: "signing_algorithm",
+            signingKey: "signing_key"
+        )
         try example.expect(actual)
     }
 
@@ -25,7 +25,92 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateJWTTemplate", "400")
         await example.expectError(400) {
-        try await client.jwtTemplates.create(
+            try await client.jwtTemplates.create(
+                name: "Example Name",
+                claims: example.argument("claims"),
+                lifetime: 30,
+                allowedClockSkew: 0,
+                customSigningKey: false,
+                signingAlgorithm: "signing_algorithm",
+                signingKey: "signing_key"
+            )
+        }
+    }
+
+    func testDeleteJwtTemplate() async throws {
+        let client = try mockClient()
+        let example = try MethodExample("DeleteJWTTemplate")
+        let actual = try await client.jwtTemplates.delete(
+            templateId: "template-1"
+        )
+        try example.expect(actual)
+    }
+
+    func testDeleteJwtTemplate403() async throws {
+        let client = try mockClient(answering: 403)
+        let example = try MethodExample("DeleteJWTTemplate", "403")
+        await example.expectError(403) {
+            try await client.jwtTemplates.delete(
+                templateId: "template-1"
+            )
+        }
+    }
+
+    func testGetJwtTemplate() async throws {
+        let client = try mockClient()
+        let example = try MethodExample("GetJWTTemplate")
+        let actual = try await client.jwtTemplates.get(
+            templateId: "template-1"
+        )
+        try example.expect(actual)
+    }
+
+    func testGetJwtTemplate404() async throws {
+        let client = try mockClient(answering: 404)
+        let example = try MethodExample("GetJWTTemplate", "404")
+        await example.expectError(404) {
+            try await client.jwtTemplates.get(
+                templateId: "template-1"
+            )
+        }
+    }
+
+    func testListJwtTemplates() async throws {
+        let client = try mockClient()
+        let example = try MethodExample("ListJWTTemplates")
+        let actual = try await client.jwtTemplates.list(
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
+        try example.expect(actual)
+    }
+
+    func testUpdateJwtTemplate() async throws {
+        let client = try mockClient()
+        let example = try MethodExample("UpdateJWTTemplate")
+        let actual = try await client.jwtTemplates.update(
+            options: JwtTemplatesMethods.UpdateJWTTemplateOptions(
+                templateId: "template-1",
+                name: "Example Name",
+                claims: example.argument("claims"),
+                lifetime: 30,
+                allowedClockSkew: 0,
+                customSigningKey: false,
+                signingAlgorithm: "signing_algorithm",
+                signingKey: "signing_key"
+            )
+        )
+        try example.expect(actual)
+    }
+
+    func testUpdateJwtTemplate400() async throws {
+        let client = try mockClient(answering: 400)
+        let example = try MethodExample("UpdateJWTTemplate", "400")
+        await example.expectError(400) {
+            try await client.jwtTemplates.update(
+                options: JwtTemplatesMethods.UpdateJWTTemplateOptions(
+                    templateId: "template-1",
                     name: "Example Name",
                     claims: example.argument("claims"),
                     lifetime: 30,
@@ -34,92 +119,7 @@ extension SdkMethodTests {
                     signingAlgorithm: "signing_algorithm",
                     signingKey: "signing_key"
                 )
-        }
-    }
-
-    func testDeleteJwtTemplate() async throws {
-        let client = try mockClient()
-        let example = try MethodExample("DeleteJWTTemplate")
-        let actual = try await client.jwtTemplates.delete(
-                    templateId: "template-1"
-                )
-        try example.expect(actual)
-    }
-
-    func testDeleteJwtTemplate403() async throws {
-        let client = try mockClient(answering: 403)
-        let example = try MethodExample("DeleteJWTTemplate", "403")
-        await example.expectError(403) {
-        try await client.jwtTemplates.delete(
-                    templateId: "template-1"
-                )
-        }
-    }
-
-    func testGetJwtTemplate() async throws {
-        let client = try mockClient()
-        let example = try MethodExample("GetJWTTemplate")
-        let actual = try await client.jwtTemplates.get(
-                    templateId: "template-1"
-                )
-        try example.expect(actual)
-    }
-
-    func testGetJwtTemplate404() async throws {
-        let client = try mockClient(answering: 404)
-        let example = try MethodExample("GetJWTTemplate", "404")
-        await example.expectError(404) {
-        try await client.jwtTemplates.get(
-                    templateId: "template-1"
-                )
-        }
-    }
-
-    func testListJwtTemplates() async throws {
-        let client = try mockClient()
-        let example = try MethodExample("ListJWTTemplates")
-        let actual = try await client.jwtTemplates.list(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
-        try example.expect(actual)
-    }
-
-    func testUpdateJwtTemplate() async throws {
-        let client = try mockClient()
-        let example = try MethodExample("UpdateJWTTemplate")
-        let actual = try await client.jwtTemplates.update(
-                    options: JwtTemplatesMethods.UpdateJWTTemplateOptions(
-                        templateId: "template-1",
-                        name: "Example Name",
-                        claims: example.argument("claims"),
-                        lifetime: 30,
-                        allowedClockSkew: 0,
-                        customSigningKey: false,
-                        signingAlgorithm: "signing_algorithm",
-                        signingKey: "signing_key"
-                    )
-                )
-        try example.expect(actual)
-    }
-
-    func testUpdateJwtTemplate400() async throws {
-        let client = try mockClient(answering: 400)
-        let example = try MethodExample("UpdateJWTTemplate", "400")
-        await example.expectError(400) {
-        try await client.jwtTemplates.update(
-                    options: JwtTemplatesMethods.UpdateJWTTemplateOptions(
-                        templateId: "template-1",
-                        name: "Example Name",
-                        claims: example.argument("claims"),
-                        lifetime: 30,
-                        allowedClockSkew: 0,
-                        customSigningKey: false,
-                        signingAlgorithm: "signing_algorithm",
-                        signingKey: "signing_key"
-                    )
-                )
+            )
         }
     }
 }

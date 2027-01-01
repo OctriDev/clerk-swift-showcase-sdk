@@ -9,7 +9,7 @@ import Foundation
 
 public enum OrganizationPermissionsMethods {}
 
-extension OrganizationPermissionsMethods {
+public extension OrganizationPermissionsMethods {
     /// Retrieves all organization permissions for the given instance.
     ///
     /// - Parameters:
@@ -26,7 +26,7 @@ extension OrganizationPermissionsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listOrganizationPermissions(
+    static func listOrganizationPermissions(
         config: ClientConfig,
         query: String? = nil,
         orderBy: String? = nil,
@@ -34,11 +34,11 @@ extension OrganizationPermissionsMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Permissions {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -55,7 +55,8 @@ extension OrganizationPermissionsMethods {
             decoder: .json,
             operationId: "ListOrganizationPermissions",
             options: requestOptions,
-            errors: ["401": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["401": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -56,19 +56,19 @@ public struct JWTTemplate: Codable, Sendable, SdkResource {
     }
 }
 
-extension JWTTemplate {
-    public init(from decoder: Decoder) throws {
+public extension JWTTemplate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.claims = try container.sdkDecodeRequired(.claims)
-        self.lifetime = try container.sdkDecodeRequired(.lifetime)
-        self.allowedClockSkew = try container.sdkDecodeRequired(.allowedClockSkew)
-        self.customSigningKey = try container.sdkDecodeRequired(.customSigningKey)
-        self.signingAlgorithm = try container.sdkDecodeRequired(.signingAlgorithm)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        claims = try container.sdkDecodeRequired(.claims)
+        lifetime = try container.sdkDecodeRequired(.lifetime)
+        allowedClockSkew = try container.sdkDecodeRequired(.allowedClockSkew)
+        customSigningKey = try container.sdkDecodeRequired(.customSigningKey)
+        signingAlgorithm = try container.sdkDecodeRequired(.signingAlgorithm)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 

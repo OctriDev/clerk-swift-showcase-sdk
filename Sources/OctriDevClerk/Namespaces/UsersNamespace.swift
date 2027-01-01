@@ -22,7 +22,7 @@ public final class UsersNamespace: Sendable {
         options: UsersMethods.ListUsersOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> [User] {
-        return try await UsersMethods.listUsers(config: config, options: options, requestOptions: requestOptions)
+        try await UsersMethods.listUsers(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Creates a new user. Your user management settings determine how you should setup your user model. By default,
@@ -37,7 +37,7 @@ public final class UsersNamespace: Sendable {
         options: UsersMethods.CreateUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
-        return try await UsersMethods.createUser(config: config, options: options, requestOptions: requestOptions)
+        try await UsersMethods.createUser(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Returns a total count of all users that match the given filtering criteria.
@@ -45,7 +45,7 @@ public final class UsersNamespace: Sendable {
         options: UsersMethods.GetUsersCountOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> TotalCount {
-        return try await UsersMethods.getUsersCount(config: config, options: options, requestOptions: requestOptions)
+        try await UsersMethods.getUsersCount(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Retrieves the details of a user by their identifier. Use `user_id` to select the user whose account details you
@@ -53,7 +53,7 @@ public final class UsersNamespace: Sendable {
     ///
     /// Retrieve the details of a user
     public func get(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
-        return try await UsersMethods.getUser(config: config, userId: userId, requestOptions: requestOptions)
+        try await UsersMethods.getUser(config: config, userId: userId, requestOptions: requestOptions)
     }
 
     /// Update a user's attributes. You can set the user's primary contact identifiers (email address and phone numbers)
@@ -67,7 +67,7 @@ public final class UsersNamespace: Sendable {
         options: UsersMethods.UpdateUserOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
-        return try await UsersMethods.updateUser(config: config, options: options, requestOptions: requestOptions)
+        try await UsersMethods.updateUser(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Deletes the specified user. Use `user_id` to identify the user to remove; the response confirms whether the
@@ -75,13 +75,13 @@ public final class UsersNamespace: Sendable {
     ///
     /// Delete the specified user
     public func delete(userId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await UsersMethods.deleteUser(config: config, userId: userId, requestOptions: requestOptions)
+        try await UsersMethods.deleteUser(config: config, userId: userId, requestOptions: requestOptions)
     }
 
     /// Marks the given user as banned, which means that all their sessions are revoked and they are not allowed to sign
     /// in again.
     public func ban(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
-        return try await UsersMethods.banUser(config: config, userId: userId, requestOptions: requestOptions)
+        try await UsersMethods.banUser(config: config, userId: userId, requestOptions: requestOptions)
     }
 
     /// Removes the ban mark from a user account. Use `user_id` to identify the user whose ban you want to remove. A 200
@@ -89,49 +89,49 @@ public final class UsersNamespace: Sendable {
     ///
     /// Removes the ban mark from the given user.
     public func unban(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
-        return try await UsersMethods.unbanUser(config: config, userId: userId, requestOptions: requestOptions)
+        try await UsersMethods.unbanUser(config: config, userId: userId, requestOptions: requestOptions)
     }
 }
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Marks multiple users as banned, which means that all their sessions are revoked and they are not allowed to sign
     /// in again.
-    public func banBulk(userIds: [String], requestOptions: RequestOptions? = nil) async throws -> [User] {
-        return try await UsersMethods.banUsersBulk(config: config, userIds: userIds, requestOptions: requestOptions)
+    func banBulk(userIds: [String], requestOptions: RequestOptions? = nil) async throws -> [User] {
+        try await UsersMethods.banUsersBulk(config: config, userIds: userIds, requestOptions: requestOptions)
     }
 
     /// Removes the ban marks from multiple user accounts in one request. Supply `user_ids` with between 1 and 50 user
     /// IDs. A 200 response returns the updated user objects.
     ///
     /// Removes the ban mark from multiple users.
-    public func unbanBulk(userIds: [String], requestOptions: RequestOptions? = nil) async throws -> [User] {
-        return try await UsersMethods.unbanUsersBulk(config: config, userIds: userIds, requestOptions: requestOptions)
+    func unbanBulk(userIds: [String], requestOptions: RequestOptions? = nil) async throws -> [User] {
+        try await UsersMethods.unbanUsersBulk(config: config, userIds: userIds, requestOptions: requestOptions)
     }
 
     /// Marks the given user as locked, which means they are not allowed to sign in again until the lock expires. Lock
     /// duration can be configured in the instance's restrictions settings.
-    public func lock(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
-        return try await UsersMethods.lockUser(config: config, userId: userId, requestOptions: requestOptions)
+    func lock(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
+        try await UsersMethods.lockUser(config: config, userId: userId, requestOptions: requestOptions)
     }
 
     /// Removes the lock from a user account. Use `user_id` to identify the user whose lock you want to remove. A 200
     /// response returns the updated user object.
     ///
     /// Removes the lock from the given user.
-    public func unlock(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
-        return try await UsersMethods.unlockUser(config: config, userId: userId, requestOptions: requestOptions)
+    func unlock(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
+        try await UsersMethods.unlockUser(config: config, userId: userId, requestOptions: requestOptions)
     }
 
     /// Sets or replaces a user's profile image. Send the image in the `file` field as multipart form data, and use
     /// `user_id` to identify the account to update. A 200 response returns the updated user object.
     ///
     /// Update a user's profile image
-    public func setProfileImage(
+    func setProfileImage(
         userId: String,
         file: SdkUploadFile? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
-        return try await UsersMethods.setUserProfileImage(
+        try await UsersMethods.setUserProfileImage(
             config: config,
             userId: userId,
             file: file,
@@ -143,8 +143,8 @@ extension UsersNamespace {
     /// want to remove. A 200 response returns the updated user object.
     ///
     /// Delete a user's profile image
-    public func deleteProfileImage(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
-        return try await UsersMethods.deleteUserProfileImage(
+    func deleteProfileImage(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
+        try await UsersMethods.deleteUserProfileImage(
             config: config,
             userId: userId,
             requestOptions: requestOptions
@@ -155,14 +155,14 @@ extension UsersNamespace {
     /// behaves differently than the *Update a user* endpoint. Metadata values will not be replaced entirely. Instead, a
     /// deep merge will be performed. Deep means that any nested JSON objects will be merged as well. You can remove
     /// metadata keys at any level by setting their value to `null`.
-    public func updateMetadata(
+    func updateMetadata(
         userId: String,
         publicMetadata: [String: JSONValue]? = nil,
         privateMetadata: [String: JSONValue]? = nil,
         unsafeMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
-        return try await UsersMethods.updateUserMetadata(
+        try await UsersMethods.updateUserMetadata(
             config: config,
             userId: userId,
             publicMetadata: publicMetadata,
@@ -176,14 +176,14 @@ extension UsersNamespace {
     /// (merge semantics), this endpoint replaces the supplied metadata fields entirely — the prior contents of each
     /// supplied field are discarded. Fields omitted from the request body are left unchanged. Prefer the `PATCH`
     /// endpoint for partial updates. Use `PUT` only when you explicitly intend to overwrite a metadata field wholesale.
-    public func replaceMetadata(
+    func replaceMetadata(
         userId: String,
         publicMetadata: [String: JSONValue]? = nil,
         privateMetadata: [String: JSONValue]? = nil,
         unsafeMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
-        return try await UsersMethods.replaceUserMetadata(
+        try await UsersMethods.replaceUserMetadata(
             config: config,
             userId: userId,
             publicMetadata: publicMetadata,
@@ -194,15 +194,15 @@ extension UsersNamespace {
     }
 }
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Retrieves the billing subscription for the specified user. This includes subscription details, active plans,
     /// billing information, and payment status. The subscription contains subscription items which represent the
     /// individual plans the user is subscribed to.
-    public func getBillingSubscription(
+    func getBillingSubscription(
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceSubscription {
-        return try await UsersMethods.getUserBillingSubscription(
+        try await UsersMethods.getUserBillingSubscription(
             config: config,
             userId: userId,
             requestOptions: requestOptions
@@ -211,11 +211,11 @@ extension UsersNamespace {
 
     /// Retrieves the current credit balance for the specified user. Credits can be applied during checkout to reduce
     /// the charge or automatically applied to upcoming recurring charges
-    public func getBillingCreditBalance(
+    func getBillingCreditBalance(
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceCreditBalanceResponse {
-        return try await UsersMethods.getUserBillingCreditBalance(
+        try await UsersMethods.getUserBillingCreditBalance(
             config: config,
             userId: userId,
             requestOptions: requestOptions
@@ -224,7 +224,7 @@ extension UsersNamespace {
 
     /// Increases or decreases the credit balance for the specified user. Each adjustment is recorded as a ledger entry.
     /// The idempotency_key parameter ensures that duplicate requests are safely handled.
-    public func adjustBillingCreditBalance(
+    func adjustBillingCreditBalance(
         userId: String,
         amount: Int,
         action: AdjustCreditBalanceRequestAction,
@@ -233,7 +233,7 @@ extension UsersNamespace {
         note: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceCreditLedgerResponse {
-        return try await UsersMethods.adjustUserBillingCreditBalance(
+        try await UsersMethods.adjustUserBillingCreditBalance(
             config: config,
             userId: userId,
             amount: amount,
@@ -248,7 +248,7 @@ extension UsersNamespace {
     /// Fetch the corresponding OAuth access token for a user that has previously authenticated with a particular OAuth
     /// provider. For OAuth 2.0, if the access token has expired and we have a corresponding refresh token, the access
     /// token will be refreshed transparently the new one will be returned.
-    public func getOAuthAccessToken(
+    func getOAuthAccessToken(
         userId: String,
         provider: String,
         paginated: Bool? = nil,
@@ -256,7 +256,7 @@ extension UsersNamespace {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthAccessToken {
-        return try await UsersMethods.getOAuthAccessToken(
+        try await UsersMethods.getOAuthAccessToken(
             config: config,
             userId: userId,
             provider: provider,
@@ -268,13 +268,13 @@ extension UsersNamespace {
     }
 
     /// Retrieve a paginated list of the user's organization memberships
-    public func getOrganizationMemberships(
+    func getOrganizationMemberships(
         userId: String,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationMemberships {
-        return try await UsersMethods.usersGetOrganizationMemberships(
+        try await UsersMethods.usersGetOrganizationMemberships(
             config: config,
             userId: userId,
             limit: limit,
@@ -284,14 +284,14 @@ extension UsersNamespace {
     }
 
     /// Retrieve a paginated list of the user's organization invitations
-    public func getOrganizationInvitations(
+    func getOrganizationInvitations(
         userId: String,
         limit: Int? = nil,
         offset: Int? = nil,
         status: UsersGetOrganizationInvitationsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitationsWithPublicOrganizationData {
-        return try await UsersMethods.usersGetOrganizationInvitations(
+        try await UsersMethods.usersGetOrganizationInvitations(
             config: config,
             userId: userId,
             limit: limit,
@@ -306,12 +306,12 @@ extension UsersNamespace {
     /// If the user does not have a password, the user is returned unchanged and no password-deletion or user-update
     /// event is emitted. By default, existing sessions remain active. Set `sign_out_of_other_sessions` to `true` to
     /// revoke sessions active when the request is processed.
-    public func removePassword(
+    func removePassword(
         userId: String,
         signOutOfOtherSessions: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
-        return try await UsersMethods.removeUserPassword(
+        try await UsersMethods.removeUserPassword(
             config: config,
             userId: userId,
             signOutOfOtherSessions: signOutOfOtherSessions,
@@ -320,12 +320,12 @@ extension UsersNamespace {
     }
 
     /// Check that the user's password matches the supplied input. Useful for custom auth flows and re-verification.
-    public func verifyPassword(
+    func verifyPassword(
         userId: String,
         password: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerifyPasswordResponse {
-        return try await UsersMethods.verifyPassword(
+        try await UsersMethods.verifyPassword(
             config: config,
             userId: userId,
             password: password,
@@ -334,15 +334,15 @@ extension UsersNamespace {
     }
 }
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Verify that the provided TOTP or backup code is valid for the user. Verifying a backup code will result it in
     /// being consumed (i.e. it will become invalid). Useful for custom auth flows and re-verification.
-    public func verifyTotp(
+    func verifyTotp(
         userId: String,
         code: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerifyTOTPResponse {
-        return try await UsersMethods.verifyTotp(
+        try await UsersMethods.verifyTotp(
             config: config,
             userId: userId,
             code: code,
@@ -351,29 +351,29 @@ extension UsersNamespace {
     }
 
     /// Disable all of a user's MFA methods (e.g. OTP sent via SMS, TOTP on their authenticator app) at once.
-    public func disableMfa(userId: String, requestOptions: RequestOptions? = nil) async throws -> DisableMFAResponse {
-        return try await UsersMethods.disableMfa(config: config, userId: userId, requestOptions: requestOptions)
+    func disableMfa(userId: String, requestOptions: RequestOptions? = nil) async throws -> DisableMFAResponse {
+        try await UsersMethods.disableMfa(config: config, userId: userId, requestOptions: requestOptions)
     }
 
     /// Deletes all backup codes for a user, disabling them for future use. Supply `user_id` to identify the user whose
     /// backup codes you want to disable.
     ///
     /// Disable all of a user's backup codes.
-    public func deleteBackupCode(
+    func deleteBackupCode(
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteBackupCodeResponse {
-        return try await UsersMethods.deleteBackupCode(config: config, userId: userId, requestOptions: requestOptions)
+        try await UsersMethods.deleteBackupCode(config: config, userId: userId, requestOptions: requestOptions)
     }
 
     /// Delete the passkey identification for a given user. The user is notified through email or SMS unless the passkey
     /// registration was never completed.
-    public func deletePasskey(
+    func deletePasskey(
         userId: String,
         passkeyIdentificationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await UsersMethods.deleteUserPasskey(
+        try await UsersMethods.deleteUserPasskey(
             config: config,
             userId: userId,
             passkeyIdentificationId: passkeyIdentificationId,
@@ -385,11 +385,11 @@ extension UsersNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func listTrustedDevices(
+    func listTrustedDevices(
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TrustedDeviceList {
-        return try await UsersMethods.listUserTrustedDevices(
+        try await UsersMethods.listUserTrustedDevices(
             config: config,
             userId: userId,
             requestOptions: requestOptions
@@ -400,12 +400,12 @@ extension UsersNamespace {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func revokeTrustedDevice(
+    func revokeTrustedDevice(
         userId: String,
         trustedDeviceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TrustedDevice {
-        return try await UsersMethods.revokeUserTrustedDevice(
+        try await UsersMethods.revokeUserTrustedDevice(
             config: config,
             userId: userId,
             trustedDeviceId: trustedDeviceId,
@@ -414,11 +414,11 @@ extension UsersNamespace {
     }
 
     /// Returns the active biometric credentials enrolled by the user.
-    public func listBiometricCredentials(
+    func listBiometricCredentials(
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BiometricCredentialList {
-        return try await UsersMethods.listUserBiometricCredentials(
+        try await UsersMethods.listUserBiometricCredentials(
             config: config,
             userId: userId,
             requestOptions: requestOptions
@@ -426,12 +426,12 @@ extension UsersNamespace {
     }
 
     /// Revokes an active biometric credential enrolled by the user.
-    public func revokeBiometricCredential(
+    func revokeBiometricCredential(
         userId: String,
         biometricCredentialId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BiometricCredential {
-        return try await UsersMethods.revokeUserBiometricCredential(
+        try await UsersMethods.revokeUserBiometricCredential(
             config: config,
             userId: userId,
             biometricCredentialId: biometricCredentialId,
@@ -440,14 +440,14 @@ extension UsersNamespace {
     }
 }
 
-extension UsersNamespace {
+public extension UsersNamespace {
     /// Delete the web3 wallet identification for a given user.
-    public func deleteWeb3Wallet(
+    func deleteWeb3Wallet(
         userId: String,
         web3WalletIdentificationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await UsersMethods.deleteUsersWeb3Wallet(
+        try await UsersMethods.deleteUsersWeb3Wallet(
             config: config,
             userId: userId,
             web3WalletIdentificationId: web3WalletIdentificationId,
@@ -459,20 +459,20 @@ extension UsersNamespace {
     /// delete; the operation removes all of that user's TOTPs.
     ///
     /// Deletes all of the user's TOTPs.
-    public func deleteTotp(userId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteTOTPResponse {
-        return try await UsersMethods.deleteTotp(config: config, userId: userId, requestOptions: requestOptions)
+    func deleteTotp(userId: String, requestOptions: RequestOptions? = nil) async throws -> DeleteTOTPResponse {
+        try await UsersMethods.deleteTotp(config: config, userId: userId, requestOptions: requestOptions)
     }
 
     /// Deletes an external account associated with a user. Supply the `user_id` and `external_account_id` for the
     /// account you want to remove.
     ///
     /// Delete an external account by ID.
-    public func deleteExternalAccount(
+    func deleteExternalAccount(
         userId: String,
         externalAccountId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await UsersMethods.deleteExternalAccount(
+        try await UsersMethods.deleteExternalAccount(
             config: config,
             userId: userId,
             externalAccountId: externalAccountId,
@@ -486,12 +486,12 @@ extension UsersNamespace {
     ///
     /// Sets the given user's password as compromised. The user will be prompted to reset their password on their next
     /// sign-in.
-    public func setPasswordCompromised(
+    func setPasswordCompromised(
         userId: String,
         revokeAllSessions: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> User {
-        return try await UsersMethods.setUserPasswordCompromised(
+        try await UsersMethods.setUserPasswordCompromised(
             config: config,
             userId: userId,
             revokeAllSessions: revokeAllSessions,
@@ -503,8 +503,8 @@ extension UsersNamespace {
     /// password on their next sign-in. If the user is in reserved-email password quarantine, the quarantine is
     /// preserved and the returned user will still have `requires_password_reset` set to `true`. Reserved-email password
     /// quarantine can only be cleared by completing a password reset or changing/removing the password.
-    public func unsetPasswordCompromised(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
-        return try await UsersMethods.unsetUserPasswordCompromised(
+    func unsetPasswordCompromised(userId: String, requestOptions: RequestOptions? = nil) async throws -> User {
+        try await UsersMethods.unsetUserPasswordCompromised(
             config: config,
             userId: userId,
             requestOptions: requestOptions

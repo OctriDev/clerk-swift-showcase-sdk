@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Replace an organization's metadata attributes with the provided values. Unlike `PATCH
     /// /v1/organizations/{organization_id}/metadata` (merge semantics), this endpoint replaces the supplied metadata
     /// fields entirely — the prior contents of each supplied field are discarded. Fields omitted from the request body
@@ -22,7 +22,7 @@ extension OrganizationsMethods {
     ///   - privateMetadata: Metadata saved on the organization that is only visible
     ///     to your backend. The existing value will be replaced entirely with the new
     ///     object.
-    public static func replaceOrganizationMetadata(
+    static func replaceOrganizationMetadata(
         config: ClientConfig,
         organizationId: String,
         publicMetadata: [String: JSONValue]? = nil,
@@ -54,7 +54,7 @@ struct ReplaceOrganizationMetadataRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-        try keyedContainer.encodeIfPresent(self.privateMetadata, forKey: SdkCodingKey("private_metadata"))
+        try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+        try keyedContainer.encodeIfPresent(privateMetadata, forKey: SdkCodingKey("private_metadata"))
     }
 }

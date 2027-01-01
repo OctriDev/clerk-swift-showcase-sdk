@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WaitlistEntriesMethods {
+public extension WaitlistEntriesMethods {
     /// Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify the entry to delete.
     /// Entries locked while a batch action is processing are unavailable for other actions.
     ///
@@ -15,7 +15,7 @@ extension WaitlistEntriesMethods {
     ///
     /// - Parameters:
     ///   - waitlistEntryId: The ID of the waitlist entry to delete
-    public static func deleteWaitlistEntry(
+    static func deleteWaitlistEntry(
         config: ClientConfig,
         waitlistEntryId: String,
         requestOptions: RequestOptions? = nil

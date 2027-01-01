@@ -20,7 +20,7 @@ public final class RedirectUrlsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [RedirectURL] {
-        return try await RedirectUrlsMethods.listRedirectUrls(
+        try await RedirectUrlsMethods.listRedirectUrls(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -34,16 +34,16 @@ public final class RedirectUrlsNamespace: Sendable {
     ///
     /// Create a redirect URL
     public func create(url: String, requestOptions: RequestOptions? = nil) async throws -> RedirectURL {
-        return try await RedirectUrlsMethods.createRedirectUrl(config: config, url: url, requestOptions: requestOptions)
+        try await RedirectUrlsMethods.createRedirectUrl(config: config, url: url, requestOptions: requestOptions)
     }
 
     /// Retrieve the details of the redirect URL with the given ID
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> RedirectURL {
-        return try await RedirectUrlsMethods.getRedirectUrl(config: config, id: id, requestOptions: requestOptions)
+        try await RedirectUrlsMethods.getRedirectUrl(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// Remove the selected redirect URL from the whitelist of the instance
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await RedirectUrlsMethods.deleteRedirectUrl(config: config, id: id, requestOptions: requestOptions)
+        try await RedirectUrlsMethods.deleteRedirectUrl(config: config, id: id, requestOptions: requestOptions)
     }
 }

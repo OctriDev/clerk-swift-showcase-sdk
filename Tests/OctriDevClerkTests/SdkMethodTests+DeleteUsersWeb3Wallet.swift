@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteUsersWeb3Wallet")
         let actual = try await client.users.deleteWeb3Wallet(
-                    userId: "user-1",
-                    web3WalletIdentificationId: "web3_wallet_identification-1"
-                )
+            userId: "user-1",
+            web3WalletIdentificationId: "web3_wallet_identification-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteUsersWeb3Wallet", "400")
         await example.expectError(400) {
-        try await client.users.deleteWeb3Wallet(
-                    userId: "user-1",
-                    web3WalletIdentificationId: "web3_wallet_identification-1"
-                )
+            try await client.users.deleteWeb3Wallet(
+                userId: "user-1",
+                web3WalletIdentificationId: "web3_wallet_identification-1"
+            )
         }
     }
 }

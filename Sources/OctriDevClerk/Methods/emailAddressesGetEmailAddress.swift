@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EmailAddressesMethods {
+public extension EmailAddressesMethods {
     /// Retrieves an email address and its verification and association details. Use `email_address_id` to identify the
     /// address to inspect.
     ///
@@ -15,7 +15,7 @@ extension EmailAddressesMethods {
     ///
     /// - Parameters:
     ///   - emailAddressId: The ID of the email address to retrieve
-    public static func getEmailAddress(
+    static func getEmailAddress(
         config: ClientConfig,
         emailAddressId: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension EmailAddressesMethods {
     ///
     /// - Parameters:
     ///   - emailAddressId: The ID of the email address to delete
-    public static func deleteEmailAddress(
+    static func deleteEmailAddress(
         config: ClientConfig,
         emailAddressId: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension EmailAddressesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "409": ClerkErrors.self
+                "409": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()

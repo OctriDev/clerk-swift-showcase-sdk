@@ -95,9 +95,9 @@ public struct VerifyApiKeyResponse: Codable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
-            try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
-            try validateLength("type", self.type, min: 3, max: nil)
-            try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
+        try validateLength("type", self.type, min: 3, max: nil)
+        try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
         if let value = self.createdBy {
             try sdkValidatePattern("created_by", value, #"^user_\w{27}$"#)
         }
@@ -107,32 +107,32 @@ public struct VerifyApiKeyResponse: Codable, Sendable {
     }
 }
 
-extension VerifyApiKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension VerifyApiKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
-            try validateLength("type", self.type, min: 3, max: nil)
-            try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
-        if let value = self.createdBy {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        subject = try container.sdkDecodeRequired(.subject)
+        name = try container.sdkDecodeRequired(.name)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        try sdkValidatePattern("id", id, #"^ak_[0-9A-Fa-f]{32}$"#)
+        try validateLength("type", type, min: 3, max: nil)
+        try sdkValidatePattern("subject", subject, #"^(user|org|mch)_\w{27}$"#)
+        if let value = createdBy {
             try sdkValidatePattern("created_by", value, #"^user_\w{27}$"#)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
     }
@@ -165,12 +165,12 @@ public struct DeleteApiKeyResponse: Codable, Sendable {
     }
 }
 
-extension DeleteApiKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteApiKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -194,10 +194,10 @@ public struct GetApiKeySecretResponse: Codable, Sendable {
     }
 }
 
-extension GetApiKeySecretResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetApiKeySecretResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secret = try container.sdkDecodeRequired(.secret)
+        secret = try container.sdkDecodeRequired(.secret)
     }
 }
 
@@ -289,9 +289,9 @@ public struct UpdateApiKeyResponse: Codable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
-            try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
-            try validateLength("type", self.type, min: 3, max: nil)
-            try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
+        try validateLength("type", self.type, min: 3, max: nil)
+        try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
         if let value = self.createdBy {
             try sdkValidatePattern("created_by", value, #"^user_\w{27}$"#)
         }
@@ -301,32 +301,32 @@ public struct UpdateApiKeyResponse: Codable, Sendable {
     }
 }
 
-extension UpdateApiKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateApiKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
-            try validateLength("type", self.type, min: 3, max: nil)
-            try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
-        if let value = self.createdBy {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        subject = try container.sdkDecodeRequired(.subject)
+        name = try container.sdkDecodeRequired(.name)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        try sdkValidatePattern("id", id, #"^ak_[0-9A-Fa-f]{32}$"#)
+        try validateLength("type", type, min: 3, max: nil)
+        try sdkValidatePattern("subject", subject, #"^(user|org|mch)_\w{27}$"#)
+        if let value = createdBy {
             try sdkValidatePattern("created_by", value, #"^user_\w{27}$"#)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
     }
@@ -428,9 +428,9 @@ public struct RevokeApiKeyResponse: Codable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.description = description
-            try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
-            try validateLength("type", self.type, min: 3, max: nil)
-            try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
+        try validateLength("type", self.type, min: 3, max: nil)
+        try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
         if let value = self.createdBy {
             try sdkValidatePattern("created_by", value, #"^user_\w{27}$"#)
         }
@@ -440,32 +440,32 @@ public struct RevokeApiKeyResponse: Codable, Sendable {
     }
 }
 
-extension RevokeApiKeyResponse {
-    public init(from decoder: Decoder) throws {
+public extension RevokeApiKeyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try sdkValidatePattern("id", self.id, #"^ak_[0-9A-Fa-f]{32}$"#)
-            try validateLength("type", self.type, min: 3, max: nil)
-            try sdkValidatePattern("subject", self.subject, #"^(user|org|mch)_\w{27}$"#)
-        if let value = self.createdBy {
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        subject = try container.sdkDecodeRequired(.subject)
+        name = try container.sdkDecodeRequired(.name)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        try sdkValidatePattern("id", id, #"^ak_[0-9A-Fa-f]{32}$"#)
+        try validateLength("type", type, min: 3, max: nil)
+        try sdkValidatePattern("subject", subject, #"^(user|org|mch)_\w{27}$"#)
+        if let value = createdBy {
             try sdkValidatePattern("created_by", value, #"^user_\w{27}$"#)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
     }
@@ -494,10 +494,10 @@ public struct ListApiKeysResponse: Codable, Sendable {
     }
 }
 
-extension ListApiKeysResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListApiKeysResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }

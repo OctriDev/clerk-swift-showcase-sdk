@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("AttemptPhoneNumberVerification")
         let actual = try await client.phoneNumbers.attemptVerification(
-                    phoneNumberId: "phone_number-1",
-                    verificationId: "verification-1",
-                    code: "code"
-                )
+            phoneNumberId: "phone_number-1",
+            verificationId: "verification-1",
+            code: "code"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("AttemptPhoneNumberVerification", "400")
         await example.expectError(400) {
-        try await client.phoneNumbers.attemptVerification(
-                    phoneNumberId: "phone_number-1",
-                    verificationId: "verification-1",
-                    code: "code"
-                )
+            try await client.phoneNumbers.attemptVerification(
+                phoneNumberId: "phone_number-1",
+                verificationId: "verification-1",
+                code: "code"
+            )
         }
     }
 
@@ -33,12 +33,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreatePhoneNumber")
         let actual = try await client.phoneNumbers.create(
-                    userId: "user-1",
-                    phoneNumber: "+15555550100",
-                    verified: false,
-                    primary: false,
-                    reservedForSecondFactor: false
-                )
+            userId: "user-1",
+            phoneNumber: "+15555550100",
+            verified: false,
+            primary: false,
+            reservedForSecondFactor: false
+        )
         try example.expect(actual)
     }
 
@@ -46,13 +46,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreatePhoneNumber", "400")
         await example.expectError(400) {
-        try await client.phoneNumbers.create(
-                    userId: "user-1",
-                    phoneNumber: "+15555550100",
-                    verified: false,
-                    primary: false,
-                    reservedForSecondFactor: false
-                )
+            try await client.phoneNumbers.create(
+                userId: "user-1",
+                phoneNumber: "+15555550100",
+                verified: false,
+                primary: false,
+                reservedForSecondFactor: false
+            )
         }
     }
 
@@ -60,8 +60,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeletePhoneNumber")
         let actual = try await client.phoneNumbers.delete(
-                    phoneNumberId: "phone_number-1"
-                )
+            phoneNumberId: "phone_number-1"
+        )
         try example.expect(actual)
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeletePhoneNumber", "400")
         await example.expectError(400) {
-        try await client.phoneNumbers.delete(
-                    phoneNumberId: "phone_number-1"
-                )
+            try await client.phoneNumbers.delete(
+                phoneNumberId: "phone_number-1"
+            )
         }
     }
 
@@ -79,8 +79,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetPhoneNumber")
         let actual = try await client.phoneNumbers.get(
-                    phoneNumberId: "phone_number-1"
-                )
+            phoneNumberId: "phone_number-1"
+        )
         try example.expect(actual)
     }
 
@@ -88,9 +88,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetPhoneNumber", "400")
         await example.expectError(400) {
-        try await client.phoneNumbers.get(
-                    phoneNumberId: "phone_number-1"
-                )
+            try await client.phoneNumbers.get(
+                phoneNumberId: "phone_number-1"
+            )
         }
     }
 
@@ -98,8 +98,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("PreparePhoneNumberVerification")
         let actual = try await client.phoneNumbers.prepareVerification(
-                    phoneNumberId: "phone_number-1"
-                )
+            phoneNumberId: "phone_number-1"
+        )
         try example.expect(actual)
     }
 
@@ -107,9 +107,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("PreparePhoneNumberVerification", "400")
         await example.expectError(400) {
-        try await client.phoneNumbers.prepareVerification(
-                    phoneNumberId: "phone_number-1"
-                )
+            try await client.phoneNumbers.prepareVerification(
+                phoneNumberId: "phone_number-1"
+            )
         }
     }
 
@@ -117,10 +117,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ReplaceUserPhoneNumber")
         let actual = try await client.phoneNumbers.replace(
-                    userId: "user-1",
-                    phoneNumber: "+15555550100",
-                    identificationStatus: example.argument("identificationStatus")
-                )
+            userId: "user-1",
+            phoneNumber: "+15555550100",
+            identificationStatus: example.argument("identificationStatus")
+        )
         try example.expect(actual)
     }
 
@@ -128,11 +128,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ReplaceUserPhoneNumber", "400")
         await example.expectError(400) {
-        try await client.phoneNumbers.replace(
-                    userId: "user-1",
-                    phoneNumber: "+15555550100",
-                    identificationStatus: example.argument("identificationStatus")
-                )
+            try await client.phoneNumbers.replace(
+                userId: "user-1",
+                phoneNumber: "+15555550100",
+                identificationStatus: example.argument("identificationStatus")
+            )
         }
     }
 
@@ -140,11 +140,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdatePhoneNumber")
         let actual = try await client.phoneNumbers.update(
-                    phoneNumberId: "phone_number-1",
-                    verified: false,
-                    primary: false,
-                    reservedForSecondFactor: false
-                )
+            phoneNumberId: "phone_number-1",
+            verified: false,
+            primary: false,
+            reservedForSecondFactor: false
+        )
         try example.expect(actual)
     }
 
@@ -152,12 +152,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdatePhoneNumber", "400")
         await example.expectError(400) {
-        try await client.phoneNumbers.update(
-                    phoneNumberId: "phone_number-1",
-                    verified: false,
-                    primary: false,
-                    reservedForSecondFactor: false
-                )
+            try await client.phoneNumbers.update(
+                phoneNumberId: "phone_number-1",
+                verified: false,
+                primary: false,
+                reservedForSecondFactor: false
+            )
         }
     }
 }

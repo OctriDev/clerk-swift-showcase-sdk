@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("AddDomain")
         let actual = try await client.domains.add(
-                    name: "Example Name",
-                    isSatellite: false,
-                    proxyUrl: "https://example.com"
-                )
+            name: "Example Name",
+            isSatellite: false,
+            proxyUrl: "https://example.com"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("AddDomain", "400")
         await example.expectError(400) {
-        try await client.domains.add(
-                    name: "Example Name",
-                    isSatellite: false,
-                    proxyUrl: "https://example.com"
-                )
+            try await client.domains.add(
+                name: "Example Name",
+                isSatellite: false,
+                proxyUrl: "https://example.com"
+            )
         }
     }
 
@@ -33,8 +33,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteDomain")
         let actual = try await client.domains.delete(
-                    domainId: "domain-1"
-                )
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("DeleteDomain", "403")
         await example.expectError(403) {
-        try await client.domains.delete(
-                    domainId: "domain-1"
-                )
+            try await client.domains.delete(
+                domainId: "domain-1"
+            )
         }
     }
 
@@ -59,11 +59,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateDomain")
         let actual = try await client.domains.update(
-                    domainId: "domain-1",
-                    name: "Example Name",
-                    proxyUrl: "https://example.com",
-                    isSecondary: false
-                )
+            domainId: "domain-1",
+            name: "Example Name",
+            proxyUrl: "https://example.com",
+            isSecondary: false
+        )
         try example.expect(actual)
     }
 
@@ -71,12 +71,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateDomain", "400")
         await example.expectError(400) {
-        try await client.domains.update(
-                    domainId: "domain-1",
-                    name: "Example Name",
-                    proxyUrl: "https://example.com",
-                    isSecondary: false
-                )
+            try await client.domains.update(
+                domainId: "domain-1",
+                name: "Example Name",
+                proxyUrl: "https://example.com",
+                isSecondary: false
+            )
         }
     }
 }

@@ -22,7 +22,7 @@ public final class RoleSetsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSets {
-        return try await RoleSetsMethods.listRoleSets(
+        try await RoleSetsMethods.listRoleSets(
             config: config,
             query: query,
             orderBy: orderBy,
@@ -45,7 +45,7 @@ public final class RoleSetsNamespace: Sendable {
         type: CreateRoleSetRequestBodyType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSet {
-        return try await RoleSetsMethods.createRoleSet(
+        try await RoleSetsMethods.createRoleSet(
             config: config,
             name: name,
             defaultRoleKey: defaultRoleKey,
@@ -64,7 +64,7 @@ public final class RoleSetsNamespace: Sendable {
     ///
     /// Retrieves an existing role set by its key or ID.
     public func get(roleSetKeyOrId: String, requestOptions: RequestOptions? = nil) async throws -> RoleSet {
-        return try await RoleSetsMethods.getRoleSet(
+        try await RoleSetsMethods.getRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             requestOptions: requestOptions
@@ -83,7 +83,7 @@ public final class RoleSetsNamespace: Sendable {
         creatorRoleKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSet {
-        return try await RoleSetsMethods.updateRoleSet(
+        try await RoleSetsMethods.updateRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             name: name,
@@ -105,7 +105,7 @@ public final class RoleSetsNamespace: Sendable {
         reassignmentMappings: ReassignmentMappings? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await RoleSetsMethods.replaceRoleSet(
+        try await RoleSetsMethods.replaceRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             destRoleSetKey: destRoleSetKey,
@@ -123,7 +123,7 @@ public final class RoleSetsNamespace: Sendable {
         creatorRoleKey: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSet {
-        return try await RoleSetsMethods.addRolesToRoleSet(
+        try await RoleSetsMethods.addRolesToRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             roleKeys: roleKeys,
@@ -141,7 +141,7 @@ public final class RoleSetsNamespace: Sendable {
         toRoleKey: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleSet {
-        return try await RoleSetsMethods.replaceRoleInRoleSet(
+        try await RoleSetsMethods.replaceRoleInRoleSet(
             config: config,
             roleSetKeyOrId: roleSetKeyOrId,
             roleKey: roleKey,

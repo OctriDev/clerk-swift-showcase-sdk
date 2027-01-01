@@ -15,10 +15,10 @@ public struct UpdateApiKeyNotFoundError: Codable, Sendable {
     }
 }
 
-extension UpdateApiKeyNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateApiKeyNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -43,12 +43,12 @@ public struct UpdateApiKeyNotFoundErrorErrorsItem: Codable, Sendable {
     }
 }
 
-extension UpdateApiKeyNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateApiKeyNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -73,12 +73,12 @@ public struct UpdateApiKeyBadRequestErrorErrorsItem: Codable, Sendable {
     }
 }
 
-extension UpdateApiKeyBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension UpdateApiKeyBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -94,9 +94,9 @@ public struct UpdateApiKeyBadRequestError: Codable, Sendable {
     }
 }
 
-extension UpdateApiKeyBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension UpdateApiKeyBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }

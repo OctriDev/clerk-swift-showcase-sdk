@@ -26,7 +26,7 @@ public final class InvitationsNamespace: Sendable {
         templateSlug: CreateInvitationRequestBodyTemplateSlug? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Invitation {
-        return try await InvitationsMethods.createInvitation(
+        try await InvitationsMethods.createInvitation(
             config: config,
             emailAddress: emailAddress,
             publicMetadata: publicMetadata,
@@ -49,7 +49,7 @@ public final class InvitationsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Invitation] {
-        return try await InvitationsMethods.listInvitations(
+        try await InvitationsMethods.listInvitations(
             config: config,
             status: status,
             query: query,
@@ -75,7 +75,7 @@ public final class InvitationsNamespace: Sendable {
         body: [CreateBulkInvitationsRequestBodyItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Invitation] {
-        return try await InvitationsMethods.createBulkInvitations(
+        try await InvitationsMethods.createBulkInvitations(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -87,7 +87,7 @@ public final class InvitationsNamespace: Sendable {
     /// someone who was invited but never signed up. Other records that contain the same email address, such as users or
     /// organization invitations, are not affected. Invitations of any status can be deleted.
     public func delete(invitationId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await InvitationsMethods.deleteInvitation(
+        try await InvitationsMethods.deleteInvitation(
             config: config,
             invitationId: invitationId,
             requestOptions: requestOptions
@@ -98,7 +98,7 @@ public final class InvitationsNamespace: Sendable {
     /// was sent to them. However, it doesn't prevent the user from signing up if they follow the sign up flow. Only
     /// active (i.e. non-revoked) invitations can be revoked.
     public func revoke(invitationId: String, requestOptions: RequestOptions? = nil) async throws -> InvitationRevoked {
-        return try await InvitationsMethods.revokeInvitation(
+        try await InvitationsMethods.revokeInvitation(
             config: config,
             invitationId: invitationId,
             requestOptions: requestOptions

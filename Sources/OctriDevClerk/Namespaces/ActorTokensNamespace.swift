@@ -22,7 +22,7 @@ public final class ActorTokensNamespace: Sendable {
         sessionMaxDurationInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActorToken {
-        return try await ActorTokensMethods.createActorToken(
+        try await ActorTokensMethods.createActorToken(
             config: config,
             userId: userId,
             actor: actor,
@@ -37,7 +37,7 @@ public final class ActorTokensNamespace: Sendable {
     ///
     /// Revokes a pending actor token.
     public func revoke(actorTokenId: String, requestOptions: RequestOptions? = nil) async throws -> ActorToken {
-        return try await ActorTokensMethods.revokeActorToken(
+        try await ActorTokensMethods.revokeActorToken(
             config: config,
             actorTokenId: actorTokenId,
             requestOptions: requestOptions

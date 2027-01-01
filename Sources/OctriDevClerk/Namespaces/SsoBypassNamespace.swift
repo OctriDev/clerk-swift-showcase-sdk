@@ -19,7 +19,7 @@ public final class SsoBypassNamespace: Sendable {
         enterpriseConnectionId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SSOBypassAllowlistUsers {
-        return try await SsoBypassMethods.listSsoBypassAllowlistUsers(
+        try await SsoBypassMethods.listSsoBypassAllowlistUsers(
             config: config,
             enterpriseConnectionId: enterpriseConnectionId,
             requestOptions: requestOptions
@@ -32,7 +32,7 @@ public final class SsoBypassNamespace: Sendable {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SSOBypassAllowlistUser {
-        return try await SsoBypassMethods.createSsoBypassAllowlistUser(
+        try await SsoBypassMethods.createSsoBypassAllowlistUser(
             config: config,
             userId: userId,
             requestOptions: requestOptions
@@ -44,7 +44,7 @@ public final class SsoBypassNamespace: Sendable {
         userId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await SsoBypassMethods.deleteSsoBypassAllowlistUser(
+        try await SsoBypassMethods.deleteSsoBypassAllowlistUser(
             config: config,
             userId: userId,
             requestOptions: requestOptions

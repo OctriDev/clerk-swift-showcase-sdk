@@ -23,7 +23,7 @@ public final class AdminPortalLinkTokensNamespace: Sendable {
         secondsUntilExpiration: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateAdminPortalLinkTokenResponse {
-        return try await AdminPortalLinkTokensMethods.createAdminPortalLinkToken(
+        try await AdminPortalLinkTokensMethods.createAdminPortalLinkToken(
             config: config,
             organizationId: organizationId,
             itContactId: itContactId,
@@ -40,7 +40,7 @@ public final class AdminPortalLinkTokensNamespace: Sendable {
         revocationReason: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RevokeAdminPortalLinkTokenResponse {
-        return try await AdminPortalLinkTokensMethods.revokeAdminPortalLinkToken(
+        try await AdminPortalLinkTokensMethods.revokeAdminPortalLinkToken(
             config: config,
             adminPortalLinkTokenId: adminPortalLinkTokenId,
             revocationReason: revocationReason,

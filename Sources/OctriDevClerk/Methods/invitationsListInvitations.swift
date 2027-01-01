@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InvitationsMethods {
+public extension InvitationsMethods {
     /// Returns all non-revoked invitations for your application, sorted by creation date
     ///
     /// - Parameters:
@@ -26,7 +26,7 @@ extension InvitationsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listInvitations(
+    static func listInvitations(
         config: ClientConfig,
         status: ListInvitationsStatus? = nil,
         query: String? = nil,
@@ -36,11 +36,11 @@ extension InvitationsMethods {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Invitation] {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -55,7 +55,8 @@ extension InvitationsMethods {
                 SdkQueryParameter("paginated", value: paginated),
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("offset", value: offset),
-            ], decoder: .json, operationId: "ListInvitations", options: requestOptions)
+            ], decoder: .json, operationId: "ListInvitations", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

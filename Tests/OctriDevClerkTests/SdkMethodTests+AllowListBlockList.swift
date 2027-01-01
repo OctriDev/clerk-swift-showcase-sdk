@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateAllowlistIdentifier")
         let actual = try await client.allowListBlockList.createAllowlistIdentifier(
-                    identifier: "user@example.com",
-                    notify: false
-                )
+            identifier: "user@example.com",
+            notify: false
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateAllowlistIdentifier", "400")
         await example.expectError(400) {
-        try await client.allowListBlockList.createAllowlistIdentifier(
-                    identifier: "user@example.com",
-                    notify: false
-                )
+            try await client.allowListBlockList.createAllowlistIdentifier(
+                identifier: "user@example.com",
+                notify: false
+            )
         }
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateBlocklistIdentifier")
         let actual = try await client.allowListBlockList.createBlocklistIdentifier(
-                    identifier: "user@example.com"
-                )
+            identifier: "user@example.com"
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateBlocklistIdentifier", "400")
         await example.expectError(400) {
-        try await client.allowListBlockList.createBlocklistIdentifier(
-                    identifier: "user@example.com"
-                )
+            try await client.allowListBlockList.createBlocklistIdentifier(
+                identifier: "user@example.com"
+            )
         }
     }
 
@@ -50,8 +50,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteAllowlistIdentifier")
         let actual = try await client.allowListBlockList.deleteAllowlistIdentifier(
-                    identifierId: "identifier-1"
-                )
+            identifierId: "identifier-1"
+        )
         try example.expect(actual)
     }
 
@@ -59,9 +59,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("DeleteAllowlistIdentifier", "402")
         await example.expectError(402) {
-        try await client.allowListBlockList.deleteAllowlistIdentifier(
-                    identifierId: "identifier-1"
-                )
+            try await client.allowListBlockList.deleteAllowlistIdentifier(
+                identifierId: "identifier-1"
+            )
         }
     }
 
@@ -69,8 +69,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteBlocklistIdentifier")
         let actual = try await client.allowListBlockList.deleteBlocklistIdentifier(
-                    identifierId: "identifier-1"
-                )
+            identifierId: "identifier-1"
+        )
         try example.expect(actual)
     }
 
@@ -78,9 +78,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("DeleteBlocklistIdentifier", "402")
         await example.expectError(402) {
-        try await client.allowListBlockList.deleteBlocklistIdentifier(
-                    identifierId: "identifier-1"
-                )
+            try await client.allowListBlockList.deleteBlocklistIdentifier(
+                identifierId: "identifier-1"
+            )
         }
     }
 
@@ -88,10 +88,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListAllowlistIdentifiers")
         let actual = try await client.allowListBlockList.listAllowlistIdentifiers(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -99,11 +99,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListAllowlistIdentifiers", "401")
         await example.expectError(401) {
-        try await client.allowListBlockList.listAllowlistIdentifiers(
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.allowListBlockList.listAllowlistIdentifiers(
+                paginated: false,
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -118,7 +118,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListBlocklistIdentifiers", "401")
         await example.expectError(401) {
-        try await client.allowListBlockList.listBlocklistIdentifiers()
+            try await client.allowListBlockList.listBlocklistIdentifiers()
         }
     }
 }

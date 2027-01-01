@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension JwtTemplatesMethods {
+public extension JwtTemplatesMethods {
     /// Deletes a JWT template by its identifier. Use `template_id` to select the template to remove. The response
     /// indicates whether the template was deleted.
     ///
     /// - Parameters:
     ///   - templateId: JWT Template ID
-    public static func deleteJwtTemplate(
+    static func deleteJwtTemplate(
         config: ClientConfig,
         templateId: String,
         requestOptions: RequestOptions? = nil

@@ -66,22 +66,22 @@ public struct CreateDirectoryRequestBodyGroupRoleMappingsItem: Codable, Sendable
     }
 }
 
-extension CreateDirectoryRequestBodyGroupRoleMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateDirectoryRequestBodyGroupRoleMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.roleId = try container.sdkDecodeRequired(.roleId)
-        self.directoryGroupId = try container.sdkDecodeIfPresent(.directoryGroupId)
-        self.scimGroupId = try container.sdkDecodeIfPresent(.scimGroupId)
-        self.directoryGroupDisplayName = try container.sdkDecodeIfPresent(.directoryGroupDisplayName)
-        self.scimGroupDisplayName = try container.sdkDecodeIfPresent(.scimGroupDisplayName)
-        self.precedence = try container.sdkDecodeIfPresent(.precedence)
-        if let value = self.directoryGroupDisplayName {
+        roleId = try container.sdkDecodeRequired(.roleId)
+        directoryGroupId = try container.sdkDecodeIfPresent(.directoryGroupId)
+        scimGroupId = try container.sdkDecodeIfPresent(.scimGroupId)
+        directoryGroupDisplayName = try container.sdkDecodeIfPresent(.directoryGroupDisplayName)
+        scimGroupDisplayName = try container.sdkDecodeIfPresent(.scimGroupDisplayName)
+        precedence = try container.sdkDecodeIfPresent(.precedence)
+        if let value = directoryGroupDisplayName {
             try validateLength("directory_group_display_name", value, min: nil, max: 255)
         }
-        if let value = self.scimGroupDisplayName {
+        if let value = scimGroupDisplayName {
             try validateLength("scim_group_display_name", value, min: nil, max: 255)
         }
-        if let value = self.precedence {
+        if let value = precedence {
             try validateRange(
                 "precedence",
                 Double(value),
@@ -117,11 +117,11 @@ public struct ReplaceDirectoryGroupRoleMappingsRequestBodyMappingsItem: Codable,
     }
 }
 
-extension ReplaceDirectoryGroupRoleMappingsRequestBodyMappingsItem {
-    public init(from decoder: Decoder) throws {
+public extension ReplaceDirectoryGroupRoleMappingsRequestBodyMappingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.roleId = try container.sdkDecodeRequired(.roleId)
-        self.directoryGroupId = try container.sdkDecodeIfPresent(.directoryGroupId)
-        self.scimGroupId = try container.sdkDecodeIfPresent(.scimGroupId)
+        roleId = try container.sdkDecodeRequired(.roleId)
+        directoryGroupId = try container.sdkDecodeIfPresent(.directoryGroupId)
+        scimGroupId = try container.sdkDecodeIfPresent(.scimGroupId)
     }
 }

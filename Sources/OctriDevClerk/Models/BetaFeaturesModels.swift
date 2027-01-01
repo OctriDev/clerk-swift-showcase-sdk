@@ -42,15 +42,15 @@ public struct InstanceSettings: Codable, Sendable, SdkResource {
     }
 }
 
-extension InstanceSettings {
-    public init(from decoder: Decoder) throws {
+public extension InstanceSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.restrictedToAllowlist = try container.sdkDecodeIfPresent(.restrictedToAllowlist)
-        self.fromEmailAddress = try container.sdkDecodeIfPresent(.fromEmailAddress)
-        self.progressiveSignUp = try container.sdkDecodeIfPresent(.progressiveSignUp)
-        self.enhancedEmailDeliverability = try container.sdkDecodeIfPresent(.enhancedEmailDeliverability)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        restrictedToAllowlist = try container.sdkDecodeIfPresent(.restrictedToAllowlist)
+        fromEmailAddress = try container.sdkDecodeIfPresent(.fromEmailAddress)
+        progressiveSignUp = try container.sdkDecodeIfPresent(.progressiveSignUp)
+        enhancedEmailDeliverability = try container.sdkDecodeIfPresent(.enhancedEmailDeliverability)
     }
 }
 

@@ -24,12 +24,12 @@ public struct ListApiKeysBadRequestErrorErrorsItem: Codable, Sendable {
     }
 }
 
-extension ListApiKeysBadRequestErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListApiKeysBadRequestErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -45,10 +45,10 @@ public struct ListApiKeysNotFoundError: Codable, Sendable {
     }
 }
 
-extension ListApiKeysNotFoundError {
-    public init(from decoder: Decoder) throws {
+public extension ListApiKeysNotFoundError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -64,10 +64,10 @@ public struct ListApiKeysBadRequestError: Codable, Sendable {
     }
 }
 
-extension ListApiKeysBadRequestError {
-    public init(from decoder: Decoder) throws {
+public extension ListApiKeysBadRequestError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errors = try container.sdkDecodeRequired(.errors)
+        errors = try container.sdkDecodeRequired(.errors)
     }
 }
 
@@ -92,12 +92,12 @@ public struct ListApiKeysNotFoundErrorErrorsItem: Codable, Sendable {
     }
 }
 
-extension ListApiKeysNotFoundErrorErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension ListApiKeysNotFoundErrorErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.longMessage = try container.sdkDecodeRequired(.longMessage)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        longMessage = try container.sdkDecodeRequired(.longMessage)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 

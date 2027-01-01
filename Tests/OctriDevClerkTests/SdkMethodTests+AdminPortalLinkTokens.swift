@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAdminPortalLinkToken")
         let actual = try await client.adminPortalLinkTokens.create(
-                    organizationId: "org_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    itContactId: "it_contact-1",
-                    scopes: ["x"],
-                    secondsUntilExpiration: 3600
-                )
+            organizationId: "org_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            itContactId: "it_contact-1",
+            scopes: ["x"],
+            secondsUntilExpiration: 3600
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createAdminPortalLinkToken", "400")
         await example.expectError(400) {
-        try await client.adminPortalLinkTokens.create(
-                    organizationId: "org_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    itContactId: "it_contact-1",
-                    scopes: ["x"],
-                    secondsUntilExpiration: 3600
-                )
+            try await client.adminPortalLinkTokens.create(
+                organizationId: "org_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                itContactId: "it_contact-1",
+                scopes: ["x"],
+                secondsUntilExpiration: 3600
+            )
         }
     }
 
@@ -35,9 +35,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeAdminPortalLinkToken")
         let actual = try await client.adminPortalLinkTokens.revoke(
-                    adminPortalLinkTokenId: "aplt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    revocationReason: "revocation_reason"
-                )
+            adminPortalLinkTokenId: "aplt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            revocationReason: "revocation_reason"
+        )
         try example.expect(actual)
     }
 
@@ -45,10 +45,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("revokeAdminPortalLinkToken", "400")
         await example.expectError(400) {
-        try await client.adminPortalLinkTokens.revoke(
-                    adminPortalLinkTokenId: "aplt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    revocationReason: "revocation_reason"
-                )
+            try await client.adminPortalLinkTokens.revoke(
+                adminPortalLinkTokenId: "aplt_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                revocationReason: "revocation_reason"
+            )
         }
     }
 }

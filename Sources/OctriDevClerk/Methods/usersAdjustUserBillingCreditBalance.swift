@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Increases or decreases the credit balance for the specified user. Each adjustment is recorded as a ledger entry.
     /// The idempotency_key parameter ensures that duplicate requests are safely handled.
     ///
@@ -19,7 +19,7 @@ extension UsersMethods {
     ///     once. Repeated requests with the same key return the original ledger entry.
     ///   - currency: The currency code (e.g. "USD"). Defaults to USD if not provided.
     ///   - note: An optional note to attach to the ledger entry.
-    public static func adjustUserBillingCreditBalance(
+    static func adjustUserBillingCreditBalance(
         config: ClientConfig,
         userId: String,
         amount: Int,
@@ -52,7 +52,7 @@ extension UsersMethods {
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -68,10 +68,10 @@ struct AdjustUserBillingCreditBalanceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.amount, forKey: SdkCodingKey("amount"))
-        try keyedContainer.encode(self.action, forKey: SdkCodingKey("action"))
-        try keyedContainer.encode(self.idempotencyKey, forKey: SdkCodingKey("idempotency_key"))
-        try keyedContainer.encodeIfPresent(self.currency, forKey: SdkCodingKey("currency"))
-        try keyedContainer.encodeIfPresent(self.note, forKey: SdkCodingKey("note"))
+        try keyedContainer.encode(amount, forKey: SdkCodingKey("amount"))
+        try keyedContainer.encode(action, forKey: SdkCodingKey("action"))
+        try keyedContainer.encode(idempotencyKey, forKey: SdkCodingKey("idempotency_key"))
+        try keyedContainer.encodeIfPresent(currency, forKey: SdkCodingKey("currency"))
+        try keyedContainer.encodeIfPresent(note, forKey: SdkCodingKey("note"))
     }
 }

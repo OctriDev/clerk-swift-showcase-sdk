@@ -37,6 +37,7 @@ public final class Clerk: Sendable {
     public var organizationInvitations: OrganizationInvitationsNamespace {
         OrganizationInvitationsNamespace(config: config)
     }
+
     public var allowListBlockList: AllowListBlockListNamespace { AllowListBlockListNamespace(config: config) }
     public var betaFeatures: BetaFeaturesNamespace { BetaFeaturesNamespace(config: config) }
     public var actorTokens: ActorTokensNamespace { ActorTokensNamespace(config: config) }
@@ -50,6 +51,7 @@ public final class Clerk: Sendable {
     public var organizationMemberships: OrganizationMembershipsNamespace {
         OrganizationMembershipsNamespace(config: config)
     }
+
     public var organizationDomains: OrganizationDomainsNamespace { OrganizationDomainsNamespace(config: config) }
     public var proxyChecks: ProxyChecksNamespace { ProxyChecksNamespace(config: config) }
     public var redirectUrls: RedirectUrlsNamespace { RedirectUrlsNamespace(config: config) }
@@ -66,6 +68,7 @@ public final class Clerk: Sendable {
     public var organizationPermissions: OrganizationPermissionsNamespace {
         OrganizationPermissionsNamespace(config: config)
     }
+
     public var roleSets: RoleSetsNamespace { RoleSetsNamespace(config: config) }
     public var scimDirectories: ScimDirectoriesNamespace { ScimDirectoriesNamespace(config: config) }
     public var directories: DirectoriesNamespace { DirectoriesNamespace(config: config) }

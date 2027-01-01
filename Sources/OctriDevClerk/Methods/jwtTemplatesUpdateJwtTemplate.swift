@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension JwtTemplatesMethods {
-    public struct UpdateJWTTemplateOptions: Codable, Sendable {
+public extension JwtTemplatesMethods {
+    struct UpdateJWTTemplateOptions: Codable, Sendable {
         public var templateId: String
         public var name: String
         public var claims: [String: JSONValue]
@@ -57,13 +57,13 @@ extension JwtTemplatesMethods {
     ///     Required if `custom_signing_key` is `true`.
     ///   - signingKey: The custom signing private key to use when minting JWTs.
     ///     Required if `custom_signing_key` is `true`.
-    public static func updateJwtTemplate(
+    static func updateJwtTemplate(
         config: ClientConfig,
         options: UpdateJWTTemplateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> JWTTemplate {
         if let lifetime = options.lifetime {
-            try validateRange("lifetime", Double(lifetime), min: 30, max: 315360000)
+            try validateRange("lifetime", Double(lifetime), min: 30, max: 315_360_000)
         }
 
         if let allowedClockSkew = options.allowedClockSkew {
@@ -103,23 +103,23 @@ extension JwtTemplatesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.claims, forKey: SdkCodingKey("claims"))
-            try keyedContainer.encodeIfPresent(self.lifetime, forKey: SdkCodingKey("lifetime"))
-            try keyedContainer.encodeIfPresent(self.allowedClockSkew, forKey: SdkCodingKey("allowed_clock_skew"))
-            try keyedContainer.encodeIfPresent(self.customSigningKey, forKey: SdkCodingKey("custom_signing_key"))
-            try keyedContainer.encodeIfPresent(self.signingAlgorithm, forKey: SdkCodingKey("signing_algorithm"))
-            try keyedContainer.encodeIfPresent(self.signingKey, forKey: SdkCodingKey("signing_key"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(claims, forKey: SdkCodingKey("claims"))
+            try keyedContainer.encodeIfPresent(lifetime, forKey: SdkCodingKey("lifetime"))
+            try keyedContainer.encodeIfPresent(allowedClockSkew, forKey: SdkCodingKey("allowed_clock_skew"))
+            try keyedContainer.encodeIfPresent(customSigningKey, forKey: SdkCodingKey("custom_signing_key"))
+            try keyedContainer.encodeIfPresent(signingAlgorithm, forKey: SdkCodingKey("signing_algorithm"))
+            try keyedContainer.encodeIfPresent(signingKey, forKey: SdkCodingKey("signing_key"))
         }
 
         init(options: UpdateJWTTemplateOptions) {
-            self.name = options.name
-            self.claims = options.claims
-            self.lifetime = options.lifetime
-            self.allowedClockSkew = options.allowedClockSkew
-            self.customSigningKey = options.customSigningKey
-            self.signingAlgorithm = options.signingAlgorithm
-            self.signingKey = options.signingKey
+            name = options.name
+            claims = options.claims
+            lifetime = options.lifetime
+            allowedClockSkew = options.allowedClockSkew
+            customSigningKey = options.customSigningKey
+            signingAlgorithm = options.signingAlgorithm
+            signingKey = options.signingKey
         }
     }
 }

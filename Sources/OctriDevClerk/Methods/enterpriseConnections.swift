@@ -9,7 +9,7 @@ import Foundation
 
 public enum EnterpriseConnectionsMethods {}
 
-extension EnterpriseConnectionsMethods {
+public extension EnterpriseConnectionsMethods {
     /// Returns the list of enterprise connections for the instance. Results can be paginated using the optional `limit`
     /// and `offset` query parameters.
     ///
@@ -22,7 +22,7 @@ extension EnterpriseConnectionsMethods {
     ///   - active: Filter by active status. If true, only active connections are
     ///     returned. If false, only inactive connections are returned. If omitted, all
     ///     connections are returned.
-    public static func listEnterpriseConnections(
+    static func listEnterpriseConnections(
         config: ClientConfig,
         limit: Int? = nil,
         offset: Int? = nil,
@@ -30,11 +30,11 @@ extension EnterpriseConnectionsMethods {
         active: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EnterpriseConnections {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -51,7 +51,8 @@ extension EnterpriseConnectionsMethods {
             decoder: .json,
             operationId: "ListEnterpriseConnections",
             options: requestOptions,
-            errors: ["402": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["402": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

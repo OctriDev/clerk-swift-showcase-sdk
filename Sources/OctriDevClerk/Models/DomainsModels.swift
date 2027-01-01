@@ -34,14 +34,14 @@ public struct DNSTarget: Codable, Sendable {
     }
 }
 
-extension DNSTarget {
-    public init(from decoder: Decoder) throws {
+public extension DNSTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.recordType = try container.sdkDecodeRequired(.recordType)
-        self.required = try container.sdkDecodeRequired(.required)
-        self.automationDisposition = try container.sdkDecodeIfPresent(.automationDisposition)
+        host = try container.sdkDecodeRequired(.host)
+        value = try container.sdkDecodeRequired(.value)
+        recordType = try container.sdkDecodeRequired(.recordType)
+        required = try container.sdkDecodeRequired(.required)
+        automationDisposition = try container.sdkDecodeIfPresent(.automationDisposition)
     }
 }
 
@@ -64,12 +64,12 @@ public struct CNameTarget: Codable, Sendable {
     }
 }
 
-extension CNameTarget {
-    public init(from decoder: Decoder) throws {
+public extension CNameTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.required = try container.sdkDecodeRequired(.required)
+        host = try container.sdkDecodeRequired(.host)
+        value = try container.sdkDecodeRequired(.value)
+        required = try container.sdkDecodeRequired(.required)
     }
 }
 
@@ -90,11 +90,11 @@ public struct Domains: Codable, Sendable, SdkResource {
     }
 }
 
-extension Domains {
-    public init(from decoder: Decoder) throws {
+public extension Domains {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -152,19 +152,19 @@ public struct Domain: Codable, Sendable, SdkResource {
     }
 }
 
-extension Domain {
-    public init(from decoder: Decoder) throws {
+public extension Domain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.isSatellite = try container.sdkDecodeRequired(.isSatellite)
-        self.frontendApiUrl = try container.sdkDecodeRequired(.frontendApiUrl)
-        self.developmentOrigin = try container.sdkDecodeRequired(.developmentOrigin)
-        self.accountsPortalUrl = try container.sdkDecodeIfPresent(.accountsPortalUrl)
-        self.proxyUrl = try container.sdkDecodeIfPresent(.proxyUrl)
-        self.cnameTargets = try container.sdkDecodeIfPresent(.cnameTargets)
-        self.dnsTargets = try container.sdkDecodeIfPresent(.dnsTargets)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        isSatellite = try container.sdkDecodeRequired(.isSatellite)
+        frontendApiUrl = try container.sdkDecodeRequired(.frontendApiUrl)
+        developmentOrigin = try container.sdkDecodeRequired(.developmentOrigin)
+        accountsPortalUrl = try container.sdkDecodeIfPresent(.accountsPortalUrl)
+        proxyUrl = try container.sdkDecodeIfPresent(.proxyUrl)
+        cnameTargets = try container.sdkDecodeIfPresent(.cnameTargets)
+        dnsTargets = try container.sdkDecodeIfPresent(.dnsTargets)
     }
 }
 

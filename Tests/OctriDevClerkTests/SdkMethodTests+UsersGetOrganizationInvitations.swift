@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UsersGetOrganizationInvitations")
         let actual = try await client.users.getOrganizationInvitations(
-                    userId: "user-1",
-                    limit: 10,
-                    offset: 0,
-                    status: example.argument("status")
-                )
+            userId: "user-1",
+            limit: 10,
+            offset: 0,
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UsersGetOrganizationInvitations", "400")
         await example.expectError(400) {
-        try await client.users.getOrganizationInvitations(
-                    userId: "user-1",
-                    limit: 10,
-                    offset: 0,
-                    status: example.argument("status")
-                )
+            try await client.users.getOrganizationInvitations(
+                userId: "user-1",
+                limit: 10,
+                offset: 0,
+                status: example.argument("status")
+            )
         }
     }
 }

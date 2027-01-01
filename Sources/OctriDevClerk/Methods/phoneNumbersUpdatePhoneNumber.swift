@@ -62,10 +62,10 @@ extension PhoneNumbersMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.verified, forKey: SdkCodingKey("verified"))
-            try keyedContainer.encodeIfPresent(self.primary, forKey: SdkCodingKey("primary"))
+            try keyedContainer.encodeIfPresent(verified, forKey: SdkCodingKey("verified"))
+            try keyedContainer.encodeIfPresent(primary, forKey: SdkCodingKey("primary"))
             try keyedContainer.encodeIfPresent(
-                self.reservedForSecondFactor,
+                reservedForSecondFactor,
                 forKey: SdkCodingKey("reserved_for_second_factor")
             )
         }

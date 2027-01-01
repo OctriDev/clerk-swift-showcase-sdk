@@ -24,7 +24,7 @@ public final class ClientsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Client] {
-        return try await ClientsMethods.listClients(
+        try await ClientsMethods.listClients(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -38,7 +38,7 @@ public final class ClientsNamespace: Sendable {
     ///
     /// Verifies the client in the provided token
     public func verify(token: String, requestOptions: RequestOptions? = nil) async throws -> Client {
-        return try await ClientsMethods.verifyClient(config: config, token: token, requestOptions: requestOptions)
+        try await ClientsMethods.verifyClient(config: config, token: token, requestOptions: requestOptions)
     }
 
     /// Retrieves the details of a client and its associated session information. Use `client_id` to look up the client
@@ -46,6 +46,6 @@ public final class ClientsNamespace: Sendable {
     ///
     /// Returns the details of a client.
     public func get(clientId: String, requestOptions: RequestOptions? = nil) async throws -> Client {
-        return try await ClientsMethods.getClient(config: config, clientId: clientId, requestOptions: requestOptions)
+        try await ClientsMethods.getClient(config: config, clientId: clientId, requestOptions: requestOptions)
     }
 }

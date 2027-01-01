@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationInvitationsMethods {
-    public struct CreateOrganizationInvitationOptions: Codable, Sendable {
+public extension OrganizationInvitationsMethods {
+    struct CreateOrganizationInvitationOptions: Codable, Sendable {
         public var organizationId: String
         public var emailAddress: String
         public var role: String
@@ -76,7 +76,7 @@ extension OrganizationInvitationsMethods {
     ///     default, the invitation has a 30 days expire.
     ///   - notify: Optional flag which denotes whether an email invitation should be
     ///     sent to the given email address. Defaults to `true`.
-    public static func createOrganizationInvitation(
+    static func createOrganizationInvitation(
         config: ClientConfig,
         options: CreateOrganizationInvitationOptions,
         requestOptions: RequestOptions? = nil
@@ -100,7 +100,7 @@ extension OrganizationInvitationsMethods {
                 "402": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -127,25 +127,25 @@ extension OrganizationInvitationsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.emailAddress, forKey: SdkCodingKey("email_address"))
-            try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
-            try keyedContainer.encodeIfPresent(self.inviterUserId, forKey: SdkCodingKey("inviter_user_id"))
-            try keyedContainer.encodeIfPresent(self.publicMetadata, forKey: SdkCodingKey("public_metadata"))
-            try keyedContainer.encodeIfPresent(self.privateMetadata, forKey: SdkCodingKey("private_metadata"))
-            try keyedContainer.encodeIfPresent(self.redirectUrl, forKey: SdkCodingKey("redirect_url"))
-            try keyedContainer.encodeIfPresent(self.expiresInDays, forKey: SdkCodingKey("expires_in_days"))
-            try keyedContainer.encodeIfPresent(self.notify, forKey: SdkCodingKey("notify"))
+            try keyedContainer.encode(emailAddress, forKey: SdkCodingKey("email_address"))
+            try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
+            try keyedContainer.encodeIfPresent(inviterUserId, forKey: SdkCodingKey("inviter_user_id"))
+            try keyedContainer.encodeIfPresent(publicMetadata, forKey: SdkCodingKey("public_metadata"))
+            try keyedContainer.encodeIfPresent(privateMetadata, forKey: SdkCodingKey("private_metadata"))
+            try keyedContainer.encodeIfPresent(redirectUrl, forKey: SdkCodingKey("redirect_url"))
+            try keyedContainer.encodeIfPresent(expiresInDays, forKey: SdkCodingKey("expires_in_days"))
+            try keyedContainer.encodeIfPresent(notify, forKey: SdkCodingKey("notify"))
         }
 
         init(options: CreateOrganizationInvitationOptions) {
-            self.emailAddress = options.emailAddress
-            self.role = options.role
-            self.inviterUserId = options.inviterUserId
-            self.publicMetadata = options.publicMetadata
-            self.privateMetadata = options.privateMetadata
-            self.redirectUrl = options.redirectUrl
-            self.expiresInDays = options.expiresInDays
-            self.notify = options.notify
+            emailAddress = options.emailAddress
+            role = options.role
+            inviterUserId = options.inviterUserId
+            publicMetadata = options.publicMetadata
+            privateMetadata = options.privateMetadata
+            redirectUrl = options.redirectUrl
+            expiresInDays = options.expiresInDays
+            notify = options.notify
         }
     }
 }

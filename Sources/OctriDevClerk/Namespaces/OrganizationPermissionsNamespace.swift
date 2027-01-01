@@ -21,7 +21,7 @@ public final class OrganizationPermissionsNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Permissions {
-        return try await OrganizationPermissionsMethods.listOrganizationPermissions(
+        try await OrganizationPermissionsMethods.listOrganizationPermissions(
             config: config,
             query: query,
             orderBy: orderBy,
@@ -38,7 +38,7 @@ public final class OrganizationPermissionsNamespace: Sendable {
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Permission {
-        return try await OrganizationPermissionsMethods.createOrganizationPermission(
+        try await OrganizationPermissionsMethods.createOrganizationPermission(
             config: config,
             name: name,
             key: key,
@@ -49,7 +49,7 @@ public final class OrganizationPermissionsNamespace: Sendable {
 
     /// Retrieves the details of an organization permission.
     public func get(permissionId: String, requestOptions: RequestOptions? = nil) async throws -> Permission {
-        return try await OrganizationPermissionsMethods.getOrganizationPermission(
+        try await OrganizationPermissionsMethods.getOrganizationPermission(
             config: config,
             permissionId: permissionId,
             requestOptions: requestOptions
@@ -64,7 +64,7 @@ public final class OrganizationPermissionsNamespace: Sendable {
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Permission {
-        return try await OrganizationPermissionsMethods.updateOrganizationPermission(
+        try await OrganizationPermissionsMethods.updateOrganizationPermission(
             config: config,
             permissionId: permissionId,
             name: name,
@@ -76,7 +76,7 @@ public final class OrganizationPermissionsNamespace: Sendable {
 
     /// Deletes an organization permission. System permissions cannot be deleted.
     public func delete(permissionId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await OrganizationPermissionsMethods.deleteOrganizationPermission(
+        try await OrganizationPermissionsMethods.deleteOrganizationPermission(
             config: config,
             permissionId: permissionId,
             requestOptions: requestOptions

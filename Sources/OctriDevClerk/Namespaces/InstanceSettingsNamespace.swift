@@ -19,7 +19,7 @@ public final class InstanceSettingsNamespace: Sendable {
     ///
     /// Fetches the current instance
     public func getInstance(requestOptions: RequestOptions? = nil) async throws -> Instance {
-        return try await InstanceSettingsMethods.getInstance(config: config, requestOptions: requestOptions)
+        try await InstanceSettingsMethods.getInstance(config: config, requestOptions: requestOptions)
     }
 
     /// Updates configurable settings for an instance, including browser origins, password breach checks, and sign-in
@@ -32,7 +32,7 @@ public final class InstanceSettingsNamespace: Sendable {
         options: InstanceSettingsMethods.UpdateInstanceOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await InstanceSettingsMethods.updateInstance(
+        try await InstanceSettingsMethods.updateInstance(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -52,7 +52,7 @@ public final class InstanceSettingsNamespace: Sendable {
         blockDisposableEmailDomains: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceRestrictions {
-        return try await InstanceSettingsMethods.updateInstanceRestrictions(
+        try await InstanceSettingsMethods.updateInstanceRestrictions(
             config: config,
             allowlist: allowlist,
             blocklist: blocklist,
@@ -67,7 +67,7 @@ public final class InstanceSettingsNamespace: Sendable {
     /// `rules_enabled` to distinguish active enforcement from shadow evaluation, where rules are scored and recorded
     /// without blocking traffic.
     public func getInstanceProtect(requestOptions: RequestOptions? = nil) async throws -> InstanceProtect {
-        return try await InstanceSettingsMethods.getInstanceProtect(config: config, requestOptions: requestOptions)
+        try await InstanceSettingsMethods.getInstanceProtect(config: config, requestOptions: requestOptions)
     }
 
     /// Updates whether Protect rules are enforced for the instance. Set `rules_enabled` to true to enforce rules or
@@ -76,7 +76,7 @@ public final class InstanceSettingsNamespace: Sendable {
         rulesEnabled: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceProtect {
-        return try await InstanceSettingsMethods.updateInstanceProtect(
+        try await InstanceSettingsMethods.updateInstanceProtect(
             config: config,
             rulesEnabled: rulesEnabled,
             requestOptions: requestOptions
@@ -85,7 +85,7 @@ public final class InstanceSettingsNamespace: Sendable {
 
     /// Retrieves the per-instance SMS communication settings, including the SMS country blocklist.
     public func getInstanceCommunication(requestOptions: RequestOptions? = nil) async throws -> InstanceCommunication {
-        return try await InstanceSettingsMethods.getInstanceCommunication(
+        try await InstanceSettingsMethods.getInstanceCommunication(
             config: config,
             requestOptions: requestOptions
         )
@@ -98,7 +98,7 @@ public final class InstanceSettingsNamespace: Sendable {
         blockedCountryCodes: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InstanceCommunication {
-        return try await InstanceSettingsMethods.updateInstanceCommunication(
+        try await InstanceSettingsMethods.updateInstanceCommunication(
             config: config,
             blockedCountryCodes: blockedCountryCodes,
             requestOptions: requestOptions
@@ -109,20 +109,20 @@ public final class InstanceSettingsNamespace: Sendable {
     /// etc.).
     public func getInstanceOAuthApplicationSettings(requestOptions: RequestOptions? = nil) async
         throws -> OAuthApplicationSettings {
-        return try await InstanceSettingsMethods.getInstanceOAuthApplicationSettings(
+        try await InstanceSettingsMethods.getInstanceOAuthApplicationSettings(
             config: config,
             requestOptions: requestOptions
         )
     }
 }
 
-extension InstanceSettingsNamespace {
+public extension InstanceSettingsNamespace {
     /// Updates the OAuth application settings for the instance.
-    public func updateInstanceOAuthApplicationSettings(
+    func updateInstanceOAuthApplicationSettings(
         options: InstanceSettingsMethods.UpdateInstanceOAuthApplicationSettingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplicationSettings {
-        return try await InstanceSettingsMethods.updateInstanceOAuthApplicationSettings(
+        try await InstanceSettingsMethods.updateInstanceOAuthApplicationSettings(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -130,9 +130,9 @@ extension InstanceSettingsNamespace {
     }
 
     /// Retrieves the organization settings of the instance
-    public func getInstanceOrganizationSettings(requestOptions: RequestOptions? = nil) async
+    func getInstanceOrganizationSettings(requestOptions: RequestOptions? = nil) async
         throws -> OrganizationSettings {
-        return try await InstanceSettingsMethods.getInstanceOrganizationSettings(
+        try await InstanceSettingsMethods.getInstanceOrganizationSettings(
             config: config,
             requestOptions: requestOptions
         )
@@ -143,11 +143,11 @@ extension InstanceSettingsNamespace {
     /// and suggestions. The response returns the updated organization settings.
     ///
     /// Updates the organization settings of the instance
-    public func updateInstanceOrganizationSettings(
+    func updateInstanceOrganizationSettings(
         options: InstanceSettingsMethods.UpdateInstanceOrganizationSettingsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationSettings {
-        return try await InstanceSettingsMethods.updateInstanceOrganizationSettings(
+        try await InstanceSettingsMethods.updateInstanceOrganizationSettings(
             config: config,
             options: options,
             requestOptions: requestOptions

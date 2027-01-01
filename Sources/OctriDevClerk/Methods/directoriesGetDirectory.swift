@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DirectoriesMethods {
+public extension DirectoriesMethods {
     /// Retrieves the configuration for a directory used to provision users from an identity provider. Use
     /// `directory_id` to identify the directory whose details you need.
     ///
@@ -15,7 +15,7 @@ extension DirectoriesMethods {
     ///
     /// - Parameters:
     ///   - directoryId: The ID of the directory to retrieve
-    public static func getDirectory(
+    static func getDirectory(
         config: ClientConfig,
         directoryId: String,
         requestOptions: RequestOptions? = nil

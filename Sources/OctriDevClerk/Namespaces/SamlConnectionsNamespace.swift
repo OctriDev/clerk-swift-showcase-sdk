@@ -28,7 +28,7 @@ public final class SamlConnectionsNamespace: Sendable {
         organizationId: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SAMLConnections {
-        return try await SamlConnectionsMethods.listSamlConnections(
+        try await SamlConnectionsMethods.listSamlConnections(
             config: config,
             limit: limit,
             offset: offset,
@@ -48,7 +48,7 @@ public final class SamlConnectionsNamespace: Sendable {
         options: SamlConnectionsMethods.CreateSAMLConnectionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SAMLConnection {
-        return try await SamlConnectionsMethods.createSamlConnection(
+        try await SamlConnectionsMethods.createSamlConnection(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -61,7 +61,7 @@ public final class SamlConnectionsNamespace: Sendable {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func get(samlConnectionId: String, requestOptions: RequestOptions? = nil) async throws -> SAMLConnection {
-        return try await SamlConnectionsMethods.getSamlConnection(
+        try await SamlConnectionsMethods.getSamlConnection(
             config: config,
             samlConnectionId: samlConnectionId,
             requestOptions: requestOptions
@@ -77,7 +77,7 @@ public final class SamlConnectionsNamespace: Sendable {
         options: SamlConnectionsMethods.UpdateSAMLConnectionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SAMLConnection {
-        return try await SamlConnectionsMethods.updateSamlConnection(
+        try await SamlConnectionsMethods.updateSamlConnection(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class SamlConnectionsNamespace: Sendable {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func delete(samlConnectionId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await SamlConnectionsMethods.deleteSamlConnection(
+        try await SamlConnectionsMethods.deleteSamlConnection(
             config: config,
             samlConnectionId: samlConnectionId,
             requestOptions: requestOptions

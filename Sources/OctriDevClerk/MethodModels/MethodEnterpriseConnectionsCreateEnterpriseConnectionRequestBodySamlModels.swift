@@ -95,28 +95,28 @@ public struct CreateEnterpriseConnectionRequestBodySaml: Codable, Sendable {
     }
 }
 
-extension CreateEnterpriseConnectionRequestBodySaml {
-    public init(from decoder: Decoder) throws {
+public extension CreateEnterpriseConnectionRequestBodySaml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.idpEntityId = try container.sdkDecodeIfPresent(.idpEntityId)
-        self.idpSsoUrl = try container.sdkDecodeIfPresent(.idpSsoUrl)
-        self.idpCertificate = try container.sdkDecodeIfPresent(.idpCertificate)
-        self.idpCertificates = try container.sdkDecodeIfPresent(.idpCertificates)
-        self.idpMetadataUrl = try container.sdkDecodeIfPresent(.idpMetadataUrl)
-        self.idpMetadata = try container.sdkDecodeIfPresent(.idpMetadata)
-        self.attributeMapping = try container.sdkDecodeIfPresent(.attributeMapping)
-        self.allowSubdomains = try container.sdkDecodeIfPresent(.allowSubdomains)
-        self.allowIdpInitiated = try container.sdkDecodeIfPresent(.allowIdpInitiated)
-        self.forceAuthn = try container.sdkDecodeIfPresent(.forceAuthn)
-        self.loginHint = try container.sdkDecodeIfPresent(.loginHint)
-        if let value = self.idpCertificates {
+        idpEntityId = try container.sdkDecodeIfPresent(.idpEntityId)
+        idpSsoUrl = try container.sdkDecodeIfPresent(.idpSsoUrl)
+        idpCertificate = try container.sdkDecodeIfPresent(.idpCertificate)
+        idpCertificates = try container.sdkDecodeIfPresent(.idpCertificates)
+        idpMetadataUrl = try container.sdkDecodeIfPresent(.idpMetadataUrl)
+        idpMetadata = try container.sdkDecodeIfPresent(.idpMetadata)
+        attributeMapping = try container.sdkDecodeIfPresent(.attributeMapping)
+        allowSubdomains = try container.sdkDecodeIfPresent(.allowSubdomains)
+        allowIdpInitiated = try container.sdkDecodeIfPresent(.allowIdpInitiated)
+        forceAuthn = try container.sdkDecodeIfPresent(.forceAuthn)
+        loginHint = try container.sdkDecodeIfPresent(.loginHint)
+        if let value = idpCertificates {
             try validateItems("idp_certificates", value, min: 1, max: 5)
         }
     }
 }
 
-extension CreateEnterpriseConnectionRequestBodySaml {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEnterpriseConnectionRequestBodySaml {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(idpEntityId, forKey: .idpEntityId)
         try container.encodeIfPresent(idpSsoUrl, forKey: .idpSsoUrl)
@@ -172,18 +172,18 @@ public struct CreateEnterpriseConnectionRequestBodySamlAttributeMapping: Codable
     }
 }
 
-extension CreateEnterpriseConnectionRequestBodySamlAttributeMapping {
-    public init(from decoder: Decoder) throws {
+public extension CreateEnterpriseConnectionRequestBodySamlAttributeMapping {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
     }
 }
 
-extension CreateEnterpriseConnectionRequestBodySamlAttributeMapping {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateEnterpriseConnectionRequestBodySamlAttributeMapping {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(userId, forKey: .userId)
         try container.encodeIfPresent(emailAddress, forKey: .emailAddress)

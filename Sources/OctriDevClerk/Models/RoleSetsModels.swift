@@ -20,11 +20,11 @@ public struct RoleSets: Codable, Sendable, SdkResource {
     }
 }
 
-extension RoleSets {
-    public init(from decoder: Decoder) throws {
+public extension RoleSets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 
@@ -108,23 +108,23 @@ public struct RoleSetMigration: Codable, Sendable {
     }
 }
 
-extension RoleSetMigration {
-    public init(from decoder: Decoder) throws {
+public extension RoleSetMigration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.sourceRoleSetId = try container.sdkDecodeRequired(.sourceRoleSetId)
-        self.triggerType = try container.sdkDecodeRequired(.triggerType)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.migratedMembers = try container.sdkDecodeRequired(.migratedMembers)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.destRoleSetId = try container.sdkDecodeIfPresent(.destRoleSetId)
-        self.mappings = try container.sdkDecodeIfPresent(.mappings)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        sourceRoleSetId = try container.sdkDecodeRequired(.sourceRoleSetId)
+        triggerType = try container.sdkDecodeRequired(.triggerType)
+        status = try container.sdkDecodeRequired(.status)
+        migratedMembers = try container.sdkDecodeRequired(.migratedMembers)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        destRoleSetId = try container.sdkDecodeIfPresent(.destRoleSetId)
+        mappings = try container.sdkDecodeIfPresent(.mappings)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
     }
 }
 
@@ -183,18 +183,18 @@ public struct RoleSetItem: Codable, Sendable {
     }
 }
 
-extension RoleSetItem {
-    public init(from decoder: Decoder) throws {
+public extension RoleSetItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.membersCount = try container.sdkDecodeIfPresent(.membersCount)
-        self.hasMembers = try container.sdkDecodeIfPresent(.hasMembers)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        key = try container.sdkDecodeRequired(.key)
+        description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        membersCount = try container.sdkDecodeIfPresent(.membersCount)
+        hasMembers = try container.sdkDecodeIfPresent(.hasMembers)
     }
 }
 
@@ -269,21 +269,21 @@ public struct RoleSet: Codable, Sendable, SdkResource {
     }
 }
 
-extension RoleSet {
-    public init(from decoder: Decoder) throws {
+public extension RoleSet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.roles = try container.sdkDecodeRequired(.roles)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.defaultRole = try container.sdkDecodeIfPresent(.defaultRole)
-        self.creatorRole = try container.sdkDecodeIfPresent(.creatorRole)
-        self.roleSetMigration = try container.sdkDecodeIfPresent(.roleSetMigration)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        key = try container.sdkDecodeRequired(.key)
+        description = try container.sdkDecodeIfPresent(.description)
+        roles = try container.sdkDecodeRequired(.roles)
+        type = try container.sdkDecodeRequired(.type)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        defaultRole = try container.sdkDecodeIfPresent(.defaultRole)
+        creatorRole = try container.sdkDecodeIfPresent(.creatorRole)
+        roleSetMigration = try container.sdkDecodeIfPresent(.roleSetMigration)
     }
 }
 

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateOrganizationDomain")
         let actual = try await client.organizationDomains.create(
-                    organizationId: "organization-1",
-                    name: "Example Name",
-                    enrollmentMode: "enrollment_mode",
-                    verified: false
-                )
+            organizationId: "organization-1",
+            name: "Example Name",
+            enrollmentMode: "enrollment_mode",
+            verified: false
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateOrganizationDomain", "400")
         await example.expectError(400) {
-        try await client.organizationDomains.create(
-                    organizationId: "organization-1",
-                    name: "Example Name",
-                    enrollmentMode: "enrollment_mode",
-                    verified: false
-                )
+            try await client.organizationDomains.create(
+                organizationId: "organization-1",
+                name: "Example Name",
+                enrollmentMode: "enrollment_mode",
+                verified: false
+            )
         }
     }
 
@@ -35,9 +35,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteOrganizationDomain")
         let actual = try await client.organizationDomains.delete(
-                    organizationId: "organization-1",
-                    domainId: "domain-1"
-                )
+            organizationId: "organization-1",
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 
@@ -45,10 +45,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteOrganizationDomain", "400")
         await example.expectError(400) {
-        try await client.organizationDomains.delete(
-                    organizationId: "organization-1",
-                    domainId: "domain-1"
-                )
+            try await client.organizationDomains.delete(
+                organizationId: "organization-1",
+                domainId: "domain-1"
+            )
         }
     }
 
@@ -56,17 +56,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListAllOrganizationDomains")
         let actual = try await client.organizationDomains.listAll(
-                    options: OrganizationDomainsMethods.ListAllOrganizationDomainsOptions(
-                        organizationId: "organization-1",
-                        verified: example.argument("verified"),
-                        enrollmentMode: example.argument("enrollmentMode"),
-                        query: "query",
-                        domains: ["domains"],
-                        orderBy: "-created_at",
-                        offset: 0,
-                        limit: 10
-                    )
-                )
+            options: OrganizationDomainsMethods.ListAllOrganizationDomainsOptions(
+                organizationId: "organization-1",
+                verified: example.argument("verified"),
+                enrollmentMode: example.argument("enrollmentMode"),
+                query: "query",
+                domains: ["domains"],
+                orderBy: "-created_at",
+                offset: 0,
+                limit: 10
+            )
+        )
         try example.expect(actual)
     }
 
@@ -74,18 +74,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListAllOrganizationDomains", "401")
         await example.expectError(401) {
-        try await client.organizationDomains.listAll(
-                    options: OrganizationDomainsMethods.ListAllOrganizationDomainsOptions(
-                        organizationId: "organization-1",
-                        verified: example.argument("verified"),
-                        enrollmentMode: example.argument("enrollmentMode"),
-                        query: "query",
-                        domains: ["domains"],
-                        orderBy: "-created_at",
-                        offset: 0,
-                        limit: 10
-                    )
+            try await client.organizationDomains.listAll(
+                options: OrganizationDomainsMethods.ListAllOrganizationDomainsOptions(
+                    organizationId: "organization-1",
+                    verified: example.argument("verified"),
+                    enrollmentMode: example.argument("enrollmentMode"),
+                    query: "query",
+                    domains: ["domains"],
+                    orderBy: "-created_at",
+                    offset: 0,
+                    limit: 10
                 )
+            )
         }
     }
 
@@ -93,12 +93,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListOrganizationDomains")
         let actual = try await client.organizationDomains.list(
-                    organizationId: "organization-1",
-                    verified: "verified",
-                    enrollmentMode: "enrollment_mode",
-                    limit: 10,
-                    offset: 0
-                )
+            organizationId: "organization-1",
+            verified: "verified",
+            enrollmentMode: "enrollment_mode",
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -106,13 +106,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListOrganizationDomains", "401")
         await example.expectError(401) {
-        try await client.organizationDomains.list(
-                    organizationId: "organization-1",
-                    verified: "verified",
-                    enrollmentMode: "enrollment_mode",
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.organizationDomains.list(
+                organizationId: "organization-1",
+                verified: "verified",
+                enrollmentMode: "enrollment_mode",
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -120,11 +120,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateOrganizationDomain")
         let actual = try await client.organizationDomains.update(
-                    organizationId: "organization-1",
-                    domainId: "domain-1",
-                    enrollmentMode: "enrollment_mode",
-                    verified: false
-                )
+            organizationId: "organization-1",
+            domainId: "domain-1",
+            enrollmentMode: "enrollment_mode",
+            verified: false
+        )
         try example.expect(actual)
     }
 
@@ -132,12 +132,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateOrganizationDomain", "400")
         await example.expectError(400) {
-        try await client.organizationDomains.update(
-                    organizationId: "organization-1",
-                    domainId: "domain-1",
-                    enrollmentMode: "enrollment_mode",
-                    verified: false
-                )
+            try await client.organizationDomains.update(
+                organizationId: "organization-1",
+                domainId: "domain-1",
+                enrollmentMode: "enrollment_mode",
+                verified: false
+            )
         }
     }
 
@@ -145,9 +145,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("VerifyOrganizationDomainOwnership")
         let actual = try await client.organizationDomains.verifyOwnership(
-                    organizationId: "organization-1",
-                    domainId: "domain-1"
-                )
+            organizationId: "organization-1",
+            domainId: "domain-1"
+        )
         try example.expect(actual)
     }
 
@@ -155,10 +155,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("VerifyOrganizationDomainOwnership", "401")
         await example.expectError(401) {
-        try await client.organizationDomains.verifyOwnership(
-                    organizationId: "organization-1",
-                    domainId: "domain-1"
-                )
+            try await client.organizationDomains.verifyOwnership(
+                organizationId: "organization-1",
+                domainId: "domain-1"
+            )
         }
     }
 }

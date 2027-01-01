@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension M2mTokensMethods {
+public extension M2mTokensMethods {
     /// Verifies an M2M token and returns its token details when valid. Supply the token in the `token` field. A Machine
     /// Secret Key can verify a token only when it grants access to that machine, while a Clerk Secret Key can verify
     /// any token in the instance.
@@ -16,7 +16,7 @@ extension M2mTokensMethods {
     /// Key. - When verifying a M2M Token with a Machine Secret Key, the token must be granted access to the Machine
     /// associated with the Machine Secret Key. - When verifying a M2M Token with a Clerk Secret Key, any token on the
     /// Instance can be verified.
-    public static func verifyM2mToken(
+    static func verifyM2mToken(
         config: ClientConfig,
         token: String,
         requestOptions: RequestOptions? = nil
@@ -42,6 +42,6 @@ struct VerifyM2mTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.token, forKey: SdkCodingKey("token"))
+        try keyedContainer.encode(token, forKey: SdkCodingKey("token"))
     }
 }

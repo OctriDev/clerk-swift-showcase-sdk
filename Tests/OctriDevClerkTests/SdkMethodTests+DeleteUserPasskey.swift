@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteUserPasskey")
         let actual = try await client.users.deletePasskey(
-                    userId: "user-1",
-                    passkeyIdentificationId: "passkey_identification-1"
-                )
+            userId: "user-1",
+            passkeyIdentificationId: "passkey_identification-1"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("deleteUserPasskey", "403")
         await example.expectError(403) {
-        try await client.users.deletePasskey(
-                    userId: "user-1",
-                    passkeyIdentificationId: "passkey_identification-1"
-                )
+            try await client.users.deletePasskey(
+                userId: "user-1",
+                passkeyIdentificationId: "passkey_identification-1"
+            )
         }
     }
 }

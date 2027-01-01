@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationMembershipsMethods {
-    public struct ListOrganizationMembershipsOptions: Codable, Sendable {
+public extension OrganizationMembershipsMethods {
+    struct ListOrganizationMembershipsOptions: Codable, Sendable {
         public var organizationId: String
         public var orderBy: String?
         public var userId: [String]?
@@ -127,7 +127,7 @@ extension OrganizationMembershipsMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listOrganizationMemberships(
+    static func listOrganizationMemberships(
         config: ClientConfig,
         options: ListOrganizationMembershipsOptions,
         requestOptions: RequestOptions? = nil
@@ -167,7 +167,8 @@ extension OrganizationMembershipsMethods {
             decoder: .json,
             operationId: "ListOrganizationMemberships",
             options: requestOptions,
-            errors: ["401": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["401": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

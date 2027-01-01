@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension UsersMethods {
     /// Returns the active trusted devices enrolled by the user.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user whose trusted devices are returned
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func listUserTrustedDevices(
+    static func listUserTrustedDevices(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -39,8 +39,7 @@ extension UsersMethods {
     ///   - trustedDeviceId: The ID of the trusted device to revoke
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func revokeUserTrustedDevice(
+    static func revokeUserTrustedDevice(
         config: ClientConfig,
         userId: String,
         trustedDeviceId: String,
@@ -52,7 +51,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("user_id", userId),
                 "/trusted_devices/",
-                sdkPathParameter("trusted_device_id", trustedDeviceId)
+                sdkPathParameter("trusted_device_id", trustedDeviceId),
             ].joined(),
             config: config,
             decoder: .json,

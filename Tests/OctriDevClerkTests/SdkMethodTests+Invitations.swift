@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateBulkInvitations")
         let actual = try await client.invitations.createBulk(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateBulkInvitations", "400")
         await example.expectError(400) {
-        try await client.invitations.createBulk(
-                    body: example.argument("body")
-                )
+            try await client.invitations.createBulk(
+                body: example.argument("body")
+            )
         }
     }
 
@@ -29,14 +29,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateInvitation")
         let actual = try await client.invitations.create(
-                    emailAddress: "user@example.com",
-                    publicMetadata: example.argument("publicMetadata"),
-                    redirectUrl: "https://example.com",
-                    notify: true,
-                    ignoreExisting: false,
-                    expiresInDays: 1,
-                    templateSlug: example.argument("templateSlug")
-                )
+            emailAddress: "user@example.com",
+            publicMetadata: example.argument("publicMetadata"),
+            redirectUrl: "https://example.com",
+            notify: true,
+            ignoreExisting: false,
+            expiresInDays: 1,
+            templateSlug: example.argument("templateSlug")
+        )
         try example.expect(actual)
     }
 
@@ -44,15 +44,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateInvitation", "400")
         await example.expectError(400) {
-        try await client.invitations.create(
-                    emailAddress: "user@example.com",
-                    publicMetadata: example.argument("publicMetadata"),
-                    redirectUrl: "https://example.com",
-                    notify: true,
-                    ignoreExisting: false,
-                    expiresInDays: 1,
-                    templateSlug: example.argument("templateSlug")
-                )
+            try await client.invitations.create(
+                emailAddress: "user@example.com",
+                publicMetadata: example.argument("publicMetadata"),
+                redirectUrl: "https://example.com",
+                notify: true,
+                ignoreExisting: false,
+                expiresInDays: 1,
+                templateSlug: example.argument("templateSlug")
+            )
         }
     }
 
@@ -60,8 +60,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteInvitation")
         let actual = try await client.invitations.delete(
-                    invitationId: "invitation-1"
-                )
+            invitationId: "invitation-1"
+        )
         try example.expect(actual)
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("DeleteInvitation", "404")
         await example.expectError(404) {
-        try await client.invitations.delete(
-                    invitationId: "invitation-1"
-                )
+            try await client.invitations.delete(
+                invitationId: "invitation-1"
+            )
         }
     }
 
@@ -79,13 +79,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListInvitations")
         let actual = try await client.invitations.list(
-                    status: example.argument("status"),
-                    query: "query",
-                    orderBy: "-created_at",
-                    paginated: false,
-                    limit: 10,
-                    offset: 0
-                )
+            status: example.argument("status"),
+            query: "query",
+            orderBy: "-created_at",
+            paginated: false,
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -93,8 +93,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RevokeInvitation")
         let actual = try await client.invitations.revoke(
-                    invitationId: "invitation-1"
-                )
+            invitationId: "invitation-1"
+        )
         try example.expect(actual)
     }
 
@@ -102,9 +102,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevokeInvitation", "400")
         await example.expectError(400) {
-        try await client.invitations.revoke(
-                    invitationId: "invitation-1"
-                )
+            try await client.invitations.revoke(
+                invitationId: "invitation-1"
+            )
         }
     }
 }

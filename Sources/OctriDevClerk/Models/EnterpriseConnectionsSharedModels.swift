@@ -74,21 +74,21 @@ public struct EnterpriseConnectionOauthConfig: Codable, Sendable {
     }
 }
 
-extension EnterpriseConnectionOauthConfig {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionOauthConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.providerKey = try container.sdkDecodeIfPresent(.providerKey)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.discoveryUrl = try container.sdkDecodeIfPresent(.discoveryUrl)
-        self.authUrl = try container.sdkDecodeIfPresent(.authUrl)
-        self.tokenUrl = try container.sdkDecodeIfPresent(.tokenUrl)
-        self.userInfoUrl = try container.sdkDecodeIfPresent(.userInfoUrl)
-        self.requiresPkce = try container.sdkDecodeIfPresent(.requiresPkce)
-        self.logoPublicUrl = try container.sdkDecodeIfPresent(.logoPublicUrl)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        providerKey = try container.sdkDecodeIfPresent(.providerKey)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        discoveryUrl = try container.sdkDecodeIfPresent(.discoveryUrl)
+        authUrl = try container.sdkDecodeIfPresent(.authUrl)
+        tokenUrl = try container.sdkDecodeIfPresent(.tokenUrl)
+        userInfoUrl = try container.sdkDecodeIfPresent(.userInfoUrl)
+        requiresPkce = try container.sdkDecodeIfPresent(.requiresPkce)
+        logoPublicUrl = try container.sdkDecodeIfPresent(.logoPublicUrl)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -189,26 +189,26 @@ public struct EnterpriseConnectionSamlConnection: Codable, Sendable {
     }
 }
 
-extension EnterpriseConnectionSamlConnection {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionSamlConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.idpEntityId = try container.sdkDecodeIfPresent(.idpEntityId)
-        self.idpSsoUrl = try container.sdkDecodeIfPresent(.idpSsoUrl)
-        self.idpCertificate = try container.sdkDecodeIfPresent(.idpCertificate)
-        self.idpCertificateIssuedAt = try container.sdkDecodeIfPresent(.idpCertificateIssuedAt)
-        self.idpCertificateExpiresAt = try container.sdkDecodeIfPresent(.idpCertificateExpiresAt)
-        self.idpCertificates = try container.sdkDecodeIfPresent(.idpCertificates)
-        self.idpMetadataUrl = try container.sdkDecodeIfPresent(.idpMetadataUrl)
-        self.acsUrl = try container.sdkDecodeIfPresent(.acsUrl)
-        self.spEntityId = try container.sdkDecodeIfPresent(.spEntityId)
-        self.spMetadataUrl = try container.sdkDecodeIfPresent(.spMetadataUrl)
-        self.active = try container.sdkDecodeIfPresent(.active)
-        self.allowIdpInitiated = try container.sdkDecodeIfPresent(.allowIdpInitiated)
-        self.allowSubdomains = try container.sdkDecodeIfPresent(.allowSubdomains)
-        self.forceAuthn = try container.sdkDecodeIfPresent(.forceAuthn)
-        self.loginHint = try container.sdkDecodeIfPresent(.loginHint)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        idpEntityId = try container.sdkDecodeIfPresent(.idpEntityId)
+        idpSsoUrl = try container.sdkDecodeIfPresent(.idpSsoUrl)
+        idpCertificate = try container.sdkDecodeIfPresent(.idpCertificate)
+        idpCertificateIssuedAt = try container.sdkDecodeIfPresent(.idpCertificateIssuedAt)
+        idpCertificateExpiresAt = try container.sdkDecodeIfPresent(.idpCertificateExpiresAt)
+        idpCertificates = try container.sdkDecodeIfPresent(.idpCertificates)
+        idpMetadataUrl = try container.sdkDecodeIfPresent(.idpMetadataUrl)
+        acsUrl = try container.sdkDecodeIfPresent(.acsUrl)
+        spEntityId = try container.sdkDecodeIfPresent(.spEntityId)
+        spMetadataUrl = try container.sdkDecodeIfPresent(.spMetadataUrl)
+        active = try container.sdkDecodeIfPresent(.active)
+        allowIdpInitiated = try container.sdkDecodeIfPresent(.allowIdpInitiated)
+        allowSubdomains = try container.sdkDecodeIfPresent(.allowSubdomains)
+        forceAuthn = try container.sdkDecodeIfPresent(.forceAuthn)
+        loginHint = try container.sdkDecodeIfPresent(.loginHint)
     }
 }
 
@@ -300,25 +300,25 @@ public struct EnterpriseConnection: Codable, Sendable, SdkResource {
     }
 }
 
-extension EnterpriseConnection {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.domains = try container.sdkDecodeRequired(.domains)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.logoPublicUrl = try container.sdkDecodeIfPresent(.logoPublicUrl)
-        self.organizationId = try container.sdkDecodeIfPresent(.organizationId)
-        self.syncUserAttributes = try container.sdkDecodeIfPresent(.syncUserAttributes)
-        self.disableAdditionalIdentifications = try container.sdkDecodeIfPresent(.disableAdditionalIdentifications)
-        self.allowOrganizationAccountLinking = try container.sdkDecodeIfPresent(.allowOrganizationAccountLinking)
-        self.customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
-        self.samlConnection = try container.sdkDecodeIfPresent(.samlConnection)
-        self.oauthConfig = try container.sdkDecodeIfPresent(.oauthConfig)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        provider = try container.sdkDecodeRequired(.provider)
+        active = try container.sdkDecodeRequired(.active)
+        domains = try container.sdkDecodeRequired(.domains)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        logoPublicUrl = try container.sdkDecodeIfPresent(.logoPublicUrl)
+        organizationId = try container.sdkDecodeIfPresent(.organizationId)
+        syncUserAttributes = try container.sdkDecodeIfPresent(.syncUserAttributes)
+        disableAdditionalIdentifications = try container.sdkDecodeIfPresent(.disableAdditionalIdentifications)
+        allowOrganizationAccountLinking = try container.sdkDecodeIfPresent(.allowOrganizationAccountLinking)
+        customAttributes = try container.sdkDecodeIfPresent(.customAttributes)
+        samlConnection = try container.sdkDecodeIfPresent(.samlConnection)
+        oauthConfig = try container.sdkDecodeIfPresent(.oauthConfig)
     }
 }
 
@@ -343,12 +343,12 @@ public struct EnterpriseConnectionSamlConnectionIdpCertificatesItem: Codable, Se
     }
 }
 
-extension EnterpriseConnectionSamlConnectionIdpCertificatesItem {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionSamlConnectionIdpCertificatesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.certificate = try container.sdkDecodeRequired(.certificate)
-        self.issuedAt = try container.sdkDecodeIfPresent(.issuedAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        certificate = try container.sdkDecodeRequired(.certificate)
+        issuedAt = try container.sdkDecodeIfPresent(.issuedAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
     }
 }
 
@@ -393,15 +393,15 @@ public struct EnterpriseConnectionCustomAttributesItem: Codable, Sendable {
     }
 }
 
-extension EnterpriseConnectionCustomAttributesItem {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionCustomAttributesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.ssoPath = try container.sdkDecodeIfPresent(.ssoPath)
-        self.scimPath = try container.sdkDecodeIfPresent(.scimPath)
-        self.directoryPath = try container.sdkDecodeIfPresent(.directoryPath)
-        self.multiValued = try container.sdkDecodeIfPresent(.multiValued)
+        name = try container.sdkDecodeRequired(.name)
+        key = try container.sdkDecodeRequired(.key)
+        ssoPath = try container.sdkDecodeIfPresent(.ssoPath)
+        scimPath = try container.sdkDecodeIfPresent(.scimPath)
+        directoryPath = try container.sdkDecodeIfPresent(.directoryPath)
+        multiValued = try container.sdkDecodeIfPresent(.multiValued)
     }
 }
 
@@ -423,11 +423,11 @@ public struct EnterpriseConnectionSamlConnectionLoginHint: Codable, Sendable {
     }
 }
 
-extension EnterpriseConnectionSamlConnectionLoginHint {
-    public init(from decoder: Decoder) throws {
+public extension EnterpriseConnectionSamlConnectionLoginHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        mode = try container.sdkDecodeRequired(.mode)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 

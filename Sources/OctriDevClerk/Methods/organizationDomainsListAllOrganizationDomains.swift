@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationDomainsMethods {
-    public struct ListAllOrganizationDomainsOptions: Codable, Sendable {
+public extension OrganizationDomainsMethods {
+    struct ListAllOrganizationDomainsOptions: Codable, Sendable {
         public var organizationId: String?
         public var verified: ListAllOrganizationDomainsVerified?
         public var enrollmentMode: [ListAllOrganizationDomainsEnrollmentMode]?
@@ -68,7 +68,7 @@ extension OrganizationDomainsMethods {
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
     ///   - limit: Applies a limit to the number of results returned. Can be used for
     ///     paginating the results together with `offset`.
-    public static func listAllOrganizationDomains(
+    static func listAllOrganizationDomains(
         config: ClientConfig,
         options: ListAllOrganizationDomainsOptions,
         requestOptions: RequestOptions? = nil
@@ -98,7 +98,8 @@ extension OrganizationDomainsMethods {
             decoder: .json,
             operationId: "ListAllOrganizationDomains",
             options: requestOptions,
-            errors: ["401": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["401": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

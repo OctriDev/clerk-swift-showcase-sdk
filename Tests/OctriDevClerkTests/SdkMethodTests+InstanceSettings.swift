@@ -38,7 +38,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("GetInstanceOrganizationSettings", "402")
         await example.expectError(402) {
-        try await client.instanceSettings.getInstanceOrganizationSettings()
+            try await client.instanceSettings.getInstanceOrganizationSettings()
         }
     }
 
@@ -53,45 +53,45 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateInstance")
         _ = try await client.instanceSettings.updateInstance(
-                    options: InstanceSettingsMethods.UpdateInstanceOptions(
-                        testMode: false,
-                        hibp: false,
-                        supportEmail: "user@example.com",
-                        clerkJsVersion: "clerk_js_version",
-                        developmentOrigin: "development_origin",
-                        allowedOrigins: ["allowed_origins"],
-                        allowedSubdomains: ["allowed_subdomains"],
-                        subdomainAllowlistEnabled: false,
-                        cookielessDev: false,
-                        urlBasedSessionSyncing: false,
-                        preferredSignInStrategyWhenPasswordRequired: example.argument(
-                            "preferredSignInStrategyWhenPasswordRequired"
-                        )
-                    )
+            options: InstanceSettingsMethods.UpdateInstanceOptions(
+                testMode: false,
+                hibp: false,
+                supportEmail: "user@example.com",
+                clerkJsVersion: "clerk_js_version",
+                developmentOrigin: "development_origin",
+                allowedOrigins: ["allowed_origins"],
+                allowedSubdomains: ["allowed_subdomains"],
+                subdomainAllowlistEnabled: false,
+                cookielessDev: false,
+                urlBasedSessionSyncing: false,
+                preferredSignInStrategyWhenPasswordRequired: example.argument(
+                    "preferredSignInStrategyWhenPasswordRequired"
                 )
+            )
+        )
     }
 
     func testUpdateInstance422() async throws {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("UpdateInstance", "422")
         await example.expectError(422) {
-        try await client.instanceSettings.updateInstance(
-                    options: InstanceSettingsMethods.UpdateInstanceOptions(
-                        testMode: false,
-                        hibp: false,
-                        supportEmail: "user@example.com",
-                        clerkJsVersion: "clerk_js_version",
-                        developmentOrigin: "development_origin",
-                        allowedOrigins: ["allowed_origins"],
-                        allowedSubdomains: ["allowed_subdomains"],
-                        subdomainAllowlistEnabled: false,
-                        cookielessDev: false,
-                        urlBasedSessionSyncing: false,
-                        preferredSignInStrategyWhenPasswordRequired: example.argument(
-                            "preferredSignInStrategyWhenPasswordRequired"
-                        )
+            try await client.instanceSettings.updateInstance(
+                options: InstanceSettingsMethods.UpdateInstanceOptions(
+                    testMode: false,
+                    hibp: false,
+                    supportEmail: "user@example.com",
+                    clerkJsVersion: "clerk_js_version",
+                    developmentOrigin: "development_origin",
+                    allowedOrigins: ["allowed_origins"],
+                    allowedSubdomains: ["allowed_subdomains"],
+                    subdomainAllowlistEnabled: false,
+                    cookielessDev: false,
+                    urlBasedSessionSyncing: false,
+                    preferredSignInStrategyWhenPasswordRequired: example.argument(
+                        "preferredSignInStrategyWhenPasswordRequired"
                     )
                 )
+            )
         }
     }
 
@@ -99,8 +99,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateInstanceCommunication")
         let actual = try await client.instanceSettings.updateInstanceCommunication(
-                    blockedCountryCodes: ["AA"]
-                )
+            blockedCountryCodes: ["AA"]
+        )
         try example.expect(actual)
     }
 
@@ -108,9 +108,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("UpdateInstanceCommunication", "422")
         await example.expectError(422) {
-        try await client.instanceSettings.updateInstanceCommunication(
-                    blockedCountryCodes: ["AA"]
-                )
+            try await client.instanceSettings.updateInstanceCommunication(
+                blockedCountryCodes: ["AA"]
+            )
         }
     }
 
@@ -118,19 +118,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateInstanceOAuthApplicationSettings")
         let actual = try await client.instanceSettings.updateInstanceOAuthApplicationSettings(
-                    options: InstanceSettingsMethods.UpdateInstanceOAuthApplicationSettingsOptions(
-                        dynamicOauthClientRegistration: false,
-                        dynamicClientAllowedScopes: ["dynamic_client_allowed_scopes"],
-                        defaultScopes: ["default_scopes"],
-                        oauthJwtAccessTokens: false,
-                        audClaimEnabled: false,
-                        audClaimRefreshBackfillEnabled: false,
-                        pkceRequired: false,
-                        clientIdMetadataDocumentsAdvertised: false,
-                        clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: false,
-                        clientIdMetadataDocumentsBlockImplicitlyAllowedClients: false
-                    )
-                )
+            options: InstanceSettingsMethods.UpdateInstanceOAuthApplicationSettingsOptions(
+                dynamicOauthClientRegistration: false,
+                dynamicClientAllowedScopes: ["dynamic_client_allowed_scopes"],
+                defaultScopes: ["default_scopes"],
+                oauthJwtAccessTokens: false,
+                audClaimEnabled: false,
+                audClaimRefreshBackfillEnabled: false,
+                pkceRequired: false,
+                clientIdMetadataDocumentsAdvertised: false,
+                clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: false,
+                clientIdMetadataDocumentsBlockImplicitlyAllowedClients: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -138,20 +138,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("UpdateInstanceOAuthApplicationSettings", "422")
         await example.expectError(422) {
-        try await client.instanceSettings.updateInstanceOAuthApplicationSettings(
-                    options: InstanceSettingsMethods.UpdateInstanceOAuthApplicationSettingsOptions(
-                        dynamicOauthClientRegistration: false,
-                        dynamicClientAllowedScopes: ["dynamic_client_allowed_scopes"],
-                        defaultScopes: ["default_scopes"],
-                        oauthJwtAccessTokens: false,
-                        audClaimEnabled: false,
-                        audClaimRefreshBackfillEnabled: false,
-                        pkceRequired: false,
-                        clientIdMetadataDocumentsAdvertised: false,
-                        clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: false,
-                        clientIdMetadataDocumentsBlockImplicitlyAllowedClients: false
-                    )
+            try await client.instanceSettings.updateInstanceOAuthApplicationSettings(
+                options: InstanceSettingsMethods.UpdateInstanceOAuthApplicationSettingsOptions(
+                    dynamicOauthClientRegistration: false,
+                    dynamicClientAllowedScopes: ["dynamic_client_allowed_scopes"],
+                    defaultScopes: ["default_scopes"],
+                    oauthJwtAccessTokens: false,
+                    audClaimEnabled: false,
+                    audClaimRefreshBackfillEnabled: false,
+                    pkceRequired: false,
+                    clientIdMetadataDocumentsAdvertised: false,
+                    clientIdMetadataDocumentsOnlyAllowPreRegisteredClients: false,
+                    clientIdMetadataDocumentsBlockImplicitlyAllowedClients: false
                 )
+            )
         }
     }
 
@@ -159,17 +159,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateInstanceOrganizationSettings")
         let actual = try await client.instanceSettings.updateInstanceOrganizationSettings(
-                    options: InstanceSettingsMethods.UpdateInstanceOrganizationSettingsOptions(
-                        enabled: false,
-                        maxAllowedMemberships: 1,
-                        adminDeleteEnabled: false,
-                        domainsEnabled: false,
-                        slugDisabled: false,
-                        domainsEnrollmentModes: ["domains_enrollment_modes"],
-                        creatorRoleId: "creator_role-1",
-                        domainsDefaultRoleId: "domains_default_role-1"
-                    )
-                )
+            options: InstanceSettingsMethods.UpdateInstanceOrganizationSettingsOptions(
+                enabled: false,
+                maxAllowedMemberships: 1,
+                adminDeleteEnabled: false,
+                domainsEnabled: false,
+                slugDisabled: false,
+                domainsEnrollmentModes: ["domains_enrollment_modes"],
+                creatorRoleId: "creator_role-1",
+                domainsDefaultRoleId: "domains_default_role-1"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -177,18 +177,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateInstanceOrganizationSettings", "400")
         await example.expectError(400) {
-        try await client.instanceSettings.updateInstanceOrganizationSettings(
-                    options: InstanceSettingsMethods.UpdateInstanceOrganizationSettingsOptions(
-                        enabled: false,
-                        maxAllowedMemberships: 1,
-                        adminDeleteEnabled: false,
-                        domainsEnabled: false,
-                        slugDisabled: false,
-                        domainsEnrollmentModes: ["domains_enrollment_modes"],
-                        creatorRoleId: "creator_role-1",
-                        domainsDefaultRoleId: "domains_default_role-1"
-                    )
+            try await client.instanceSettings.updateInstanceOrganizationSettings(
+                options: InstanceSettingsMethods.UpdateInstanceOrganizationSettingsOptions(
+                    enabled: false,
+                    maxAllowedMemberships: 1,
+                    adminDeleteEnabled: false,
+                    domainsEnabled: false,
+                    slugDisabled: false,
+                    domainsEnrollmentModes: ["domains_enrollment_modes"],
+                    creatorRoleId: "creator_role-1",
+                    domainsDefaultRoleId: "domains_default_role-1"
                 )
+            )
         }
     }
 
@@ -196,8 +196,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateInstanceProtect")
         let actual = try await client.instanceSettings.updateInstanceProtect(
-                    rulesEnabled: false
-                )
+            rulesEnabled: false
+        )
         try example.expect(actual)
     }
 
@@ -205,9 +205,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 422)
         let example = try MethodExample("UpdateInstanceProtect", "422")
         await example.expectError(422) {
-        try await client.instanceSettings.updateInstanceProtect(
-                    rulesEnabled: false
-                )
+            try await client.instanceSettings.updateInstanceProtect(
+                rulesEnabled: false
+            )
         }
     }
 
@@ -215,12 +215,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateInstanceRestrictions")
         let actual = try await client.instanceSettings.updateInstanceRestrictions(
-                    allowlist: false,
-                    blocklist: false,
-                    allowlistBlocklistDisabledOnSignIn: false,
-                    blockEmailSubaddresses: false,
-                    blockDisposableEmailDomains: false
-                )
+            allowlist: false,
+            blocklist: false,
+            allowlistBlocklistDisabledOnSignIn: false,
+            blockEmailSubaddresses: false,
+            blockDisposableEmailDomains: false
+        )
         try example.expect(actual)
     }
 
@@ -228,13 +228,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("UpdateInstanceRestrictions", "402")
         await example.expectError(402) {
-        try await client.instanceSettings.updateInstanceRestrictions(
-                    allowlist: false,
-                    blocklist: false,
-                    allowlistBlocklistDisabledOnSignIn: false,
-                    blockEmailSubaddresses: false,
-                    blockDisposableEmailDomains: false
-                )
+            try await client.instanceSettings.updateInstanceRestrictions(
+                allowlist: false,
+                blocklist: false,
+                allowlistBlocklistDisabledOnSignIn: false,
+                blockEmailSubaddresses: false,
+                blockDisposableEmailDomains: false
+            )
         }
     }
 }

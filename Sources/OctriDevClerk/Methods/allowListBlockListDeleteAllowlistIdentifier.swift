@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AllowListBlockListMethods {
+public extension AllowListBlockListMethods {
     /// Deletes an identifier from the instance allow-list. Use the `identifier_id` path parameter to select the entry
     /// to remove. The response confirms whether the object was deleted.
     ///
@@ -15,7 +15,7 @@ extension AllowListBlockListMethods {
     ///
     /// - Parameters:
     ///   - identifierId: The ID of the identifier to delete from the allow-list
-    public static func deleteAllowlistIdentifier(
+    static func deleteAllowlistIdentifier(
         config: ClientConfig,
         identifierId: String,
         requestOptions: RequestOptions? = nil

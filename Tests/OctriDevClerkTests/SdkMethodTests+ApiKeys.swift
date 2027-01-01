@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createApiKey")
         let actual = try await client.apiKeys.create(
-                    options: ApiKeysMethods.CreateApiKeyOptions(
-                        name: "xxx",
-                        subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        type: "api_key",
-                        description: "example text",
-                        claims: example.argument("claims"),
-                        scopes: [],
-                        createdBy: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        secondsUntilExpiration: 0.1
-                    )
-                )
+            options: ApiKeysMethods.CreateApiKeyOptions(
+                name: "xxx",
+                subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                type: "api_key",
+                description: "example text",
+                claims: example.argument("claims"),
+                scopes: [],
+                createdBy: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                secondsUntilExpiration: 0.1
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("createApiKey", "400")
         await example.expectError(400) {
-        try await client.apiKeys.create(
-                    options: ApiKeysMethods.CreateApiKeyOptions(
-                        name: "xxx",
-                        subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        type: "api_key",
-                        description: "example text",
-                        claims: example.argument("claims"),
-                        scopes: [],
-                        createdBy: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        secondsUntilExpiration: 0.1
-                    )
+            try await client.apiKeys.create(
+                options: ApiKeysMethods.CreateApiKeyOptions(
+                    name: "xxx",
+                    subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    type: "api_key",
+                    description: "example text",
+                    claims: example.argument("claims"),
+                    scopes: [],
+                    createdBy: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    secondsUntilExpiration: 0.1
                 )
+            )
         }
     }
 
@@ -47,8 +47,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteApiKey")
         let actual = try await client.apiKeys.delete(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -56,9 +56,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("deleteApiKey", "400")
         await example.expectError(400) {
-        try await client.apiKeys.delete(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            try await client.apiKeys.delete(
+                apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
         }
     }
 
@@ -66,8 +66,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getApiKey")
         let actual = try await client.apiKeys.get(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getApiKey", "400")
         await example.expectError(400) {
-        try await client.apiKeys.get(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            try await client.apiKeys.get(
+                apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
         }
     }
 
@@ -85,8 +85,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getApiKeySecret")
         let actual = try await client.apiKeys.getSecret(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        )
         try example.expect(actual)
     }
 
@@ -94,9 +94,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("getApiKeySecret", "400")
         await example.expectError(400) {
-        try await client.apiKeys.getSecret(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-                )
+            try await client.apiKeys.getSecret(
+                apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            )
         }
     }
 
@@ -104,13 +104,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listApiKeys")
         let actual = try await client.apiKeys.list(
-                    subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    type: "api_key",
-                    includeInvalid: example.argument("includeInvalid"),
-                    limit: 10,
-                    offset: 0,
-                    query: "query"
-                )
+            subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            type: "api_key",
+            includeInvalid: example.argument("includeInvalid"),
+            limit: 10,
+            offset: 0,
+            query: "query"
+        )
         try example.expect(actual)
     }
 
@@ -118,14 +118,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listApiKeys", "400")
         await example.expectError(400) {
-        try await client.apiKeys.list(
-                    subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    type: "api_key",
-                    includeInvalid: example.argument("includeInvalid"),
-                    limit: 10,
-                    offset: 0,
-                    query: "query"
-                )
+            try await client.apiKeys.list(
+                subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                type: "api_key",
+                includeInvalid: example.argument("includeInvalid"),
+                limit: 10,
+                offset: 0,
+                query: "query"
+            )
         }
     }
 
@@ -133,9 +133,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeApiKey")
         let actual = try await client.apiKeys.revoke(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    revocationReason: "revocation_reason"
-                )
+            apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            revocationReason: "revocation_reason"
+        )
         try example.expect(actual)
     }
 
@@ -143,10 +143,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("revokeApiKey", "400")
         await example.expectError(400) {
-        try await client.apiKeys.revoke(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    revocationReason: "revocation_reason"
-                )
+            try await client.apiKeys.revoke(
+                apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                revocationReason: "revocation_reason"
+            )
         }
     }
 
@@ -154,13 +154,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateApiKey")
         let actual = try await client.apiKeys.update(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    claims: example.argument("claims"),
-                    scopes: ["scopes"],
-                    description: "example text",
-                    subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    secondsUntilExpiration: 0.1
-                )
+            apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            claims: example.argument("claims"),
+            scopes: ["scopes"],
+            description: "example text",
+            subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            secondsUntilExpiration: 0.1
+        )
         try example.expect(actual)
     }
 
@@ -168,14 +168,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("updateApiKey", "400")
         await example.expectError(400) {
-        try await client.apiKeys.update(
-                    apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    claims: example.argument("claims"),
-                    scopes: ["scopes"],
-                    description: "example text",
-                    subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                    secondsUntilExpiration: 0.1
-                )
+            try await client.apiKeys.update(
+                apiKeyId: "ak_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                claims: example.argument("claims"),
+                scopes: ["scopes"],
+                description: "example text",
+                subject: "user_aaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                secondsUntilExpiration: 0.1
+            )
         }
     }
 
@@ -183,8 +183,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("verifyApiKey")
         let actual = try await client.apiKeys.verify(
-                    secret: "secret"
-                )
+            secret: "secret"
+        )
         try example.expect(actual)
     }
 
@@ -192,9 +192,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("verifyApiKey", "400")
         await example.expectError(400) {
-        try await client.apiKeys.verify(
-                    secret: "secret"
-                )
+            try await client.apiKeys.verify(
+                secret: "secret"
+            )
         }
     }
 }

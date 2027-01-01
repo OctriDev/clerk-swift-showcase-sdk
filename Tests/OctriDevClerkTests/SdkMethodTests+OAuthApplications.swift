@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateOAuthApplication")
         let actual = try await client.oAuthApplications.create(
-                    options: OAuthApplicationsMethods.CreateOAuthApplicationOptions(
-                        name: "Example Name",
-                        redirectUris: ["https://example.com"],
-                        callbackUrl: "https://example.com",
-                        scopes: "profile email public_metadata",
-                        consentScreenEnabled: true,
-                        pkceRequired: false,
-                        audienceUri: "https://example.com",
-                        tokenExchangeEnabled: false,
-                        adoptAudienceResource: false,
-                        deviceAuthorizationGrantEnabled: false,
-                        public: false
-                    )
-                )
+            options: OAuthApplicationsMethods.CreateOAuthApplicationOptions(
+                name: "Example Name",
+                redirectUris: ["https://example.com"],
+                callbackUrl: "https://example.com",
+                scopes: "profile email public_metadata",
+                consentScreenEnabled: true,
+                pkceRequired: false,
+                audienceUri: "https://example.com",
+                tokenExchangeEnabled: false,
+                adoptAudienceResource: false,
+                deviceAuthorizationGrantEnabled: false,
+                public: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateOAuthApplication", "400")
         await example.expectError(400) {
-        try await client.oAuthApplications.create(
-                    options: OAuthApplicationsMethods.CreateOAuthApplicationOptions(
-                        name: "Example Name",
-                        redirectUris: ["https://example.com"],
-                        callbackUrl: "https://example.com",
-                        scopes: "profile email public_metadata",
-                        consentScreenEnabled: true,
-                        pkceRequired: false,
-                        audienceUri: "https://example.com",
-                        tokenExchangeEnabled: false,
-                        adoptAudienceResource: false,
-                        deviceAuthorizationGrantEnabled: false,
-                        public: false
-                    )
+            try await client.oAuthApplications.create(
+                options: OAuthApplicationsMethods.CreateOAuthApplicationOptions(
+                    name: "Example Name",
+                    redirectUris: ["https://example.com"],
+                    callbackUrl: "https://example.com",
+                    scopes: "profile email public_metadata",
+                    consentScreenEnabled: true,
+                    pkceRequired: false,
+                    audienceUri: "https://example.com",
+                    tokenExchangeEnabled: false,
+                    adoptAudienceResource: false,
+                    deviceAuthorizationGrantEnabled: false,
+                    public: false
                 )
+            )
         }
     }
 
@@ -53,8 +53,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteOAuthApplication")
         let actual = try await client.oAuthApplications.delete(
-                    oauthApplicationId: "oauth_application-1"
-                )
+            oauthApplicationId: "oauth_application-1"
+        )
         try example.expect(actual)
     }
 
@@ -62,9 +62,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("DeleteOAuthApplication", "403")
         await example.expectError(403) {
-        try await client.oAuthApplications.delete(
-                    oauthApplicationId: "oauth_application-1"
-                )
+            try await client.oAuthApplications.delete(
+                oauthApplicationId: "oauth_application-1"
+            )
         }
     }
 
@@ -72,8 +72,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetOAuthApplication")
         let actual = try await client.oAuthApplications.get(
-                    oauthApplicationId: "oauth_application-1"
-                )
+            oauthApplicationId: "oauth_application-1"
+        )
         try example.expect(actual)
     }
 
@@ -81,9 +81,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("GetOAuthApplication", "403")
         await example.expectError(403) {
-        try await client.oAuthApplications.get(
-                    oauthApplicationId: "oauth_application-1"
-                )
+            try await client.oAuthApplications.get(
+                oauthApplicationId: "oauth_application-1"
+            )
         }
     }
 
@@ -91,11 +91,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListOAuthApplications")
         let actual = try await client.oAuthApplications.list(
-                    limit: 10,
-                    offset: 0,
-                    orderBy: "+created_at",
-                    nameQuery: "Example Name"
-                )
+            limit: 10,
+            offset: 0,
+            orderBy: "+created_at",
+            nameQuery: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -103,31 +103,31 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListOAuthApplications", "400")
         await example.expectError(400) {
-        try await client.oAuthApplications.list(
-                    limit: 10,
-                    offset: 0,
-                    orderBy: "+created_at",
-                    nameQuery: "Example Name"
-                )
+            try await client.oAuthApplications.list(
+                limit: 10,
+                offset: 0,
+                orderBy: "+created_at",
+                nameQuery: "Example Name"
+            )
         }
     }
 
     func testRevokeOAuthApplicationToken() async throws {
         let client = try mockClient()
         _ = try await client.oAuthApplications.revokeToken(
-                    oauthApplicationId: "oauth_application-1",
-                    token: "token"
-                )
+            oauthApplicationId: "oauth_application-1",
+            token: "token"
+        )
     }
 
     func testRevokeOAuthApplicationToken400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevokeOAuthApplicationToken", "400")
         await example.expectError(400) {
-        try await client.oAuthApplications.revokeToken(
-                    oauthApplicationId: "oauth_application-1",
-                    token: "token"
-                )
+            try await client.oAuthApplications.revokeToken(
+                oauthApplicationId: "oauth_application-1",
+                token: "token"
+            )
         }
     }
 
@@ -135,8 +135,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("RotateOAuthApplicationSecret")
         let actual = try await client.oAuthApplications.rotateSecret(
-                    oauthApplicationId: "oauth_application-1"
-                )
+            oauthApplicationId: "oauth_application-1"
+        )
         try example.expect(actual)
     }
 
@@ -144,9 +144,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("RotateOAuthApplicationSecret", "403")
         await example.expectError(403) {
-        try await client.oAuthApplications.rotateSecret(
-                    oauthApplicationId: "oauth_application-1"
-                )
+            try await client.oAuthApplications.rotateSecret(
+                oauthApplicationId: "oauth_application-1"
+            )
         }
     }
 
@@ -154,21 +154,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateOAuthApplication")
         let actual = try await client.oAuthApplications.update(
-                    options: OAuthApplicationsMethods.UpdateOAuthApplicationOptions(
-                        oauthApplicationId: "oauth_application-1",
-                        name: "Example Name",
-                        redirectUris: ["https://example.com"],
-                        callbackUrl: "https://example.com",
-                        scopes: "profile email offline_access public_metadata private_metadata",
-                        consentScreenEnabled: false,
-                        pkceRequired: false,
-                        audienceUri: "https://example.com",
-                        tokenExchangeEnabled: false,
-                        adoptAudienceResource: false,
-                        deviceAuthorizationGrantEnabled: false,
-                        public: false
-                    )
-                )
+            options: OAuthApplicationsMethods.UpdateOAuthApplicationOptions(
+                oauthApplicationId: "oauth_application-1",
+                name: "Example Name",
+                redirectUris: ["https://example.com"],
+                callbackUrl: "https://example.com",
+                scopes: "profile email offline_access public_metadata private_metadata",
+                consentScreenEnabled: false,
+                pkceRequired: false,
+                audienceUri: "https://example.com",
+                tokenExchangeEnabled: false,
+                adoptAudienceResource: false,
+                deviceAuthorizationGrantEnabled: false,
+                public: false
+            )
+        )
         try example.expect(actual)
     }
 
@@ -176,22 +176,22 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateOAuthApplication", "400")
         await example.expectError(400) {
-        try await client.oAuthApplications.update(
-                    options: OAuthApplicationsMethods.UpdateOAuthApplicationOptions(
-                        oauthApplicationId: "oauth_application-1",
-                        name: "Example Name",
-                        redirectUris: ["https://example.com"],
-                        callbackUrl: "https://example.com",
-                        scopes: "profile email offline_access public_metadata private_metadata",
-                        consentScreenEnabled: false,
-                        pkceRequired: false,
-                        audienceUri: "https://example.com",
-                        tokenExchangeEnabled: false,
-                        adoptAudienceResource: false,
-                        deviceAuthorizationGrantEnabled: false,
-                        public: false
-                    )
+            try await client.oAuthApplications.update(
+                options: OAuthApplicationsMethods.UpdateOAuthApplicationOptions(
+                    oauthApplicationId: "oauth_application-1",
+                    name: "Example Name",
+                    redirectUris: ["https://example.com"],
+                    callbackUrl: "https://example.com",
+                    scopes: "profile email offline_access public_metadata private_metadata",
+                    consentScreenEnabled: false,
+                    pkceRequired: false,
+                    audienceUri: "https://example.com",
+                    tokenExchangeEnabled: false,
+                    adoptAudienceResource: false,
+                    deviceAuthorizationGrantEnabled: false,
+                    public: false
                 )
+            )
         }
     }
 
@@ -199,10 +199,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UploadOAuthApplicationLogo")
         let actual = try await client.oAuthApplications.uploadLogo(
-                    oauthApplicationId: "oauth_application-1",
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    uploaderUserId: "uploader_user-1"
-                )
+            oauthApplicationId: "oauth_application-1",
+            file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            uploaderUserId: "uploader_user-1"
+        )
         try example.expect(actual)
     }
 
@@ -210,11 +210,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UploadOAuthApplicationLogo", "400")
         await example.expectError(400) {
-        try await client.oAuthApplications.uploadLogo(
-                    oauthApplicationId: "oauth_application-1",
-                    file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    uploaderUserId: "uploader_user-1"
-                )
+            try await client.oAuthApplications.uploadLogo(
+                oauthApplicationId: "oauth_application-1",
+                file: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                uploaderUserId: "uploader_user-1"
+            )
         }
     }
 }

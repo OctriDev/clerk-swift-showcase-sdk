@@ -24,7 +24,7 @@ public final class ProxyChecksNamespace: Sendable {
         proxyUrl: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProxyCheck {
-        return try await ProxyChecksMethods.verifyDomainProxy(
+        try await ProxyChecksMethods.verifyDomainProxy(
             config: config,
             domainId: domainId,
             proxyUrl: proxyUrl,

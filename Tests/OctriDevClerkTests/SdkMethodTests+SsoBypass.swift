@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateSSOBypassAllowlistUser")
         let actual = try await client.ssoBypass.createAllowlistUser(
-                    userId: "user-1"
-                )
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("CreateSSOBypassAllowlistUser", "402")
         await example.expectError(402) {
-        try await client.ssoBypass.createAllowlistUser(
-                    userId: "user-1"
-                )
+            try await client.ssoBypass.createAllowlistUser(
+                userId: "user-1"
+            )
         }
     }
 
@@ -29,8 +29,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteSSOBypassAllowlistUser")
         let actual = try await client.ssoBypass.deleteAllowlistUser(
-                    userId: "user-1"
-                )
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -38,9 +38,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("DeleteSSOBypassAllowlistUser", "403")
         await example.expectError(403) {
-        try await client.ssoBypass.deleteAllowlistUser(
-                    userId: "user-1"
-                )
+            try await client.ssoBypass.deleteAllowlistUser(
+                userId: "user-1"
+            )
         }
     }
 
@@ -48,8 +48,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListSSOBypassAllowlistUsers")
         let actual = try await client.ssoBypass.listAllowlistUsers(
-                    enterpriseConnectionId: "enterprise_connection-1"
-                )
+            enterpriseConnectionId: "enterprise_connection-1"
+        )
         try example.expect(actual)
     }
 
@@ -57,9 +57,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("ListSSOBypassAllowlistUsers", "403")
         await example.expectError(403) {
-        try await client.ssoBypass.listAllowlistUsers(
-                    enterpriseConnectionId: "enterprise_connection-1"
-                )
+            try await client.ssoBypass.listAllowlistUsers(
+                enterpriseConnectionId: "enterprise_connection-1"
+            )
         }
     }
 }

@@ -44,7 +44,7 @@ struct VerifyOAuthAccessTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.accessToken, forKey: SdkCodingKey("access_token"))
-        try keyedContainer.encodeIfPresent(self.secret, forKey: SdkCodingKey("secret"))
+        try keyedContainer.encodeIfPresent(accessToken, forKey: SdkCodingKey("access_token"))
+        try keyedContainer.encodeIfPresent(secret, forKey: SdkCodingKey("secret"))
     }
 }

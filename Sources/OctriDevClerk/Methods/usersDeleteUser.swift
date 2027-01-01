@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Deletes the specified user. Use `user_id` to identify the user to remove; the response confirms whether the
     /// deletion occurred.
     ///
@@ -15,7 +15,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user to delete
-    public static func deleteUser(
+    static func deleteUser(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil

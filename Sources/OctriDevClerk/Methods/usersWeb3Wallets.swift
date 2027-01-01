@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Delete the web3 wallet identification for a given user.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user that owns the web3 wallet
     ///   - web3WalletIdentificationId: The ID of the web3 wallet identity to be
     ///     deleted
-    public static func deleteUsersWeb3Wallet(
+    static func deleteUsersWeb3Wallet(
         config: ClientConfig,
         userId: String,
         web3WalletIdentificationId: String,
@@ -26,7 +26,7 @@ extension UsersMethods {
                 "/users/",
                 sdkPathParameter("user_id", userId),
                 "/web3_wallets/",
-                sdkPathParameter("web3_wallet_identification_id", web3WalletIdentificationId)
+                sdkPathParameter("web3_wallet_identification_id", web3WalletIdentificationId),
             ].joined(),
             config: config,
             decoder: .json,

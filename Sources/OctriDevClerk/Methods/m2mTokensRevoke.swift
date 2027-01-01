@@ -49,7 +49,7 @@ extension M2mTokensMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.revocationReason, forKey: SdkCodingKey("revocation_reason"))
+            try keyedContainer.encodeIfPresent(revocationReason, forKey: SdkCodingKey("revocation_reason"))
         }
     }
 }

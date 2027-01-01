@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationPermissionsMethods {
+public extension OrganizationPermissionsMethods {
     /// Creates a new organization permission for the given instance.
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension OrganizationPermissionsMethods {
     ///     Cannot begin with "org:sys_" as that prefix is reserved for system
     ///     permissions.
     ///   - description: A description of the permission.
-    public static func createOrganizationPermission(
+    static func createOrganizationPermission(
         config: ClientConfig,
         name: String,
         key: String,
@@ -40,7 +40,7 @@ extension OrganizationPermissionsMethods {
                 "401": ClerkErrors.self,
                 "402": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ extension OrganizationPermissionsMethods {
     ///
     /// - Parameters:
     ///   - permissionId: The ID of the permission to retrieve
-    public static func getOrganizationPermission(
+    static func getOrganizationPermission(
         config: ClientConfig,
         permissionId: String,
         requestOptions: RequestOptions? = nil
@@ -75,8 +75,8 @@ struct CreateOrganizationPermissionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.key, forKey: SdkCodingKey("key"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(key, forKey: SdkCodingKey("key"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
     }
 }

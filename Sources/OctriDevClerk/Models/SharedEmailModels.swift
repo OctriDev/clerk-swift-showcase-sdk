@@ -16,18 +16,16 @@ public indirect enum EmailAddressVerification: Sendable {
 }
 
 extension EmailAddressVerification: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "object"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -60,27 +58,41 @@ extension EmailAddressVerification: Codable {
 extension EmailAddressVerification {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "verification_otp": return .verificationOtp(try VerificationOtp(from: decoder))
-        case "verification_admin": return .verificationAdmin(try VerificationAdmin(from: decoder))
-        case "verification_from_oauth": return .verificationFromOauth(try VerificationFromOauth(from: decoder))
-        case "verification_ticket": return .verificationTicket(try VerificationTicket(from: decoder))
-        case "verification_saml": return .verificationSaml(try VerificationSaml(from: decoder))
-        case "verification_email_link": return .verificationEmailLink(try VerificationEmailLink(from: decoder))
-        case "verification_scim": return .verificationScim(try VerificationScim(from: decoder))
-        default: return nil
+        case "verification_otp": try .verificationOtp(VerificationOtp(from: decoder))
+        case "verification_admin": try .verificationAdmin(VerificationAdmin(from: decoder))
+        case "verification_from_oauth": try .verificationFromOauth(VerificationFromOauth(from: decoder))
+        case "verification_ticket": try .verificationTicket(VerificationTicket(from: decoder))
+        case "verification_saml": try .verificationSaml(VerificationSaml(from: decoder))
+        case "verification_email_link": try .verificationEmailLink(VerificationEmailLink(from: decoder))
+        case "verification_scim": try .verificationScim(VerificationScim(from: decoder))
+        default: nil
         }
     }
 }
 
 extension EmailAddressVerification {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VerificationOtp.self) { return .verificationOtp(value) }
-        if let value = try? container.decode(VerificationAdmin.self) { return .verificationAdmin(value) }
-        if let value = try? container.decode(VerificationFromOauth.self) { return .verificationFromOauth(value) }
-        if let value = try? container.decode(VerificationTicket.self) { return .verificationTicket(value) }
-        if let value = try? container.decode(VerificationSaml.self) { return .verificationSaml(value) }
-        if let value = try? container.decode(VerificationEmailLink.self) { return .verificationEmailLink(value) }
-        if let value = try? container.decode(VerificationScim.self) { return .verificationScim(value) }
+        if let value = try? container.decode(VerificationOtp.self) {
+            return .verificationOtp(value)
+        }
+        if let value = try? container.decode(VerificationAdmin.self) {
+            return .verificationAdmin(value)
+        }
+        if let value = try? container.decode(VerificationFromOauth.self) {
+            return .verificationFromOauth(value)
+        }
+        if let value = try? container.decode(VerificationTicket.self) {
+            return .verificationTicket(value)
+        }
+        if let value = try? container.decode(VerificationSaml.self) {
+            return .verificationSaml(value)
+        }
+        if let value = try? container.decode(VerificationEmailLink.self) {
+            return .verificationEmailLink(value)
+        }
+        if let value = try? container.decode(VerificationScim.self) {
+            return .verificationScim(value)
+        }
         return nil
     }
 }
@@ -136,18 +148,18 @@ public struct EmailAddress: Codable, Sendable, SdkResource {
     }
 }
 
-extension EmailAddress {
-    public init(from decoder: Decoder) throws {
+public extension EmailAddress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
-        self.reserved = try container.sdkDecodeRequired(.reserved)
-        self.verification = try container.sdkDecodeIfPresent(.verification)
-        self.linkedTo = try container.sdkDecodeRequired(.linkedTo)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.matchesSsoConnection = try container.sdkDecodeIfPresent(.matchesSsoConnection)
+        object = try container.sdkDecodeRequired(.object)
+        emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        reserved = try container.sdkDecodeRequired(.reserved)
+        verification = try container.sdkDecodeIfPresent(.verification)
+        linkedTo = try container.sdkDecodeRequired(.linkedTo)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        matchesSsoConnection = try container.sdkDecodeIfPresent(.matchesSsoConnection)
     }
 }
 

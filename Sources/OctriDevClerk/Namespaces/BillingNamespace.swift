@@ -22,7 +22,7 @@ public final class BillingNamespace: Sendable {
         payerType: GetCommercePlanListPayerType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedCommercePlanResponse {
-        return try await BillingMethods.getCommercePlanList(
+        try await BillingMethods.getCommercePlanList(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -41,7 +41,7 @@ public final class BillingNamespace: Sendable {
         planId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedBillingPriceResponse {
-        return try await BillingMethods.getBillingPriceList(
+        try await BillingMethods.getBillingPriceList(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -62,7 +62,7 @@ public final class BillingNamespace: Sendable {
         supportedBillingPeriods: CreateBillingPriceRequestSupportedBillingPeriods? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BillingPriceResponse {
-        return try await BillingMethods.createBillingPrice(
+        try await BillingMethods.createBillingPrice(
             config: config,
             planId: planId,
             amount: amount,
@@ -81,7 +81,7 @@ public final class BillingNamespace: Sendable {
         options: BillingMethods.GetCommerceSubscriptionItemListOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedCommerceSubscriptionItemResponse {
-        return try await BillingMethods.getCommerceSubscriptionItemList(
+        try await BillingMethods.getCommerceSubscriptionItemList(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -95,7 +95,7 @@ public final class BillingNamespace: Sendable {
         endNow: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceSubscriptionItem {
-        return try await BillingMethods.cancelCommerceSubscriptionItem(
+        try await BillingMethods.cancelCommerceSubscriptionItem(
             config: config,
             subscriptionItemId: subscriptionItemId,
             endNow: endNow,
@@ -112,7 +112,7 @@ public final class BillingNamespace: Sendable {
         extendTo: Date,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceSubscriptionItem2 {
-        return try await BillingMethods.extendBillingSubscriptionItemFreeTrial(
+        try await BillingMethods.extendBillingSubscriptionItemFreeTrial(
             config: config,
             subscriptionItemId: subscriptionItemId,
             extendTo: extendTo,
@@ -128,7 +128,7 @@ public final class BillingNamespace: Sendable {
         toPriceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommercePriceTransitionResponse {
-        return try await BillingMethods.createBillingPriceTransition(
+        try await BillingMethods.createBillingPriceTransition(
             config: config,
             subscriptionItemId: subscriptionItemId,
             fromPriceId: fromPriceId,
@@ -145,7 +145,7 @@ public final class BillingNamespace: Sendable {
         discountId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceDiscountRedemptionResponse {
-        return try await BillingMethods.applyBillingSubscriptionItemDiscount(
+        try await BillingMethods.applyBillingSubscriptionItemDiscount(
             config: config,
             subscriptionItemId: subscriptionItemId,
             discountId: discountId,
@@ -154,15 +154,15 @@ public final class BillingNamespace: Sendable {
     }
 }
 
-extension BillingNamespace {
+public extension BillingNamespace {
     /// Removes the active discount from a subscription item. The discount_id must match the subscription item's
     /// currently active discount.
-    public func removeSubscriptionItemDiscount(
+    func removeSubscriptionItemDiscount(
         subscriptionItemId: String,
         discountId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceDiscountRedemptionResponse {
-        return try await BillingMethods.removeBillingSubscriptionItemDiscount(
+        try await BillingMethods.removeBillingSubscriptionItemDiscount(
             config: config,
             subscriptionItemId: subscriptionItemId,
             discountId: discountId,
@@ -172,13 +172,13 @@ extension BillingNamespace {
 
     /// Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
     /// with the newest statements appearing first. Pagination is supported.
-    public func getStatementList(
+    func getStatementList(
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedBillingStatementResponse {
-        return try await BillingMethods.getBillingStatementList(
+        try await BillingMethods.getBillingStatementList(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -191,11 +191,11 @@ extension BillingNamespace {
     /// current status, totals, and grouped items.
     ///
     /// Retrieves the details of a billing statement.
-    public func getStatement(
+    func getStatement(
         statementId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BillingStatement {
-        return try await BillingMethods.getBillingStatement(
+        try await BillingMethods.getBillingStatement(
             config: config,
             statementId: statementId,
             requestOptions: requestOptions
@@ -204,14 +204,14 @@ extension BillingNamespace {
 
     /// Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned
     /// sorted by creation date, with the newest payment attempts appearing first. Pagination is supported.
-    public func getStatementPaymentAttempts(
+    func getStatementPaymentAttempts(
         statementId: String,
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PaginatedBillingPaymentAttemptResponse {
-        return try await BillingMethods.getBillingStatementPaymentAttempts(
+        try await BillingMethods.getBillingStatementPaymentAttempts(
             config: config,
             statementId: statementId,
             paginated: paginated,

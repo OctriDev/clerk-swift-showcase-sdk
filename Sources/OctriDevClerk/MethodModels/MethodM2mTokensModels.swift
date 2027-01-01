@@ -75,28 +75,28 @@ public struct RevokeM2MTokenResponse: Codable, Sendable {
         self.updatedAt = updatedAt
         self.claims = claims
         self.scopes = scopes
-            try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
     }
 }
 
-extension RevokeM2MTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension RevokeM2MTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-            try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        subject = try container.sdkDecodeRequired(.subject)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        try sdkValidatePattern("id", id, #"^mt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", subject, #"^mch_\w{27}$"#)
     }
 }
 
@@ -176,28 +176,28 @@ public struct GetM2MTokensResponseM2mTokensItem: Codable, Sendable {
         self.updatedAt = updatedAt
         self.claims = claims
         self.scopes = scopes
-            try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
     }
 }
 
-extension GetM2MTokensResponseM2mTokensItem {
-    public init(from decoder: Decoder) throws {
+public extension GetM2MTokensResponseM2mTokensItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-            try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        subject = try container.sdkDecodeRequired(.subject)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        try sdkValidatePattern("id", id, #"^mt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", subject, #"^mch_\w{27}$"#)
     }
 }
 
@@ -277,28 +277,28 @@ public struct VerifyM2MTokenResponse: Codable, Sendable {
         self.updatedAt = updatedAt
         self.claims = claims
         self.scopes = scopes
-            try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
     }
 }
 
-extension VerifyM2MTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension VerifyM2MTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-            try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        subject = try container.sdkDecodeRequired(.subject)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        try sdkValidatePattern("id", id, #"^mt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", subject, #"^mch_\w{27}$"#)
     }
 }
 
@@ -383,29 +383,29 @@ public struct CreateM2MTokenResponse: Codable, Sendable {
         self.updatedAt = updatedAt
         self.claims = claims
         self.scopes = scopes
-            try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
+        try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
     }
 }
 
-extension CreateM2MTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateM2MTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.subject = try container.sdkDecodeRequired(.subject)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
-        self.expired = try container.sdkDecodeRequired(.expired)
-        self.expiration = try container.sdkDecodeIfPresent(.expiration)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.claims = try container.sdkDecodeIfPresent(.claims)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-            try sdkValidatePattern("id", self.id, #"^mt_[0-9A-Fa-f]{32}$"#)
-            try sdkValidatePattern("subject", self.subject, #"^mch_\w{27}$"#)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        subject = try container.sdkDecodeRequired(.subject)
+        token = try container.sdkDecodeRequired(.token)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        revocationReason = try container.sdkDecodeIfPresent(.revocationReason)
+        expired = try container.sdkDecodeRequired(.expired)
+        expiration = try container.sdkDecodeIfPresent(.expiration)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        claims = try container.sdkDecodeIfPresent(.claims)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        try sdkValidatePattern("id", id, #"^mt_[0-9A-Fa-f]{32}$"#)
+        try sdkValidatePattern("subject", subject, #"^mch_\w{27}$"#)
     }
 }
 
@@ -432,10 +432,10 @@ public struct GetM2MTokensResponse: Codable, Sendable {
     }
 }
 
-extension GetM2MTokensResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetM2MTokensResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.m2mTokens = try container.sdkDecodeRequired(.m2mTokens)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        m2mTokens = try container.sdkDecodeRequired(.m2mTokens)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }

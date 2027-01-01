@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationRolesMethods {
+public extension OrganizationRolesMethods {
     /// Creates a new organization role with the given name and permissions for an instance. The key must be unique for
     /// the instance and start with the 'org:' prefix, followed by lowercase alphanumeric characters and underscores
     /// only. You can optionally provide a description for the role and specify whether it should be included in the
@@ -22,7 +22,7 @@ extension OrganizationRolesMethods {
     ///   - permissions: Array of permission IDs to assign to the role
     ///   - includeInInitialRoleSet: Whether this role should be included in the
     ///     initial role set
-    public static func createOrganizationRole(
+    static func createOrganizationRole(
         config: ClientConfig,
         name: String,
         key: String,
@@ -53,7 +53,7 @@ extension OrganizationRolesMethods {
                 "402": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -74,12 +74,12 @@ extension OrganizationRolesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.key, forKey: SdkCodingKey("key"))
-            try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-            try keyedContainer.encodeIfPresent(self.permissions, forKey: SdkCodingKey("permissions"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(key, forKey: SdkCodingKey("key"))
+            try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+            try keyedContainer.encodeIfPresent(permissions, forKey: SdkCodingKey("permissions"))
             try keyedContainer.encodeIfPresent(
-                self.includeInInitialRoleSet,
+                includeInInitialRoleSet,
                 forKey: SdkCodingKey("include_in_initial_role_set")
             )
         }
@@ -89,7 +89,7 @@ extension OrganizationRolesMethods {
     ///
     /// - Parameters:
     ///   - organizationRoleId: The ID of the organization role
-    public static func getOrganizationRole(
+    static func getOrganizationRole(
         config: ClientConfig,
         organizationRoleId: String,
         requestOptions: RequestOptions? = nil

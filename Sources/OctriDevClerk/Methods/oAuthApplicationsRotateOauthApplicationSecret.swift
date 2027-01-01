@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OAuthApplicationsMethods {
+public extension OAuthApplicationsMethods {
     /// Rotates the OAuth application's client secret. When the client secret is rotated, make sure to update it in
     /// authorized OAuth clients.
     ///
     /// - Parameters:
     ///   - oauthApplicationId: The ID of the OAuth application for which to rotate
     ///     the client secret
-    public static func rotateOAuthApplicationSecret(
+    static func rotateOAuthApplicationSecret(
         config: ClientConfig,
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
@@ -24,7 +24,7 @@ extension OAuthApplicationsMethods {
             [
                 "/oauth_applications/",
                 sdkPathParameter("oauth_application_id", oauthApplicationId),
-                "/rotate_secret"
+                "/rotate_secret",
             ].joined(),
             config: config,
             decoder: .json,
@@ -43,7 +43,7 @@ extension OAuthApplicationsMethods {
     ///     the token
     ///   - token: The opaque OAuth access token or refresh token to revoke. All
     ///     tokens associated with the same OAuth grant are also revoked.
-    public static func revokeOAuthApplicationToken(
+    static func revokeOAuthApplicationToken(
         config: ClientConfig,
         oauthApplicationId: String,
         token: String,
@@ -56,7 +56,7 @@ extension OAuthApplicationsMethods {
             [
                 "/oauth_applications/",
                 sdkPathParameter("oauth_application_id", oauthApplicationId),
-                "/revoke_token"
+                "/revoke_token",
             ].joined(),
             config: config,
             body: requestBody,
@@ -74,6 +74,6 @@ struct RevokeOAuthApplicationTokenRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.token, forKey: SdkCodingKey("token"))
+        try keyedContainer.encode(token, forKey: SdkCodingKey("token"))
     }
 }

@@ -27,12 +27,12 @@ public struct CommercePriceTransitionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CommercePriceTransitionResponse {
-    public init(from decoder: Decoder) throws {
+public extension CommercePriceTransitionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.subscriptionItem = try container.sdkDecodeRequired(.subscriptionItem)
-        self.transition = try container.sdkDecodeRequired(.transition)
+        object = try container.sdkDecodeRequired(.object)
+        subscriptionItem = try container.sdkDecodeRequired(.subscriptionItem)
+        transition = try container.sdkDecodeRequired(.transition)
     }
 }
 
@@ -89,18 +89,18 @@ public struct CommercePriceTransitionDetails: Codable, Sendable {
     }
 }
 
-extension CommercePriceTransitionDetails {
-    public init(from decoder: Decoder) throws {
+public extension CommercePriceTransitionDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.previousPlan = try container.sdkDecodeRequired(.previousPlan)
-        self.previousPrice = try container.sdkDecodeRequired(.previousPrice)
-        self.effectiveAt = try container.sdkDecodeRequired(.effectiveAt)
-        self.effectiveMode = try container.sdkDecodeRequired(.effectiveMode)
-        self.chargedImmediately = try container.sdkDecodeRequired(.chargedImmediately)
-        self.previousSubscriptionItemStatus = try container.sdkDecodeRequired(.previousSubscriptionItemStatus)
-        self.previousSubscriptionItemId = try container.sdkDecodeRequired(.previousSubscriptionItemId)
-        self.nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
-        self.immediateCharge = try container.sdkDecodeIfPresent(.immediateCharge)
+        previousPlan = try container.sdkDecodeRequired(.previousPlan)
+        previousPrice = try container.sdkDecodeRequired(.previousPrice)
+        effectiveAt = try container.sdkDecodeRequired(.effectiveAt)
+        effectiveMode = try container.sdkDecodeRequired(.effectiveMode)
+        chargedImmediately = try container.sdkDecodeRequired(.chargedImmediately)
+        previousSubscriptionItemStatus = try container.sdkDecodeRequired(.previousSubscriptionItemStatus)
+        previousSubscriptionItemId = try container.sdkDecodeRequired(.previousSubscriptionItemId)
+        nextBillingDate = try container.sdkDecodeIfPresent(.nextBillingDate)
+        immediateCharge = try container.sdkDecodeIfPresent(.immediateCharge)
     }
 }
 
@@ -121,11 +121,11 @@ public struct PriceTransitionRequest: Codable, Sendable {
     }
 }
 
-extension PriceTransitionRequest {
-    public init(from decoder: Decoder) throws {
+public extension PriceTransitionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fromPriceId = try container.sdkDecodeRequired(.fromPriceId)
-        self.toPriceId = try container.sdkDecodeRequired(.toPriceId)
+        fromPriceId = try container.sdkDecodeRequired(.fromPriceId)
+        toPriceId = try container.sdkDecodeRequired(.toPriceId)
     }
 }
 

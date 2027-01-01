@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Retrieves the billing subscription for the specified user. This includes subscription details, active plans,
     /// billing information, and payment status. The subscription contains subscription items which represent the
     /// individual plans the user is subscribed to.
     ///
     /// - Parameters:
     ///   - userId: The ID of the user whose subscription to retrieve
-    public static func getUserBillingSubscription(
+    static func getUserBillingSubscription(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension UsersMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,7 +43,7 @@ extension UsersMethods {
     ///
     /// - Parameters:
     ///   - userId: The ID of the user whose credit balance to retrieve
-    public static func getUserBillingCreditBalance(
+    static func getUserBillingCreditBalance(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -61,7 +61,7 @@ extension UsersMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InstanceSettingsMethods {
-    public struct UpdateInstanceOAuthApplicationSettingsOptions: Codable, Sendable {
+public extension InstanceSettingsMethods {
+    struct UpdateInstanceOAuthApplicationSettingsOptions: Codable, Sendable {
         public var dynamicOauthClientRegistration: Bool?
         public var dynamicClientAllowedScopes: [String]?
         public var defaultScopes: [String]?
@@ -80,7 +80,7 @@ extension InstanceSettingsMethods {
     ///     recorded implicitly allowed CIMD clients are rejected on future client
     ///     lookups. Explicitly allowed clients remain accepted. This does not revoke
     ///     previously issued access tokens.
-    public static func updateInstanceOAuthApplicationSettings(
+    static func updateInstanceOAuthApplicationSettings(
         config: ClientConfig,
         options: UpdateInstanceOAuthApplicationSettingsOptions,
         requestOptions: RequestOptions? = nil
@@ -128,50 +128,50 @@ extension InstanceSettingsMethods {
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
             try keyedContainer.encodeIfPresent(
-                self.dynamicOauthClientRegistration,
+                dynamicOauthClientRegistration,
                 forKey: SdkCodingKey("dynamic_oauth_client_registration")
             )
             try keyedContainer.encodeIfPresent(
-                self.dynamicClientAllowedScopes,
+                dynamicClientAllowedScopes,
                 forKey: SdkCodingKey("dynamic_client_allowed_scopes")
             )
-            try keyedContainer.encodeIfPresent(self.defaultScopes, forKey: SdkCodingKey("default_scopes"))
+            try keyedContainer.encodeIfPresent(defaultScopes, forKey: SdkCodingKey("default_scopes"))
             try keyedContainer.encodeIfPresent(
-                self.oauthJwtAccessTokens,
+                oauthJwtAccessTokens,
                 forKey: SdkCodingKey("oauth_jwt_access_tokens")
             )
-            try keyedContainer.encodeIfPresent(self.audClaimEnabled, forKey: SdkCodingKey("aud_claim_enabled"))
+            try keyedContainer.encodeIfPresent(audClaimEnabled, forKey: SdkCodingKey("aud_claim_enabled"))
             try keyedContainer.encodeIfPresent(
-                self.audClaimRefreshBackfillEnabled,
+                audClaimRefreshBackfillEnabled,
                 forKey: SdkCodingKey("aud_claim_refresh_backfill_enabled")
             )
-            try keyedContainer.encodeIfPresent(self.pkceRequired, forKey: SdkCodingKey("pkce_required"))
+            try keyedContainer.encodeIfPresent(pkceRequired, forKey: SdkCodingKey("pkce_required"))
             try keyedContainer.encodeIfPresent(
-                self.clientIdMetadataDocumentsAdvertised,
+                clientIdMetadataDocumentsAdvertised,
                 forKey: SdkCodingKey("client_id_metadata_documents_advertised")
             )
             try keyedContainer.encodeIfPresent(
-                self.clientIdMetadataDocumentsOnlyAllowPreRegisteredClients,
+                clientIdMetadataDocumentsOnlyAllowPreRegisteredClients,
                 forKey: SdkCodingKey("client_id_metadata_documents_only_allow_pre_registered_clients")
             )
             try keyedContainer.encodeIfPresent(
-                self.clientIdMetadataDocumentsBlockImplicitlyAllowedClients,
+                clientIdMetadataDocumentsBlockImplicitlyAllowedClients,
                 forKey: SdkCodingKey("client_id_metadata_documents_block_implicitly_allowed_clients")
             )
         }
 
         init(options: UpdateInstanceOAuthApplicationSettingsOptions) {
-            self.dynamicOauthClientRegistration = options.dynamicOauthClientRegistration
-            self.dynamicClientAllowedScopes = options.dynamicClientAllowedScopes
-            self.defaultScopes = options.defaultScopes
-            self.oauthJwtAccessTokens = options.oauthJwtAccessTokens
-            self.audClaimEnabled = options.audClaimEnabled
-            self.audClaimRefreshBackfillEnabled = options.audClaimRefreshBackfillEnabled
-            self.pkceRequired = options.pkceRequired
-            self.clientIdMetadataDocumentsAdvertised = options.clientIdMetadataDocumentsAdvertised
-            self.clientIdMetadataDocumentsOnlyAllowPreRegisteredClients =
+            dynamicOauthClientRegistration = options.dynamicOauthClientRegistration
+            dynamicClientAllowedScopes = options.dynamicClientAllowedScopes
+            defaultScopes = options.defaultScopes
+            oauthJwtAccessTokens = options.oauthJwtAccessTokens
+            audClaimEnabled = options.audClaimEnabled
+            audClaimRefreshBackfillEnabled = options.audClaimRefreshBackfillEnabled
+            pkceRequired = options.pkceRequired
+            clientIdMetadataDocumentsAdvertised = options.clientIdMetadataDocumentsAdvertised
+            clientIdMetadataDocumentsOnlyAllowPreRegisteredClients =
                 options.clientIdMetadataDocumentsOnlyAllowPreRegisteredClients
-            self.clientIdMetadataDocumentsBlockImplicitlyAllowedClients =
+            clientIdMetadataDocumentsBlockImplicitlyAllowedClients =
                 options.clientIdMetadataDocumentsBlockImplicitlyAllowedClients
         }
     }

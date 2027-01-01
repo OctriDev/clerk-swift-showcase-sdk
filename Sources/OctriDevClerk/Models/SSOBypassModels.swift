@@ -42,14 +42,14 @@ public struct SSOBypassAllowlistUser: Codable, Sendable, SdkResource {
     }
 }
 
-extension SSOBypassAllowlistUser {
-    public init(from decoder: Decoder) throws {
+public extension SSOBypassAllowlistUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.publicUserData = try container.sdkDecodeRequired(.publicUserData)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        object = try container.sdkDecodeRequired(.object)
+        userId = try container.sdkDecodeRequired(.userId)
+        publicUserData = try container.sdkDecodeRequired(.publicUserData)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -93,16 +93,16 @@ public struct SSOBypassAllowlistPublicUserData: Codable, Sendable {
     }
 }
 
-extension SSOBypassAllowlistPublicUserData {
-    public init(from decoder: Decoder) throws {
+public extension SSOBypassAllowlistPublicUserData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
-        self.hasImage = try container.sdkDecodeRequired(.hasImage)
-        self.identifier = try container.sdkDecodeRequired(.identifier)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.profileImageUrl = try container.sdkDecodeIfPresent(.profileImageUrl)
-        self.imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
+        hasImage = try container.sdkDecodeRequired(.hasImage)
+        identifier = try container.sdkDecodeRequired(.identifier)
+        username = try container.sdkDecodeIfPresent(.username)
+        profileImageUrl = try container.sdkDecodeIfPresent(.profileImageUrl)
+        imageUrl = try container.sdkDecodeIfPresent(.imageUrl)
     }
 }
 

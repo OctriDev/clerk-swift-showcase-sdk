@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Removes the password credential from the given user. This is a privileged operation and does not require the
     /// user's current password. Password removal is allowed even when the user has no other sign-in method configured.
     /// If the user does not have a password, the user is returned unchanged and no password-deletion or user-update
@@ -18,7 +18,7 @@ extension UsersMethods {
     ///   - userId: The ID of the user whose password to remove
     ///   - signOutOfOtherSessions: Set to `true` to revoke all of the user's active
     ///     sessions after removing the password.
-    public static func removeUserPassword(
+    static func removeUserPassword(
         config: ClientConfig,
         userId: String,
         signOutOfOtherSessions: Bool? = nil,
@@ -39,7 +39,7 @@ extension UsersMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ struct RemoveUserPasswordRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.signOutOfOtherSessions,
+            signOutOfOtherSessions,
             forKey: SdkCodingKey("sign_out_of_other_sessions")
         )
     }

@@ -18,6 +18,6 @@ public final class JwksNamespace: Sendable {
     ///
     /// Retrieve the JSON Web Key Set of the instance
     public func get(requestOptions: RequestOptions? = nil) async throws -> JWKS {
-        return try await JwksMethods.getJwks(config: config, requestOptions: requestOptions)
+        try await JwksMethods.getJwks(config: config, requestOptions: requestOptions)
     }
 }

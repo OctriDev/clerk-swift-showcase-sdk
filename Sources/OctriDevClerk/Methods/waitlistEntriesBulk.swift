@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension WaitlistEntriesMethods {
+public extension WaitlistEntriesMethods {
     /// Creates multiple waitlist entries from email addresses in a single request. Each entry requires `email_address`;
     /// `notify` defaults to true when omitted. You can submit 1 to 50 entries per request, but duplicate email
     /// addresses within the request are not allowed, and existing waitlist entries are returned without creating new
@@ -19,12 +19,12 @@ extension WaitlistEntriesMethods {
     /// the existing waitlist entry will be returned. Duplicate email addresses within the same request are not allowed.
     /// This endpoint is limited to a maximum of 50 entries per API call. If you need to add more entries, please make
     /// multiple requests.
-    public static func createBulkWaitlistEntries(
+    static func createBulkWaitlistEntries(
         config: ClientConfig,
         body: [CreateBulkWaitlistEntriesRequestBodyItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [WaitlistEntry] {
-        if let body = body {
+        if let body {
             try validateItems("body", body, min: 1, max: 50)
         }
 
@@ -32,7 +32,7 @@ extension WaitlistEntriesMethods {
             "POST",
             "/waitlist_entries/bulk",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "CreateBulkWaitlistEntries",
             options: requestOptions,

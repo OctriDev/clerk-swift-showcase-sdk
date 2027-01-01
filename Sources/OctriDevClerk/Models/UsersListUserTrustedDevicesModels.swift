@@ -20,10 +20,10 @@ public struct TrustedDeviceList: Codable, Sendable, SdkResource {
     }
 }
 
-extension TrustedDeviceList {
-    public init(from decoder: Decoder) throws {
+public extension TrustedDeviceList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }

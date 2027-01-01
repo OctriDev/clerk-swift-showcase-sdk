@@ -20,7 +20,7 @@ public final class AllowListBlockListNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [AllowlistIdentifier] {
-        return try await AllowListBlockListMethods.listAllowlistIdentifiers(
+        try await AllowListBlockListMethods.listAllowlistIdentifiers(
             config: config,
             paginated: paginated,
             limit: limit,
@@ -35,7 +35,7 @@ public final class AllowListBlockListNamespace: Sendable {
         notify: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllowlistIdentifier {
-        return try await AllowListBlockListMethods.createAllowlistIdentifier(
+        try await AllowListBlockListMethods.createAllowlistIdentifier(
             config: config,
             identifier: identifier,
             notify: notify,
@@ -51,7 +51,7 @@ public final class AllowListBlockListNamespace: Sendable {
         identifierId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await AllowListBlockListMethods.deleteAllowlistIdentifier(
+        try await AllowListBlockListMethods.deleteAllowlistIdentifier(
             config: config,
             identifierId: identifierId,
             requestOptions: requestOptions
@@ -60,7 +60,7 @@ public final class AllowListBlockListNamespace: Sendable {
 
     /// Get a list of all identifiers which are not allowed to access an instance
     public func listBlocklistIdentifiers(requestOptions: RequestOptions? = nil) async throws -> BlocklistIdentifiers {
-        return try await AllowListBlockListMethods.listBlocklistIdentifiers(
+        try await AllowListBlockListMethods.listBlocklistIdentifiers(
             config: config,
             requestOptions: requestOptions
         )
@@ -71,7 +71,7 @@ public final class AllowListBlockListNamespace: Sendable {
         identifier: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BlocklistIdentifier {
-        return try await AllowListBlockListMethods.createBlocklistIdentifier(
+        try await AllowListBlockListMethods.createBlocklistIdentifier(
             config: config,
             identifier: identifier,
             requestOptions: requestOptions
@@ -86,7 +86,7 @@ public final class AllowListBlockListNamespace: Sendable {
         identifierId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletedObject {
-        return try await AllowListBlockListMethods.deleteBlocklistIdentifier(
+        try await AllowListBlockListMethods.deleteBlocklistIdentifier(
             config: config,
             identifierId: identifierId,
             requestOptions: requestOptions

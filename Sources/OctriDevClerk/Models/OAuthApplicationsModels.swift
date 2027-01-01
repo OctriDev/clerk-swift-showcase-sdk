@@ -81,7 +81,7 @@ public struct OAuthApplicationWithSecret: Codable, Sendable, SdkResource {
         audienceUri: String?,
         tokenExchangeEnabled: Bool,
         deviceAuthorizationGrantEnabled: Bool,
-        `public`: Bool,
+        public: Bool,
         scopes: String,
         redirectUris: [String],
         callbackUrl: String,
@@ -107,7 +107,7 @@ public struct OAuthApplicationWithSecret: Codable, Sendable, SdkResource {
         self.audienceUri = audienceUri
         self.tokenExchangeEnabled = tokenExchangeEnabled
         self.deviceAuthorizationGrantEnabled = deviceAuthorizationGrantEnabled
-        self.`public` = `public`
+        self.public = `public`
         self.scopes = scopes
         self.redirectUris = redirectUris
         self.callbackUrl = callbackUrl
@@ -122,34 +122,34 @@ public struct OAuthApplicationWithSecret: Codable, Sendable, SdkResource {
     }
 }
 
-extension OAuthApplicationWithSecret {
-    public init(from decoder: Decoder) throws {
+public extension OAuthApplicationWithSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.clientUri = try container.sdkDecodeIfPresent(.clientUri)
-        self.clientImageUrl = try container.sdkDecodeIfPresent(.clientImageUrl)
-        self.dynamicallyRegistered = try container.sdkDecodeRequired(.dynamicallyRegistered)
-        self.consentScreenEnabled = try container.sdkDecodeRequired(.consentScreenEnabled)
-        self.pkceRequired = try container.sdkDecodeRequired(.pkceRequired)
-        self.audienceUri = try container.sdkDecodeIfPresent(.audienceUri)
-        self.tokenExchangeEnabled = try container.sdkDecodeRequired(.tokenExchangeEnabled)
-        self.deviceAuthorizationGrantEnabled = try container.sdkDecodeRequired(.deviceAuthorizationGrantEnabled)
-        self.`public` = try container.sdkDecodeRequired(.`public`)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.redirectUris = try container.sdkDecodeRequired(.redirectUris)
-        self.callbackUrl = try container.sdkDecodeRequired(.callbackUrl)
-        self.authorizeUrl = try container.sdkDecodeRequired(.authorizeUrl)
-        self.tokenFetchUrl = try container.sdkDecodeRequired(.tokenFetchUrl)
-        self.userInfoUrl = try container.sdkDecodeRequired(.userInfoUrl)
-        self.discoveryUrl = try container.sdkDecodeRequired(.discoveryUrl)
-        self.tokenIntrospectionUrl = try container.sdkDecodeRequired(.tokenIntrospectionUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        name = try container.sdkDecodeRequired(.name)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        clientUri = try container.sdkDecodeIfPresent(.clientUri)
+        clientImageUrl = try container.sdkDecodeIfPresent(.clientImageUrl)
+        dynamicallyRegistered = try container.sdkDecodeRequired(.dynamicallyRegistered)
+        consentScreenEnabled = try container.sdkDecodeRequired(.consentScreenEnabled)
+        pkceRequired = try container.sdkDecodeRequired(.pkceRequired)
+        audienceUri = try container.sdkDecodeIfPresent(.audienceUri)
+        tokenExchangeEnabled = try container.sdkDecodeRequired(.tokenExchangeEnabled)
+        deviceAuthorizationGrantEnabled = try container.sdkDecodeRequired(.deviceAuthorizationGrantEnabled)
+        self.public = try container.sdkDecodeRequired(.public)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        redirectUris = try container.sdkDecodeRequired(.redirectUris)
+        callbackUrl = try container.sdkDecodeRequired(.callbackUrl)
+        authorizeUrl = try container.sdkDecodeRequired(.authorizeUrl)
+        tokenFetchUrl = try container.sdkDecodeRequired(.tokenFetchUrl)
+        userInfoUrl = try container.sdkDecodeRequired(.userInfoUrl)
+        discoveryUrl = try container.sdkDecodeRequired(.discoveryUrl)
+        tokenIntrospectionUrl = try container.sdkDecodeRequired(.tokenIntrospectionUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
     }
 }
 
@@ -228,7 +228,7 @@ public struct OAuthApplication: Codable, Sendable, SdkResource {
         audienceUri: String?,
         tokenExchangeEnabled: Bool,
         deviceAuthorizationGrantEnabled: Bool,
-        `public`: Bool,
+        public: Bool,
         scopes: String,
         redirectUris: [String],
         callbackUrl: String,
@@ -253,7 +253,7 @@ public struct OAuthApplication: Codable, Sendable, SdkResource {
         self.audienceUri = audienceUri
         self.tokenExchangeEnabled = tokenExchangeEnabled
         self.deviceAuthorizationGrantEnabled = deviceAuthorizationGrantEnabled
-        self.`public` = `public`
+        self.public = `public`
         self.scopes = scopes
         self.redirectUris = redirectUris
         self.callbackUrl = callbackUrl
@@ -267,33 +267,33 @@ public struct OAuthApplication: Codable, Sendable, SdkResource {
     }
 }
 
-extension OAuthApplication {
-    public init(from decoder: Decoder) throws {
+public extension OAuthApplication {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.instanceId = try container.sdkDecodeRequired(.instanceId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.clientUri = try container.sdkDecodeIfPresent(.clientUri)
-        self.clientImageUrl = try container.sdkDecodeIfPresent(.clientImageUrl)
-        self.dynamicallyRegistered = try container.sdkDecodeRequired(.dynamicallyRegistered)
-        self.consentScreenEnabled = try container.sdkDecodeRequired(.consentScreenEnabled)
-        self.pkceRequired = try container.sdkDecodeRequired(.pkceRequired)
-        self.audienceUri = try container.sdkDecodeIfPresent(.audienceUri)
-        self.tokenExchangeEnabled = try container.sdkDecodeRequired(.tokenExchangeEnabled)
-        self.deviceAuthorizationGrantEnabled = try container.sdkDecodeRequired(.deviceAuthorizationGrantEnabled)
-        self.`public` = try container.sdkDecodeRequired(.`public`)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.redirectUris = try container.sdkDecodeRequired(.redirectUris)
-        self.callbackUrl = try container.sdkDecodeRequired(.callbackUrl)
-        self.authorizeUrl = try container.sdkDecodeRequired(.authorizeUrl)
-        self.tokenFetchUrl = try container.sdkDecodeRequired(.tokenFetchUrl)
-        self.userInfoUrl = try container.sdkDecodeRequired(.userInfoUrl)
-        self.discoveryUrl = try container.sdkDecodeRequired(.discoveryUrl)
-        self.tokenIntrospectionUrl = try container.sdkDecodeRequired(.tokenIntrospectionUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        instanceId = try container.sdkDecodeRequired(.instanceId)
+        name = try container.sdkDecodeRequired(.name)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        clientUri = try container.sdkDecodeIfPresent(.clientUri)
+        clientImageUrl = try container.sdkDecodeIfPresent(.clientImageUrl)
+        dynamicallyRegistered = try container.sdkDecodeRequired(.dynamicallyRegistered)
+        consentScreenEnabled = try container.sdkDecodeRequired(.consentScreenEnabled)
+        pkceRequired = try container.sdkDecodeRequired(.pkceRequired)
+        audienceUri = try container.sdkDecodeIfPresent(.audienceUri)
+        tokenExchangeEnabled = try container.sdkDecodeRequired(.tokenExchangeEnabled)
+        deviceAuthorizationGrantEnabled = try container.sdkDecodeRequired(.deviceAuthorizationGrantEnabled)
+        self.public = try container.sdkDecodeRequired(.public)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        redirectUris = try container.sdkDecodeRequired(.redirectUris)
+        callbackUrl = try container.sdkDecodeRequired(.callbackUrl)
+        authorizeUrl = try container.sdkDecodeRequired(.authorizeUrl)
+        tokenFetchUrl = try container.sdkDecodeRequired(.tokenFetchUrl)
+        userInfoUrl = try container.sdkDecodeRequired(.userInfoUrl)
+        discoveryUrl = try container.sdkDecodeRequired(.discoveryUrl)
+        tokenIntrospectionUrl = try container.sdkDecodeRequired(.tokenIntrospectionUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
     }
 }
 
@@ -314,11 +314,11 @@ public struct OAuthApplications: Codable, Sendable, SdkResource {
     }
 }
 
-extension OAuthApplications {
-    public init(from decoder: Decoder) throws {
+public extension OAuthApplications {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        data = try container.sdkDecodeRequired(.data)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 

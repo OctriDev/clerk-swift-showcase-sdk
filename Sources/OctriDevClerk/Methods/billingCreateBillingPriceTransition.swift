@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// Creates a price transition for the specified subscription item. This may create an upcoming subscription item or
     /// activate immediately depending on plan and payer rules.
     ///
@@ -15,7 +15,7 @@ extension BillingMethods {
     ///   - subscriptionItemId: The ID of the subscription item to transition
     ///   - fromPriceId: The current price ID of the subscription item.
     ///   - toPriceId: The target price ID to transition to.
-    public static func createBillingPriceTransition(
+    static func createBillingPriceTransition(
         config: ClientConfig,
         subscriptionItemId: String,
         fromPriceId: String,
@@ -29,7 +29,7 @@ extension BillingMethods {
             [
                 "/billing/subscription_items/",
                 sdkPathParameter("subscription_item_id", subscriptionItemId),
-                "/price_transition"
+                "/price_transition",
             ].joined(),
             config: config,
             body: requestBody,
@@ -43,7 +43,7 @@ extension BillingMethods {
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -57,7 +57,7 @@ extension BillingMethods {
     ///   - subscriptionItemId: The ID of the subscription item to apply the discount
     ///     to
     ///   - discountId: The ID of the discount to apply to the subscription item.
-    public static func applyBillingSubscriptionItemDiscount(
+    static func applyBillingSubscriptionItemDiscount(
         config: ClientConfig,
         subscriptionItemId: String,
         discountId: String,
@@ -70,7 +70,7 @@ extension BillingMethods {
             [
                 "/billing/subscription_items/",
                 sdkPathParameter("subscription_item_id", subscriptionItemId),
-                "/discounts"
+                "/discounts",
             ].joined(),
             config: config,
             body: requestBody,
@@ -84,7 +84,7 @@ extension BillingMethods {
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
                 "422": ClerkErrors.self,
-                "500": ClerkErrors.self
+                "500": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -97,8 +97,8 @@ struct CreateBillingPriceTransitionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.fromPriceId, forKey: SdkCodingKey("from_price_id"))
-        try keyedContainer.encode(self.toPriceId, forKey: SdkCodingKey("to_price_id"))
+        try keyedContainer.encode(fromPriceId, forKey: SdkCodingKey("from_price_id"))
+        try keyedContainer.encode(toPriceId, forKey: SdkCodingKey("to_price_id"))
     }
 }
 
@@ -107,6 +107,6 @@ struct ApplyBillingSubscriptionItemDiscountRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.discountId, forKey: SdkCodingKey("discount_id"))
+        try keyedContainer.encode(discountId, forKey: SdkCodingKey("discount_id"))
     }
 }

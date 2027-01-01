@@ -20,11 +20,11 @@ public struct TotalCount: Codable, Sendable, SdkResource {
     }
 }
 
-extension TotalCount {
-    public init(from decoder: Decoder) throws {
+public extension TotalCount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.totalCount = try container.sdkDecodeRequired(.totalCount)
+        object = try container.sdkDecodeRequired(.object)
+        totalCount = try container.sdkDecodeRequired(.totalCount)
     }
 }
 

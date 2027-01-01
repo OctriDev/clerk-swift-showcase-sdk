@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateOrganizationMembership")
         let actual = try await client.organizationMemberships.create(
-                    organizationId: "organization-1",
-                    userId: "user-1",
-                    role: "role",
-                    publicMetadata: example.argument("publicMetadata"),
-                    privateMetadata: example.argument("privateMetadata")
-                )
+            organizationId: "organization-1",
+            userId: "user-1",
+            role: "role",
+            publicMetadata: example.argument("publicMetadata"),
+            privateMetadata: example.argument("privateMetadata")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateOrganizationMembership", "400")
         await example.expectError(400) {
-        try await client.organizationMemberships.create(
-                    organizationId: "organization-1",
-                    userId: "user-1",
-                    role: "role",
-                    publicMetadata: example.argument("publicMetadata"),
-                    privateMetadata: example.argument("privateMetadata")
-                )
+            try await client.organizationMemberships.create(
+                organizationId: "organization-1",
+                userId: "user-1",
+                role: "role",
+                publicMetadata: example.argument("publicMetadata"),
+                privateMetadata: example.argument("privateMetadata")
+            )
         }
     }
 
@@ -37,9 +37,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteOrganizationMembership")
         let actual = try await client.organizationMemberships.delete(
-                    organizationId: "organization-1",
-                    userId: "user-1"
-                )
+            organizationId: "organization-1",
+            userId: "user-1"
+        )
         try example.expect(actual)
     }
 
@@ -47,10 +47,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("DeleteOrganizationMembership", "401")
         await example.expectError(401) {
-        try await client.organizationMemberships.delete(
-                    organizationId: "organization-1",
-                    userId: "user-1"
-                )
+            try await client.organizationMemberships.delete(
+                organizationId: "organization-1",
+                userId: "user-1"
+            )
         }
     }
 
@@ -58,28 +58,28 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ListOrganizationMemberships")
         let actual = try await client.organizationMemberships.list(
-                    options: OrganizationMembershipsMethods.ListOrganizationMembershipsOptions(
-                        organizationId: "organization-1",
-                        orderBy: "order_by",
-                        userId: ["user-1"],
-                        emailAddress: ["user@example.com"],
-                        phoneNumber: ["+15555550100"],
-                        username: ["Example Name"],
-                        web3Wallet: ["web3_wallet"],
-                        role: ["role"],
-                        query: "query",
-                        emailAddressQuery: "user@example.com",
-                        phoneNumberQuery: "+15555550100",
-                        usernameQuery: "Example Name",
-                        nameQuery: "Example Name",
-                        lastActiveAtBefore: 1700690400000,
-                        lastActiveAtAfter: 1700690400000,
-                        createdAtBefore: 1730160000000,
-                        createdAtAfter: 1730160000000,
-                        limit: 10,
-                        offset: 0
-                    )
-                )
+            options: OrganizationMembershipsMethods.ListOrganizationMembershipsOptions(
+                organizationId: "organization-1",
+                orderBy: "order_by",
+                userId: ["user-1"],
+                emailAddress: ["user@example.com"],
+                phoneNumber: ["+15555550100"],
+                username: ["Example Name"],
+                web3Wallet: ["web3_wallet"],
+                role: ["role"],
+                query: "query",
+                emailAddressQuery: "user@example.com",
+                phoneNumberQuery: "+15555550100",
+                usernameQuery: "Example Name",
+                nameQuery: "Example Name",
+                lastActiveAtBefore: 1_700_690_400_000,
+                lastActiveAtAfter: 1_700_690_400_000,
+                createdAtBefore: 1_730_160_000_000,
+                createdAtAfter: 1_730_160_000_000,
+                limit: 10,
+                offset: 0
+            )
+        )
         try example.expect(actual)
     }
 
@@ -87,29 +87,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("ListOrganizationMemberships", "401")
         await example.expectError(401) {
-        try await client.organizationMemberships.list(
-                    options: OrganizationMembershipsMethods.ListOrganizationMembershipsOptions(
-                        organizationId: "organization-1",
-                        orderBy: "order_by",
-                        userId: ["user-1"],
-                        emailAddress: ["user@example.com"],
-                        phoneNumber: ["+15555550100"],
-                        username: ["Example Name"],
-                        web3Wallet: ["web3_wallet"],
-                        role: ["role"],
-                        query: "query",
-                        emailAddressQuery: "user@example.com",
-                        phoneNumberQuery: "+15555550100",
-                        usernameQuery: "Example Name",
-                        nameQuery: "Example Name",
-                        lastActiveAtBefore: 1700690400000,
-                        lastActiveAtAfter: 1700690400000,
-                        createdAtBefore: 1730160000000,
-                        createdAtAfter: 1730160000000,
-                        limit: 10,
-                        offset: 0
-                    )
+            try await client.organizationMemberships.list(
+                options: OrganizationMembershipsMethods.ListOrganizationMembershipsOptions(
+                    organizationId: "organization-1",
+                    orderBy: "order_by",
+                    userId: ["user-1"],
+                    emailAddress: ["user@example.com"],
+                    phoneNumber: ["+15555550100"],
+                    username: ["Example Name"],
+                    web3Wallet: ["web3_wallet"],
+                    role: ["role"],
+                    query: "query",
+                    emailAddressQuery: "user@example.com",
+                    phoneNumberQuery: "+15555550100",
+                    usernameQuery: "Example Name",
+                    nameQuery: "Example Name",
+                    lastActiveAtBefore: 1_700_690_400_000,
+                    lastActiveAtAfter: 1_700_690_400_000,
+                    createdAtBefore: 1_730_160_000_000,
+                    createdAtAfter: 1_730_160_000_000,
+                    limit: 10,
+                    offset: 0
                 )
+            )
         }
     }
 
@@ -117,10 +117,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOrganizationMembershipsAll")
         let actual = try await client.organizationMemberships.listAll(
-                    orderBy: "order_by",
-                    limit: 10,
-                    offset: 0
-                )
+            orderBy: "order_by",
+            limit: 10,
+            offset: 0
+        )
         try example.expect(actual)
     }
 
@@ -128,11 +128,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listOrganizationMembershipsAll", "400")
         await example.expectError(400) {
-        try await client.organizationMemberships.listAll(
-                    orderBy: "order_by",
-                    limit: 10,
-                    offset: 0
-                )
+            try await client.organizationMemberships.listAll(
+                orderBy: "order_by",
+                limit: 10,
+                offset: 0
+            )
         }
     }
 
@@ -140,10 +140,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateOrganizationMembership")
         let actual = try await client.organizationMemberships.update(
-                    organizationId: "organization-1",
-                    userId: "user-1",
-                    role: "role"
-                )
+            organizationId: "organization-1",
+            userId: "user-1",
+            role: "role"
+        )
         try example.expect(actual)
     }
 
@@ -151,11 +151,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("UpdateOrganizationMembership", "404")
         await example.expectError(404) {
-        try await client.organizationMemberships.update(
-                    organizationId: "organization-1",
-                    userId: "user-1",
-                    role: "role"
-                )
+            try await client.organizationMemberships.update(
+                organizationId: "organization-1",
+                userId: "user-1",
+                role: "role"
+            )
         }
     }
 
@@ -163,11 +163,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateOrganizationMembershipMetadata")
         let actual = try await client.organizationMemberships.updateMetadata(
-                    organizationId: "organization-1",
-                    userId: "user-1",
-                    publicMetadata: example.argument("publicMetadata"),
-                    privateMetadata: example.argument("privateMetadata")
-                )
+            organizationId: "organization-1",
+            userId: "user-1",
+            publicMetadata: example.argument("publicMetadata"),
+            privateMetadata: example.argument("privateMetadata")
+        )
         try example.expect(actual)
     }
 
@@ -175,12 +175,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateOrganizationMembershipMetadata", "400")
         await example.expectError(400) {
-        try await client.organizationMemberships.updateMetadata(
-                    organizationId: "organization-1",
-                    userId: "user-1",
-                    publicMetadata: example.argument("publicMetadata"),
-                    privateMetadata: example.argument("privateMetadata")
-                )
+            try await client.organizationMemberships.updateMetadata(
+                organizationId: "organization-1",
+                userId: "user-1",
+                publicMetadata: example.argument("publicMetadata"),
+                privateMetadata: example.argument("privateMetadata")
+            )
         }
     }
 }

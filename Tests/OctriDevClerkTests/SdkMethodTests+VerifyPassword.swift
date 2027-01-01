@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("VerifyPassword")
         let actual = try await client.users.verifyPassword(
-                    userId: "user-1",
-                    password: "password"
-                )
+            userId: "user-1",
+            password: "password"
+        )
         try example.expect(actual)
     }
 }

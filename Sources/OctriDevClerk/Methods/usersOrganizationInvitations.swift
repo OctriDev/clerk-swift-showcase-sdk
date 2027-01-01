@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
+public extension UsersMethods {
     /// Retrieve a paginated list of the user's organization invitations
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension UsersMethods {
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
     ///   - status: Filter organization invitations based on their status
-    public static func usersGetOrganizationInvitations(
+    static func usersGetOrganizationInvitations(
         config: ClientConfig,
         userId: String,
         limit: Int? = nil,
@@ -26,11 +26,11 @@ extension UsersMethods {
         status: UsersGetOrganizationInvitationsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitationsWithPublicOrganizationData {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -46,7 +46,8 @@ extension UsersMethods {
             decoder: .json,
             operationId: "UsersGetOrganizationInvitations",
             options: requestOptions,
-            errors: ["400": ClerkErrors.self, "403": ClerkErrors.self, "404": ClerkErrors.self])
+            errors: ["400": ClerkErrors.self, "403": ClerkErrors.self, "404": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

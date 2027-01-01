@@ -26,7 +26,7 @@ public final class PhoneNumbersNamespace: Sendable {
         reservedForSecondFactor: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PhoneNumber {
-        return try await PhoneNumbersMethods.createPhoneNumber(
+        try await PhoneNumbersMethods.createPhoneNumber(
             config: config,
             userId: userId,
             phoneNumber: phoneNumber,
@@ -42,7 +42,7 @@ public final class PhoneNumbersNamespace: Sendable {
     ///
     /// Returns the details of a phone number
     public func get(phoneNumberId: String, requestOptions: RequestOptions? = nil) async throws -> PhoneNumber {
-        return try await PhoneNumbersMethods.getPhoneNumber(
+        try await PhoneNumbersMethods.getPhoneNumber(
             config: config,
             phoneNumberId: phoneNumberId,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class PhoneNumbersNamespace: Sendable {
     ///
     /// Delete the phone number with the given ID
     public func delete(phoneNumberId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await PhoneNumbersMethods.deletePhoneNumber(
+        try await PhoneNumbersMethods.deletePhoneNumber(
             config: config,
             phoneNumberId: phoneNumberId,
             requestOptions: requestOptions
@@ -73,7 +73,7 @@ public final class PhoneNumbersNamespace: Sendable {
         reservedForSecondFactor: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PhoneNumber {
-        return try await PhoneNumbersMethods.updatePhoneNumber(
+        try await PhoneNumbersMethods.updatePhoneNumber(
             config: config,
             phoneNumberId: phoneNumberId,
             verified: verified,
@@ -90,7 +90,7 @@ public final class PhoneNumbersNamespace: Sendable {
         phoneNumberId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerificationResponse {
-        return try await PhoneNumbersMethods.preparePhoneNumberVerification(
+        try await PhoneNumbersMethods.preparePhoneNumberVerification(
             config: config,
             phoneNumberId: phoneNumberId,
             requestOptions: requestOptions
@@ -116,7 +116,7 @@ public final class PhoneNumbersNamespace: Sendable {
         code: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VerificationResponse {
-        return try await PhoneNumbersMethods.attemptPhoneNumberVerification(
+        try await PhoneNumbersMethods.attemptPhoneNumberVerification(
             config: config,
             phoneNumberId: phoneNumberId,
             verificationId: verificationId,
@@ -140,7 +140,7 @@ public final class PhoneNumbersNamespace: Sendable {
         identificationStatus: ReplaceUserPhoneNumberRequestBodyIdentificationStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PhoneNumber {
-        return try await PhoneNumbersMethods.replaceUserPhoneNumber(
+        try await PhoneNumbersMethods.replaceUserPhoneNumber(
             config: config,
             userId: userId,
             phoneNumber: phoneNumber,

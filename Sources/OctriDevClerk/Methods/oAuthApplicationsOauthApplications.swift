@@ -9,7 +9,7 @@ import Foundation
 
 public enum OAuthApplicationsMethods {}
 
-extension OAuthApplicationsMethods {
+public extension OAuthApplicationsMethods {
     /// This request returns the list of OAuth applications for an instance. Results can be paginated using the optional
     /// `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation date. Most
     /// recent OAuth applications will be returned first.
@@ -35,7 +35,7 @@ extension OAuthApplicationsMethods {
     ///     application whose `client_id` is exactly the given query, which is useful
     ///     for resolving a `client_id` to the OAuth application `id` required by the
     ///     read, update and delete endpoints.
-    public static func listOAuthApplications(
+    static func listOAuthApplications(
         config: ClientConfig,
         limit: Int? = nil,
         offset: Int? = nil,
@@ -43,11 +43,11 @@ extension OAuthApplicationsMethods {
         nameQuery: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplications {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -64,7 +64,8 @@ extension OAuthApplicationsMethods {
             decoder: .json,
             operationId: "ListOAuthApplications",
             options: requestOptions,
-            errors: ["400": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self])
+            errors: ["400": ClerkErrors.self, "403": ClerkErrors.self, "422": ClerkErrors.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

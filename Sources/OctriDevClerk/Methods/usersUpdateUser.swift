@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UsersMethods {
-    public struct UpdateUserOptions: Codable, Sendable {
+public extension UsersMethods {
+    struct UpdateUserOptions: Codable, Sendable {
         public var userId: String
         public var externalId: String?
         public var firstName: String?
@@ -171,7 +171,7 @@ extension UsersMethods {
     ///     application.
     ///   - bypassClientTrust: When set to `true`, the user will bypass Device Trust
     ///     checks during sign-in.
-    public static func updateUser(
+    static func updateUser(
         config: ClientConfig,
         options: UpdateUserOptions,
         requestOptions: RequestOptions? = nil
@@ -191,7 +191,7 @@ extension UsersMethods {
                 "401": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -251,77 +251,77 @@ extension UsersMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encodeIfPresent(self.externalId, forKey: SdkCodingKey("external_id"))
-            try keyedContainer.encodeIfPresent(self.firstName, forKey: SdkCodingKey("first_name"))
-            try keyedContainer.encodeIfPresent(self.lastName, forKey: SdkCodingKey("last_name"))
-            try keyedContainer.encodeIfPresent(self.locale, forKey: SdkCodingKey("locale"))
-            try keyedContainer.encodeIfPresent(self.timezone, forKey: SdkCodingKey("timezone"))
+            try keyedContainer.encodeIfPresent(externalId, forKey: SdkCodingKey("external_id"))
+            try keyedContainer.encodeIfPresent(firstName, forKey: SdkCodingKey("first_name"))
+            try keyedContainer.encodeIfPresent(lastName, forKey: SdkCodingKey("last_name"))
+            try keyedContainer.encodeIfPresent(locale, forKey: SdkCodingKey("locale"))
+            try keyedContainer.encodeIfPresent(timezone, forKey: SdkCodingKey("timezone"))
             try keyedContainer.encodeIfPresent(
-                self.primaryEmailAddressId,
+                primaryEmailAddressId,
                 forKey: SdkCodingKey("primary_email_address_id")
             )
             try keyedContainer.encodeIfPresent(
-                self.notifyPrimaryEmailAddressChanged,
+                notifyPrimaryEmailAddressChanged,
                 forKey: SdkCodingKey("notify_primary_email_address_changed")
             )
             try keyedContainer.encodeIfPresent(
-                self.primaryPhoneNumberId,
+                primaryPhoneNumberId,
                 forKey: SdkCodingKey("primary_phone_number_id")
             )
-            try keyedContainer.encodeIfPresent(self.primaryWeb3WalletId, forKey: SdkCodingKey("primary_web3_wallet_id"))
-            try keyedContainer.encodeIfPresent(self.username, forKey: SdkCodingKey("username"))
-            try keyedContainer.encodeIfPresent(self.profileImageId, forKey: SdkCodingKey("profile_image_id"))
-            try keyedContainer.encodeIfPresent(self.password, forKey: SdkCodingKey("password"))
-            try keyedContainer.encodeIfPresent(self.passwordDigest, forKey: SdkCodingKey("password_digest"))
-            try keyedContainer.encodeIfPresent(self.passwordHasher, forKey: SdkCodingKey("password_hasher"))
-            try keyedContainer.encodeIfPresent(self.skipPasswordChecks, forKey: SdkCodingKey("skip_password_checks"))
+            try keyedContainer.encodeIfPresent(primaryWeb3WalletId, forKey: SdkCodingKey("primary_web3_wallet_id"))
+            try keyedContainer.encodeIfPresent(username, forKey: SdkCodingKey("username"))
+            try keyedContainer.encodeIfPresent(profileImageId, forKey: SdkCodingKey("profile_image_id"))
+            try keyedContainer.encodeIfPresent(password, forKey: SdkCodingKey("password"))
+            try keyedContainer.encodeIfPresent(passwordDigest, forKey: SdkCodingKey("password_digest"))
+            try keyedContainer.encodeIfPresent(passwordHasher, forKey: SdkCodingKey("password_hasher"))
+            try keyedContainer.encodeIfPresent(skipPasswordChecks, forKey: SdkCodingKey("skip_password_checks"))
             try keyedContainer.encodeIfPresent(
-                self.signOutOfOtherSessions,
+                signOutOfOtherSessions,
                 forKey: SdkCodingKey("sign_out_of_other_sessions")
             )
-            try keyedContainer.encodeIfPresent(self.totpSecret, forKey: SdkCodingKey("totp_secret"))
-            try keyedContainer.encodeIfPresent(self.backupCodes, forKey: SdkCodingKey("backup_codes"))
-            try keyedContainer.encodeIfPresent(self.deleteSelfEnabled, forKey: SdkCodingKey("delete_self_enabled"))
+            try keyedContainer.encodeIfPresent(totpSecret, forKey: SdkCodingKey("totp_secret"))
+            try keyedContainer.encodeIfPresent(backupCodes, forKey: SdkCodingKey("backup_codes"))
+            try keyedContainer.encodeIfPresent(deleteSelfEnabled, forKey: SdkCodingKey("delete_self_enabled"))
             try keyedContainer.encodeIfPresent(
-                self.createOrganizationEnabled,
+                createOrganizationEnabled,
                 forKey: SdkCodingKey("create_organization_enabled")
             )
-            try keyedContainer.encodeIfPresent(self.legalAcceptedAt, forKey: SdkCodingKey("legal_accepted_at"))
-            try keyedContainer.encodeIfPresent(self.skipLegalChecks, forKey: SdkCodingKey("skip_legal_checks"))
+            try keyedContainer.encodeIfPresent(legalAcceptedAt, forKey: SdkCodingKey("legal_accepted_at"))
+            try keyedContainer.encodeIfPresent(skipLegalChecks, forKey: SdkCodingKey("skip_legal_checks"))
             try keyedContainer.encodeIfPresent(
-                self.createOrganizationsLimit,
+                createOrganizationsLimit,
                 forKey: SdkCodingKey("create_organizations_limit")
             )
-            try keyedContainer.encodeIfPresent(self.createdAt, forKey: SdkCodingKey("created_at"))
-            try keyedContainer.encodeIfPresent(self.bypassClientTrust, forKey: SdkCodingKey("bypass_client_trust"))
+            try keyedContainer.encodeIfPresent(createdAt, forKey: SdkCodingKey("created_at"))
+            try keyedContainer.encodeIfPresent(bypassClientTrust, forKey: SdkCodingKey("bypass_client_trust"))
         }
 
         init(options: UpdateUserOptions) {
-            self.externalId = options.externalId
-            self.firstName = options.firstName
-            self.lastName = options.lastName
-            self.locale = options.locale
-            self.timezone = options.timezone
-            self.primaryEmailAddressId = options.primaryEmailAddressId
-            self.notifyPrimaryEmailAddressChanged = options.notifyPrimaryEmailAddressChanged
-            self.primaryPhoneNumberId = options.primaryPhoneNumberId
-            self.primaryWeb3WalletId = options.primaryWeb3WalletId
-            self.username = options.username
-            self.profileImageId = options.profileImageId
-            self.password = options.password
-            self.passwordDigest = options.passwordDigest
-            self.passwordHasher = options.passwordHasher
-            self.skipPasswordChecks = options.skipPasswordChecks
-            self.signOutOfOtherSessions = options.signOutOfOtherSessions
-            self.totpSecret = options.totpSecret
-            self.backupCodes = options.backupCodes
-            self.deleteSelfEnabled = options.deleteSelfEnabled
-            self.createOrganizationEnabled = options.createOrganizationEnabled
-            self.legalAcceptedAt = options.legalAcceptedAt
-            self.skipLegalChecks = options.skipLegalChecks
-            self.createOrganizationsLimit = options.createOrganizationsLimit
-            self.createdAt = options.createdAt
-            self.bypassClientTrust = options.bypassClientTrust
+            externalId = options.externalId
+            firstName = options.firstName
+            lastName = options.lastName
+            locale = options.locale
+            timezone = options.timezone
+            primaryEmailAddressId = options.primaryEmailAddressId
+            notifyPrimaryEmailAddressChanged = options.notifyPrimaryEmailAddressChanged
+            primaryPhoneNumberId = options.primaryPhoneNumberId
+            primaryWeb3WalletId = options.primaryWeb3WalletId
+            username = options.username
+            profileImageId = options.profileImageId
+            password = options.password
+            passwordDigest = options.passwordDigest
+            passwordHasher = options.passwordHasher
+            skipPasswordChecks = options.skipPasswordChecks
+            signOutOfOtherSessions = options.signOutOfOtherSessions
+            totpSecret = options.totpSecret
+            backupCodes = options.backupCodes
+            deleteSelfEnabled = options.deleteSelfEnabled
+            createOrganizationEnabled = options.createOrganizationEnabled
+            legalAcceptedAt = options.legalAcceptedAt
+            skipLegalChecks = options.skipLegalChecks
+            createOrganizationsLimit = options.createOrganizationsLimit
+            createdAt = options.createdAt
+            bypassClientTrust = options.bypassClientTrust
         }
     }
 }

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ScimDirectoriesMethods {
+public extension ScimDirectoriesMethods {
     /// Returns the list of SCIM group to organization role mappings for a directory, ordered by precedence.
     ///
     /// - Parameters:
     ///   - scimDirectoryId: The ID of the directory.
-    public static func listScimGroupRoleMappings(
+    static func listScimGroupRoleMappings(
         config: ClientConfig,
         scimDirectoryId: String,
         requestOptions: RequestOptions? = nil
@@ -22,7 +22,7 @@ extension ScimDirectoriesMethods {
             [
                 "/scim_directories/",
                 sdkPathParameter("scim_directory_id", scimDirectoryId),
-                "/group_role_mappings"
+                "/group_role_mappings",
             ].joined(),
             config: config,
             decoder: .json,
@@ -44,7 +44,7 @@ extension ScimDirectoriesMethods {
     ///   - precedence: The precedence for this mapping. Lower values take priority
     ///     when a user belongs to multiple mapped groups. If omitted, the mapping is
     ///     appended with the next-highest precedence.
-    public static func createScimGroupRoleMapping(
+    static func createScimGroupRoleMapping(
         config: ClientConfig,
         scimDirectoryId: String,
         scimGroupId: String,
@@ -52,7 +52,7 @@ extension ScimDirectoriesMethods {
         precedence: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SCIMGroupRoleMapping {
-        if let precedence = precedence {
+        if let precedence {
             try validateRange("precedence", Double(precedence), min: 1)
         }
 
@@ -67,7 +67,7 @@ extension ScimDirectoriesMethods {
             [
                 "/scim_directories/",
                 sdkPathParameter("scim_directory_id", scimDirectoryId),
-                "/group_role_mappings"
+                "/group_role_mappings",
             ].joined(),
             config: config,
             body: requestBody,
@@ -79,7 +79,7 @@ extension ScimDirectoriesMethods {
                 "401": ClerkErrors.self,
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,8 +93,8 @@ struct CreateScimGroupRoleMappingRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.scimGroupId, forKey: SdkCodingKey("scim_group_id"))
-        try keyedContainer.encode(self.roleId, forKey: SdkCodingKey("role_id"))
-        try keyedContainer.encodeIfPresent(self.precedence, forKey: SdkCodingKey("precedence"))
+        try keyedContainer.encode(scimGroupId, forKey: SdkCodingKey("scim_group_id"))
+        try keyedContainer.encode(roleId, forKey: SdkCodingKey("role_id"))
+        try keyedContainer.encodeIfPresent(precedence, forKey: SdkCodingKey("precedence"))
     }
 }

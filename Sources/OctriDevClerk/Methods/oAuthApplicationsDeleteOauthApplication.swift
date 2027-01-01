@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OAuthApplicationsMethods {
+public extension OAuthApplicationsMethods {
     /// Deletes the given OAuth application. This is not reversible.
     ///
     /// - Parameters:
     ///   - oauthApplicationId: The ID of the OAuth application to delete
-    public static func deleteOAuthApplication(
+    static func deleteOAuthApplication(
         config: ClientConfig,
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
@@ -42,7 +42,7 @@ extension OAuthApplicationsMethods {
     ///     logo
     ///   - uploaderUserId: The ID of the user that will be credited with the image
     ///     upload.
-    public static func uploadOAuthApplicationLogo(
+    static func uploadOAuthApplicationLogo(
         config: ClientConfig,
         oauthApplicationId: String,
         file: SdkUploadFile,
@@ -51,7 +51,7 @@ extension OAuthApplicationsMethods {
     ) async throws -> OAuthApplication {
         var multipartParts: [SdkMultipartField] = []
         multipartParts.append(.file("file", file))
-        if let uploaderUserId = uploaderUserId {
+        if let uploaderUserId {
             multipartParts.append(.scalar("uploader_user_id", uploaderUserId))
         }
         let multipart = sdkEncodeMultipart(multipartParts)

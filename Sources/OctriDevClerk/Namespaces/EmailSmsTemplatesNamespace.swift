@@ -24,7 +24,7 @@ public final class EmailSmsTemplatesNamespace: Sendable {
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Template] {
-        return try await EmailSmsTemplatesMethods.getTemplateList(
+        try await EmailSmsTemplatesMethods.getTemplateList(
             config: config,
             templateType: templateType,
             paginated: paginated,
@@ -46,7 +46,7 @@ public final class EmailSmsTemplatesNamespace: Sendable {
         slug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Template {
-        return try await EmailSmsTemplatesMethods.getTemplate(
+        try await EmailSmsTemplatesMethods.getTemplate(
             config: config,
             templateType: templateType,
             slug: slug,
@@ -62,7 +62,7 @@ public final class EmailSmsTemplatesNamespace: Sendable {
         options: EmailSmsTemplatesMethods.UpsertTemplateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Template {
-        return try await EmailSmsTemplatesMethods.upsertTemplate(
+        try await EmailSmsTemplatesMethods.upsertTemplate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -81,7 +81,7 @@ public final class EmailSmsTemplatesNamespace: Sendable {
         slug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Template {
-        return try await EmailSmsTemplatesMethods.revertTemplate(
+        try await EmailSmsTemplatesMethods.revertTemplate(
             config: config,
             templateType: templateType,
             slug: slug,
@@ -106,7 +106,7 @@ public final class EmailSmsTemplatesNamespace: Sendable {
         replyToEmailName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await EmailSmsTemplatesMethods.previewTemplate(
+        try await EmailSmsTemplatesMethods.previewTemplate(
             config: config,
             templateType: templateType,
             slug: slug,
@@ -130,7 +130,7 @@ public final class EmailSmsTemplatesNamespace: Sendable {
         deliveredByClerk: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Template {
-        return try await EmailSmsTemplatesMethods.toggleTemplateDelivery(
+        try await EmailSmsTemplatesMethods.toggleTemplateDelivery(
             config: config,
             templateType: templateType,
             slug: slug,

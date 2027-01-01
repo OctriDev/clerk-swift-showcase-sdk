@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("AttemptEmailAddressVerification")
         let actual = try await client.emailAddresses.attemptEmailAddressVerification(
-                    emailAddressId: "email_address-1",
-                    verificationId: "verification-1",
-                    code: "user@example.com"
-                )
+            emailAddressId: "email_address-1",
+            verificationId: "verification-1",
+            code: "user@example.com"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("AttemptEmailAddressVerification", "400")
         await example.expectError(400) {
-        try await client.emailAddresses.attemptEmailAddressVerification(
-                    emailAddressId: "email_address-1",
-                    verificationId: "verification-1",
-                    code: "user@example.com"
-                )
+            try await client.emailAddresses.attemptEmailAddressVerification(
+                emailAddressId: "email_address-1",
+                verificationId: "verification-1",
+                code: "user@example.com"
+            )
         }
     }
 
@@ -33,12 +33,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("CreateEmailAddress")
         let actual = try await client.emailAddresses.createEmailAddress(
-                    userId: "user-1",
-                    emailAddress: "user@example.com",
-                    verified: false,
-                    primary: false,
-                    notifyPrimaryEmailAddressChanged: false
-                )
+            userId: "user-1",
+            emailAddress: "user@example.com",
+            verified: false,
+            primary: false,
+            notifyPrimaryEmailAddressChanged: false
+        )
         try example.expect(actual)
     }
 
@@ -46,13 +46,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("CreateEmailAddress", "400")
         await example.expectError(400) {
-        try await client.emailAddresses.createEmailAddress(
-                    userId: "user-1",
-                    emailAddress: "user@example.com",
-                    verified: false,
-                    primary: false,
-                    notifyPrimaryEmailAddressChanged: false
-                )
+            try await client.emailAddresses.createEmailAddress(
+                userId: "user-1",
+                emailAddress: "user@example.com",
+                verified: false,
+                primary: false,
+                notifyPrimaryEmailAddressChanged: false
+            )
         }
     }
 
@@ -60,8 +60,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("DeleteEmailAddress")
         let actual = try await client.emailAddresses.deleteEmailAddress(
-                    emailAddressId: "email_address-1"
-                )
+            emailAddressId: "email_address-1"
+        )
         try example.expect(actual)
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("DeleteEmailAddress", "400")
         await example.expectError(400) {
-        try await client.emailAddresses.deleteEmailAddress(
-                    emailAddressId: "email_address-1"
-                )
+            try await client.emailAddresses.deleteEmailAddress(
+                emailAddressId: "email_address-1"
+            )
         }
     }
 
@@ -79,8 +79,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("GetEmailAddress")
         let actual = try await client.emailAddresses.getEmailAddress(
-                    emailAddressId: "email_address-1"
-                )
+            emailAddressId: "email_address-1"
+        )
         try example.expect(actual)
     }
 
@@ -88,9 +88,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetEmailAddress", "400")
         await example.expectError(400) {
-        try await client.emailAddresses.getEmailAddress(
-                    emailAddressId: "email_address-1"
-                )
+            try await client.emailAddresses.getEmailAddress(
+                emailAddressId: "email_address-1"
+            )
         }
     }
 
@@ -98,8 +98,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("PrepareEmailAddressVerification")
         let actual = try await client.emailAddresses.prepareEmailAddressVerification(
-                    emailAddressId: "email_address-1"
-                )
+            emailAddressId: "email_address-1"
+        )
         try example.expect(actual)
     }
 
@@ -107,9 +107,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("PrepareEmailAddressVerification", "400")
         await example.expectError(400) {
-        try await client.emailAddresses.prepareEmailAddressVerification(
-                    emailAddressId: "email_address-1"
-                )
+            try await client.emailAddresses.prepareEmailAddressVerification(
+                emailAddressId: "email_address-1"
+            )
         }
     }
 
@@ -117,11 +117,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("ReplaceUserEmailAddress")
         let actual = try await client.emailAddresses.replaceUserEmailAddress(
-                    userId: "user-1",
-                    emailAddress: "user@example.com",
-                    identificationStatus: example.argument("identificationStatus"),
-                    notifyPrimaryEmailAddressChanged: false
-                )
+            userId: "user-1",
+            emailAddress: "user@example.com",
+            identificationStatus: example.argument("identificationStatus"),
+            notifyPrimaryEmailAddressChanged: false
+        )
         try example.expect(actual)
     }
 
@@ -129,12 +129,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ReplaceUserEmailAddress", "400")
         await example.expectError(400) {
-        try await client.emailAddresses.replaceUserEmailAddress(
-                    userId: "user-1",
-                    emailAddress: "user@example.com",
-                    identificationStatus: example.argument("identificationStatus"),
-                    notifyPrimaryEmailAddressChanged: false
-                )
+            try await client.emailAddresses.replaceUserEmailAddress(
+                userId: "user-1",
+                emailAddress: "user@example.com",
+                identificationStatus: example.argument("identificationStatus"),
+                notifyPrimaryEmailAddressChanged: false
+            )
         }
     }
 
@@ -142,11 +142,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateEmailAddress")
         let actual = try await client.emailAddresses.updateEmailAddress(
-                    emailAddressId: "email_address-1",
-                    verified: false,
-                    primary: false,
-                    notifyPrimaryEmailAddressChanged: false
-                )
+            emailAddressId: "email_address-1",
+            verified: false,
+            primary: false,
+            notifyPrimaryEmailAddressChanged: false
+        )
         try example.expect(actual)
     }
 
@@ -154,12 +154,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateEmailAddress", "400")
         await example.expectError(400) {
-        try await client.emailAddresses.updateEmailAddress(
-                    emailAddressId: "email_address-1",
-                    verified: false,
-                    primary: false,
-                    notifyPrimaryEmailAddressChanged: false
-                )
+            try await client.emailAddresses.updateEmailAddress(
+                emailAddressId: "email_address-1",
+                verified: false,
+                primary: false,
+                notifyPrimaryEmailAddressChanged: false
+            )
         }
     }
 }

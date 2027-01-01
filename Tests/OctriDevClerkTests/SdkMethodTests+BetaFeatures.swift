@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testChangeProductionInstanceDomain() async throws {
         let client = try mockClient()
         _ = try await client.betaFeatures.changeProductionInstanceDomain(
-                    homeUrl: "https://example.com",
-                    isSecondary: false
-                )
+            homeUrl: "https://example.com",
+            isSecondary: false
+        )
     }
 
     func testChangeProductionInstanceDomain400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ChangeProductionInstanceDomain", "400")
         await example.expectError(400) {
-        try await client.betaFeatures.changeProductionInstanceDomain(
-                    homeUrl: "https://example.com",
-                    isSecondary: false
-                )
+            try await client.betaFeatures.changeProductionInstanceDomain(
+                homeUrl: "https://example.com",
+                isSecondary: false
+            )
         }
     }
 
@@ -29,11 +29,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("UpdateInstanceAuthConfig")
         let actual = try await client.betaFeatures.updateInstanceAuthConfig(
-                    restrictedToAllowlist: false,
-                    fromEmailAddress: "user@example.com",
-                    progressiveSignUp: false,
-                    testMode: false
-                )
+            restrictedToAllowlist: false,
+            fromEmailAddress: "user@example.com",
+            progressiveSignUp: false,
+            testMode: false
+        )
         try example.expect(actual)
     }
 
@@ -41,12 +41,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("UpdateInstanceAuthConfig", "402")
         await example.expectError(402) {
-        try await client.betaFeatures.updateInstanceAuthConfig(
-                    restrictedToAllowlist: false,
-                    fromEmailAddress: "user@example.com",
-                    progressiveSignUp: false,
-                    testMode: false
-                )
+            try await client.betaFeatures.updateInstanceAuthConfig(
+                restrictedToAllowlist: false,
+                fromEmailAddress: "user@example.com",
+                progressiveSignUp: false,
+                testMode: false
+            )
         }
     }
 
@@ -54,9 +54,9 @@ extension SdkMethodTests {
     func testUpdateProductionInstanceDomain() async throws {
         let client = try mockClient()
         _ = try await client.betaFeatures.updateProductionInstanceDomain(
-                    homeUrl: "https://example.com",
-                    isSecondary: false
-                )
+            homeUrl: "https://example.com",
+            isSecondary: false
+        )
     }
 
     @available(*, deprecated)
@@ -64,10 +64,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateProductionInstanceDomain", "400")
         await example.expectError(400) {
-        try await client.betaFeatures.updateProductionInstanceDomain(
-                    homeUrl: "https://example.com",
-                    isSecondary: false
-                )
+            try await client.betaFeatures.updateProductionInstanceDomain(
+                homeUrl: "https://example.com",
+                isSecondary: false
+            )
         }
     }
 }

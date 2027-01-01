@@ -20,7 +20,7 @@ public final class OrganizationsNamespace: Sendable {
         options: OrganizationsMethods.ListOrganizationsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organizations {
-        return try await OrganizationsMethods.listOrganizations(
+        try await OrganizationsMethods.listOrganizations(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -39,7 +39,7 @@ public final class OrganizationsNamespace: Sendable {
         options: OrganizationsMethods.CreateOrganizationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.createOrganization(
+        try await OrganizationsMethods.createOrganization(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -53,7 +53,7 @@ public final class OrganizationsNamespace: Sendable {
         includeMissingMemberWithElevatedPermissions: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.getOrganization(
+        try await OrganizationsMethods.getOrganization(
             config: config,
             organizationId: organizationId,
             includeMembersCount: includeMembersCount,
@@ -70,7 +70,7 @@ public final class OrganizationsNamespace: Sendable {
         options: OrganizationsMethods.UpdateOrganizationOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.updateOrganization(
+        try await OrganizationsMethods.updateOrganization(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -81,7 +81,7 @@ public final class OrganizationsNamespace: Sendable {
     /// invitations. This is not reversible. After the organization is deleted, any user's active sessions that contain
     /// the deleted organization will be cleared.
     public func delete(organizationId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await OrganizationsMethods.deleteOrganization(
+        try await OrganizationsMethods.deleteOrganization(
             config: config,
             organizationId: organizationId,
             requestOptions: requestOptions
@@ -97,7 +97,7 @@ public final class OrganizationsNamespace: Sendable {
         privateMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.mergeOrganizationMetadata(
+        try await OrganizationsMethods.mergeOrganizationMetadata(
             config: config,
             organizationId: organizationId,
             publicMetadata: publicMetadata,
@@ -117,7 +117,7 @@ public final class OrganizationsNamespace: Sendable {
         privateMetadata: [String: JSONValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Organization {
-        return try await OrganizationsMethods.replaceOrganizationMetadata(
+        try await OrganizationsMethods.replaceOrganizationMetadata(
             config: config,
             organizationId: organizationId,
             publicMetadata: publicMetadata,
@@ -139,7 +139,7 @@ public final class OrganizationsNamespace: Sendable {
         uploaderUserId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationWithLogo {
-        return try await OrganizationsMethods.uploadOrganizationLogo(
+        try await OrganizationsMethods.uploadOrganizationLogo(
             config: config,
             organizationId: organizationId,
             file: file,
@@ -149,13 +149,13 @@ public final class OrganizationsNamespace: Sendable {
     }
 }
 
-extension OrganizationsNamespace {
+public extension OrganizationsNamespace {
     /// Deletes the logo associated with an organization. Use `organization_id` to identify the organization whose logo
     /// you want to remove. A 200 response returns the organization with its updated logo-related fields.
     ///
     /// Delete the organization's logo.
-    public func deleteLogo(organizationId: String, requestOptions: RequestOptions? = nil) async throws -> Organization {
-        return try await OrganizationsMethods.deleteOrganizationLogo(
+    func deleteLogo(organizationId: String, requestOptions: RequestOptions? = nil) async throws -> Organization {
+        try await OrganizationsMethods.deleteOrganizationLogo(
             config: config,
             organizationId: organizationId,
             requestOptions: requestOptions
@@ -165,11 +165,11 @@ extension OrganizationsNamespace {
     /// Retrieves the billing subscription for the specified organization. This includes subscription details, active
     /// plans, billing information, and payment status. The subscription contains subscription items which represent the
     /// individual plans the organization is subscribed to.
-    public func getBillingSubscription(
+    func getBillingSubscription(
         organizationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceSubscription {
-        return try await OrganizationsMethods.getOrganizationBillingSubscription(
+        try await OrganizationsMethods.getOrganizationBillingSubscription(
             config: config,
             organizationId: organizationId,
             requestOptions: requestOptions
@@ -178,11 +178,11 @@ extension OrganizationsNamespace {
 
     /// Retrieves the current credit balance for the specified organization. Credits can be applied during checkout to
     /// reduce the charge or automatically applied to upcoming recurring charges.
-    public func getBillingCreditBalance(
+    func getBillingCreditBalance(
         organizationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceCreditBalanceResponse {
-        return try await OrganizationsMethods.getOrganizationBillingCreditBalance(
+        try await OrganizationsMethods.getOrganizationBillingCreditBalance(
             config: config,
             organizationId: organizationId,
             requestOptions: requestOptions
@@ -191,7 +191,7 @@ extension OrganizationsNamespace {
 
     /// Increases or decreases the credit balance for the specified organization. Each adjustment is recorded as a
     /// ledger entry. The idempotency_key parameter ensures that duplicate requests are safely handled.
-    public func adjustBillingCreditBalance(
+    func adjustBillingCreditBalance(
         organizationId: String,
         amount: Int,
         action: AdjustCreditBalanceRequestAction,
@@ -200,7 +200,7 @@ extension OrganizationsNamespace {
         note: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CommerceCreditLedgerResponse {
-        return try await OrganizationsMethods.adjustOrganizationBillingCreditBalance(
+        try await OrganizationsMethods.adjustOrganizationBillingCreditBalance(
             config: config,
             organizationId: organizationId,
             amount: amount,

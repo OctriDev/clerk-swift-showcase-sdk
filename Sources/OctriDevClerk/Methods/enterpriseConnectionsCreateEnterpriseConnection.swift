@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EnterpriseConnectionsMethods {
-    public struct CreateEnterpriseConnectionOptions: Codable, Sendable {
+public extension EnterpriseConnectionsMethods {
+    struct CreateEnterpriseConnectionOptions: Codable, Sendable {
         public var name: String
         public var provider: CreateEnterpriseConnectionRequestBodyProvider
         public var domains: [String]
@@ -72,7 +72,7 @@ extension EnterpriseConnectionsMethods {
     ///   - customAttributes: Custom attributes to map from the IdP to the user's
     ///     profile via SSO or SCIM provisioning. Requires the custom attributes feature
     ///     to be enabled for the instance.
-    public static func createEnterpriseConnection(
+    static func createEnterpriseConnection(
         config: ClientConfig,
         options: CreateEnterpriseConnectionOptions,
         requestOptions: RequestOptions? = nil
@@ -94,7 +94,7 @@ extension EnterpriseConnectionsMethods {
                 "403": ClerkErrors.self,
                 "404": ClerkErrors.self,
                 "409": ClerkErrors.self,
-                "422": ClerkErrors.self
+                "422": ClerkErrors.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -121,30 +121,30 @@ extension EnterpriseConnectionsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.provider, forKey: SdkCodingKey("provider"))
-            try keyedContainer.encode(self.domains, forKey: SdkCodingKey("domains"))
-            try keyedContainer.encodeIfPresent(self.organizationId, forKey: SdkCodingKey("organization_id"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(provider, forKey: SdkCodingKey("provider"))
+            try keyedContainer.encode(domains, forKey: SdkCodingKey("domains"))
+            try keyedContainer.encodeIfPresent(organizationId, forKey: SdkCodingKey("organization_id"))
             try keyedContainer.encodeIfPresent(
-                self.allowOrganizationAccountLinking,
+                allowOrganizationAccountLinking,
                 forKey: SdkCodingKey("allow_organization_account_linking")
             )
-            try keyedContainer.encodeIfPresent(self.active, forKey: SdkCodingKey("active"))
-            try keyedContainer.encodeIfPresent(self.saml, forKey: SdkCodingKey("saml"))
-            try keyedContainer.encodeIfPresent(self.oidc, forKey: SdkCodingKey("oidc"))
-            try keyedContainer.encodeIfPresent(self.customAttributes, forKey: SdkCodingKey("custom_attributes"))
+            try keyedContainer.encodeIfPresent(active, forKey: SdkCodingKey("active"))
+            try keyedContainer.encodeIfPresent(saml, forKey: SdkCodingKey("saml"))
+            try keyedContainer.encodeIfPresent(oidc, forKey: SdkCodingKey("oidc"))
+            try keyedContainer.encodeIfPresent(customAttributes, forKey: SdkCodingKey("custom_attributes"))
         }
 
         init(options: CreateEnterpriseConnectionOptions) {
-            self.name = options.name
-            self.provider = options.provider
-            self.domains = options.domains
-            self.organizationId = options.organizationId
-            self.allowOrganizationAccountLinking = options.allowOrganizationAccountLinking
-            self.active = options.active
-            self.saml = options.saml
-            self.oidc = options.oidc
-            self.customAttributes = options.customAttributes
+            name = options.name
+            provider = options.provider
+            domains = options.domains
+            organizationId = options.organizationId
+            allowOrganizationAccountLinking = options.allowOrganizationAccountLinking
+            active = options.active
+            saml = options.saml
+            oidc = options.oidc
+            customAttributes = options.customAttributes
         }
     }
 }

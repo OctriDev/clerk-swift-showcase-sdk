@@ -9,7 +9,7 @@ import Foundation
 
 public enum JwtTemplatesMethods {}
 
-extension JwtTemplatesMethods {
+public extension JwtTemplatesMethods {
     /// Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to
     /// control the number of templates returned and the starting position.
     ///
@@ -20,18 +20,18 @@ extension JwtTemplatesMethods {
     ///     paginating the results together with `offset`.
     ///   - offset: Skip the first `offset` results when paginating. Needs to be an
     ///     integer greater or equal to zero. To be used in conjunction with `limit`.
-    public static func listJwtTemplates(
+    static func listJwtTemplates(
         config: ClientConfig,
         paginated: Bool? = nil,
         limit: Int? = nil,
         offset: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [JWTTemplate] {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
-        if let offset = offset {
+        if let offset {
             try validateRange("offset", Double(offset), min: 0)
         }
 
@@ -43,7 +43,8 @@ extension JwtTemplatesMethods {
                 SdkQueryParameter("paginated", value: paginated),
                 SdkQueryParameter("limit", value: limit),
                 SdkQueryParameter("offset", value: offset),
-            ], decoder: .json, operationId: "ListJWTTemplates", options: requestOptions)
+            ], decoder: .json, operationId: "ListJWTTemplates", options: requestOptions
+        )
         return responseEnvelope.sdkResources()
     }
 }

@@ -26,10 +26,10 @@ public struct CreateAgentTaskRequestBodyOnBehalfOf: Codable, Sendable {
     }
 }
 
-extension CreateAgentTaskRequestBodyOnBehalfOf {
-    public init(from decoder: Decoder) throws {
+public extension CreateAgentTaskRequestBodyOnBehalfOf {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.identifier = try container.sdkDecodeIfPresent(.identifier)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        identifier = try container.sdkDecodeIfPresent(.identifier)
     }
 }

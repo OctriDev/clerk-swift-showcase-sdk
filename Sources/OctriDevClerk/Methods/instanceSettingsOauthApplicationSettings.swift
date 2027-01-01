@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InstanceSettingsMethods {
+public extension InstanceSettingsMethods {
     /// Retrieves the settings for OAuth applications for the instance (dynamic client registration, JWT access tokens,
     /// etc.).
-    public static func getInstanceOAuthApplicationSettings(
+    static func getInstanceOAuthApplicationSettings(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> OAuthApplicationSettings {

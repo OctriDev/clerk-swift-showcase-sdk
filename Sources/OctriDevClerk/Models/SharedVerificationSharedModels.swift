@@ -8,7 +8,6 @@ public indirect enum VerificationFromOauthError: Sendable {
 }
 
 extension VerificationFromOauthError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ClerkError.self) {
@@ -71,18 +70,18 @@ public struct VerificationSaml: Codable, Sendable {
     }
 }
 
-extension VerificationSaml {
-    public init(from decoder: Decoder) throws {
+public extension VerificationSaml {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.externalVerificationRedirectUrl = try container.sdkDecodeIfPresent(.externalVerificationRedirectUrl)
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        object = try container.sdkDecodeIfPresent(.object)
+        externalVerificationRedirectUrl = try container.sdkDecodeIfPresent(.externalVerificationRedirectUrl)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-        if let value = self.object {
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationSamlObject.allCases.map(\.rawValue))
         }
     }
@@ -130,17 +129,17 @@ public struct VerificationOtp: Codable, Sendable {
     }
 }
 
-extension VerificationOtp {
-    public init(from decoder: Decoder) throws {
+public extension VerificationOtp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.channel = try container.sdkDecodeIfPresent(.channel)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-        if let value = self.object {
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        channel = try container.sdkDecodeIfPresent(.channel)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationOtpObject.allCases.map(\.rawValue))
         }
     }
@@ -181,25 +180,25 @@ public struct VerificationFromOauth: Codable, Sendable {
         self.object = object
         self.error = error
         self.verifiedAtClient = verifiedAtClient
-            try sdkValidatePattern("strategy", self.strategy, #"^from_oauth_(?:(?:token_)|(?:custom_))?[a-z]+$"#)
+        try sdkValidatePattern("strategy", self.strategy, #"^from_oauth_(?:(?:token_)|(?:custom_))?[a-z]+$"#)
         if let value = self.object {
             try sdkValidateRawEnum("object", value, VerificationFromOauthObject.allCases.map(\.rawValue))
         }
     }
 }
 
-extension VerificationFromOauth {
-    public init(from decoder: Decoder) throws {
+public extension VerificationFromOauth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        object = try container.sdkDecodeIfPresent(.object)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-            try sdkValidatePattern("strategy", self.strategy, #"^from_oauth_(?:(?:token_)|(?:custom_))?[a-z]+$"#)
-        if let value = self.object {
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        try sdkValidatePattern("strategy", strategy, #"^from_oauth_(?:(?:token_)|(?:custom_))?[a-z]+$"#)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationFromOauthObject.allCases.map(\.rawValue))
         }
     }
@@ -210,7 +209,6 @@ public indirect enum VerificationSamlError: Sendable {
 }
 
 extension VerificationSamlError: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(ClerkError.self) {
@@ -265,16 +263,16 @@ public struct VerificationTicket: Codable, Sendable {
     }
 }
 
-extension VerificationTicket {
-    public init(from decoder: Decoder) throws {
+public extension VerificationTicket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-        if let value = self.object {
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationTicketObject.allCases.map(\.rawValue))
         }
     }
@@ -313,15 +311,15 @@ public struct VerificationScim: Codable, Sendable {
     }
 }
 
-extension VerificationScim {
-    public init(from decoder: Decoder) throws {
+public extension VerificationScim {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        if let value = self.object {
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationScimObject.allCases.map(\.rawValue))
         }
     }
@@ -364,16 +362,16 @@ public struct VerificationEmailLink: Codable, Sendable {
     }
 }
 
-extension VerificationEmailLink {
-    public init(from decoder: Decoder) throws {
+public extension VerificationEmailLink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-        if let value = self.object {
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationEmailLinkObject.allCases.map(\.rawValue))
         }
     }
@@ -416,16 +414,16 @@ public struct VerificationAdmin: Codable, Sendable {
     }
 }
 
-extension VerificationAdmin {
-    public init(from decoder: Decoder) throws {
+public extension VerificationAdmin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.strategy = try container.sdkDecodeRequired(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
-        if let value = self.object {
+        status = try container.sdkDecodeRequired(.status)
+        strategy = try container.sdkDecodeRequired(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        object = try container.sdkDecodeIfPresent(.object)
+        verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        if let value = object {
             try sdkValidateRawEnum("object", value, VerificationAdminObject.allCases.map(\.rawValue))
         }
     }
@@ -477,16 +475,16 @@ public struct VerificationResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension VerificationResponse {
-    public init(from decoder: Decoder) throws {
+public extension VerificationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.strategy = try container.sdkDecodeIfPresent(.strategy)
-        self.attempts = try container.sdkDecodeIfPresent(.attempts)
-        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
-        self.channel = try container.sdkDecodeIfPresent(.channel)
+        object = try container.sdkDecodeIfPresent(.object)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        strategy = try container.sdkDecodeIfPresent(.strategy)
+        attempts = try container.sdkDecodeIfPresent(.attempts)
+        expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        channel = try container.sdkDecodeIfPresent(.channel)
     }
 }
 

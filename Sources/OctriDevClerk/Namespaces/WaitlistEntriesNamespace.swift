@@ -23,7 +23,7 @@ public final class WaitlistEntriesNamespace: Sendable {
         orderBy: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WaitlistEntries {
-        return try await WaitlistEntriesMethods.listWaitlistEntries(
+        try await WaitlistEntriesMethods.listWaitlistEntries(
             config: config,
             limit: limit,
             offset: offset,
@@ -41,7 +41,7 @@ public final class WaitlistEntriesNamespace: Sendable {
         notify: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WaitlistEntry {
-        return try await WaitlistEntriesMethods.createWaitlistEntry(
+        try await WaitlistEntriesMethods.createWaitlistEntry(
             config: config,
             emailAddress: emailAddress,
             notify: notify,
@@ -64,7 +64,7 @@ public final class WaitlistEntriesNamespace: Sendable {
         body: [CreateBulkWaitlistEntriesRequestBodyItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [WaitlistEntry] {
-        return try await WaitlistEntriesMethods.createBulkWaitlistEntries(
+        try await WaitlistEntriesMethods.createBulkWaitlistEntries(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -76,7 +76,7 @@ public final class WaitlistEntriesNamespace: Sendable {
     ///
     /// Delete a pending waitlist entry.
     public func delete(waitlistEntryId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
-        return try await WaitlistEntriesMethods.deleteWaitlistEntry(
+        try await WaitlistEntriesMethods.deleteWaitlistEntry(
             config: config,
             waitlistEntryId: waitlistEntryId,
             requestOptions: requestOptions
@@ -89,7 +89,7 @@ public final class WaitlistEntriesNamespace: Sendable {
         ignoreExisting: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WaitlistEntry {
-        return try await WaitlistEntriesMethods.inviteWaitlistEntry(
+        try await WaitlistEntriesMethods.inviteWaitlistEntry(
             config: config,
             waitlistEntryId: waitlistEntryId,
             ignoreExisting: ignoreExisting,
@@ -102,7 +102,7 @@ public final class WaitlistEntriesNamespace: Sendable {
     ///
     /// Reject a waitlist entry.
     public func reject(waitlistEntryId: String, requestOptions: RequestOptions? = nil) async throws -> WaitlistEntry {
-        return try await WaitlistEntriesMethods.rejectWaitlistEntry(
+        try await WaitlistEntriesMethods.rejectWaitlistEntry(
             config: config,
             waitlistEntryId: waitlistEntryId,
             requestOptions: requestOptions

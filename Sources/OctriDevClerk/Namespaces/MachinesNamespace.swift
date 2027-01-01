@@ -22,7 +22,7 @@ public final class MachinesNamespace: Sendable {
         orderBy: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineList {
-        return try await MachinesMethods.listMachines(
+        try await MachinesMethods.listMachines(
             config: config,
             limit: limit,
             offset: offset,
@@ -42,7 +42,7 @@ public final class MachinesNamespace: Sendable {
         defaultTokenTtl: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineCreated {
-        return try await MachinesMethods.createMachine(
+        try await MachinesMethods.createMachine(
             config: config,
             name: name,
             scopedMachines: scopedMachines,
@@ -56,7 +56,7 @@ public final class MachinesNamespace: Sendable {
     ///
     /// Returns the details of a machine.
     public func get(machineId: String, requestOptions: RequestOptions? = nil) async throws -> Machine {
-        return try await MachinesMethods.getMachine(
+        try await MachinesMethods.getMachine(
             config: config,
             machineId: machineId,
             requestOptions: requestOptions
@@ -70,7 +70,7 @@ public final class MachinesNamespace: Sendable {
         defaultTokenTtl: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Machine {
-        return try await MachinesMethods.updateMachine(
+        try await MachinesMethods.updateMachine(
             config: config,
             machineId: machineId,
             name: name,
@@ -84,7 +84,7 @@ public final class MachinesNamespace: Sendable {
     ///
     /// Deletes a machine.
     public func delete(machineId: String, requestOptions: RequestOptions? = nil) async throws -> MachineDeleted {
-        return try await MachinesMethods.deleteMachine(
+        try await MachinesMethods.deleteMachine(
             config: config,
             machineId: machineId,
             requestOptions: requestOptions
@@ -98,7 +98,7 @@ public final class MachinesNamespace: Sendable {
         machineId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineSecretKey {
-        return try await MachinesMethods.getMachineSecretKey(
+        try await MachinesMethods.getMachineSecretKey(
             config: config,
             machineId: machineId,
             requestOptions: requestOptions
@@ -113,7 +113,7 @@ public final class MachinesNamespace: Sendable {
         previousTokenTtl: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineSecretKey {
-        return try await MachinesMethods.rotateMachineSecretKey(
+        try await MachinesMethods.rotateMachineSecretKey(
             config: config,
             machineId: machineId,
             previousTokenTtl: previousTokenTtl,
@@ -128,7 +128,7 @@ public final class MachinesNamespace: Sendable {
         toMachineId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineScope {
-        return try await MachinesMethods.createMachineScope(
+        try await MachinesMethods.createMachineScope(
             config: config,
             machineId: machineId,
             toMachineId: toMachineId,
@@ -137,14 +137,14 @@ public final class MachinesNamespace: Sendable {
     }
 }
 
-extension MachinesNamespace {
+public extension MachinesNamespace {
     /// Deletes a machine scope, removing access from one machine to another.
-    public func deleteScope(
+    func deleteScope(
         machineId: String,
         otherMachineId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MachineScopeDeleted {
-        return try await MachinesMethods.deleteMachineScope(
+        try await MachinesMethods.deleteMachineScope(
             config: config,
             machineId: machineId,
             otherMachineId: otherMachineId,

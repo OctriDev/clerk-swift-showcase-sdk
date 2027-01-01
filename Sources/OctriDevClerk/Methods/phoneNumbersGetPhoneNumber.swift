@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PhoneNumbersMethods {
+public extension PhoneNumbersMethods {
     /// Retrieves the details of a phone number. Use its identifier to get the phone number, verification details,
     /// linked resources, and reservation status.
     ///
@@ -15,7 +15,7 @@ extension PhoneNumbersMethods {
     ///
     /// - Parameters:
     ///   - phoneNumberId: The ID of the phone number to retrieve
-    public static func getPhoneNumber(
+    static func getPhoneNumber(
         config: ClientConfig,
         phoneNumberId: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ extension PhoneNumbersMethods {
     ///
     /// - Parameters:
     ///   - phoneNumberId: The ID of the phone number to delete
-    public static func deletePhoneNumber(
+    static func deletePhoneNumber(
         config: ClientConfig,
         phoneNumberId: String,
         requestOptions: RequestOptions? = nil

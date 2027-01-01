@@ -63,20 +63,20 @@ public struct TrustedDevice: Codable, Sendable, SdkResource {
     }
 }
 
-extension TrustedDevice {
-    public init(from decoder: Decoder) throws {
+public extension TrustedDevice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.platform = try container.sdkDecodeRequired(.platform)
-        self.appIdentifier = try container.sdkDecodeRequired(.appIdentifier)
-        self.algorithm = try container.sdkDecodeRequired(.algorithm)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        object = try container.sdkDecodeRequired(.object)
+        id = try container.sdkDecodeRequired(.id)
+        platform = try container.sdkDecodeRequired(.platform)
+        appIdentifier = try container.sdkDecodeRequired(.appIdentifier)
+        algorithm = try container.sdkDecodeRequired(.algorithm)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
     }
 }
 

@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BetaFeaturesMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension BetaFeaturesMethods {
     /// Change the domain of a production instance. Changing the domain requires updating the [DNS
     /// records](https://clerk.com/docs/deployments/overview#dns-records) accordingly, deploying new [SSL
     /// certificates](https://clerk.com/docs/deployments/overview#deploy-certificates), updating your Social
@@ -22,8 +23,7 @@ extension BetaFeaturesMethods {
     ///   - isSecondary: Whether the domain is a secondary app.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func updateProductionInstanceDomain(
+    static func updateProductionInstanceDomain(
         config: ClientConfig,
         homeUrl: String? = nil,
         isSecondary: Bool? = nil,
@@ -51,7 +51,7 @@ struct UpdateProductionInstanceDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.homeUrl, forKey: SdkCodingKey("home_url"))
-        try keyedContainer.encodeIfPresent(self.isSecondary, forKey: SdkCodingKey("is_secondary"))
+        try keyedContainer.encodeIfPresent(homeUrl, forKey: SdkCodingKey("home_url"))
+        try keyedContainer.encodeIfPresent(isSecondary, forKey: SdkCodingKey("is_secondary"))
     }
 }

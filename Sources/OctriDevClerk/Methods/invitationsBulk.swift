@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InvitationsMethods {
+public extension InvitationsMethods {
     /// Creates multiple invitations for the supplied email addresses. Include an `email_address` in each item; set
     /// `ignore_existing` to allow an existing invitation, but you cannot invite an address associated with an existing
     /// user. Send at most 10 invitations per request, and use `notify` to control whether invitation emails are sent.
@@ -18,12 +18,12 @@ extension InvitationsMethods {
     /// addresses. Please note that there must be no existing user for any of the email addresses you provide, and this
     /// rule cannot be bypassed. This endpoint is limited to a maximum of 10 invitations per API call. If you need to
     /// send more invitations, please make multiple requests.
-    public static func createBulkInvitations(
+    static func createBulkInvitations(
         config: ClientConfig,
         body: [CreateBulkInvitationsRequestBodyItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> [Invitation] {
-        if let body = body {
+        if let body {
             try validateItems("body", body, min: 1, max: 10)
         }
 
@@ -31,7 +31,7 @@ extension InvitationsMethods {
             "POST",
             "/invitations/bulk",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "CreateBulkInvitations",
             options: requestOptions,

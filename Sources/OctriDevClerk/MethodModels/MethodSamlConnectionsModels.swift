@@ -25,11 +25,11 @@ public struct UpdateSAMLConnectionRequestBodyLoginHint: Codable, Sendable {
     }
 }
 
-extension UpdateSAMLConnectionRequestBodyLoginHint {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSAMLConnectionRequestBodyLoginHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        mode = try container.sdkDecodeRequired(.mode)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 
@@ -66,13 +66,13 @@ public struct UpdateSAMLConnectionRequestBodyAttributeMapping: Codable, Sendable
     }
 }
 
-extension UpdateSAMLConnectionRequestBodyAttributeMapping {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSAMLConnectionRequestBodyAttributeMapping {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
     }
 }
 
@@ -98,13 +98,13 @@ public struct CreateSAMLConnectionRequestBodyAttributeMapping: Codable, Sendable
     }
 }
 
-extension CreateSAMLConnectionRequestBodyAttributeMapping {
-    public init(from decoder: Decoder) throws {
+public extension CreateSAMLConnectionRequestBodyAttributeMapping {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
-        self.firstName = try container.sdkDecodeIfPresent(.firstName)
-        self.lastName = try container.sdkDecodeIfPresent(.lastName)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        emailAddress = try container.sdkDecodeIfPresent(.emailAddress)
+        firstName = try container.sdkDecodeIfPresent(.firstName)
+        lastName = try container.sdkDecodeIfPresent(.lastName)
     }
 }
 
@@ -126,11 +126,11 @@ public struct CreateSAMLConnectionRequestBodyLoginHint: Codable, Sendable {
     }
 }
 
-extension CreateSAMLConnectionRequestBodyLoginHint {
-    public init(from decoder: Decoder) throws {
+public extension CreateSAMLConnectionRequestBodyLoginHint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        mode = try container.sdkDecodeRequired(.mode)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 
