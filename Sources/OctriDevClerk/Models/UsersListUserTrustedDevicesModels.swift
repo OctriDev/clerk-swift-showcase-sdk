@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Users domain models
-
-/// Typed representation of the `TrustedDeviceList` API schema.
-public struct TrustedDeviceList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct TrustedDeviceList: Codable, Sendable, SdkResource {
     public var data: [TrustedDevice]
     /// Total number of trusted devices
     public var totalCount: Int

@@ -3,17 +3,11 @@
 
 import Foundation
 
-// EnterpriseConnections domain models
-
 /// The user information parsed from the IdP response
-public struct EnterpriseConnectionTestRunParsedUserInfo: Codable {
-    /// Optional `string` value serialized in the `email_address` wire field.
+public struct EnterpriseConnectionTestRunParsedUserInfo: Codable, Sendable {
     public var emailAddress: String?
-    /// Optional `string` value serialized in the `first_name` wire field.
     public var firstName: String?
-    /// Optional `string` value serialized in the `last_name` wire field.
     public var lastName: String?
-    /// Optional `string` value serialized in the `user_id` wire field.
     public var userId: String?
 
     enum CodingKeys: String, CodingKey {
@@ -41,15 +35,10 @@ extension EnterpriseConnectionTestRunParsedUserInfo {
     }
 }
 
-/// Required object value serialized in the `logs[]` wire field.
-public struct EnterpriseConnectionTestRunLogsItem: Codable {
-    /// Required `string` value serialized in the `level` wire field.
+public struct EnterpriseConnectionTestRunLogsItem: Codable, Sendable {
     public var level: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
-    /// Optional `string` value serialized in the `code` wire field.
     public var code: String?
-    /// Optional `string` value serialized in the `short_message` wire field.
     public var shortMessage: String?
 
     enum CodingKeys: String, CodingKey {
@@ -78,12 +67,9 @@ extension EnterpriseConnectionTestRunLogsItem {
 }
 
 /// OAuth-specific metadata, present for OIDC connections
-public struct EnterpriseConnectionTestRunOauth: Codable {
-    /// Optional `string` value serialized in the `id_token` wire field.
+public struct EnterpriseConnectionTestRunOauth: Codable, Sendable {
     public var idToken: String?
-    /// Optional `string` value serialized in the `access_token` wire field.
     public var accessToken: String?
-    /// Optional `string` value serialized in the `user_info` wire field.
     public var userInfo: String?
 
     enum CodingKeys: String, CodingKey {
@@ -108,9 +94,7 @@ extension EnterpriseConnectionTestRunOauth {
     }
 }
 
-/// Typed representation of the `EnterpriseConnectionTestRuns` API schema.
-public struct EnterpriseConnectionTestRuns: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct EnterpriseConnectionTestRuns: Codable, Sendable, SdkResource {
     public var data: [EnterpriseConnectionTestRun]
     /// Total number of test runs
     public var totalCount: Int
@@ -136,12 +120,9 @@ extension EnterpriseConnectionTestRuns {
 }
 
 /// SAML-specific metadata, present for SAML connections
-public struct EnterpriseConnectionTestRunSaml: Codable {
-    /// Optional `string` value serialized in the `saml_request` wire field.
+public struct EnterpriseConnectionTestRunSaml: Codable, Sendable {
     public var samlRequest: String?
-    /// Optional `string` value serialized in the `saml_response` wire field.
     public var samlResponse: String?
-    /// Optional `string` value serialized in the `relay_state` wire field.
     public var relayState: String?
 
     enum CodingKeys: String, CodingKey {
@@ -166,8 +147,7 @@ extension EnterpriseConnectionTestRunSaml {
     }
 }
 
-/// Typed representation of the `EnterpriseConnectionTestRun` API schema.
-public struct EnterpriseConnectionTestRun: Codable {
+public struct EnterpriseConnectionTestRun: Codable, Sendable {
     /// The test run ID
     public var id: String
     /// The status of the test run

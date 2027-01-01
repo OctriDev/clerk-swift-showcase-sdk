@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Sessions domain models
-
-public indirect enum SessionRefresh {
+public indirect enum SessionRefresh: Sendable {
     case token(Token)
     case cookies(Cookies)
     /// A member whose `object` names no branch this SDK knows, kept as received.
@@ -50,18 +48,14 @@ extension SessionRefresh {
 
 /// A reverification scoped to a session. Returned so a resource server can validate a reverification id received
 /// from its client.
-public struct Reverification: Codable, SdkResource {
+public struct Reverification: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: ReverificationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `session_id` wire field.
     public var sessionId: String
-    /// Required `string` value serialized in the `user_id` wire field.
     public var userId: String
     /// The level used for the reverification
     public var level: ReverificationLevel
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: ReverificationStatus
     /// Unix timestamp (ms) of the first factor verification, or null if not verified.
     public var firstFactorVerifiedAt: Int?
@@ -127,8 +121,7 @@ extension Reverification {
     }
 }
 
-/// Typed representation of the `Cookies` API schema.
-public struct Cookies: Codable {
+public struct Cookies: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CookiesObject
     /// Array of cookie directives.
@@ -155,8 +148,7 @@ extension Cookies {
     }
 }
 
-/// Typed representation of the `Token` API schema.
-public struct Token: Codable {
+public struct Token: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: TokenObject
     /// String representing the encoded JSON Web Token (JWT) value.
@@ -184,7 +176,7 @@ extension Token {
 }
 
 /// String representing the object's type. Objects of the same type share the same value.
-public enum TokenObject: String, CaseIterable, Codable {
+public enum TokenObject: String, CaseIterable, Codable, Sendable {
     case token
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -201,7 +193,6 @@ public enum TokenObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct ReverificationStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -224,7 +215,7 @@ public struct ReverificationLevel: SdkOpenEnum {
 }
 
 /// String representing the object's type. Objects of the same type share the same value.
-public enum CookiesObject: String, CaseIterable, Codable {
+public enum CookiesObject: String, CaseIterable, Codable, Sendable {
     case cookies
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

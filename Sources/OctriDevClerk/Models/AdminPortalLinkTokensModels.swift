@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AdminPortalLinkTokens domain models
-
-/// Typed representation of the `CreateAdminPortalLinkTokenPermissionDeniedError` API schema.
-public struct CreateAdminPortalLinkTokenPermissionDeniedError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct CreateAdminPortalLinkTokenPermissionDeniedError: Codable, Sendable {
     public var errors: [CreateAdminPortalLinkTokenPermissionDeniedErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension CreateAdminPortalLinkTokenPermissionDeniedError {
     }
 }
 
-/// Typed representation of the `RevokeAdminPortalLinkTokenNotFoundError` API schema.
-public struct RevokeAdminPortalLinkTokenNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct RevokeAdminPortalLinkTokenNotFoundError: Codable, Sendable {
     public var errors: [RevokeAdminPortalLinkTokenNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -47,15 +41,11 @@ extension RevokeAdminPortalLinkTokenNotFoundError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct CreateAdminPortalLinkTokenConflictErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct CreateAdminPortalLinkTokenConflictErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -81,9 +71,7 @@ extension CreateAdminPortalLinkTokenConflictErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `RevokeAdminPortalLinkTokenPermissionDeniedError` API schema.
-public struct RevokeAdminPortalLinkTokenPermissionDeniedError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct RevokeAdminPortalLinkTokenPermissionDeniedError: Codable, Sendable {
     public var errors: [RevokeAdminPortalLinkTokenPermissionDeniedErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -102,9 +90,7 @@ extension RevokeAdminPortalLinkTokenPermissionDeniedError {
     }
 }
 
-/// Typed representation of the `CreateAdminPortalLinkTokenBadRequestError` API schema.
-public struct CreateAdminPortalLinkTokenBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct CreateAdminPortalLinkTokenBadRequestError: Codable, Sendable {
     public var errors: [CreateAdminPortalLinkTokenBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -123,15 +109,11 @@ extension CreateAdminPortalLinkTokenBadRequestError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct RevokeAdminPortalLinkTokenPermissionDeniedErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RevokeAdminPortalLinkTokenPermissionDeniedErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -157,15 +139,11 @@ extension RevokeAdminPortalLinkTokenPermissionDeniedErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct CreateAdminPortalLinkTokenBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct CreateAdminPortalLinkTokenBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -191,9 +169,7 @@ extension CreateAdminPortalLinkTokenBadRequestErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `RevokeAdminPortalLinkTokenUnauthorizedError` API schema.
-public struct RevokeAdminPortalLinkTokenUnauthorizedError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct RevokeAdminPortalLinkTokenUnauthorizedError: Codable, Sendable {
     public var errors: [RevokeAdminPortalLinkTokenUnauthorizedErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -212,9 +188,7 @@ extension RevokeAdminPortalLinkTokenUnauthorizedError {
     }
 }
 
-/// Typed representation of the `CreateAdminPortalLinkTokenUnauthorizedError` API schema.
-public struct CreateAdminPortalLinkTokenUnauthorizedError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct CreateAdminPortalLinkTokenUnauthorizedError: Codable, Sendable {
     public var errors: [CreateAdminPortalLinkTokenUnauthorizedErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -233,9 +207,7 @@ extension CreateAdminPortalLinkTokenUnauthorizedError {
     }
 }
 
-/// Typed representation of the `CreateAdminPortalLinkTokenConflictError` API schema.
-public struct CreateAdminPortalLinkTokenConflictError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct CreateAdminPortalLinkTokenConflictError: Codable, Sendable {
     public var errors: [CreateAdminPortalLinkTokenConflictErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -254,15 +226,11 @@ extension CreateAdminPortalLinkTokenConflictError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct RevokeAdminPortalLinkTokenUnauthorizedErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RevokeAdminPortalLinkTokenUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -288,9 +256,7 @@ extension RevokeAdminPortalLinkTokenUnauthorizedErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `RevokeAdminPortalLinkTokenBadRequestError` API schema.
-public struct RevokeAdminPortalLinkTokenBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct RevokeAdminPortalLinkTokenBadRequestError: Codable, Sendable {
     public var errors: [RevokeAdminPortalLinkTokenBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -309,15 +275,11 @@ extension RevokeAdminPortalLinkTokenBadRequestError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct CreateAdminPortalLinkTokenPermissionDeniedErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct CreateAdminPortalLinkTokenPermissionDeniedErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -343,15 +305,11 @@ extension CreateAdminPortalLinkTokenPermissionDeniedErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct CreateAdminPortalLinkTokenUnauthorizedErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct CreateAdminPortalLinkTokenUnauthorizedErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -377,15 +335,11 @@ extension CreateAdminPortalLinkTokenUnauthorizedErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct RevokeAdminPortalLinkTokenNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RevokeAdminPortalLinkTokenNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -411,15 +365,11 @@ extension RevokeAdminPortalLinkTokenNotFoundErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct RevokeAdminPortalLinkTokenBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RevokeAdminPortalLinkTokenBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 

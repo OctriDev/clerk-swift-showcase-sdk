@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AgentTasksNamespace {
+public final class AgentTasksNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Create an agent task on behalf of a user. The response contains a URL that, when visited, creates a session for the
-/// user. The agent_id is stable per agent_name within an instance. The agent_task_id is unique per call.
+    /// Create an agent task on behalf of a user. The response contains a URL that, when visited, creates a session for
+    /// the user. The agent_id is stable per agent_name within an instance. The agent_task_id is unique per call.
     public func create(
         onBehalfOf: CreateAgentTaskRequestBodyOnBehalfOf,
         permissions: CreateAgentTaskRequestBodyPermissions,
@@ -36,7 +36,7 @@ public class AgentTasksNamespace {
         )
     }
 
-/// Revokes a pending agent task. Use `agent_task_id` to identify the task whose pending status you want to revoke.
+    /// Revokes a pending agent task. Use `agent_task_id` to identify the task whose pending status you want to revoke.
     ///
     /// Revokes a pending agent task.
     public func revoke(agentTaskId: String, requestOptions: RequestOptions? = nil) async throws -> AgentTask {

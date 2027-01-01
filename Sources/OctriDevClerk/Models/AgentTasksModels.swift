@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentTasks domain models
-
-/// Typed representation of the `AgentTask` API schema.
-public struct AgentTask: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct AgentTask: Codable, Sendable, SdkResource {
     public var object: AgentTaskObject
     /// A stable identifier for the agent, unique per agent_name within an instance.
     public var agentId: String
@@ -48,7 +44,6 @@ extension AgentTask {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct AgentTaskObject: SdkOpenEnum {
     public let rawValue: String
 

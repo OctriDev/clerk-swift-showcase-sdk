@@ -10,7 +10,7 @@ import Foundation
 public enum UsersMethods {}
 
 extension UsersMethods {
-    public struct ListUsersOptions: Codable {
+    public struct ListUsersOptions: Codable, Sendable {
         public var emailAddress: [String]?
         public var phoneNumber: [String]?
         public var externalId: [String]?

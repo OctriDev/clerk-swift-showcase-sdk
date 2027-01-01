@@ -3,25 +3,16 @@
 
 import Foundation
 
-// SignInTokens domain models
-
-/// Typed representation of the `SignInToken` API schema.
-public struct SignInToken: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct SignInToken: Codable, Sendable, SdkResource {
     public var object: SignInTokenObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: SignInTokenStatus
-    /// Required `string` value serialized in the `user_id` wire field.
     public var userId: String
     /// Unix timestamp of creation.
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `token` wire field.
     public var token: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
     public var sdkResource = SdkResourceContext()
 
@@ -71,7 +62,6 @@ extension SignInToken {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct SignInTokenObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -80,7 +70,6 @@ public struct SignInTokenObject: SdkOpenEnum {
     public static let signInToken: Self = "sign_in_token"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct SignInTokenStatus: SdkOpenEnum {
     public let rawValue: String
 

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension InstanceSettingsMethods {
-    public struct UpdateInstanceOAuthApplicationSettingsOptions: Codable {
+    public struct UpdateInstanceOAuthApplicationSettingsOptions: Codable, Sendable {
         public var dynamicOauthClientRegistration: Bool?
         public var dynamicClientAllowedScopes: [String]?
         public var defaultScopes: [String]?

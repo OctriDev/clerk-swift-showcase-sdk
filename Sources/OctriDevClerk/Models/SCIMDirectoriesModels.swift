@@ -3,15 +3,13 @@
 
 import Foundation
 
-// SCIMDirectories domain models
-
 public typealias SCIMDirectories = [SCIMDirectory]
 
 public typealias SCIMGroupRoleMappings = [SCIMGroupRoleMapping]
 
 /// A mapping from a SCIM group to an organization role. Members of the group are assigned the role; the
 /// lowest-precedence match wins when a user belongs to multiple mapped groups.
-public struct SCIMGroupRoleMapping: Codable, SdkResource {
+public struct SCIMGroupRoleMapping: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always "scim_group_role_mapping".
     public var object: SCIMGroupRoleMappingObject
     /// Unique identifier for the SCIM group role mapping.
@@ -35,7 +33,6 @@ public struct SCIMGroupRoleMapping: Codable, SdkResource {
     public var createdAt: Int
     /// Unix timestamp (milliseconds) of when the mapping was last updated.
     public var updatedAt: Int
-    /// Optional object value serialized in the `role` wire field.
     public var role: Role?
     public var sdkResource = SdkResourceContext()
 
@@ -102,7 +99,7 @@ extension SCIMGroupRoleMapping {
 }
 
 /// A directory configuration for provisioning users via SCIM protocol.
-public struct SCIMDirectory: Codable, SdkResource {
+public struct SCIMDirectory: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always "scim_directory".
     public var object: SCIMDirectoryObject
     /// Unique identifier for the directory.
@@ -199,9 +196,7 @@ extension SCIMDirectory {
     }
 }
 
-/// Typed representation of the `SCIMDirectoryList` API schema.
-public struct SCIMDirectoryList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct SCIMDirectoryList: Codable, Sendable, SdkResource {
     public var data: SCIMDirectories
     /// Total number of directories.
     public var totalCount: Int
@@ -226,8 +221,7 @@ extension SCIMDirectoryList {
     }
 }
 
-/// Typed representation of the `SCIMGroupRoleMappingDeleted` API schema.
-public struct SCIMGroupRoleMappingDeleted: Codable, SdkResource {
+public struct SCIMGroupRoleMappingDeleted: Codable, Sendable, SdkResource {
     /// String representing the object's type.
     public var object: SCIMGroupRoleMappingDeletedObject
     /// The ID of the deleted SCIM group role mapping.
@@ -258,8 +252,7 @@ extension SCIMGroupRoleMappingDeleted {
     }
 }
 
-/// Required object value serialized in the `custom_attributes[]` wire field.
-public struct SCIMDirectoryCustomAttributesItem: Codable {
+public struct SCIMDirectoryCustomAttributesItem: Codable, Sendable {
     /// Display name for the custom attribute
     public var name: String?
     /// Key used to store the attribute in the user's public/private/unsafe metadata
@@ -312,9 +305,7 @@ extension SCIMDirectoryCustomAttributesItem {
     }
 }
 
-/// Typed representation of the `SCIMGroupRoleMappingList` API schema.
-public struct SCIMGroupRoleMappingList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct SCIMGroupRoleMappingList: Codable, Sendable, SdkResource {
     public var data: SCIMGroupRoleMappings
     /// Total number of SCIM group role mappings in the directory.
     public var totalCount: Int

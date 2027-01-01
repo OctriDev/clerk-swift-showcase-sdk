@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `ApplyCommerceDiscountRequest` API schema.
-public struct ApplyCommerceDiscountRequest: Codable {
+public struct ApplyCommerceDiscountRequest: Codable, Sendable {
     /// The ID of the discount to apply to the subscription item.
     public var discountId: String
 

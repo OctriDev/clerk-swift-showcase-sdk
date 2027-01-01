@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension JwtTemplatesMethods {
-    public struct UpdateJWTTemplateOptions: Codable {
+    public struct UpdateJWTTemplateOptions: Codable, Sendable {
         public var templateId: String
         public var name: String
         public var claims: [String: JSONValue]

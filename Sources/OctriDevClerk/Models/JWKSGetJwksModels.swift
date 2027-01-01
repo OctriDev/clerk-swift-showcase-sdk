@@ -3,9 +3,7 @@
 
 import Foundation
 
-// JWKS domain models
-
-public indirect enum JWKSKeysItem {
+public indirect enum JWKSKeysItem: Sendable {
     case jWksEd25519PublicKey(JWKSEd25519PublicKey)
     case jWksEcdsaPublicKey(JWKSEcdsaPublicKey)
     case jWksRsaPublicKey(JWKSRsaPublicKey)
@@ -19,9 +17,10 @@ extension JWKSKeysItem: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -47,29 +46,14 @@ extension JWKSKeysItem: Codable {
 }
 
 extension JWKSKeysItem {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(JWKSEd25519PublicKey.self), sdkKeepsEveryKey(value, of: raw) {
-            return .jWksEd25519PublicKey(value)
-        }
-        if let value = try? container.decode(JWKSEcdsaPublicKey.self), sdkKeepsEveryKey(value, of: raw) {
-            return .jWksEcdsaPublicKey(value)
-        }
-        if let value = try? container.decode(JWKSRsaPublicKey.self), sdkKeepsEveryKey(value, of: raw) {
-            return .jWksRsaPublicKey(value)
-        }
-        if let value = try? container.decode(JWKSEd25519PrivateKey.self), sdkKeepsEveryKey(value, of: raw) {
-            return .jWksEd25519PrivateKey(value)
-        }
-        if let value = try? container.decode(JWKSEcdsaPrivateKey.self), sdkKeepsEveryKey(value, of: raw) {
-            return .jWksEcdsaPrivateKey(value)
-        }
-        if let value = try? container.decode(JWKSRsaPrivateKey.self), sdkKeepsEveryKey(value, of: raw) {
-            return .jWksRsaPrivateKey(value)
-        }
-        if let value = try? container.decode(JWKSSymmetricKey.self), sdkKeepsEveryKey(value, of: raw) {
-            return .jWksSymmetricKey(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(JWKSEd25519PublicKey.self, as: Self.jWksEd25519PublicKey)
+        closest.offer(JWKSEcdsaPublicKey.self, as: Self.jWksEcdsaPublicKey)
+        closest.offer(JWKSRsaPublicKey.self, as: Self.jWksRsaPublicKey)
+        closest.offer(JWKSEd25519PrivateKey.self, as: Self.jWksEd25519PrivateKey)
+        closest.offer(JWKSEcdsaPrivateKey.self, as: Self.jWksEcdsaPrivateKey)
+        closest.offer(JWKSRsaPrivateKey.self, as: Self.jWksRsaPrivateKey)
+        closest.offer(JWKSSymmetricKey.self, as: Self.jWksSymmetricKey)
     }
 }
 
@@ -86,25 +70,15 @@ extension JWKSKeysItem {
     }
 }
 
-/// Typed representation of the `JWKSSymmetricKey` API schema.
-public struct JWKSSymmetricKey: Codable {
-    /// Required `string` value serialized in the `kid` wire field.
+public struct JWKSSymmetricKey: Codable, Sendable {
     public var kid: String
-    /// Required `string` value serialized in the `alg` wire field.
     public var alg: String
-    /// Required `string` value serialized in the `use` wire field.
     public var use: String
-    /// Required enumerated value serialized in the `kty` wire field.
     public var kty: JWKSSymmetricKeyKty
-    /// Required `string` value serialized in the `k` wire field.
     public var k: String
-    /// Optional array value serialized in the `x5c` wire field.
     public var x5c: [String]?
-    /// Optional `string` value serialized in the `x5t` wire field.
     public var x5t: String?
-    /// Optional `string` value serialized in the `x5t#S256` wire field.
     public var x5tS256: String?
-    /// Optional `string` value serialized in the `x5u` wire field.
     public var x5u: String?
 
     enum CodingKeys: String, CodingKey {
@@ -157,9 +131,7 @@ extension JWKSSymmetricKey {
     }
 }
 
-/// Typed representation of the `JWKS` API schema.
-public struct JWKS: Codable, SdkResource {
-    /// Optional array value serialized in the `keys` wire field.
+public struct JWKS: Codable, Sendable, SdkResource {
     public var keys: [JWKSKeysItem]?
     public var sdkResource = SdkResourceContext()
 
@@ -179,39 +151,22 @@ extension JWKS {
     }
 }
 
-/// Typed representation of the `JWKSRsaPrivateKey` API schema.
-public struct JWKSRsaPrivateKey: Codable {
-    /// Required `string` value serialized in the `kid` wire field.
+public struct JWKSRsaPrivateKey: Codable, Sendable {
     public var kid: String
-    /// Required `string` value serialized in the `alg` wire field.
     public var alg: String
-    /// Required `string` value serialized in the `use` wire field.
     public var use: String
-    /// Required enumerated value serialized in the `kty` wire field.
     public var kty: JWKSRsaPrivateKeyKty
-    /// Required `string` value serialized in the `n` wire field.
     public var n: String
-    /// Required `string` value serialized in the `e` wire field.
     public var e: String
-    /// Required `string` value serialized in the `d` wire field.
     public var d: String
-    /// Required `string` value serialized in the `p` wire field.
     public var p: String
-    /// Required `string` value serialized in the `q` wire field.
     public var q: String
-    /// Optional `string` value serialized in the `dp` wire field.
     public var dp: String?
-    /// Optional `string` value serialized in the `dq` wire field.
     public var dq: String?
-    /// Optional `string` value serialized in the `qi` wire field.
     public var qi: String?
-    /// Optional array value serialized in the `x5c` wire field.
     public var x5c: [String]?
-    /// Optional `string` value serialized in the `x5t` wire field.
     public var x5t: String?
-    /// Optional `string` value serialized in the `x5t#S256` wire field.
     public var x5tS256: String?
-    /// Optional `string` value serialized in the `x5u` wire field.
     public var x5u: String?
 
     enum CodingKeys: String, CodingKey {
@@ -292,31 +247,18 @@ extension JWKSRsaPrivateKey {
     }
 }
 
-/// Typed representation of the `JWKSEcdsaPrivateKey` API schema.
-public struct JWKSEcdsaPrivateKey: Codable {
-    /// Required `string` value serialized in the `kid` wire field.
+public struct JWKSEcdsaPrivateKey: Codable, Sendable {
     public var kid: String
-    /// Required `string` value serialized in the `alg` wire field.
     public var alg: String
-    /// Required `string` value serialized in the `use` wire field.
     public var use: String
-    /// Required enumerated value serialized in the `kty` wire field.
     public var kty: JWKSEcdsaPrivateKeyKty
-    /// Required `string` value serialized in the `crv` wire field.
     public var crv: String
-    /// Required `string` value serialized in the `x` wire field.
     public var x: String
-    /// Required `string` value serialized in the `y` wire field.
     public var y: String
-    /// Required `string` value serialized in the `d` wire field.
     public var d: String
-    /// Optional array value serialized in the `x5c` wire field.
     public var x5c: [String]?
-    /// Optional `string` value serialized in the `x5t` wire field.
     public var x5t: String?
-    /// Optional `string` value serialized in the `x5t#S256` wire field.
     public var x5tS256: String?
-    /// Optional `string` value serialized in the `x5u` wire field.
     public var x5u: String?
 
     enum CodingKeys: String, CodingKey {
@@ -381,27 +323,16 @@ extension JWKSEcdsaPrivateKey {
     }
 }
 
-/// Typed representation of the `JWKSEd25519PublicKey` API schema.
-public struct JWKSEd25519PublicKey: Codable {
-    /// Required `string` value serialized in the `kid` wire field.
+public struct JWKSEd25519PublicKey: Codable, Sendable {
     public var kid: String
-    /// Required `string` value serialized in the `alg` wire field.
     public var alg: String
-    /// Required `string` value serialized in the `use` wire field.
     public var use: String
-    /// Required enumerated value serialized in the `kty` wire field.
     public var kty: JWKSEd25519PublicKeyKty
-    /// Required enumerated value serialized in the `crv` wire field.
     public var crv: JWKSEd25519PublicKeyCrv
-    /// Required `string` value serialized in the `x` wire field.
     public var x: String
-    /// Optional array value serialized in the `x5c` wire field.
     public var x5c: [String]?
-    /// Optional `string` value serialized in the `x5t` wire field.
     public var x5t: String?
-    /// Optional `string` value serialized in the `x5t#S256` wire field.
     public var x5tS256: String?
-    /// Optional `string` value serialized in the `x5u` wire field.
     public var x5u: String?
 
     enum CodingKeys: String, CodingKey {
@@ -458,29 +389,17 @@ extension JWKSEd25519PublicKey {
     }
 }
 
-/// Typed representation of the `JWKSEd25519PrivateKey` API schema.
-public struct JWKSEd25519PrivateKey: Codable {
-    /// Required `string` value serialized in the `kid` wire field.
+public struct JWKSEd25519PrivateKey: Codable, Sendable {
     public var kid: String
-    /// Required `string` value serialized in the `alg` wire field.
     public var alg: String
-    /// Required `string` value serialized in the `use` wire field.
     public var use: String
-    /// Required enumerated value serialized in the `kty` wire field.
     public var kty: JWKSEd25519PrivateKeyKty
-    /// Required enumerated value serialized in the `crv` wire field.
     public var crv: JWKSEd25519PrivateKeyCrv
-    /// Required `string` value serialized in the `x` wire field.
     public var x: String
-    /// Required `string` value serialized in the `d` wire field.
     public var d: String
-    /// Optional array value serialized in the `x5c` wire field.
     public var x5c: [String]?
-    /// Optional `string` value serialized in the `x5t` wire field.
     public var x5t: String?
-    /// Optional `string` value serialized in the `x5t#S256` wire field.
     public var x5tS256: String?
-    /// Optional `string` value serialized in the `x5u` wire field.
     public var x5u: String?
 
     enum CodingKeys: String, CodingKey {
@@ -539,4 +458,149 @@ extension JWKSEd25519PrivateKey {
         self.x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
         self.x5u = try container.sdkDecodeIfPresent(.x5u)
     }
+}
+
+public struct JWKSEcdsaPublicKey: Codable, Sendable {
+    public var kid: String
+    public var alg: String
+    public var use: String
+    public var kty: JWKSEcdsaPublicKeyKty
+    public var crv: String
+    public var x: String
+    public var y: String
+    public var x5c: [String]?
+    public var x5t: String?
+    public var x5tS256: String?
+    public var x5u: String?
+
+    enum CodingKeys: String, CodingKey {
+        case kid
+        case alg
+        case use
+        case kty
+        case crv
+        case x
+        case y
+        case x5c
+        case x5t
+        case x5tS256 = "x5t#S256"
+        case x5u
+    }
+
+    public init(
+        kid: String,
+        alg: String,
+        use: String,
+        kty: JWKSEcdsaPublicKeyKty,
+        crv: String,
+        x: String,
+        y: String,
+        x5c: [String]? = nil,
+        x5t: String? = nil,
+        x5tS256: String? = nil,
+        x5u: String? = nil
+    ) {
+        self.kid = kid
+        self.alg = alg
+        self.use = use
+        self.kty = kty
+        self.crv = crv
+        self.x = x
+        self.y = y
+        self.x5c = x5c
+        self.x5t = x5t
+        self.x5tS256 = x5tS256
+        self.x5u = x5u
+    }
+}
+
+extension JWKSEcdsaPublicKey {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.kid = try container.sdkDecodeRequired(.kid)
+        self.alg = try container.sdkDecodeRequired(.alg)
+        self.use = try container.sdkDecodeRequired(.use)
+        self.kty = try container.sdkDecodeRequired(.kty)
+        self.crv = try container.sdkDecodeRequired(.crv)
+        self.x = try container.sdkDecodeRequired(.x)
+        self.y = try container.sdkDecodeRequired(.y)
+        self.x5c = try container.sdkDecodeIfPresent(.x5c)
+        self.x5t = try container.sdkDecodeIfPresent(.x5t)
+        self.x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
+        self.x5u = try container.sdkDecodeIfPresent(.x5u)
+    }
+}
+
+public struct JWKSRsaPublicKey: Codable, Sendable {
+    public var kid: String
+    public var alg: String
+    public var use: String
+    public var kty: JWKSRsaPublicKeyKty
+    public var n: String
+    public var e: String
+    public var x5c: [String]?
+    public var x5t: String?
+    public var x5tS256: String?
+    public var x5u: String?
+
+    enum CodingKeys: String, CodingKey {
+        case kid
+        case alg
+        case use
+        case kty
+        case n
+        case e
+        case x5c
+        case x5t
+        case x5tS256 = "x5t#S256"
+        case x5u
+    }
+
+    public init(
+        kid: String,
+        alg: String,
+        use: String,
+        kty: JWKSRsaPublicKeyKty,
+        n: String,
+        e: String,
+        x5c: [String]? = nil,
+        x5t: String? = nil,
+        x5tS256: String? = nil,
+        x5u: String? = nil
+    ) {
+        self.kid = kid
+        self.alg = alg
+        self.use = use
+        self.kty = kty
+        self.n = n
+        self.e = e
+        self.x5c = x5c
+        self.x5t = x5t
+        self.x5tS256 = x5tS256
+        self.x5u = x5u
+    }
+}
+
+extension JWKSRsaPublicKey {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.kid = try container.sdkDecodeRequired(.kid)
+        self.alg = try container.sdkDecodeRequired(.alg)
+        self.use = try container.sdkDecodeRequired(.use)
+        self.kty = try container.sdkDecodeRequired(.kty)
+        self.n = try container.sdkDecodeRequired(.n)
+        self.e = try container.sdkDecodeRequired(.e)
+        self.x5c = try container.sdkDecodeIfPresent(.x5c)
+        self.x5t = try container.sdkDecodeIfPresent(.x5t)
+        self.x5tS256 = try container.sdkDecodeIfPresent(.x5tS256)
+        self.x5u = try container.sdkDecodeIfPresent(.x5u)
+    }
+}
+
+public struct JWKSEcdsaPublicKeyKty: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let ec: Self = "EC"
 }

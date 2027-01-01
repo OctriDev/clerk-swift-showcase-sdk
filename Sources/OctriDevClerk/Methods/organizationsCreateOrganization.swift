@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrganizationsMethods {
-    public struct CreateOrganizationOptions: Codable {
+    public struct CreateOrganizationOptions: Codable, Sendable {
         public var name: String
         public var createdBy: String?
         public var privateMetadata: [String: JSONValue]?

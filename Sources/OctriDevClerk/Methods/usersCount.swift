@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension UsersMethods {
-    public struct GetUsersCountOptions: Codable {
+    public struct GetUsersCountOptions: Codable, Sendable {
         public var emailAddress: [String]?
         public var phoneNumber: [String]?
         public var externalId: [String]?

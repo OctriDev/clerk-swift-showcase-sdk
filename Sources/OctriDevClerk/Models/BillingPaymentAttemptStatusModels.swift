@@ -3,18 +3,6 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Status of the payment source.
-public struct CommercePaymentSourceResponseStatus: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let active: Self = "active"
-    public static let disconnected: Self = "disconnected"
-}
-
 /// The current status of the payment attempt.
 public struct BillingPaymentAttemptStatus: SdkOpenEnum {
     public let rawValue: String

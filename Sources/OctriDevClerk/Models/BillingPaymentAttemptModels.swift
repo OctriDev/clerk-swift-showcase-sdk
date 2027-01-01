@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `BillingPaymentAttempt` API schema.
-public struct BillingPaymentAttempt: Codable {
+public struct BillingPaymentAttempt: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: BillingPaymentAttemptObject
     /// Unique identifier for the payment attempt.
@@ -161,7 +158,7 @@ extension BillingPaymentAttempt {
 }
 
 /// Totals for the statement.
-public struct BillingStatementTotals: Codable {
+public struct BillingStatementTotals: Codable, Sendable {
     /// The grand total amount for the statement.
     public var grandTotal: CommerceMoneyResponse
     /// The subtotal amount for the statement (base fee + unit price totals).
@@ -201,8 +198,7 @@ extension BillingStatementTotals {
     }
 }
 
-/// Typed representation of the `FeatureResponse2` API schema.
-public struct FeatureResponse2: Codable {
+public struct FeatureResponse2: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: FeatureResponse2Object
     /// Unique identifier for the feature.
@@ -254,19 +250,15 @@ extension FeatureResponse2 {
     }
 }
 
-/// Typed representation of the `CommercePlan2` API schema.
-public struct CommercePlan2: Codable {
+public struct CommercePlan2: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommercePlan2Object
     /// Unique identifier for the commerce plan.
     public var id: String
     /// The name of the commerce plan.
     public var name: String
-    /// Required object value serialized in the `fee` wire field.
     public var fee: CommerceMoneyResponse?
-    /// Required object value serialized in the `annual_monthly_fee` wire field.
     public var annualMonthlyFee: CommerceMoneyResponse?
-    /// Required object value serialized in the `annual_fee` wire field.
     public var annualFee: CommerceMoneyResponse?
     /// The amount in cents for the plan.
     public var amount: Int
@@ -445,8 +437,7 @@ extension CommercePlan2 {
     }
 }
 
-/// Typed representation of the `CommerceDiscountRedemptionResponse` API schema.
-public struct CommerceDiscountRedemptionResponse: Codable, SdkResource {
+public struct CommerceDiscountRedemptionResponse: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommerceDiscountRedemptionResponseObject
     /// Unique identifier for the discount redemption.
@@ -604,4 +595,14 @@ public struct CommerceSubscriptionItem2PlanPeriod: SdkOpenEnum {
 
     public static let month: Self = "month"
     public static let annual: Self = "annual"
+}
+
+/// Status of the payment source.
+public struct CommercePaymentSourceResponseStatus: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let active: Self = "active"
+    public static let disconnected: Self = "disconnected"
 }

@@ -9,7 +9,7 @@ import Foundation
 
 /// SAML connection-specific properties. Only applied when the enterprise connection uses SAML. Use this to update
 /// IdP configuration, attribute mapping, and other SAML-specific settings.
-public struct UpdateEnterpriseConnectionRequestBodySaml: Codable {
+public struct UpdateEnterpriseConnectionRequestBodySaml: Codable, Sendable {
     /// Display name of the SAML connection
     public var name: String?
     /// IdP entity ID
@@ -52,7 +52,7 @@ public struct UpdateEnterpriseConnectionRequestBodySaml: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case name
         case idpEntityId = "idp_entity_id"
         case idpSsoUrl = "idp_sso_url"
@@ -142,7 +142,7 @@ extension UpdateEnterpriseConnectionRequestBodySaml {
 
 /// OIDC connection-specific properties. Only applied when the enterprise connection uses OIDC (e.g. provider is
 /// oidc_custom, oidc_github_enterprise, or oidc_gitlab).
-public struct CreateEnterpriseConnectionRequestBodyOidc: Codable {
+public struct CreateEnterpriseConnectionRequestBodyOidc: Codable, Sendable {
     /// OIDC client ID
     public var clientId: String?
     /// OIDC client secret
@@ -171,7 +171,7 @@ public struct CreateEnterpriseConnectionRequestBodyOidc: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case clientId = "client_id"
         case clientSecret = "client_secret"
         case discoveryUrl = "discovery_url"
@@ -231,7 +231,7 @@ extension CreateEnterpriseConnectionRequestBodyOidc {
 
 /// OIDC connection-specific properties. Only applied when the enterprise connection uses OIDC (e.g. oidc_custom,
 /// oidc_github_enterprise, or oidc_gitlab).
-public struct UpdateEnterpriseConnectionRequestBodyOidc: Codable {
+public struct UpdateEnterpriseConnectionRequestBodyOidc: Codable, Sendable {
     /// OIDC client ID
     public var clientId: String?
     /// OIDC client secret
@@ -260,7 +260,7 @@ public struct UpdateEnterpriseConnectionRequestBodyOidc: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case clientId = "client_id"
         case clientSecret = "client_secret"
         case discoveryUrl = "discovery_url"
@@ -319,7 +319,7 @@ extension UpdateEnterpriseConnectionRequestBodyOidc {
 }
 
 /// Configuration for the login_hint sent to the IdP on SSO sign-in
-public struct CreateEnterpriseConnectionRequestBodySamlLoginHint: Codable {
+public struct CreateEnterpriseConnectionRequestBodySamlLoginHint: Codable, Sendable {
     /// Controls the login_hint sent to the IdP on SSO sign-in
     public var mode: CreateEnterpriseConnectionRequestBodySamlLoginHintMode
     /// The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute
@@ -356,7 +356,7 @@ public struct CreateEnterpriseConnectionRequestBodySamlLoginHintMode: SdkOpenEnu
 }
 
 /// Attribute mapping for SAML attributes
-public struct UpdateEnterpriseConnectionRequestBodySamlAttributeMapping: Codable {
+public struct UpdateEnterpriseConnectionRequestBodySamlAttributeMapping: Codable, Sendable {
     public var userId: String?
     public var emailAddress: String?
     public var firstName: String?
@@ -372,7 +372,7 @@ public struct UpdateEnterpriseConnectionRequestBodySamlAttributeMapping: Codable
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case userId = "user_id"
         case emailAddress = "email_address"
         case firstName = "first_name"
@@ -415,7 +415,7 @@ extension UpdateEnterpriseConnectionRequestBodySamlAttributeMapping {
     }
 }
 
-public struct CreateEnterpriseConnectionRequestBodyCustomAttributesItem: Codable {
+public struct CreateEnterpriseConnectionRequestBodyCustomAttributesItem: Codable, Sendable {
     /// Display name for the custom attribute
     public var name: String
     /// Key used to store the attribute in the user's metadata
@@ -475,7 +475,7 @@ extension CreateEnterpriseConnectionRequestBodyCustomAttributesItem {
     }
 }
 
-public struct UpdateEnterpriseConnectionRequestBodyCustomAttributesItem: Codable {
+public struct UpdateEnterpriseConnectionRequestBodyCustomAttributesItem: Codable, Sendable {
     /// Display name for the custom attribute
     public var name: String
     /// Key used to store the attribute in the user's metadata
@@ -536,7 +536,7 @@ extension UpdateEnterpriseConnectionRequestBodyCustomAttributesItem {
 }
 
 /// Configuration for the login_hint sent to the IdP on SSO sign-in
-public struct UpdateEnterpriseConnectionRequestBodySamlLoginHint: Codable {
+public struct UpdateEnterpriseConnectionRequestBodySamlLoginHint: Codable, Sendable {
     /// Controls the login_hint sent to the IdP on SSO sign-in
     public var mode: UpdateEnterpriseConnectionRequestBodySamlLoginHintMode
     /// The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute

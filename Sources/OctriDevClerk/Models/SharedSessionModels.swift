@@ -3,27 +3,15 @@
 
 import Foundation
 
-// SharedSession domain models
-
-/// Typed representation of the `SessionActivityResponse` API schema.
-public struct SessionActivityResponse: Codable {
-    /// Required `string` value serialized in the `object` wire field.
+public struct SessionActivityResponse: Codable, Sendable {
     public var object: String
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `boolean` value serialized in the `is_mobile` wire field.
     public var isMobile: Bool
-    /// Optional `string` value serialized in the `device_type` wire field.
     public var deviceType: String?
-    /// Optional `string` value serialized in the `browser_name` wire field.
     public var browserName: String?
-    /// Optional `string` value serialized in the `browser_version` wire field.
     public var browserVersion: String?
-    /// Optional `string` value serialized in the `ip_address` wire field.
     public var ipAddress: String?
-    /// Optional `string` value serialized in the `city` wire field.
     public var city: String?
-    /// Optional `string` value serialized in the `country` wire field.
     public var country: String?
 
     enum CodingKeys: String, CodingKey {
@@ -76,9 +64,7 @@ extension SessionActivityResponse {
     }
 }
 
-/// Typed representation of the `SessionTask` API schema.
-public struct SessionTask: Codable {
-    /// Required `string` value serialized in the `key` wire field.
+public struct SessionTask: Codable, Sendable {
     public var key: String
 
     enum CodingKeys: String, CodingKey {
@@ -97,19 +83,13 @@ extension SessionTask {
     }
 }
 
-/// Typed representation of the `Session` API schema.
-public struct Session: Codable, SdkResource {
+public struct Session: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: SessionObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `user_id` wire field.
     public var userId: String
-    /// Required `string` value serialized in the `client_id` wire field.
     public var clientId: String
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: SessionStatus
-    /// Required `integer` value serialized in the `last_active_at` wire field.
     public var lastActiveAt: Int
     /// Unix timestamp of expiration.
     public var expireAt: Int
@@ -119,13 +99,9 @@ public struct Session: Codable, SdkResource {
     public var updatedAt: Int
     /// Unix timestamp of creation.
     public var createdAt: Int
-    /// Optional object value serialized in the `actor` wire field.
     public var actor: [String: JSONValue]?
-    /// Optional `string` value serialized in the `last_active_organization_id` wire field.
     public var lastActiveOrganizationId: String?
-    /// Optional object value serialized in the `latest_activity` wire field.
     public var latestActivity: SessionActivityResponse?
-    /// Optional array value serialized in the `tasks` wire field.
     public var tasks: [SessionTask]?
     public var sdkResource = SdkResourceContext()
 
@@ -199,7 +175,6 @@ extension Session {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct SessionStatus: SdkOpenEnum {
     public let rawValue: String
 

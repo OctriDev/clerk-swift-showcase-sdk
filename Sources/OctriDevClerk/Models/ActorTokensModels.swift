@@ -3,27 +3,17 @@
 
 import Foundation
 
-// ActorTokens domain models
-
-/// Typed representation of the `ActorToken` API schema.
-public struct ActorToken: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct ActorToken: Codable, Sendable, SdkResource {
     public var object: ActorTokenObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: ActorTokenStatus
-    /// Required `string` value serialized in the `user_id` wire field.
     public var userId: String
-    /// Required object value serialized in the `actor` wire field.
     public var actor: [String: JSONValue]
     /// Unix timestamp of creation.
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `token` wire field.
     public var token: String?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
     public var sdkResource = SdkResourceContext()
 
@@ -77,7 +67,6 @@ extension ActorToken {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct ActorTokenObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -86,7 +75,6 @@ public struct ActorTokenObject: SdkOpenEnum {
     public static let actorToken: Self = "actor_token"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct ActorTokenStatus: SdkOpenEnum {
     public let rawValue: String
 

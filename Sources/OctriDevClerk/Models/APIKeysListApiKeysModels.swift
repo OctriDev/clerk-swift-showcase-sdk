@@ -3,17 +3,11 @@
 
 import Foundation
 
-// APIKeys domain models
-
-/// Required object value serialized in the `errors[]` wire field.
-public struct ListApiKeysBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct ListApiKeysBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -39,9 +33,7 @@ extension ListApiKeysBadRequestErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `ListApiKeysNotFoundError` API schema.
-public struct ListApiKeysNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct ListApiKeysNotFoundError: Codable, Sendable {
     public var errors: [ListApiKeysNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -60,9 +52,7 @@ extension ListApiKeysNotFoundError {
     }
 }
 
-/// Typed representation of the `ListApiKeysBadRequestError` API schema.
-public struct ListApiKeysBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct ListApiKeysBadRequestError: Codable, Sendable {
     public var errors: [ListApiKeysBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -81,15 +71,11 @@ extension ListApiKeysBadRequestError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct ListApiKeysNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct ListApiKeysNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 

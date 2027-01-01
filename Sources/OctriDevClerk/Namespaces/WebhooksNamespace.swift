@@ -7,24 +7,24 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class WebhooksNamespace {
+public final class WebhooksNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Create a Svix app and associate it with the current instance
+    /// Create a Svix app and associate it with the current instance
     public func createSvixApp(requestOptions: RequestOptions? = nil) async throws -> SvixURL {
         return try await WebhooksMethods.createSvixApp(config: config, requestOptions: requestOptions)
     }
 
-/// Delete a Svix app and disassociate it from the current instance
+    /// Delete a Svix app and disassociate it from the current instance
     @discardableResult
     public func deleteSvixApp(requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await WebhooksMethods.deleteSvixApp(config: config, requestOptions: requestOptions)
     }
 
-/// Generate a new URL for accessing the Svix's management dashboard for that particular instance
+    /// Generate a new URL for accessing the Svix's management dashboard for that particular instance
     public func generateSvixAuthUrl(requestOptions: RequestOptions? = nil) async throws -> SvixURL {
         return try await WebhooksMethods.generateSvixAuthUrl(config: config, requestOptions: requestOptions)
     }

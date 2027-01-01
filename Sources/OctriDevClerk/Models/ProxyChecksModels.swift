@@ -3,21 +3,13 @@
 
 import Foundation
 
-// ProxyChecks domain models
-
-/// Typed representation of the `ProxyCheck` API schema.
-public struct ProxyCheck: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct ProxyCheck: Codable, Sendable, SdkResource {
     public var object: ProxyCheckObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `domain_id` wire field.
     public var domainId: String
     /// Unix timestamp of last run.
     public var lastRunAt: Int?
-    /// Required `string` value serialized in the `proxy_url` wire field.
     public var proxyUrl: String
-    /// Required `boolean` value serialized in the `successful` wire field.
     public var successful: Bool
     /// Unix timestamp of creation.
     public var createdAt: Int
@@ -71,7 +63,6 @@ extension ProxyCheck {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct ProxyCheckObject: SdkOpenEnum {
     public let rawValue: String
 

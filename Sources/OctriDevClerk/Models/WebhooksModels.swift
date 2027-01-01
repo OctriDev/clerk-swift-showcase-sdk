@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Webhooks domain models
-
-/// Typed representation of the `SvixURL` API schema.
-public struct SvixURL: Codable, SdkResource {
-    /// Required `string` value serialized in the `svix_url` wire field.
+public struct SvixURL: Codable, Sendable, SdkResource {
     public var svixUrl: String
     public var sdkResource = SdkResourceContext()
 

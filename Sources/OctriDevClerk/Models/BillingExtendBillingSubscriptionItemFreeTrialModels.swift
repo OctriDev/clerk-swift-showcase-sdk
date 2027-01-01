@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `ExtendFreeTrialRequest` API schema.
-public struct ExtendFreeTrialRequest: Codable {
+public struct ExtendFreeTrialRequest: Codable, Sendable {
     /// RFC3339 timestamp to extend the free trial to. Must be in the future and not more than 365 days from now.
     /// - Example: "2026-01-08T00:00:00Z"
     public var extendTo: Date

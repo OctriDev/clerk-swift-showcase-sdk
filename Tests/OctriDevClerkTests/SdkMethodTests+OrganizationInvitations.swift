@@ -143,6 +143,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testListPendingOrganizationInvitations() async throws {
         let client = try mockClient()
         let example = try MethodExample("ListPendingOrganizationInvitations")
@@ -154,6 +155,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testListPendingOrganizationInvitations400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ListPendingOrganizationInvitations", "400")

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class WaitlistEntriesNamespace {
+public final class WaitlistEntriesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending order by
-/// default. Supports filtering by email address or status and pagination with limit and offset parameters.
+    /// Retrieve a list of waitlist entries for the instance. Entries are ordered by creation date in descending order
+    /// by default. Supports filtering by email address or status and pagination with limit and offset parameters.
     public func list(
         limit: Int? = nil,
         offset: Int? = nil,
@@ -34,8 +34,8 @@ public class WaitlistEntriesNamespace {
         )
     }
 
-/// Creates a new waitlist entry for the given email address. If the email address is already on the waitlist, no new
-/// entry will be created and the existing waitlist entry will be returned.
+    /// Creates a new waitlist entry for the given email address. If the email address is already on the waitlist, no
+    /// new entry will be created and the existing waitlist entry will be returned.
     public func create(
         emailAddress: String,
         notify: Bool? = nil,
@@ -49,9 +49,10 @@ public class WaitlistEntriesNamespace {
         )
     }
 
-/// Creates multiple waitlist entries from email addresses in a single request. Each entry requires `email_address`;
-/// `notify` defaults to true when omitted. You can submit 1 to 50 entries per request, but duplicate email addresses
-/// within the request are not allowed, and existing waitlist entries are returned without creating new entries.
+    /// Creates multiple waitlist entries from email addresses in a single request. Each entry requires `email_address`;
+    /// `notify` defaults to true when omitted. You can submit 1 to 50 entries per request, but duplicate email
+    /// addresses within the request are not allowed, and existing waitlist entries are returned without creating new
+    /// entries.
     ///
     /// Creates multiple waitlist entries for the provided email addresses. You can choose whether to send confirmation
     /// emails by setting the `notify` parameter to `true` or `false` for each entry. If the `notify` parameter is
@@ -70,8 +71,8 @@ public class WaitlistEntriesNamespace {
         )
     }
 
-/// Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify the entry to delete.
-/// Entries locked while a batch action is processing are unavailable for other actions.
+    /// Deletes a pending waitlist entry. Use the `waitlist_entry_id` path parameter to identify the entry to delete.
+    /// Entries locked while a batch action is processing are unavailable for other actions.
     ///
     /// Delete a pending waitlist entry.
     public func delete(waitlistEntryId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
@@ -82,7 +83,7 @@ public class WaitlistEntriesNamespace {
         )
     }
 
-/// Send an invite to the email address in a waitlist entry.
+    /// Send an invite to the email address in a waitlist entry.
     public func invite(
         waitlistEntryId: String,
         ignoreExisting: Bool? = nil,
@@ -96,8 +97,8 @@ public class WaitlistEntriesNamespace {
         )
     }
 
-/// Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id` path parameter to identify the
-/// entry to reject. Entries locked while a batch action is processing are unavailable for other actions.
+    /// Rejects a waitlist entry and returns the resulting entry. Use the `waitlist_entry_id` path parameter to identify
+    /// the entry to reject. Entries locked while a batch action is processing are unavailable for other actions.
     ///
     /// Reject a waitlist entry.
     public func reject(waitlistEntryId: String, requestOptions: RequestOptions? = nil) async throws -> WaitlistEntry {

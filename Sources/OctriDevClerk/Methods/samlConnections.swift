@@ -33,6 +33,7 @@ extension SamlConnectionsMethods {
     ///     to 100 organization IDs.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listSamlConnections(
         config: ClientConfig,
         limit: Int? = nil,

@@ -3,64 +3,7 @@
 
 import Foundation
 
-// SharedVerification domain models
-
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationSamlObject: String, CaseIterable, Codable {
-    case verificationSaml = "verification_saml"
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        let rawValue = try container.decode(String.self)
-        guard let value = Self(rawValue: rawValue) else {
-            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
-            throw SdkValidationError(
-                field: field,
-                code: "enum",
-                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
-            )
-        }
-        self = value
-    }
-}
-
-/// Required enumerated value serialized in the `strategy` wire field.
-public struct VerificationScimStrategy: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let scim: Self = "scim"
-}
-
-/// Required enumerated value serialized in the `strategy` wire field.
-public struct VerificationSamlStrategy: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let saml: Self = "saml"
-}
-
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationEmailLinkObject: String, CaseIterable, Codable {
-    case verificationEmailLink = "verification_email_link"
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        let rawValue = try container.decode(String.self)
-        guard let value = Self(rawValue: rawValue) else {
-            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
-            throw SdkValidationError(
-                field: field,
-                code: "enum",
-                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
-            )
-        }
-        self = value
-    }
-}
-
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationOtpObject: String, CaseIterable, Codable {
+public enum VerificationOtpObject: String, CaseIterable, Codable, Sendable {
     case verificationOtp = "verification_otp"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -77,7 +20,6 @@ public enum VerificationOtpObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationOtpStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -89,8 +31,7 @@ public struct VerificationOtpStatus: SdkOpenEnum {
     public static let expired: Self = "expired"
 }
 
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationScimObject: String, CaseIterable, Codable {
+public enum VerificationScimObject: String, CaseIterable, Codable, Sendable {
     case verificationScim = "verification_scim"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -107,7 +48,6 @@ public enum VerificationScimObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationTicketStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -118,7 +58,6 @@ public struct VerificationTicketStatus: SdkOpenEnum {
     public static let expired: Self = "expired"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationEmailLinkStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -130,8 +69,7 @@ public struct VerificationEmailLinkStatus: SdkOpenEnum {
     public static let expired: Self = "expired"
 }
 
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationFromOauthObject: String, CaseIterable, Codable {
+public enum VerificationFromOauthObject: String, CaseIterable, Codable, Sendable {
     case verificationFromOauth = "verification_from_oauth"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -148,7 +86,6 @@ public enum VerificationFromOauthObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `strategy` wire field.
 public struct VerificationOtpStrategy: SdkOpenEnum {
     public let rawValue: String
 
@@ -159,7 +96,6 @@ public struct VerificationOtpStrategy: SdkOpenEnum {
     public static let resetPasswordEmailCode: Self = "reset_password_email_code"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationSamlStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -172,7 +108,6 @@ public struct VerificationSamlStatus: SdkOpenEnum {
     public static let transferable: Self = "transferable"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationScimStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -181,7 +116,6 @@ public struct VerificationScimStatus: SdkOpenEnum {
     public static let verified: Self = "verified"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationFromOauthStatus: SdkOpenEnum {
     public let rawValue: String
 

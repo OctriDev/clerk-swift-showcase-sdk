@@ -3,25 +3,16 @@
 
 import Foundation
 
-// Shared domain models
-
 public typealias ReassignmentMappings = [String: String]
 
-/// Typed representation of the `Role` API schema.
-public struct Role: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct Role: Codable, Sendable, SdkResource {
     public var object: RoleObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `key` wire field.
     public var key: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String?
     /// Whether this role is eligible to be an organization creator role
     public var isCreatorEligible: Bool
-    /// Required array value serialized in the `permissions` wire field.
     public var permissions: [Permission]
     /// Unix timestamp of creation.
     public var createdAt: Int
@@ -79,11 +70,8 @@ extension Role {
     }
 }
 
-/// Typed representation of the `IdentificationLink` API schema.
-public struct IdentificationLink: Codable {
-    /// Required `string` value serialized in the `type` wire field.
+public struct IdentificationLink: Codable, Sendable {
     public var type: String
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
 
     enum CodingKeys: String, CodingKey {
@@ -107,8 +95,7 @@ extension IdentificationLink {
     }
 }
 
-/// Typed representation of the `AdjustCreditBalanceRequest` API schema.
-public struct AdjustCreditBalanceRequest: Codable {
+public struct AdjustCreditBalanceRequest: Codable, Sendable {
     /// The credit amount in cents. Must be greater than zero.
     public var amount: Int
     /// Whether to increase or decrease the credit balance.
@@ -155,19 +142,12 @@ extension AdjustCreditBalanceRequest {
     }
 }
 
-/// Typed representation of the `Permission` API schema.
-public struct Permission: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct Permission: Codable, Sendable, SdkResource {
     public var object: PermissionObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `key` wire field.
     public var key: String
-    /// Required `string` value serialized in the `description` wire field.
     public var description: String
-    /// Required `string` value serialized in the `type` wire field.
     public var type: String
     /// Unix timestamp of creation.
     public var createdAt: Int
@@ -221,8 +201,7 @@ extension Permission {
     }
 }
 
-/// Typed representation of the `FeatureResponse` API schema.
-public struct FeatureResponse: Codable {
+public struct FeatureResponse: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: FeatureResponseObject
     /// Unique identifier for the feature.
@@ -274,26 +253,18 @@ extension FeatureResponse {
     }
 }
 
-/// Typed representation of the `Invitation` API schema.
-public struct Invitation: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct Invitation: Codable, Sendable, SdkResource {
     public var object: InvitationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `email`-formatted value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Required object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]
-    /// Required enumerated value serialized in the `status` wire field.
     /// - Example: "pending"
     public var status: InvitationStatus
     /// Unix timestamp of creation.
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `boolean` value serialized in the `revoked` wire field.
     public var revoked: Bool?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
     /// Unix timestamp of expiration.
     public var expiresAt: Int?
@@ -355,17 +326,11 @@ extension Invitation {
     }
 }
 
-/// Typed representation of the `DeletedObject` API schema.
-public struct DeletedObject: Codable, SdkResource {
-    /// Required `string` value serialized in the `object` wire field.
+public struct DeletedObject: Codable, Sendable, SdkResource {
     public var object: String
-    /// Required `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String?
-    /// Optional `string` value serialized in the `slug` wire field.
     public var slug: String?
-    /// Optional `string` value serialized in the `external_id` wire field.
     public var externalId: String?
     public var sdkResource = SdkResourceContext()
 
@@ -397,7 +362,6 @@ extension DeletedObject {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct InvitationStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -428,7 +392,6 @@ public struct FeatureResponseObject: SdkOpenEnum {
     public static let feature: Self = "feature"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct RoleObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -437,7 +400,6 @@ public struct RoleObject: SdkOpenEnum {
     public static let role: Self = "role"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct PermissionObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -446,7 +408,6 @@ public struct PermissionObject: SdkOpenEnum {
     public static let permission: Self = "permission"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct InvitationObject: SdkOpenEnum {
     public let rawValue: String
 

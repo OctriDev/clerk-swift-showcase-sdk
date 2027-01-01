@@ -78720,36 +78720,36 @@
       {
         "name": "ActorToken",
         "kind": "model",
-        "description": "Typed representation of the `ActorToken` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "user_id",
-            "description": "Required `string` value serialized in the `user_id` wire field."
+            "description": null
           },
           {
             "name": "actor",
-            "description": "Required object value serialized in the `actor` wire field."
+            "description": null
           },
           {
             "name": "token",
-            "description": "Optional `string` value serialized in the `token` wire field."
+            "description": null
           },
           {
             "name": "url",
-            "description": "Optional `string` value serialized in the `url` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -78764,7 +78764,7 @@
       {
         "name": "AdjustCreditBalanceRequest",
         "kind": "model",
-        "description": "Typed representation of the `AdjustCreditBalanceRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -78792,12 +78792,12 @@
       {
         "name": "AgentTask",
         "kind": "model",
-        "description": "Typed representation of the `AgentTask` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "agent_id",
@@ -78820,7 +78820,7 @@
       {
         "name": "AllowlistIdentifier",
         "kind": "model",
-        "description": "Typed representation of the `AllowlistIdentifier` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -78829,11 +78829,11 @@
           },
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "invitation_id",
-            "description": "Optional `string` value serialized in the `invitation_id` wire field."
+            "description": null
           },
           {
             "name": "identifier",
@@ -78841,11 +78841,11 @@
           },
           {
             "name": "identifier_type",
-            "description": "Optional enumerated value serialized in the `identifier_type` wire field."
+            "description": null
           },
           {
             "name": "instance_id",
-            "description": "Optional `string` value serialized in the `instance_id` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -78860,7 +78860,7 @@
       {
         "name": "ApplyCommerceDiscountRequest",
         "kind": "model",
-        "description": "Typed representation of the `ApplyCommerceDiscountRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -78872,7 +78872,7 @@
       {
         "name": "BillingDiscountsResponse",
         "kind": "model",
-        "description": "Typed representation of the `BillingDiscountsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -78888,7 +78888,7 @@
       {
         "name": "BillingPaymentAttempt",
         "kind": "model",
-        "description": "Typed representation of the `BillingPaymentAttempt` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -78988,7 +78988,7 @@
       {
         "name": "BillingPriceResponse",
         "kind": "model",
-        "description": "Typed representation of the `BillingPriceResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79025,11 +79025,11 @@
           },
           {
             "name": "fee",
-            "description": "Required object value serialized in the `fee` wire field."
+            "description": null
           },
           {
             "name": "annual_monthly_fee",
-            "description": "Required object value serialized in the `annual_monthly_fee` wire field."
+            "description": null
           },
           {
             "name": "description",
@@ -79052,7 +79052,7 @@
       {
         "name": "BillingProrationDiscountDetail",
         "kind": "model",
-        "description": "Typed representation of the `BillingProrationDiscountDetail` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79076,7 +79076,7 @@
       {
         "name": "BillingStatement",
         "kind": "model",
-        "description": "Typed representation of the `BillingStatement` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79116,7 +79116,7 @@
       {
         "name": "BiometricCredential",
         "kind": "model",
-        "description": "Typed representation of the `BiometricCredential` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79125,27 +79125,27 @@
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "platform",
-            "description": "Required enumerated value serialized in the `platform` wire field."
+            "description": null
           },
           {
             "name": "app_identifier",
-            "description": "Required `string` value serialized in the `app_identifier` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Optional `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "algorithm",
-            "description": "Required enumerated value serialized in the `algorithm` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -79168,12 +79168,12 @@
       {
         "name": "BiometricCredentialList",
         "kind": "model",
-        "description": "Typed representation of the `BiometricCredentialList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -79184,7 +79184,7 @@
       {
         "name": "BlocklistIdentifier",
         "kind": "model",
-        "description": "Typed representation of the `BlocklistIdentifier` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79193,7 +79193,7 @@
           },
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "identifier",
@@ -79201,11 +79201,11 @@
           },
           {
             "name": "identifier_type",
-            "description": "Optional enumerated value serialized in the `identifier_type` wire field."
+            "description": null
           },
           {
             "name": "instance_id",
-            "description": "Optional `string` value serialized in the `instance_id` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -79220,12 +79220,12 @@
       {
         "name": "BlocklistIdentifiers",
         "kind": "model",
-        "description": "Typed representation of the `BlocklistIdentifiers` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -79236,51 +79236,51 @@
       {
         "name": "ClerkError",
         "kind": "model",
-        "description": "Typed representation of the `ClerkError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "long_message",
-            "description": "Required `string` value serialized in the `long_message` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required `string` value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "meta",
-            "description": "Optional object value serialized in the `meta` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ClerkErrors",
         "kind": "model",
-        "description": "Typed representation of the `ClerkErrors` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           },
           {
             "name": "meta",
-            "description": "Optional object value serialized in the `meta` wire field."
+            "description": null
           },
           {
             "name": "clerk_trace_id",
-            "description": "Optional `string` value serialized in the `clerk_trace_id` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Client",
         "kind": "model",
-        "description": "Typed representation of the `Client` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79293,19 +79293,19 @@
           },
           {
             "name": "session_ids",
-            "description": "Required array value serialized in the `session_ids` wire field."
+            "description": null
           },
           {
             "name": "sessions",
-            "description": "Required array value serialized in the `sessions` wire field."
+            "description": null
           },
           {
             "name": "sign_in_id",
-            "description": "Required `string` value serialized in the `sign_in_id` wire field."
+            "description": null
           },
           {
             "name": "sign_up_id",
-            "description": "Required `string` value serialized in the `sign_up_id` wire field."
+            "description": null
           },
           {
             "name": "last_active_session_id",
@@ -79328,16 +79328,16 @@
       {
         "name": "CNameTarget",
         "kind": "model",
-        "description": "Typed representation of the `CNameTarget` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "host",
-            "description": "Required `string` value serialized in the `host` wire field."
+            "description": null
           },
           {
             "name": "value",
-            "description": "Required `string` value serialized in the `value` wire field."
+            "description": null
           },
           {
             "name": "required",
@@ -79348,7 +79348,7 @@
       {
         "name": "CommerceCreditBalanceResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceCreditBalanceResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79364,7 +79364,7 @@
       {
         "name": "CommerceCreditLedgerResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceCreditLedgerResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79404,27 +79404,27 @@
       {
         "name": "CommerceCreditsResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceCreditsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "proration",
-            "description": "Required object value serialized in the `proration` wire field."
+            "description": null
           },
           {
             "name": "payer",
-            "description": "Required object value serialized in the `payer` wire field."
+            "description": null
           },
           {
             "name": "total",
-            "description": "Required object value serialized in the `total` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CommerceDiscountRedemptionResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceDiscountRedemptionResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79496,23 +79496,23 @@
       {
         "name": "CommerceDiscountsResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceDiscountsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "proration",
-            "description": "Required object value serialized in the `proration` wire field."
+            "description": null
           },
           {
             "name": "total",
-            "description": "Required object value serialized in the `total` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CommerceMoneyResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceMoneyResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79536,23 +79536,23 @@
       {
         "name": "CommercePayerCreditResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommercePayerCreditResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "remaining_balance",
-            "description": "Required object value serialized in the `remaining_balance` wire field."
+            "description": null
           },
           {
             "name": "applied_amount",
-            "description": "Required object value serialized in the `applied_amount` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CommercePayerResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommercePayerResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79612,7 +79612,7 @@
       {
         "name": "CommercePayerResponse2",
         "kind": "model",
-        "description": "Typed representation of the `CommercePayerResponse2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79672,7 +79672,7 @@
       {
         "name": "CommercePaymentMethodResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommercePaymentMethodResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79748,7 +79748,7 @@
       {
         "name": "CommercePaymentSourceResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommercePaymentSourceResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79824,7 +79824,7 @@
       {
         "name": "CommercePerUnitTotal",
         "kind": "model",
-        "description": "Typed representation of the `CommercePerUnitTotal` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79844,7 +79844,7 @@
       {
         "name": "CommercePerUnitTotal2",
         "kind": "model",
-        "description": "Typed representation of the `CommercePerUnitTotal2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79864,7 +79864,7 @@
       {
         "name": "CommercePerUnitTotalTier",
         "kind": "model",
-        "description": "Typed representation of the `CommercePerUnitTotalTier` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79884,7 +79884,7 @@
       {
         "name": "CommercePerUnitTotalTier2",
         "kind": "model",
-        "description": "Typed representation of the `CommercePerUnitTotalTier2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79904,7 +79904,7 @@
       {
         "name": "CommercePlan",
         "kind": "model",
-        "description": "Typed representation of the `CommercePlan` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -79921,15 +79921,15 @@
           },
           {
             "name": "fee",
-            "description": "Required object value serialized in the `fee` wire field."
+            "description": null
           },
           {
             "name": "annual_monthly_fee",
-            "description": "Required object value serialized in the `annual_monthly_fee` wire field."
+            "description": null
           },
           {
             "name": "annual_fee",
-            "description": "Required object value serialized in the `annual_fee` wire field."
+            "description": null
           },
           {
             "name": "description",
@@ -79988,7 +79988,7 @@
       {
         "name": "CommercePlan2",
         "kind": "model",
-        "description": "Typed representation of the `CommercePlan2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80005,15 +80005,15 @@
           },
           {
             "name": "fee",
-            "description": "Required object value serialized in the `fee` wire field."
+            "description": null
           },
           {
             "name": "annual_monthly_fee",
-            "description": "Required object value serialized in the `annual_monthly_fee` wire field."
+            "description": null
           },
           {
             "name": "annual_fee",
-            "description": "Required object value serialized in the `annual_fee` wire field."
+            "description": null
           },
           {
             "name": "amount",
@@ -80112,7 +80112,7 @@
       {
         "name": "CommercePlanUnitPrice",
         "kind": "model",
-        "description": "Typed representation of the `CommercePlanUnitPrice` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80132,7 +80132,7 @@
       {
         "name": "CommercePlanUnitPriceTier",
         "kind": "model",
-        "description": "Typed representation of the `CommercePlanUnitPriceTier` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80152,16 +80152,16 @@
       {
         "name": "CommercePriceTransitionDetails",
         "kind": "model",
-        "description": "Typed representation of the `CommercePriceTransitionDetails` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "previous_plan",
-            "description": "Required object value serialized in the `previous_plan` wire field."
+            "description": null
           },
           {
             "name": "previous_price",
-            "description": "Required object value serialized in the `previous_price` wire field."
+            "description": null
           },
           {
             "name": "effective_at",
@@ -80196,7 +80196,7 @@
       {
         "name": "CommercePriceTransitionResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommercePriceTransitionResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80205,66 +80205,66 @@
           },
           {
             "name": "subscription_item",
-            "description": "Required object value serialized in the `subscription_item` wire field."
+            "description": null
           },
           {
             "name": "transition",
-            "description": "Required object value serialized in the `transition` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CommerceProrationCreditDetailResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceProrationCreditDetailResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "amount",
-            "description": "Required object value serialized in the `amount` wire field."
+            "description": null
           },
           {
             "name": "cycle_days_remaining",
-            "description": "Required `int64`-formatted value serialized in the `cycle_days_remaining` wire field."
+            "description": null
           },
           {
             "name": "cycle_days_total",
-            "description": "Required `int64`-formatted value serialized in the `cycle_days_total` wire field."
+            "description": null
           },
           {
             "name": "cycle_remaining_percent",
-            "description": "Required `double`-formatted value serialized in the `cycle_remaining_percent` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CommerceProrationDiscountResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceProrationDiscountResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "amount",
-            "description": "Required object value serialized in the `amount` wire field."
+            "description": null
           },
           {
             "name": "cycle_days_passed",
-            "description": "Required `int64`-formatted value serialized in the `cycle_days_passed` wire field."
+            "description": null
           },
           {
             "name": "cycle_days_total",
-            "description": "Required `int64`-formatted value serialized in the `cycle_days_total` wire field."
+            "description": null
           },
           {
             "name": "cycle_passed_percent",
-            "description": "Required `float`-formatted value serialized in the `cycle_passed_percent` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CommerceSubscription",
         "kind": "model",
-        "description": "Typed representation of the `CommerceSubscription` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80320,7 +80320,7 @@
       {
         "name": "CommerceSubscriptionCreditResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceSubscriptionCreditResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80336,7 +80336,7 @@
       {
         "name": "CommerceSubscriptionItem",
         "kind": "model",
-        "description": "Typed representation of the `CommerceSubscriptionItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80448,7 +80448,7 @@
       {
         "name": "CommerceSubscriptionItem2",
         "kind": "model",
-        "description": "Typed representation of the `CommerceSubscriptionItem2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80560,7 +80560,7 @@
       {
         "name": "CommerceSubscriptionItemNextPaymentResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceSubscriptionItemNextPaymentResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80584,7 +80584,7 @@
       {
         "name": "CommerceSubscriptionItemSeatsResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceSubscriptionItemSeatsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80600,7 +80600,7 @@
       {
         "name": "CommerceSubscriptionNextPayment",
         "kind": "model",
-        "description": "Typed representation of the `CommerceSubscriptionNextPayment` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80624,68 +80624,68 @@
       {
         "name": "CommerceTotalsResponse",
         "kind": "model",
-        "description": "Typed representation of the `CommerceTotalsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "subtotal",
-            "description": "Required object value serialized in the `subtotal` wire field."
+            "description": null
           },
           {
             "name": "base_fee",
-            "description": "Required object value serialized in the `base_fee` wire field."
+            "description": null
           },
           {
             "name": "tax_total",
-            "description": "Required object value serialized in the `tax_total` wire field."
+            "description": null
           },
           {
             "name": "grand_total",
-            "description": "Required object value serialized in the `grand_total` wire field."
+            "description": null
           },
           {
             "name": "per_unit_totals",
-            "description": "Optional array value serialized in the `per_unit_totals` wire field."
+            "description": null
           },
           {
             "name": "credits",
-            "description": "Optional object value serialized in the `credits` wire field."
+            "description": null
           },
           {
             "name": "discounts",
-            "description": "Optional object value serialized in the `discounts` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CommerceTotalsResponse2",
         "kind": "model",
-        "description": "Typed representation of the `CommerceTotalsResponse2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "subtotal",
-            "description": "Required object value serialized in the `subtotal` wire field."
+            "description": null
           },
           {
             "name": "base_fee",
-            "description": "Required object value serialized in the `base_fee` wire field."
+            "description": null
           },
           {
             "name": "tax_total",
-            "description": "Required object value serialized in the `tax_total` wire field."
+            "description": null
           },
           {
             "name": "grand_total",
-            "description": "Required object value serialized in the `grand_total` wire field."
+            "description": null
           },
           {
             "name": "per_unit_totals",
-            "description": "Optional array value serialized in the `per_unit_totals` wire field."
+            "description": null
           },
           {
             "name": "credits",
-            "description": "Optional object value serialized in the `credits` wire field."
+            "description": null
           },
           {
             "name": "discounts",
@@ -80696,7 +80696,7 @@
       {
         "name": "Cookies",
         "kind": "model",
-        "description": "Typed representation of the `Cookies` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80712,79 +80712,79 @@
       {
         "name": "CreateAdminPortalLinkTokenBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `CreateAdminPortalLinkTokenBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateAdminPortalLinkTokenConflictError",
         "kind": "model",
-        "description": "Typed representation of the `CreateAdminPortalLinkTokenConflictError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateAdminPortalLinkTokenPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `CreateAdminPortalLinkTokenPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateAdminPortalLinkTokenUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `CreateAdminPortalLinkTokenUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateApiKeyBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `CreateApiKeyBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateApiKeyConflictError",
         "kind": "model",
-        "description": "Typed representation of the `CreateApiKeyConflictError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateBillingPriceRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateBillingPriceRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -80816,83 +80816,83 @@
       {
         "name": "CreateM2MTokenBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `CreateM2MTokenBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateM2MTokenConflictError",
         "kind": "model",
-        "description": "Typed representation of the `CreateM2MTokenConflictError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "DeleteApiKeyBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `DeleteApiKeyBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "DeleteApiKeyNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `DeleteApiKeyNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "DeletedObject",
         "kind": "model",
-        "description": "Typed representation of the `DeletedObject` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required `string` value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "slug",
-            "description": "Optional `string` value serialized in the `slug` wire field."
+            "description": null
           },
           {
             "name": "deleted",
-            "description": "Required `boolean` value serialized in the `deleted` wire field."
+            "description": null
           },
           {
             "name": "external_id",
-            "description": "Optional `string` value serialized in the `external_id` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Directories",
         "kind": "model",
-        "description": "Typed representation of the `Directories` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -80996,7 +80996,7 @@
           },
           {
             "name": "role",
-            "description": "Optional object value serialized in the `role` wire field."
+            "description": null
           },
           {
             "name": "precedence",
@@ -81015,7 +81015,7 @@
       {
         "name": "DirectoryGroupRoleMappingDeleted",
         "kind": "model",
-        "description": "Typed representation of the `DirectoryGroupRoleMappingDeleted` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81035,12 +81035,12 @@
       {
         "name": "DirectoryGroupRoleMappingList",
         "kind": "model",
-        "description": "Typed representation of the `DirectoryGroupRoleMappingList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -81051,19 +81051,19 @@
       {
         "name": "DirectoryGroupRoleMappings",
         "kind": "model",
-        "description": "Typed representation of the `DirectoryGroupRoleMappings` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DirectoryList",
         "kind": "model",
-        "description": "Typed representation of the `DirectoryList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -81074,24 +81074,24 @@
       {
         "name": "DNSTarget",
         "kind": "model",
-        "description": "Typed representation of the `DNSTarget` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "host",
-            "description": "Required `string` value serialized in the `host` wire field."
+            "description": null
           },
           {
             "name": "value",
-            "description": "Required `string` value serialized in the `value` wire field."
+            "description": null
           },
           {
             "name": "record_type",
-            "description": "Required enumerated value serialized in the `record_type` wire field."
+            "description": null
           },
           {
             "name": "automation_disposition",
-            "description": "Optional enumerated value serialized in the `automation_disposition` wire field."
+            "description": null
           },
           {
             "name": "required",
@@ -81102,28 +81102,28 @@
       {
         "name": "Domain",
         "kind": "model",
-        "description": "Typed representation of the `Domain` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "is_satellite",
-            "description": "Required `boolean` value serialized in the `is_satellite` wire field."
+            "description": null
           },
           {
             "name": "frontend_api_url",
-            "description": "Required `string` value serialized in the `frontend_api_url` wire field."
+            "description": null
           },
           {
             "name": "accounts_portal_url",
@@ -81131,11 +81131,11 @@
           },
           {
             "name": "proxy_url",
-            "description": "Optional `string` value serialized in the `proxy_url` wire field."
+            "description": null
           },
           {
             "name": "development_origin",
-            "description": "Required `string` value serialized in the `development_origin` wire field."
+            "description": null
           },
           {
             "name": "cname_targets",
@@ -81150,12 +81150,12 @@
       {
         "name": "Domains",
         "kind": "model",
-        "description": "Typed representation of the `Domains` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -81166,12 +81166,12 @@
       {
         "name": "EmailAddress",
         "kind": "model",
-        "description": "Typed representation of the `EmailAddress` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -81179,19 +81179,19 @@
           },
           {
             "name": "email_address",
-            "description": "Required `string` value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "reserved",
-            "description": "Required `boolean` value serialized in the `reserved` wire field."
+            "description": null
           },
           {
             "name": "verification",
-            "description": "Required object value serialized in the `verification` wire field."
+            "description": null
           },
           {
             "name": "linked_to",
-            "description": "Required array value serialized in the `linked_to` wire field."
+            "description": null
           },
           {
             "name": "matches_sso_connection",
@@ -81210,19 +81210,19 @@
       {
         "name": "EmailAddressVerification",
         "kind": "model",
-        "description": "Required object value serialized in the `verification` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EnterpriseAccount",
         "kind": "model",
-        "description": "Typed representation of the `EnterpriseAccount` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -81234,23 +81234,23 @@
           },
           {
             "name": "provider",
-            "description": "Required `string` value serialized in the `provider` wire field."
+            "description": null
           },
           {
             "name": "active",
-            "description": "Required `boolean` value serialized in the `active` wire field."
+            "description": null
           },
           {
             "name": "email_address",
-            "description": "Required `string` value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "first_name",
-            "description": "Optional `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Optional `string` value serialized in the `last_name` wire field."
+            "description": null
           },
           {
             "name": "provider_user_id",
@@ -81258,19 +81258,19 @@
           },
           {
             "name": "enterprise_connection_id",
-            "description": "Optional `string` value serialized in the `enterprise_connection_id` wire field."
+            "description": null
           },
           {
             "name": "public_metadata",
-            "description": "Optional object value serialized in the `public_metadata` wire field."
+            "description": null
           },
           {
             "name": "verification",
-            "description": "Required object value serialized in the `verification` wire field."
+            "description": null
           },
           {
             "name": "enterprise_connection",
-            "description": "Optional object value serialized in the `enterprise_connection` wire field."
+            "description": null
           },
           {
             "name": "last_authenticated_at",
@@ -81281,56 +81281,56 @@
       {
         "name": "EnterpriseAccountConnection",
         "kind": "model",
-        "description": "Typed representation of the `EnterpriseAccountConnection` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "protocol",
-            "description": "Required `string` value serialized in the `protocol` wire field."
+            "description": null
           },
           {
             "name": "provider",
-            "description": "Required `string` value serialized in the `provider` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "logo_public_url",
-            "description": "Required `string` value serialized in the `logo_public_url` wire field."
+            "description": null
           },
           {
             "name": "domain",
-            "description": "Optional `string` value serialized in the `domain` wire field."
+            "description": null
           },
           {
             "name": "domains",
-            "description": "Optional array value serialized in the `domains` wire field."
+            "description": null
           },
           {
             "name": "active",
-            "description": "Required `boolean` value serialized in the `active` wire field."
+            "description": null
           },
           {
             "name": "sync_user_attributes",
-            "description": "Required `boolean` value serialized in the `sync_user_attributes` wire field."
+            "description": null
           },
           {
             "name": "allow_subdomains",
-            "description": "Required `boolean` value serialized in the `allow_subdomains` wire field."
+            "description": null
           },
           {
             "name": "allow_idp_initiated",
-            "description": "Required `boolean` value serialized in the `allow_idp_initiated` wire field."
+            "description": null
           },
           {
             "name": "disable_additional_identifications",
-            "description": "Required `boolean` value serialized in the `disable_additional_identifications` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -81345,19 +81345,19 @@
       {
         "name": "EnterpriseAccountVerification",
         "kind": "model",
-        "description": "Required object value serialized in the `verification` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EnterpriseConnection",
         "kind": "model",
-        "description": "Typed representation of the `EnterpriseConnection` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
@@ -81369,11 +81369,11 @@
           },
           {
             "name": "provider",
-            "description": "Required `string` value serialized in the `provider` wire field."
+            "description": null
           },
           {
             "name": "logo_public_url",
-            "description": "Optional `string` value serialized in the `logo_public_url` wire field."
+            "description": null
           },
           {
             "name": "active",
@@ -81424,12 +81424,12 @@
       {
         "name": "EnterpriseConnections",
         "kind": "model",
-        "description": "Typed representation of the `EnterpriseConnections` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -81440,7 +81440,7 @@
       {
         "name": "EnterpriseConnectionTestRun",
         "kind": "model",
-        "description": "Typed representation of the `EnterpriseConnectionTestRun` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81480,7 +81480,7 @@
       {
         "name": "EnterpriseConnectionTestRunResponse",
         "kind": "model",
-        "description": "Typed representation of the `EnterpriseConnectionTestRunResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81492,12 +81492,12 @@
       {
         "name": "EnterpriseConnectionTestRuns",
         "kind": "model",
-        "description": "Typed representation of the `EnterpriseConnectionTestRuns` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -81508,7 +81508,7 @@
       {
         "name": "ExtendFreeTrialRequest",
         "kind": "model",
-        "description": "Typed representation of the `ExtendFreeTrialRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81520,7 +81520,7 @@
       {
         "name": "ExternalAccountWithVerification",
         "kind": "model",
-        "description": "Typed representation of the `ExternalAccountWithVerification` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81529,15 +81529,15 @@
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "provider",
-            "description": "Required `string` value serialized in the `provider` wire field."
+            "description": null
           },
           {
             "name": "identification_id",
-            "description": "Required `string` value serialized in the `identification_id` wire field."
+            "description": null
           },
           {
             "name": "provider_user_id",
@@ -81545,11 +81545,11 @@
           },
           {
             "name": "approved_scopes",
-            "description": "Required `string` value serialized in the `approved_scopes` wire field."
+            "description": null
           },
           {
             "name": "email_address",
-            "description": "Required `string` value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "email_address_verified",
@@ -81557,11 +81557,11 @@
           },
           {
             "name": "first_name",
-            "description": "Required `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Required `string` value serialized in the `last_name` wire field."
+            "description": null
           },
           {
             "name": "avatar_url",
@@ -81569,23 +81569,23 @@
           },
           {
             "name": "image_url",
-            "description": "Optional `string` value serialized in the `image_url` wire field."
+            "description": null
           },
           {
             "name": "username",
-            "description": "Optional `string` value serialized in the `username` wire field."
+            "description": null
           },
           {
             "name": "phone_number",
-            "description": "Optional `string` value serialized in the `phone_number` wire field."
+            "description": null
           },
           {
             "name": "public_metadata",
-            "description": "Required object value serialized in the `public_metadata` wire field."
+            "description": null
           },
           {
             "name": "label",
-            "description": "Optional `string` value serialized in the `label` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -81597,21 +81597,21 @@
           },
           {
             "name": "verification",
-            "description": "Required object value serialized in the `verification` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ExternalAccountWithVerificationVerification",
         "kind": "model",
-        "description": "Required object value serialized in the `verification` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "FeatureResponse",
         "kind": "model",
-        "description": "Typed representation of the `FeatureResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81643,7 +81643,7 @@
       {
         "name": "FeatureResponse2",
         "kind": "model",
-        "description": "Typed representation of the `FeatureResponse2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81675,48 +81675,48 @@
       {
         "name": "GetApiKeyBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetApiKeyBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetApiKeyNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `GetApiKeyNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetApiKeySecretBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetApiKeySecretBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetApiKeySecretNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `GetApiKeySecretNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
@@ -81756,36 +81756,36 @@
       {
         "name": "GetM2MTokensBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetM2MTokensBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetM2MTokensNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `GetM2MTokensNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetM2MTokensPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetM2MTokensPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
@@ -81812,23 +81812,23 @@
       {
         "name": "IdentificationLink",
         "kind": "model",
-        "description": "Typed representation of the `IdentificationLink` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "type",
-            "description": "Required `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Instance",
         "kind": "model",
-        "description": "Typed representation of the `Instance` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81837,15 +81837,15 @@
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "environment_type",
-            "description": "Required `string` value serialized in the `environment_type` wire field."
+            "description": null
           },
           {
             "name": "allowed_origins",
-            "description": "Required array value serialized in the `allowed_origins` wire field."
+            "description": null
           },
           {
             "name": "allowed_subdomains",
@@ -81869,7 +81869,7 @@
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "blocked_country_codes",
@@ -81880,12 +81880,12 @@
       {
         "name": "InstanceProtect",
         "kind": "model",
-        "description": "Typed representation of the `InstanceProtect` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "rules_enabled",
@@ -81912,7 +81912,7 @@
       {
         "name": "InstanceRestrictions",
         "kind": "model",
-        "description": "Typed representation of the `InstanceRestrictions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81921,30 +81921,30 @@
           },
           {
             "name": "allowlist",
-            "description": "Required `boolean` value serialized in the `allowlist` wire field."
+            "description": null
           },
           {
             "name": "blocklist",
-            "description": "Required `boolean` value serialized in the `blocklist` wire field."
+            "description": null
           },
           {
             "name": "allowlist_blocklist_disabled_on_sign_in",
-            "description": "Required `boolean` value serialized in the `allowlist_blocklist_disabled_on_sign_in` wire field."
+            "description": null
           },
           {
             "name": "block_email_subaddresses",
-            "description": "Required `boolean` value serialized in the `block_email_subaddresses` wire field."
+            "description": null
           },
           {
             "name": "block_disposable_email_domains",
-            "description": "Required `boolean` value serialized in the `block_disposable_email_domains` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "InstanceSettings",
         "kind": "model",
-        "description": "Typed representation of the `InstanceSettings` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -81953,19 +81953,19 @@
           },
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "restricted_to_allowlist",
-            "description": "Optional `boolean` value serialized in the `restricted_to_allowlist` wire field."
+            "description": null
           },
           {
             "name": "from_email_address",
-            "description": "Optional `string` value serialized in the `from_email_address` wire field."
+            "description": null
           },
           {
             "name": "progressive_sign_up",
-            "description": "Optional `boolean` value serialized in the `progressive_sign_up` wire field."
+            "description": null
           },
           {
             "name": "enhanced_email_deliverability",
@@ -81976,36 +81976,36 @@
       {
         "name": "Invitation",
         "kind": "model",
-        "description": "Typed representation of the `Invitation` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "email_address",
-            "description": "Required `email`-formatted value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "public_metadata",
-            "description": "Required object value serialized in the `public_metadata` wire field."
+            "description": null
           },
           {
             "name": "revoked",
-            "description": "Optional `boolean` value serialized in the `revoked` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "url",
-            "description": "Optional `string` value serialized in the `url` wire field."
+            "description": null
           },
           {
             "name": "expires_at",
@@ -82024,438 +82024,438 @@
       {
         "name": "InvitationRevoked",
         "kind": "model",
-        "description": "Typed representation of the `InvitationRevoked` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "JWKS",
         "kind": "model",
-        "description": "Typed representation of the `JWKS` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "keys",
-            "description": "Optional array value serialized in the `keys` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "JWKSEcdsaPrivateKey",
         "kind": "model",
-        "description": "Typed representation of the `JWKSEcdsaPrivateKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "kid",
-            "description": "Required `string` value serialized in the `kid` wire field."
+            "description": null
           },
           {
             "name": "alg",
-            "description": "Required `string` value serialized in the `alg` wire field."
+            "description": null
           },
           {
             "name": "use",
-            "description": "Required `string` value serialized in the `use` wire field."
+            "description": null
           },
           {
             "name": "kty",
-            "description": "Required enumerated value serialized in the `kty` wire field."
+            "description": null
           },
           {
             "name": "crv",
-            "description": "Required `string` value serialized in the `crv` wire field."
+            "description": null
           },
           {
             "name": "x",
-            "description": "Required `string` value serialized in the `x` wire field."
+            "description": null
           },
           {
             "name": "y",
-            "description": "Required `string` value serialized in the `y` wire field."
+            "description": null
           },
           {
             "name": "d",
-            "description": "Required `string` value serialized in the `d` wire field."
+            "description": null
           },
           {
             "name": "x5c",
-            "description": "Optional array value serialized in the `x5c` wire field."
+            "description": null
           },
           {
             "name": "x5t",
-            "description": "Optional `string` value serialized in the `x5t` wire field."
+            "description": null
           },
           {
             "name": "x5t#S256",
-            "description": "Optional `string` value serialized in the `x5t#S256` wire field."
+            "description": null
           },
           {
             "name": "x5u",
-            "description": "Optional `string` value serialized in the `x5u` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "JWKSEcdsaPublicKey",
         "kind": "model",
-        "description": "Typed representation of the `JWKSEcdsaPublicKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "kid",
-            "description": "Required `string` value serialized in the `kid` wire field."
+            "description": null
           },
           {
             "name": "alg",
-            "description": "Required `string` value serialized in the `alg` wire field."
+            "description": null
           },
           {
             "name": "use",
-            "description": "Required `string` value serialized in the `use` wire field."
+            "description": null
           },
           {
             "name": "kty",
-            "description": "Required enumerated value serialized in the `kty` wire field."
+            "description": null
           },
           {
             "name": "crv",
-            "description": "Required `string` value serialized in the `crv` wire field."
+            "description": null
           },
           {
             "name": "x",
-            "description": "Required `string` value serialized in the `x` wire field."
+            "description": null
           },
           {
             "name": "y",
-            "description": "Required `string` value serialized in the `y` wire field."
+            "description": null
           },
           {
             "name": "x5c",
-            "description": "Optional array value serialized in the `x5c` wire field."
+            "description": null
           },
           {
             "name": "x5t",
-            "description": "Optional `string` value serialized in the `x5t` wire field."
+            "description": null
           },
           {
             "name": "x5t#S256",
-            "description": "Optional `string` value serialized in the `x5t#S256` wire field."
+            "description": null
           },
           {
             "name": "x5u",
-            "description": "Optional `string` value serialized in the `x5u` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "JWKSEd25519PrivateKey",
         "kind": "model",
-        "description": "Typed representation of the `JWKSEd25519PrivateKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "kid",
-            "description": "Required `string` value serialized in the `kid` wire field."
+            "description": null
           },
           {
             "name": "alg",
-            "description": "Required `string` value serialized in the `alg` wire field."
+            "description": null
           },
           {
             "name": "use",
-            "description": "Required `string` value serialized in the `use` wire field."
+            "description": null
           },
           {
             "name": "kty",
-            "description": "Required enumerated value serialized in the `kty` wire field."
+            "description": null
           },
           {
             "name": "crv",
-            "description": "Required enumerated value serialized in the `crv` wire field."
+            "description": null
           },
           {
             "name": "x",
-            "description": "Required `string` value serialized in the `x` wire field."
+            "description": null
           },
           {
             "name": "d",
-            "description": "Required `string` value serialized in the `d` wire field."
+            "description": null
           },
           {
             "name": "x5c",
-            "description": "Optional array value serialized in the `x5c` wire field."
+            "description": null
           },
           {
             "name": "x5t",
-            "description": "Optional `string` value serialized in the `x5t` wire field."
+            "description": null
           },
           {
             "name": "x5t#S256",
-            "description": "Optional `string` value serialized in the `x5t#S256` wire field."
+            "description": null
           },
           {
             "name": "x5u",
-            "description": "Optional `string` value serialized in the `x5u` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "JWKSEd25519PublicKey",
         "kind": "model",
-        "description": "Typed representation of the `JWKSEd25519PublicKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "kid",
-            "description": "Required `string` value serialized in the `kid` wire field."
+            "description": null
           },
           {
             "name": "alg",
-            "description": "Required `string` value serialized in the `alg` wire field."
+            "description": null
           },
           {
             "name": "use",
-            "description": "Required `string` value serialized in the `use` wire field."
+            "description": null
           },
           {
             "name": "kty",
-            "description": "Required enumerated value serialized in the `kty` wire field."
+            "description": null
           },
           {
             "name": "crv",
-            "description": "Required enumerated value serialized in the `crv` wire field."
+            "description": null
           },
           {
             "name": "x",
-            "description": "Required `string` value serialized in the `x` wire field."
+            "description": null
           },
           {
             "name": "x5c",
-            "description": "Optional array value serialized in the `x5c` wire field."
+            "description": null
           },
           {
             "name": "x5t",
-            "description": "Optional `string` value serialized in the `x5t` wire field."
+            "description": null
           },
           {
             "name": "x5t#S256",
-            "description": "Optional `string` value serialized in the `x5t#S256` wire field."
+            "description": null
           },
           {
             "name": "x5u",
-            "description": "Optional `string` value serialized in the `x5u` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "JWKSKeysItem",
         "kind": "model",
-        "description": "Required API value serialized in the `keys[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "JWKSRsaPrivateKey",
         "kind": "model",
-        "description": "Typed representation of the `JWKSRsaPrivateKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "kid",
-            "description": "Required `string` value serialized in the `kid` wire field."
+            "description": null
           },
           {
             "name": "alg",
-            "description": "Required `string` value serialized in the `alg` wire field."
+            "description": null
           },
           {
             "name": "use",
-            "description": "Required `string` value serialized in the `use` wire field."
+            "description": null
           },
           {
             "name": "kty",
-            "description": "Required enumerated value serialized in the `kty` wire field."
+            "description": null
           },
           {
             "name": "n",
-            "description": "Required `string` value serialized in the `n` wire field."
+            "description": null
           },
           {
             "name": "e",
-            "description": "Required `string` value serialized in the `e` wire field."
+            "description": null
           },
           {
             "name": "d",
-            "description": "Required `string` value serialized in the `d` wire field."
+            "description": null
           },
           {
             "name": "p",
-            "description": "Required `string` value serialized in the `p` wire field."
+            "description": null
           },
           {
             "name": "q",
-            "description": "Required `string` value serialized in the `q` wire field."
+            "description": null
           },
           {
             "name": "dp",
-            "description": "Optional `string` value serialized in the `dp` wire field."
+            "description": null
           },
           {
             "name": "dq",
-            "description": "Optional `string` value serialized in the `dq` wire field."
+            "description": null
           },
           {
             "name": "qi",
-            "description": "Optional `string` value serialized in the `qi` wire field."
+            "description": null
           },
           {
             "name": "x5c",
-            "description": "Optional array value serialized in the `x5c` wire field."
+            "description": null
           },
           {
             "name": "x5t",
-            "description": "Optional `string` value serialized in the `x5t` wire field."
+            "description": null
           },
           {
             "name": "x5t#S256",
-            "description": "Optional `string` value serialized in the `x5t#S256` wire field."
+            "description": null
           },
           {
             "name": "x5u",
-            "description": "Optional `string` value serialized in the `x5u` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "JWKSRsaPublicKey",
         "kind": "model",
-        "description": "Typed representation of the `JWKSRsaPublicKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "kid",
-            "description": "Required `string` value serialized in the `kid` wire field."
+            "description": null
           },
           {
             "name": "alg",
-            "description": "Required `string` value serialized in the `alg` wire field."
+            "description": null
           },
           {
             "name": "use",
-            "description": "Required `string` value serialized in the `use` wire field."
+            "description": null
           },
           {
             "name": "kty",
-            "description": "Required enumerated value serialized in the `kty` wire field."
+            "description": null
           },
           {
             "name": "n",
-            "description": "Required `string` value serialized in the `n` wire field."
+            "description": null
           },
           {
             "name": "e",
-            "description": "Required `string` value serialized in the `e` wire field."
+            "description": null
           },
           {
             "name": "x5c",
-            "description": "Optional array value serialized in the `x5c` wire field."
+            "description": null
           },
           {
             "name": "x5t",
-            "description": "Optional `string` value serialized in the `x5t` wire field."
+            "description": null
           },
           {
             "name": "x5t#S256",
-            "description": "Optional `string` value serialized in the `x5t#S256` wire field."
+            "description": null
           },
           {
             "name": "x5u",
-            "description": "Optional `string` value serialized in the `x5u` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "JWKSSymmetricKey",
         "kind": "model",
-        "description": "Typed representation of the `JWKSSymmetricKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "kid",
-            "description": "Required `string` value serialized in the `kid` wire field."
+            "description": null
           },
           {
             "name": "alg",
-            "description": "Required `string` value serialized in the `alg` wire field."
+            "description": null
           },
           {
             "name": "use",
-            "description": "Required `string` value serialized in the `use` wire field."
+            "description": null
           },
           {
             "name": "kty",
-            "description": "Required enumerated value serialized in the `kty` wire field."
+            "description": null
           },
           {
             "name": "k",
-            "description": "Required `string` value serialized in the `k` wire field."
+            "description": null
           },
           {
             "name": "x5c",
-            "description": "Optional array value serialized in the `x5c` wire field."
+            "description": null
           },
           {
             "name": "x5t",
-            "description": "Optional `string` value serialized in the `x5t` wire field."
+            "description": null
           },
           {
             "name": "x5t#S256",
-            "description": "Optional `string` value serialized in the `x5t#S256` wire field."
+            "description": null
           },
           {
             "name": "x5u",
-            "description": "Optional `string` value serialized in the `x5u` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "JWTTemplate",
         "kind": "model",
-        "description": "Typed representation of the `JWTTemplate` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "claims",
-            "description": "Required object value serialized in the `claims` wire field."
+            "description": null
           },
           {
             "name": "lifetime",
-            "description": "Required `integer` value serialized in the `lifetime` wire field."
+            "description": null
           },
           {
             "name": "allowed_clock_skew",
-            "description": "Required `integer` value serialized in the `allowed_clock_skew` wire field."
+            "description": null
           },
           {
             "name": "custom_signing_key",
-            "description": "Required `boolean` value serialized in the `custom_signing_key` wire field."
+            "description": null
           },
           {
             "name": "signing_algorithm",
-            "description": "Required `string` value serialized in the `signing_algorithm` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -82496,12 +82496,12 @@
       {
         "name": "ListApiKeysBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `ListApiKeysBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
@@ -82518,12 +82518,12 @@
       {
         "name": "ListApiKeysNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `ListApiKeysNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
@@ -82604,21 +82604,21 @@
       {
         "name": "Machine",
         "kind": "model",
-        "description": "Typed representation of the `Machine` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "MachineCreated",
         "kind": "model",
-        "description": "Typed representation of the `MachineCreated` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "MachineDeleted",
         "kind": "model",
-        "description": "Typed representation of the `MachineDeleted` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -82638,12 +82638,12 @@
       {
         "name": "MachineList",
         "kind": "model",
-        "description": "Typed representation of the `MachineList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -82654,12 +82654,12 @@
       {
         "name": "MachineScope",
         "kind": "model",
-        "description": "Typed representation of the `MachineScope` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "from_machine_id",
@@ -82678,7 +82678,7 @@
       {
         "name": "MachineScopeDeleted",
         "kind": "model",
-        "description": "Typed representation of the `MachineScopeDeleted` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -82702,7 +82702,7 @@
       {
         "name": "MachineSecretKey",
         "kind": "model",
-        "description": "Typed representation of the `MachineSecretKey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -82718,12 +82718,12 @@
       {
         "name": "MachineWithoutScopedMachines",
         "kind": "model",
-        "description": "Typed representation of the `MachineWithoutScopedMachines` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
@@ -82754,55 +82754,55 @@
       {
         "name": "OAuthAccessToken",
         "kind": "model",
-        "description": "Typed representation of the `OAuthAccessToken` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "OAuthApplication",
         "kind": "model",
-        "description": "Typed representation of the `OAuthApplication` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "instance_id",
-            "description": "Required `string` value serialized in the `instance_id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "client_id",
-            "description": "Required `string` value serialized in the `client_id` wire field."
+            "description": null
           },
           {
             "name": "client_uri",
-            "description": "Required `string` value serialized in the `client_uri` wire field."
+            "description": null
           },
           {
             "name": "client_image_url",
-            "description": "Required `string` value serialized in the `client_image_url` wire field."
+            "description": null
           },
           {
             "name": "dynamically_registered",
-            "description": "Required `boolean` value serialized in the `dynamically_registered` wire field."
+            "description": null
           },
           {
             "name": "consent_screen_enabled",
-            "description": "Required `boolean` value serialized in the `consent_screen_enabled` wire field."
+            "description": null
           },
           {
             "name": "pkce_required",
-            "description": "Required `boolean` value serialized in the `pkce_required` wire field."
+            "description": null
           },
           {
             "name": "audience_uri",
@@ -82814,11 +82814,11 @@
           },
           {
             "name": "device_authorization_grant_enabled",
-            "description": "Required `boolean` value serialized in the `device_authorization_grant_enabled` wire field."
+            "description": null
           },
           {
             "name": "public",
-            "description": "Required `boolean` value serialized in the `public` wire field."
+            "description": null
           },
           {
             "name": "scopes",
@@ -82826,7 +82826,7 @@
           },
           {
             "name": "redirect_uris",
-            "description": "Required array value serialized in the `redirect_uris` wire field."
+            "description": null
           },
           {
             "name": "callback_url",
@@ -82834,23 +82834,23 @@
           },
           {
             "name": "authorize_url",
-            "description": "Required `string` value serialized in the `authorize_url` wire field."
+            "description": null
           },
           {
             "name": "token_fetch_url",
-            "description": "Required `string` value serialized in the `token_fetch_url` wire field."
+            "description": null
           },
           {
             "name": "user_info_url",
-            "description": "Required `string` value serialized in the `user_info_url` wire field."
+            "description": null
           },
           {
             "name": "discovery_url",
-            "description": "Required `string` value serialized in the `discovery_url` wire field."
+            "description": null
           },
           {
             "name": "token_introspection_url",
-            "description": "Required `string` value serialized in the `token_introspection_url` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -82865,12 +82865,12 @@
       {
         "name": "OAuthApplications",
         "kind": "model",
-        "description": "Typed representation of the `OAuthApplications` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -82881,7 +82881,7 @@
       {
         "name": "OAuthApplicationSettings",
         "kind": "model",
-        "description": "Typed representation of the `OAuthApplicationSettings` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -82933,59 +82933,59 @@
       {
         "name": "OAuthApplicationWithSecret",
         "kind": "model",
-        "description": "Typed representation of the `OAuthApplicationWithSecret` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "Organization",
         "kind": "model",
-        "description": "Typed representation of the `Organization` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "slug",
-            "description": "Required `string` value serialized in the `slug` wire field."
+            "description": null
           },
           {
             "name": "image_url",
-            "description": "Optional `string` value serialized in the `image_url` wire field."
+            "description": null
           },
           {
             "name": "has_image",
-            "description": "Required `boolean` value serialized in the `has_image` wire field."
+            "description": null
           },
           {
             "name": "members_count",
-            "description": "Optional `integer` value serialized in the `members_count` wire field."
+            "description": null
           },
           {
             "name": "missing_member_with_elevated_permissions",
-            "description": "Optional `boolean` value serialized in the `missing_member_with_elevated_permissions` wire field."
+            "description": null
           },
           {
             "name": "pending_invitations_count",
-            "description": "Optional `integer` value serialized in the `pending_invitations_count` wire field."
+            "description": null
           },
           {
             "name": "max_allowed_memberships",
-            "description": "Required `integer` value serialized in the `max_allowed_memberships` wire field."
+            "description": null
           },
           {
             "name": "admin_delete_enabled",
-            "description": "Required `boolean` value serialized in the `admin_delete_enabled` wire field."
+            "description": null
           },
           {
             "name": "self_serve_sso_enabled",
@@ -82997,15 +82997,15 @@
           },
           {
             "name": "public_metadata",
-            "description": "Required object value serialized in the `public_metadata` wire field."
+            "description": null
           },
           {
             "name": "private_metadata",
-            "description": "Optional object value serialized in the `private_metadata` wire field."
+            "description": null
           },
           {
             "name": "created_by",
-            "description": "Optional `string` value serialized in the `created_by` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -83092,12 +83092,12 @@
       {
         "name": "OrganizationDomains",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationDomains` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -83145,27 +83145,27 @@
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "email_address",
-            "description": "Required `string` value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "role",
-            "description": "Required `string` value serialized in the `role` wire field."
+            "description": null
           },
           {
             "name": "role_name",
-            "description": "Required `string` value serialized in the `role_name` wire field."
+            "description": null
           },
           {
             "name": "organization_id",
-            "description": "Optional `string` value serialized in the `organization_id` wire field."
+            "description": null
           },
           {
             "name": "inviter_id",
-            "description": "Required `string` value serialized in the `inviter_id` wire field."
+            "description": null
           },
           {
             "name": "public_inviter_data",
@@ -83173,19 +83173,19 @@
           },
           {
             "name": "status",
-            "description": "Optional `string` value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "public_metadata",
-            "description": "Required object value serialized in the `public_metadata` wire field."
+            "description": null
           },
           {
             "name": "private_metadata",
-            "description": "Optional object value serialized in the `private_metadata` wire field."
+            "description": null
           },
           {
             "name": "url",
-            "description": "Required `string` value serialized in the `url` wire field."
+            "description": null
           },
           {
             "name": "expires_at",
@@ -83204,28 +83204,28 @@
       {
         "name": "OrganizationInvitationPublicOrganizationData",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationInvitationPublicOrganizationData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "slug",
-            "description": "Required `string` value serialized in the `slug` wire field."
+            "description": null
           },
           {
             "name": "image_url",
-            "description": "Optional `string` value serialized in the `image_url` wire field."
+            "description": null
           },
           {
             "name": "has_image",
-            "description": "Required `boolean` value serialized in the `has_image` wire field."
+            "description": null
           }
         ]
       },
@@ -83237,39 +83237,39 @@
         "properties": [
           {
             "name": "user_id",
-            "description": "Required `string` value serialized in the `user_id` wire field."
+            "description": null
           },
           {
             "name": "first_name",
-            "description": "Required `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Required `string` value serialized in the `last_name` wire field."
+            "description": null
           },
           {
             "name": "image_url",
-            "description": "Required `string` value serialized in the `image_url` wire field."
+            "description": null
           },
           {
             "name": "has_image",
-            "description": "Required `boolean` value serialized in the `has_image` wire field."
+            "description": null
           },
           {
             "name": "identifier",
-            "description": "Required `string` value serialized in the `identifier` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "OrganizationInvitations",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationInvitations` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -83280,12 +83280,12 @@
       {
         "name": "OrganizationInvitationsWithPublicOrganizationData",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationInvitationsWithPublicOrganizationData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -83308,7 +83308,7 @@
         "properties": [
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -83316,15 +83316,15 @@
           },
           {
             "name": "role",
-            "description": "Required `string` value serialized in the `role` wire field."
+            "description": null
           },
           {
             "name": "role_name",
-            "description": "Optional `string` value serialized in the `role_name` wire field."
+            "description": null
           },
           {
             "name": "permissions",
-            "description": "Required array value serialized in the `permissions` wire field."
+            "description": null
           },
           {
             "name": "public_metadata",
@@ -83336,7 +83336,7 @@
           },
           {
             "name": "organization",
-            "description": "Required object value serialized in the `organization` wire field."
+            "description": null
           },
           {
             "name": "public_user_data",
@@ -83360,55 +83360,55 @@
         "properties": [
           {
             "name": "user_id",
-            "description": "Required `string` value serialized in the `user_id` wire field."
+            "description": null
           },
           {
             "name": "first_name",
-            "description": "Required `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Required `string` value serialized in the `last_name` wire field."
+            "description": null
           },
           {
             "name": "profile_image_url",
-            "description": "Required `string` value serialized in the `profile_image_url` wire field."
+            "description": null
           },
           {
             "name": "image_url",
-            "description": "Required `string` value serialized in the `image_url` wire field."
+            "description": null
           },
           {
             "name": "has_image",
-            "description": "Required `boolean` value serialized in the `has_image` wire field."
+            "description": null
           },
           {
             "name": "identifier",
-            "description": "Optional `string` value serialized in the `identifier` wire field."
+            "description": null
           },
           {
             "name": "username",
-            "description": "Optional `string` value serialized in the `username` wire field."
+            "description": null
           },
           {
             "name": "banned",
-            "description": "Optional `boolean` value serialized in the `banned` wire field."
+            "description": null
           },
           {
             "name": "deprovisioned",
-            "description": "Optional `boolean` value serialized in the `deprovisioned` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "OrganizationMemberships",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationMemberships` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -83419,12 +83419,12 @@
       {
         "name": "Organizations",
         "kind": "model",
-        "description": "Typed representation of the `Organizations` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -83435,7 +83435,7 @@
       {
         "name": "OrganizationSettings",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationSettings` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -83444,23 +83444,23 @@
           },
           {
             "name": "enabled",
-            "description": "Required `boolean` value serialized in the `enabled` wire field."
+            "description": null
           },
           {
             "name": "max_allowed_memberships",
-            "description": "Required `integer` value serialized in the `max_allowed_memberships` wire field."
+            "description": null
           },
           {
             "name": "max_allowed_roles",
-            "description": "Required `integer` value serialized in the `max_allowed_roles` wire field."
+            "description": null
           },
           {
             "name": "max_role_sets_allowed",
-            "description": "Optional `integer` value serialized in the `max_role_sets_allowed` wire field."
+            "description": null
           },
           {
             "name": "max_allowed_domains",
-            "description": "Required `integer` value serialized in the `max_allowed_domains` wire field."
+            "description": null
           },
           {
             "name": "max_allowed_permissions",
@@ -83476,15 +83476,15 @@
           },
           {
             "name": "domains_enabled",
-            "description": "Required `boolean` value serialized in the `domains_enabled` wire field."
+            "description": null
           },
           {
             "name": "slug_disabled",
-            "description": "Optional `boolean` value serialized in the `slug_disabled` wire field."
+            "description": null
           },
           {
             "name": "domains_enrollment_modes",
-            "description": "Required array value serialized in the `domains_enrollment_modes` wire field."
+            "description": null
           },
           {
             "name": "domains_default_role",
@@ -83499,14 +83499,14 @@
       {
         "name": "OrganizationWithLogo",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationWithLogo` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "PaginatedBillingPaymentAttemptResponse",
         "kind": "model",
-        "description": "Typed representation of the `PaginatedBillingPaymentAttemptResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -83522,7 +83522,7 @@
       {
         "name": "PaginatedBillingPriceResponse",
         "kind": "model",
-        "description": "Typed representation of the `PaginatedBillingPriceResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -83538,7 +83538,7 @@
       {
         "name": "PaginatedBillingStatementResponse",
         "kind": "model",
-        "description": "Typed representation of the `PaginatedBillingStatementResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -83554,7 +83554,7 @@
       {
         "name": "PaginatedCommercePlanResponse",
         "kind": "model",
-        "description": "Typed representation of the `PaginatedCommercePlanResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -83570,7 +83570,7 @@
       {
         "name": "PaginatedCommerceSubscriptionItemResponse",
         "kind": "model",
-        "description": "Typed representation of the `PaginatedCommerceSubscriptionItemResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -83586,12 +83586,12 @@
       {
         "name": "Passkey",
         "kind": "model",
-        "description": "Typed representation of the `Passkey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -83599,7 +83599,7 @@
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "last_used_at",
@@ -83607,7 +83607,7 @@
           },
           {
             "name": "verification",
-            "description": "Required object value serialized in the `verification` wire field."
+            "description": null
           }
         ]
       },
@@ -83621,32 +83621,32 @@
       {
         "name": "Permission",
         "kind": "model",
-        "description": "Typed representation of the `Permission` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "key",
-            "description": "Required `string` value serialized in the `key` wire field."
+            "description": null
           },
           {
             "name": "description",
-            "description": "Required `string` value serialized in the `description` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required `string` value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -83661,12 +83661,12 @@
       {
         "name": "Permissions",
         "kind": "model",
-        "description": "Typed representation of the `Permissions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -83677,12 +83677,12 @@
       {
         "name": "PhoneNumber",
         "kind": "model",
-        "description": "Typed representation of the `PhoneNumber` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -83690,31 +83690,31 @@
           },
           {
             "name": "phone_number",
-            "description": "Required `string` value serialized in the `phone_number` wire field."
+            "description": null
           },
           {
             "name": "reserved_for_second_factor",
-            "description": "Optional `boolean` value serialized in the `reserved_for_second_factor` wire field."
+            "description": null
           },
           {
             "name": "default_second_factor",
-            "description": "Optional `boolean` value serialized in the `default_second_factor` wire field."
+            "description": null
           },
           {
             "name": "reserved",
-            "description": "Required `boolean` value serialized in the `reserved` wire field."
+            "description": null
           },
           {
             "name": "verification",
-            "description": "Required object value serialized in the `verification` wire field."
+            "description": null
           },
           {
             "name": "linked_to",
-            "description": "Required array value serialized in the `linked_to` wire field."
+            "description": null
           },
           {
             "name": "backup_codes",
-            "description": "Optional array value serialized in the `backup_codes` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -83729,14 +83729,14 @@
       {
         "name": "PhoneNumberVerification",
         "kind": "model",
-        "description": "Required object value serialized in the `verification` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "PriceTransitionRequest",
         "kind": "model",
-        "description": "Typed representation of the `PriceTransitionRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -83752,20 +83752,20 @@
       {
         "name": "ProxyCheck",
         "kind": "model",
-        "description": "Typed representation of the `ProxyCheck` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "domain_id",
-            "description": "Required `string` value serialized in the `domain_id` wire field."
+            "description": null
           },
           {
             "name": "last_run_at",
@@ -83773,11 +83773,11 @@
           },
           {
             "name": "proxy_url",
-            "description": "Required `string` value serialized in the `proxy_url` wire field."
+            "description": null
           },
           {
             "name": "successful",
-            "description": "Required `boolean` value serialized in the `successful` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -83799,20 +83799,20 @@
       {
         "name": "RedirectURL",
         "kind": "model",
-        "description": "Typed representation of the `RedirectURL` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "url",
-            "description": "Required `string` value serialized in the `url` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -83836,15 +83836,15 @@
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "session_id",
-            "description": "Required `string` value serialized in the `session_id` wire field."
+            "description": null
           },
           {
             "name": "user_id",
-            "description": "Required `string` value serialized in the `user_id` wire field."
+            "description": null
           },
           {
             "name": "level",
@@ -83852,7 +83852,7 @@
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "first_factor_verified_at",
@@ -83885,124 +83885,124 @@
       {
         "name": "RevokeAdminPortalLinkTokenBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `RevokeAdminPortalLinkTokenBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RevokeAdminPortalLinkTokenNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `RevokeAdminPortalLinkTokenNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RevokeAdminPortalLinkTokenPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `RevokeAdminPortalLinkTokenPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RevokeAdminPortalLinkTokenUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `RevokeAdminPortalLinkTokenUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RevokeApiKeyBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `RevokeApiKeyBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RevokeApiKeyNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `RevokeApiKeyNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RevokeM2MTokenBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `RevokeM2MTokenBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RevokeM2MTokenNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `RevokeM2MTokenNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Role",
         "kind": "model",
-        "description": "Typed representation of the `Role` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "key",
-            "description": "Required `string` value serialized in the `key` wire field."
+            "description": null
           },
           {
             "name": "description",
-            "description": "Required `string` value serialized in the `description` wire field."
+            "description": null
           },
           {
             "name": "is_creator_eligible",
@@ -84010,7 +84010,7 @@
           },
           {
             "name": "permissions",
-            "description": "Required array value serialized in the `permissions` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -84025,12 +84025,12 @@
       {
         "name": "Roles",
         "kind": "model",
-        "description": "Typed representation of the `Roles` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -84046,7 +84046,7 @@
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
@@ -84102,7 +84102,7 @@
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
@@ -84146,7 +84146,7 @@
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
@@ -84205,12 +84205,12 @@
       {
         "name": "RoleSets",
         "kind": "model",
-        "description": "Typed representation of the `RoleSets` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -84221,12 +84221,12 @@
       {
         "name": "SAMLAccount",
         "kind": "model",
-        "description": "Typed representation of the `SAMLAccount` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -84234,27 +84234,27 @@
           },
           {
             "name": "provider",
-            "description": "Required `string` value serialized in the `provider` wire field."
+            "description": null
           },
           {
             "name": "active",
-            "description": "Required `boolean` value serialized in the `active` wire field."
+            "description": null
           },
           {
             "name": "email_address",
-            "description": "Required `string` value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "first_name",
-            "description": "Optional `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Optional `string` value serialized in the `last_name` wire field."
+            "description": null
           },
           {
             "name": "provider_user_id",
-            "description": "Optional `string` value serialized in the `provider_user_id` wire field."
+            "description": null
           },
           {
             "name": "last_authenticated_at",
@@ -84262,63 +84262,63 @@
           },
           {
             "name": "public_metadata",
-            "description": "Optional object value serialized in the `public_metadata` wire field."
+            "description": null
           },
           {
             "name": "verification",
-            "description": "Required object value serialized in the `verification` wire field."
+            "description": null
           },
           {
             "name": "saml_connection",
-            "description": "Optional object value serialized in the `saml_connection` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SAMLAccountConnection",
         "kind": "model",
-        "description": "Typed representation of the `SAMLAccountConnection` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "domain",
-            "description": "Optional `string` value serialized in the `domain` wire field."
+            "description": null
           },
           {
             "name": "domains",
-            "description": "Optional array value serialized in the `domains` wire field."
+            "description": null
           },
           {
             "name": "active",
-            "description": "Required `boolean` value serialized in the `active` wire field."
+            "description": null
           },
           {
             "name": "provider",
-            "description": "Required `string` value serialized in the `provider` wire field."
+            "description": null
           },
           {
             "name": "sync_user_attributes",
-            "description": "Required `boolean` value serialized in the `sync_user_attributes` wire field."
+            "description": null
           },
           {
             "name": "allow_subdomains",
-            "description": "Optional `boolean` value serialized in the `allow_subdomains` wire field."
+            "description": null
           },
           {
             "name": "allow_idp_initiated",
-            "description": "Optional `boolean` value serialized in the `allow_idp_initiated` wire field."
+            "description": null
           },
           {
             "name": "disable_additional_identifications",
-            "description": "Optional `boolean` value serialized in the `disable_additional_identifications` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -84333,47 +84333,47 @@
       {
         "name": "SAMLAccountVerification",
         "kind": "model",
-        "description": "Required object value serialized in the `verification` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "SAMLConnection",
         "kind": "model",
-        "description": "Typed representation of the `SAMLConnection` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Required `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "domain",
-            "description": "Optional `string` value serialized in the `domain` wire field."
+            "description": null
           },
           {
             "name": "domains",
-            "description": "Optional array value serialized in the `domains` wire field."
+            "description": null
           },
           {
             "name": "idp_entity_id",
-            "description": "Required `string` value serialized in the `idp_entity_id` wire field."
+            "description": null
           },
           {
             "name": "idp_sso_url",
-            "description": "Required `string` value serialized in the `idp_sso_url` wire field."
+            "description": null
           },
           {
             "name": "idp_certificate",
-            "description": "Required `string` value serialized in the `idp_certificate` wire field."
+            "description": null
           },
           {
             "name": "idp_certificate_issued_at",
@@ -84389,63 +84389,63 @@
           },
           {
             "name": "idp_metadata_url",
-            "description": "Optional `string` value serialized in the `idp_metadata_url` wire field."
+            "description": null
           },
           {
             "name": "idp_metadata",
-            "description": "Optional `string` value serialized in the `idp_metadata` wire field."
+            "description": null
           },
           {
             "name": "acs_url",
-            "description": "Required `string` value serialized in the `acs_url` wire field."
+            "description": null
           },
           {
             "name": "sp_entity_id",
-            "description": "Required `string` value serialized in the `sp_entity_id` wire field."
+            "description": null
           },
           {
             "name": "sp_metadata_url",
-            "description": "Required `string` value serialized in the `sp_metadata_url` wire field."
+            "description": null
           },
           {
             "name": "organization_id",
-            "description": "Optional `string` value serialized in the `organization_id` wire field."
+            "description": null
           },
           {
             "name": "attribute_mapping",
-            "description": "Optional object value serialized in the `attribute_mapping` wire field."
+            "description": null
           },
           {
             "name": "active",
-            "description": "Required `boolean` value serialized in the `active` wire field."
+            "description": null
           },
           {
             "name": "provider",
-            "description": "Required `string` value serialized in the `provider` wire field."
+            "description": null
           },
           {
             "name": "user_count",
-            "description": "Required `integer` value serialized in the `user_count` wire field."
+            "description": null
           },
           {
             "name": "sync_user_attributes",
-            "description": "Required `boolean` value serialized in the `sync_user_attributes` wire field."
+            "description": null
           },
           {
             "name": "allow_subdomains",
-            "description": "Required `boolean` value serialized in the `allow_subdomains` wire field."
+            "description": null
           },
           {
             "name": "allow_idp_initiated",
-            "description": "Required `boolean` value serialized in the `allow_idp_initiated` wire field."
+            "description": null
           },
           {
             "name": "disable_additional_identifications",
-            "description": "Required `boolean` value serialized in the `disable_additional_identifications` wire field."
+            "description": null
           },
           {
             "name": "allow_organization_account_linking",
-            "description": "Required `boolean` value serialized in the `allow_organization_account_linking` wire field."
+            "description": null
           },
           {
             "name": "force_authn",
@@ -84457,7 +84457,7 @@
           },
           {
             "name": "enterprise_connection_id",
-            "description": "Optional `string` value serialized in the `enterprise_connection_id` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -84472,24 +84472,24 @@
       {
         "name": "SAMLConnectionAttributeMapping",
         "kind": "model",
-        "description": "Typed representation of the `SAMLConnectionAttributeMapping` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "user_id",
-            "description": "Required `string` value serialized in the `user_id` wire field."
+            "description": null
           },
           {
             "name": "email_address",
-            "description": "Required `string` value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "first_name",
-            "description": "Required `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Required `string` value serialized in the `last_name` wire field."
+            "description": null
           }
         ]
       },
@@ -84512,12 +84512,12 @@
       {
         "name": "SAMLConnections",
         "kind": "model",
-        "description": "Typed representation of the `SAMLConnections` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -84528,7 +84528,7 @@
       {
         "name": "SCIMDirectories",
         "kind": "model",
-        "description": "Typed representation of the `SCIMDirectories` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -84595,12 +84595,12 @@
       {
         "name": "SCIMDirectoryList",
         "kind": "model",
-        "description": "Typed representation of the `SCIMDirectoryList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -84648,7 +84648,7 @@
           },
           {
             "name": "role",
-            "description": "Optional object value serialized in the `role` wire field."
+            "description": null
           },
           {
             "name": "precedence",
@@ -84667,7 +84667,7 @@
       {
         "name": "SCIMGroupRoleMappingDeleted",
         "kind": "model",
-        "description": "Typed representation of the `SCIMGroupRoleMappingDeleted` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -84687,12 +84687,12 @@
       {
         "name": "SCIMGroupRoleMappingList",
         "kind": "model",
-        "description": "Typed representation of the `SCIMGroupRoleMappingList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -84703,7 +84703,7 @@
       {
         "name": "SCIMGroupRoleMappings",
         "kind": "model",
-        "description": "Typed representation of the `SCIMGroupRoleMappings` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -84719,15 +84719,15 @@
           },
           {
             "name": "directory_name",
-            "description": "Required `string` value serialized in the `directory_name` wire field."
+            "description": null
           },
           {
             "name": "provider",
-            "description": "Required `string` value serialized in the `provider` wire field."
+            "description": null
           },
           {
             "name": "enterprise_connection_id",
-            "description": "Required `string` value serialized in the `enterprise_connection_id` wire field."
+            "description": null
           },
           {
             "name": "groups",
@@ -84750,7 +84750,7 @@
       {
         "name": "Session",
         "kind": "model",
-        "description": "Typed representation of the `Session` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -84759,35 +84759,35 @@
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "user_id",
-            "description": "Required `string` value serialized in the `user_id` wire field."
+            "description": null
           },
           {
             "name": "client_id",
-            "description": "Required `string` value serialized in the `client_id` wire field."
+            "description": null
           },
           {
             "name": "actor",
-            "description": "Optional object value serialized in the `actor` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "last_active_organization_id",
-            "description": "Optional `string` value serialized in the `last_active_organization_id` wire field."
+            "description": null
           },
           {
             "name": "last_active_at",
-            "description": "Required `integer` value serialized in the `last_active_at` wire field."
+            "description": null
           },
           {
             "name": "latest_activity",
-            "description": "Optional object value serialized in the `latest_activity` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
@@ -84807,102 +84807,102 @@
           },
           {
             "name": "tasks",
-            "description": "Optional array value serialized in the `tasks` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SessionActivityResponse",
         "kind": "model",
-        "description": "Typed representation of the `SessionActivityResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required `string` value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "device_type",
-            "description": "Optional `string` value serialized in the `device_type` wire field."
+            "description": null
           },
           {
             "name": "is_mobile",
-            "description": "Required `boolean` value serialized in the `is_mobile` wire field."
+            "description": null
           },
           {
             "name": "browser_name",
-            "description": "Optional `string` value serialized in the `browser_name` wire field."
+            "description": null
           },
           {
             "name": "browser_version",
-            "description": "Optional `string` value serialized in the `browser_version` wire field."
+            "description": null
           },
           {
             "name": "ip_address",
-            "description": "Optional `string` value serialized in the `ip_address` wire field."
+            "description": null
           },
           {
             "name": "city",
-            "description": "Optional `string` value serialized in the `city` wire field."
+            "description": null
           },
           {
             "name": "country",
-            "description": "Optional `string` value serialized in the `country` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SessionRefresh",
         "kind": "model",
-        "description": "Typed representation of the `SessionRefresh` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "SessionTask",
         "kind": "model",
-        "description": "Typed representation of the `SessionTask` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "key",
-            "description": "Required `string` value serialized in the `key` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SignInToken",
         "kind": "model",
-        "description": "Typed representation of the `SignInToken` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "user_id",
-            "description": "Required `string` value serialized in the `user_id` wire field."
+            "description": null
           },
           {
             "name": "token",
-            "description": "Optional `string` value serialized in the `token` wire field."
+            "description": null
           },
           {
             "name": "url",
-            "description": "Optional `string` value serialized in the `url` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -84917,92 +84917,92 @@
       {
         "name": "SignUp",
         "kind": "model",
-        "description": "Typed representation of the `SignUp` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "required_fields",
-            "description": "Required array value serialized in the `required_fields` wire field."
+            "description": null
           },
           {
             "name": "optional_fields",
-            "description": "Required array value serialized in the `optional_fields` wire field."
+            "description": null
           },
           {
             "name": "missing_fields",
-            "description": "Required array value serialized in the `missing_fields` wire field."
+            "description": null
           },
           {
             "name": "unverified_fields",
-            "description": "Required array value serialized in the `unverified_fields` wire field."
+            "description": null
           },
           {
             "name": "verifications",
-            "description": "Required object value serialized in the `verifications` wire field."
+            "description": null
           },
           {
             "name": "username",
-            "description": "Required `string` value serialized in the `username` wire field."
+            "description": null
           },
           {
             "name": "email_address",
-            "description": "Required `string` value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "phone_number",
-            "description": "Required `string` value serialized in the `phone_number` wire field."
+            "description": null
           },
           {
             "name": "web3_wallet",
-            "description": "Required `string` value serialized in the `web3_wallet` wire field."
+            "description": null
           },
           {
             "name": "password_enabled",
-            "description": "Required `boolean` value serialized in the `password_enabled` wire field."
+            "description": null
           },
           {
             "name": "first_name",
-            "description": "Required `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Required `string` value serialized in the `last_name` wire field."
+            "description": null
           },
           {
             "name": "unsafe_metadata",
-            "description": "Optional object value serialized in the `unsafe_metadata` wire field."
+            "description": null
           },
           {
             "name": "public_metadata",
-            "description": "Optional object value serialized in the `public_metadata` wire field."
+            "description": null
           },
           {
             "name": "custom_action",
-            "description": "Required `boolean` value serialized in the `custom_action` wire field."
+            "description": null
           },
           {
             "name": "external_id",
-            "description": "Required `string` value serialized in the `external_id` wire field."
+            "description": null
           },
           {
             "name": "created_session_id",
-            "description": "Required `string` value serialized in the `created_session_id` wire field."
+            "description": null
           },
           {
             "name": "created_user_id",
-            "description": "Required `string` value serialized in the `created_user_id` wire field."
+            "description": null
           },
           {
             "name": "abandon_at",
@@ -85022,47 +85022,47 @@
           },
           {
             "name": "external_account",
-            "description": "Optional object value serialized in the `external_account` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SignUpVerification",
         "kind": "model",
-        "description": "Typed representation of the `SignUpVerification` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "next_action",
-            "description": "Optional enumerated value serialized in the `next_action` wire field."
+            "description": null
           },
           {
             "name": "supported_strategies",
-            "description": "Optional array value serialized in the `supported_strategies` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SignUpVerifications",
         "kind": "model",
-        "description": "Typed representation of the `SignUpVerifications` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "email_address",
-            "description": "Required object value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "phone_number",
-            "description": "Required object value serialized in the `phone_number` wire field."
+            "description": null
           },
           {
             "name": "web3_wallet",
-            "description": "Required object value serialized in the `web3_wallet` wire field."
+            "description": null
           },
           {
             "name": "external_account",
-            "description": "Required object value serialized in the `external_account` wire field."
+            "description": null
           }
         ]
       },
@@ -85074,27 +85074,27 @@
         "properties": [
           {
             "name": "first_name",
-            "description": "Required `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Required `string` value serialized in the `last_name` wire field."
+            "description": null
           },
           {
             "name": "image_url",
-            "description": "Optional `string` value serialized in the `image_url` wire field."
+            "description": null
           },
           {
             "name": "has_image",
-            "description": "Required `boolean` value serialized in the `has_image` wire field."
+            "description": null
           },
           {
             "name": "identifier",
-            "description": "Required `string` value serialized in the `identifier` wire field."
+            "description": null
           },
           {
             "name": "username",
-            "description": "Required `string` value serialized in the `username` wire field."
+            "description": null
           },
           {
             "name": "profile_image_url",
@@ -85110,7 +85110,7 @@
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "user_id",
@@ -85140,24 +85140,24 @@
       {
         "name": "SvixURL",
         "kind": "model",
-        "description": "Typed representation of the `SvixURL` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "svix_url",
-            "description": "Required `string` value serialized in the `svix_url` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Template",
         "kind": "model",
-        "description": "Typed representation of the `Template` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -85225,23 +85225,23 @@
           },
           {
             "name": "from_email_name",
-            "description": "Optional `string` value serialized in the `from_email_name` wire field."
+            "description": null
           },
           {
             "name": "reply_to_email_name",
-            "description": "Optional `string` value serialized in the `reply_to_email_name` wire field."
+            "description": null
           },
           {
             "name": "delivered_by_clerk",
-            "description": "Optional `boolean` value serialized in the `delivered_by_clerk` wire field."
+            "description": null
           },
           {
             "name": "enabled",
-            "description": "Optional `boolean` value serialized in the `enabled` wire field."
+            "description": null
           },
           {
             "name": "flagged_as_suspicious",
-            "description": "Optional `boolean` value serialized in the `flagged_as_suspicious` wire field."
+            "description": null
           },
           {
             "name": "updated_at",
@@ -85256,12 +85256,12 @@
       {
         "name": "TestingToken",
         "kind": "model",
-        "description": "Typed representation of the `TestingToken` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "token",
@@ -85286,7 +85286,7 @@
       {
         "name": "Token",
         "kind": "model",
-        "description": "Typed representation of the `Token` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -85302,7 +85302,7 @@
       {
         "name": "TotalCount",
         "kind": "model",
-        "description": "Typed representation of the `TotalCount` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -85311,14 +85311,14 @@
           },
           {
             "name": "total_count",
-            "description": "Required `int64`-formatted value serialized in the `total_count` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "TrustedDevice",
         "kind": "model",
-        "description": "Typed representation of the `TrustedDevice` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -85327,27 +85327,27 @@
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "platform",
-            "description": "Required enumerated value serialized in the `platform` wire field."
+            "description": null
           },
           {
             "name": "app_identifier",
-            "description": "Required `string` value serialized in the `app_identifier` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Optional `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "algorithm",
-            "description": "Required enumerated value serialized in the `algorithm` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -85370,12 +85370,12 @@
       {
         "name": "TrustedDeviceList",
         "kind": "model",
-        "description": "Typed representation of the `TrustedDeviceList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -85386,24 +85386,24 @@
       {
         "name": "UpdateApiKeyBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateApiKeyBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "UpdateApiKeyNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateApiKeyNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
@@ -85420,12 +85420,12 @@
       {
         "name": "User",
         "kind": "model",
-        "description": "Typed representation of the `User` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -85433,95 +85433,95 @@
           },
           {
             "name": "external_id",
-            "description": "Required `string` value serialized in the `external_id` wire field."
+            "description": null
           },
           {
             "name": "primary_email_address_id",
-            "description": "Required `string` value serialized in the `primary_email_address_id` wire field."
+            "description": null
           },
           {
             "name": "primary_phone_number_id",
-            "description": "Required `string` value serialized in the `primary_phone_number_id` wire field."
+            "description": null
           },
           {
             "name": "primary_web3_wallet_id",
-            "description": "Required `string` value serialized in the `primary_web3_wallet_id` wire field."
+            "description": null
           },
           {
             "name": "username",
-            "description": "Required `string` value serialized in the `username` wire field."
+            "description": null
           },
           {
             "name": "first_name",
-            "description": "Required `string` value serialized in the `first_name` wire field."
+            "description": null
           },
           {
             "name": "last_name",
-            "description": "Required `string` value serialized in the `last_name` wire field."
+            "description": null
           },
           {
             "name": "locale",
-            "description": "Optional `string` value serialized in the `locale` wire field."
+            "description": null
           },
           {
             "name": "timezone",
-            "description": "Optional `string` value serialized in the `timezone` wire field."
+            "description": null
           },
           {
             "name": "profile_image_url",
-            "description": "Optional `string` value serialized in the `profile_image_url` wire field."
+            "description": null
           },
           {
             "name": "image_url",
-            "description": "Optional `string` value serialized in the `image_url` wire field."
+            "description": null
           },
           {
             "name": "has_image",
-            "description": "Required `boolean` value serialized in the `has_image` wire field."
+            "description": null
           },
           {
             "name": "public_metadata",
-            "description": "Required object value serialized in the `public_metadata` wire field."
+            "description": null
           },
           {
             "name": "private_metadata",
-            "description": "Optional object value serialized in the `private_metadata` wire field."
+            "description": null
           },
           {
             "name": "unsafe_metadata",
-            "description": "Optional object value serialized in the `unsafe_metadata` wire field."
+            "description": null
           },
           {
             "name": "email_addresses",
-            "description": "Required array value serialized in the `email_addresses` wire field."
+            "description": null
           },
           {
             "name": "phone_numbers",
-            "description": "Required array value serialized in the `phone_numbers` wire field."
+            "description": null
           },
           {
             "name": "web3_wallets",
-            "description": "Required array value serialized in the `web3_wallets` wire field."
+            "description": null
           },
           {
             "name": "passkeys",
-            "description": "Required array value serialized in the `passkeys` wire field."
+            "description": null
           },
           {
             "name": "password_enabled",
-            "description": "Required `boolean` value serialized in the `password_enabled` wire field."
+            "description": null
           },
           {
             "name": "two_factor_enabled",
-            "description": "Required `boolean` value serialized in the `two_factor_enabled` wire field."
+            "description": null
           },
           {
             "name": "totp_enabled",
-            "description": "Required `boolean` value serialized in the `totp_enabled` wire field."
+            "description": null
           },
           {
             "name": "backup_code_enabled",
-            "description": "Required `boolean` value serialized in the `backup_code_enabled` wire field."
+            "description": null
           },
           {
             "name": "mfa_enabled_at",
@@ -85537,19 +85537,19 @@
           },
           {
             "name": "external_accounts",
-            "description": "Required array value serialized in the `external_accounts` wire field."
+            "description": null
           },
           {
             "name": "saml_accounts",
-            "description": "Required array value serialized in the `saml_accounts` wire field."
+            "description": null
           },
           {
             "name": "enterprise_accounts",
-            "description": "Required array value serialized in the `enterprise_accounts` wire field."
+            "description": null
           },
           {
             "name": "organization_memberships",
-            "description": "Optional array value serialized in the `organization_memberships` wire field."
+            "description": null
           },
           {
             "name": "last_sign_in_at",
@@ -85636,204 +85636,204 @@
       {
         "name": "VerificationAdmin",
         "kind": "model",
-        "description": "Typed representation of the `VerificationAdmin` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationEmailLink",
         "kind": "model",
-        "description": "Typed representation of the `VerificationEmailLink` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationFromOauth",
         "kind": "model",
-        "description": "Typed representation of the `VerificationFromOauth` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required `string` value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "error",
-            "description": "Optional object value serialized in the `error` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationGoogleOneTap",
         "kind": "model",
-        "description": "Typed representation of the `VerificationGoogleOneTap` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           },
           {
             "name": "error",
-            "description": "Optional object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationOauth",
         "kind": "model",
-        "description": "Typed representation of the `VerificationOauth` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required `string` value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "external_verification_redirect_url",
-            "description": "Optional `string` value serialized in the `external_verification_redirect_url` wire field."
+            "description": null
           },
           {
             "name": "error",
-            "description": "Optional object value serialized in the `error` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationOtp",
         "kind": "model",
-        "description": "Typed representation of the `VerificationOtp` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "channel",
@@ -85841,54 +85841,54 @@
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationPasskey",
         "kind": "model",
-        "description": "Typed representation of the `VerificationPasskey` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "nonce",
-            "description": "Optional enumerated value serialized in the `nonce` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Optional `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationResponse",
         "kind": "model",
-        "description": "Typed representation of the `VerificationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -85924,231 +85924,231 @@
       {
         "name": "VerificationSaml",
         "kind": "model",
-        "description": "Typed representation of the `VerificationSaml` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "external_verification_redirect_url",
-            "description": "Optional `string` value serialized in the `external_verification_redirect_url` wire field."
+            "description": null
           },
           {
             "name": "error",
-            "description": "Optional object value serialized in the `error` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Optional `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationScim",
         "kind": "model",
-        "description": "Typed representation of the `VerificationScim` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationTicket",
         "kind": "model",
-        "description": "Typed representation of the `VerificationTicket` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerificationWeb3",
         "kind": "model",
-        "description": "Typed representation of the `VerificationWeb3` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Optional enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "strategy",
-            "description": "Required enumerated value serialized in the `strategy` wire field."
+            "description": null
           },
           {
             "name": "nonce",
-            "description": "Optional `string` value serialized in the `nonce` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Optional `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "attempts",
-            "description": "Required `integer` value serialized in the `attempts` wire field."
+            "description": null
           },
           {
             "name": "expire_at",
-            "description": "Required `integer` value serialized in the `expire_at` wire field."
+            "description": null
           },
           {
             "name": "verified_at_client",
-            "description": "Optional `string` value serialized in the `verified_at_client` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerifyApiKeyBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `VerifyApiKeyBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerifyApiKeyNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `VerifyApiKeyNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerifyM2MTokenBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `VerifyM2MTokenBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerifyM2MTokenNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `VerifyM2MTokenNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerifyOAuthAccessTokenBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `VerifyOAuthAccessTokenBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerifyOAuthAccessTokenNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `VerifyOAuthAccessTokenNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "errors",
-            "description": "Required array value serialized in the `errors` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VerifyOAuthAccessTokenResponse",
         "kind": "model",
-        "description": "Typed representation of the `VerifyOAuthAccessTokenResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "WaitlistEntries",
         "kind": "model",
-        "description": "Typed representation of the `WaitlistEntries` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "data",
-            "description": "Required array value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "total_count",
@@ -86159,24 +86159,24 @@
       {
         "name": "WaitlistEntry",
         "kind": "model",
-        "description": "Typed representation of the `WaitlistEntry` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "object",
-            "description": "Required enumerated value serialized in the `object` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "email_address",
-            "description": "Required `email`-formatted value serialized in the `email_address` wire field."
+            "description": null
           },
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "is_locked",
@@ -86192,19 +86192,19 @@
           },
           {
             "name": "invitation",
-            "description": "Optional object value serialized in the `invitation` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Web3Wallet",
         "kind": "model",
-        "description": "Typed representation of the `Web3Wallet` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "id",
-            "description": "Optional `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "object",
@@ -86212,11 +86212,11 @@
           },
           {
             "name": "web3_wallet",
-            "description": "Required `string` value serialized in the `web3_wallet` wire field."
+            "description": null
           },
           {
             "name": "verification",
-            "description": "Required object value serialized in the `verification` wire field."
+            "description": null
           },
           {
             "name": "created_at",
@@ -86231,7 +86231,7 @@
       {
         "name": "Web3WalletVerification",
         "kind": "model",
-        "description": "Required object value serialized in the `verification` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       }

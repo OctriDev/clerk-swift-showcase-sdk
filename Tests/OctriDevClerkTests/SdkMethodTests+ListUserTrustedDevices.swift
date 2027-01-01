@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testListUserTrustedDevices() async throws {
         let client = try mockClient()
         let example = try MethodExample("ListUserTrustedDevices")
@@ -15,6 +16,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testListUserTrustedDevices403() async throws {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("ListUserTrustedDevices", "403")

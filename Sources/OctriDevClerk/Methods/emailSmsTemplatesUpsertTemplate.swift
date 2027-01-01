@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension EmailSmsTemplatesMethods {
-    public struct UpsertTemplateOptions: Codable {
+    public struct UpsertTemplateOptions: Codable, Sendable {
         public var templateType: UpsertTemplateTemplateType
         public var slug: String
         public var name: String?
@@ -61,6 +61,7 @@ extension EmailSmsTemplatesMethods {
     ///     local part is 'hello'. Applicable only to email templates.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func upsertTemplate(
         config: ClientConfig,
         options: UpsertTemplateOptions,

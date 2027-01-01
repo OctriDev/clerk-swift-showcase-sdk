@@ -3,14 +3,11 @@
 
 import Foundation
 
-// SSOBypass domain models
-
 public typealias SSOBypassAllowlistUsers = [SSOBypassAllowlistUser]
 
 /// A user who may verify an email code instead of reaching their identity provider when enterprise SSO is
 /// unreachable.
-public struct SSOBypassAllowlistUser: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct SSOBypassAllowlistUser: Codable, Sendable, SdkResource {
     public var object: SSOBypassAllowlistUserObject
     /// The allowlisted user, and the identifier the delete endpoint takes.
     public var userId: String
@@ -57,20 +54,14 @@ extension SSOBypassAllowlistUser {
 }
 
 /// The allowlisted user's public data.
-public struct SSOBypassAllowlistPublicUserData: Codable {
-    /// Required `string` value serialized in the `first_name` wire field.
+public struct SSOBypassAllowlistPublicUserData: Codable, Sendable {
     public var firstName: String?
-    /// Required `string` value serialized in the `last_name` wire field.
     public var lastName: String?
-    /// Required `boolean` value serialized in the `has_image` wire field.
     public var hasImage: Bool
-    /// Required `string` value serialized in the `identifier` wire field.
     public var identifier: String
-    /// Required `string` value serialized in the `username` wire field.
     public var username: String?
     /// Use `image_url` instead.
     public var profileImageUrl: String?
-    /// Optional `string` value serialized in the `image_url` wire field.
     public var imageUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -115,7 +106,6 @@ extension SSOBypassAllowlistPublicUserData {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct SSOBypassAllowlistUserObject: SdkOpenEnum {
     public let rawValue: String
 

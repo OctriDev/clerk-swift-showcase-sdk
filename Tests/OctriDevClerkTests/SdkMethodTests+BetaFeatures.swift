@@ -50,6 +50,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testUpdateProductionInstanceDomain() async throws {
         let client = try mockClient()
         _ = try await client.betaFeatures.updateProductionInstanceDomain(
@@ -58,6 +59,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testUpdateProductionInstanceDomain400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpdateProductionInstanceDomain", "400")

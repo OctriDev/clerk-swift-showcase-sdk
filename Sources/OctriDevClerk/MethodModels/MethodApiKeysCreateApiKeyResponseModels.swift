@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateApiKeyResponse: Codable {
+public struct CreateApiKeyResponse: Codable, Sendable {
     public var object: CreateApiKeyResponseObject
     /// - Example: "ak_3beecc9c60adb5f9b850e91a8ee1e992"
     public var id: String
@@ -152,7 +152,7 @@ public struct CreateApiKeyResponseObject: SdkOpenEnum {
     public static let apiKey: Self = "api_key"
 }
 
-public struct GetApiKeyResponse: Codable {
+public struct GetApiKeyResponse: Codable, Sendable {
     public var object: GetApiKeyResponseObject
     /// - Example: "ak_3beecc9c60adb5f9b850e91a8ee1e992"
     public var id: String
@@ -291,7 +291,7 @@ public struct GetApiKeyResponseObject: SdkOpenEnum {
     public static let apiKey: Self = "api_key"
 }
 
-public struct ListApiKeysResponseDataItem: Codable {
+public struct ListApiKeysResponseDataItem: Codable, Sendable {
     public var object: ListApiKeysResponseDataItemObject
     /// - Example: "ak_3beecc9c60adb5f9b850e91a8ee1e992"
     public var id: String

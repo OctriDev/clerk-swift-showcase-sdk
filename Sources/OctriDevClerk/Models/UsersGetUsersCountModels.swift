@@ -3,13 +3,9 @@
 
 import Foundation
 
-// Users domain models
-
-/// Typed representation of the `TotalCount` API schema.
-public struct TotalCount: Codable, SdkResource {
+public struct TotalCount: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: TotalCountObject
-    /// Required `int64`-formatted value serialized in the `total_count` wire field.
     public var totalCount: Int
     public var sdkResource = SdkResourceContext()
 

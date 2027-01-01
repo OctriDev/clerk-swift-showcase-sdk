@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension InstanceSettingsMethods {
-    public struct UpdateInstanceOptions: Codable {
+    public struct UpdateInstanceOptions: Codable, Sendable {
         public var testMode: Bool?
         public var hibp: Bool?
         public var supportEmail: String?

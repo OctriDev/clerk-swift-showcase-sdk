@@ -3,9 +3,7 @@
 
 import Foundation
 
-// OAuthAccessTokens domain models
-
-public indirect enum VerifyOAuthAccessTokenResponse {
+public indirect enum VerifyOAuthAccessTokenResponse: Sendable {
     case verifyOAuthAccessTokenResponseClerkIdpOauthAccessToken(VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken)
     case verifyOAuthAccessTokenResponseWithActive(VerifyOAuthAccessTokenResponseWithActive)
 }
@@ -14,9 +12,10 @@ extension VerifyOAuthAccessTokenResponse: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,16 +36,12 @@ extension VerifyOAuthAccessTokenResponse: Codable {
 }
 
 extension VerifyOAuthAccessTokenResponse {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken.self),
-           sdkKeepsEveryKey(value, of: raw) {
-            return .verifyOAuthAccessTokenResponseClerkIdpOauthAccessToken(value)
-        }
-        if let value = try? container.decode(VerifyOAuthAccessTokenResponseWithActive.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .verifyOAuthAccessTokenResponseWithActive(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken.self,
+            as: Self.verifyOAuthAccessTokenResponseClerkIdpOauthAccessToken
+        )
+        closest.offer(VerifyOAuthAccessTokenResponseWithActive.self, as: Self.verifyOAuthAccessTokenResponseWithActive)
     }
 }
 
@@ -66,9 +61,7 @@ extension VerifyOAuthAccessTokenResponse {
     }
 }
 
-/// Typed representation of the `VerifyOAuthAccessTokenBadRequestError` API schema.
-public struct VerifyOAuthAccessTokenBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct VerifyOAuthAccessTokenBadRequestError: Codable, Sendable {
     public var errors: [VerifyOAuthAccessTokenBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -87,7 +80,7 @@ extension VerifyOAuthAccessTokenBadRequestError {
     }
 }
 
-public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken: Codable {
+public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken: Codable, Sendable {
     /// - Example: "clerk_idp_oauth_access_token"
     public var object: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenObject
     /// - Example: "oat_0ef5a7a33d87ed87ee7954c845d80450"
@@ -114,8 +107,7 @@ public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken: Codable {
     /// The actor chain of an access token issued by an OAuth 2.0 Token Exchange (RFC 8693 section 4.1). Omitted for
     /// other access tokens.
     /// - Example:
-    /// {"iss":"https://clerk.example.com","sub":"client_2xhFjEI5X2qWRvtV13BzSj8H6Dk","act":{"iss":"https://clerk.ex
-    /// ample.com","sub":"client_3yiGkFJ6Y3rXSwuW24CaTk9I7El"}}
+    /// {"iss":"https://clerk.example.com","sub":"client_2xhFjEI5X2qWRvtV13BzSj8H6Dk","act":{"iss":"https://clerk.example.com","sub":"client_3yiGkFJ6Y3rXSwuW24CaTk9I7El"}}
     public var act: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct?
 
     enum CodingKeys: String, CodingKey {
@@ -190,7 +182,7 @@ extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessToken {
 
 /// The actor chain of an access token issued by an OAuth 2.0 Token Exchange (RFC 8693 section 4.1). Omitted for
 /// other access tokens.
-public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct: Codable {
+public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct: Codable, Sendable {
     public var sub: String
     public var iss: String?
     public var act: VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct?
@@ -221,15 +213,11 @@ extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenAct {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct VerifyOAuthAccessTokenBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct VerifyOAuthAccessTokenBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -255,15 +243,11 @@ extension VerifyOAuthAccessTokenBadRequestErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct VerifyOAuthAccessTokenNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct VerifyOAuthAccessTokenNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -289,7 +273,7 @@ extension VerifyOAuthAccessTokenNotFoundErrorErrorsItem {
     }
 }
 
-public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct: Codable {
+public struct VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct: Codable, Sendable {
     public var sub: String
     public var iss: String?
 
@@ -312,7 +296,7 @@ extension VerifyOAuthAccessTokenResponseClerkIdpOauthAccessTokenActAct {
     }
 }
 
-public struct VerifyOAuthAccessTokenResponseWithActive: Codable {
+public struct VerifyOAuthAccessTokenResponseWithActive: Codable, Sendable {
     /// Indicates that a JWT access token is not active (expired)
     public var active: Bool
 
@@ -332,9 +316,7 @@ extension VerifyOAuthAccessTokenResponseWithActive {
     }
 }
 
-/// Typed representation of the `VerifyOAuthAccessTokenNotFoundError` API schema.
-public struct VerifyOAuthAccessTokenNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct VerifyOAuthAccessTokenNotFoundError: Codable, Sendable {
     public var errors: [VerifyOAuthAccessTokenNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {

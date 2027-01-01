@@ -3,11 +3,7 @@
 
 import Foundation
 
-// OrganizationRoles domain models
-
-/// Typed representation of the `Roles` API schema.
-public struct Roles: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct Roles: Codable, Sendable, SdkResource {
     public var data: [Role]
     /// Total number of roles
     public var totalCount: Int

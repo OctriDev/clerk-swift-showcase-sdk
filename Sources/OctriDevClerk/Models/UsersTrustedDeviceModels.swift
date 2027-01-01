@@ -3,7 +3,129 @@
 
 import Foundation
 
-// Users domain models
+public struct TrustedDevice: Codable, Sendable, SdkResource {
+    /// String representing the object's type.
+    public var object: TrustedDeviceObject
+    public var id: String
+    public var platform: TrustedDevicePlatform
+    public var appIdentifier: String
+    public var algorithm: TrustedDeviceAlgorithm
+    public var status: TrustedDeviceStatus
+    /// Unix timestamp of creation in milliseconds.
+    public var createdAt: Int
+    /// Unix timestamp of the last update in milliseconds.
+    public var updatedAt: Int
+    public var name: String?
+    /// Unix timestamp of the last use in milliseconds.
+    public var lastUsedAt: Int?
+    /// Unix timestamp of revocation in milliseconds.
+    public var revokedAt: Int?
+    public var sdkResource = SdkResourceContext()
+
+    enum CodingKeys: String, CodingKey {
+        case object
+        case id
+        case platform
+        case appIdentifier = "app_identifier"
+        case algorithm
+        case status
+        case createdAt = "created_at"
+        case updatedAt = "updated_at"
+        case name
+        case lastUsedAt = "last_used_at"
+        case revokedAt = "revoked_at"
+    }
+
+    public init(
+        object: TrustedDeviceObject,
+        id: String,
+        platform: TrustedDevicePlatform,
+        appIdentifier: String,
+        algorithm: TrustedDeviceAlgorithm,
+        status: TrustedDeviceStatus,
+        createdAt: Int,
+        updatedAt: Int,
+        name: String? = nil,
+        lastUsedAt: Int? = nil,
+        revokedAt: Int? = nil
+    ) {
+        self.object = object
+        self.id = id
+        self.platform = platform
+        self.appIdentifier = appIdentifier
+        self.algorithm = algorithm
+        self.status = status
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+        self.name = name
+        self.lastUsedAt = lastUsedAt
+        self.revokedAt = revokedAt
+    }
+}
+
+extension TrustedDevice {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.object = try container.sdkDecodeRequired(.object)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.platform = try container.sdkDecodeRequired(.platform)
+        self.appIdentifier = try container.sdkDecodeRequired(.appIdentifier)
+        self.algorithm = try container.sdkDecodeRequired(.algorithm)
+        self.status = try container.sdkDecodeRequired(.status)
+        self.createdAt = try container.sdkDecodeRequired(.createdAt)
+        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+    }
+}
+
+public enum VerificationWeb3Object: String, CaseIterable, Codable, Sendable {
+    case verificationWeb3 = "verification_web3"
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+public struct BiometricCredentialStatus: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let active: Self = "active"
+    public static let revoked: Self = "revoked"
+}
+
+public struct VerificationOauthStatus: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let unverified: Self = "unverified"
+    public static let verified: Self = "verified"
+    public static let failed: Self = "failed"
+    public static let expired: Self = "expired"
+    public static let transferable: Self = "transferable"
+}
+
+/// String representing the object's type. Objects of the same type share the same value.
+public struct SAMLAccountObject: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let samlAccount: Self = "saml_account"
+}
 
 /// String representing the object's type.
 public struct BiometricCredentialObject: SdkOpenEnum {
@@ -14,8 +136,7 @@ public struct BiometricCredentialObject: SdkOpenEnum {
     public static let trustedDevice: Self = "trusted_device"
 }
 
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationPasskeyObject: String, CaseIterable, Codable {
+public enum VerificationPasskeyObject: String, CaseIterable, Codable, Sendable {
     case verificationPasskey = "verification_passkey"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -32,7 +153,6 @@ public enum VerificationPasskeyObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationGoogleOneTapStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -51,7 +171,6 @@ public struct Web3WalletObject: SdkOpenEnum {
     public static let web3Wallet: Self = "web3_wallet"
 }
 
-/// Required enumerated value serialized in the `algorithm` wire field.
 public struct BiometricCredentialAlgorithm: SdkOpenEnum {
     public let rawValue: String
 
@@ -60,7 +179,6 @@ public struct BiometricCredentialAlgorithm: SdkOpenEnum {
     public static let es256: Self = "ES256"
 }
 
-/// Required enumerated value serialized in the `strategy` wire field.
 public struct VerificationWeb3Strategy: SdkOpenEnum {
     public let rawValue: String
 
@@ -73,7 +191,6 @@ public struct VerificationWeb3Strategy: SdkOpenEnum {
     public static let web3SolanaSignature: Self = "web3_solana_signature"
 }
 
-/// Required enumerated value serialized in the `algorithm` wire field.
 public struct TrustedDeviceAlgorithm: SdkOpenEnum {
     public let rawValue: String
 
@@ -82,7 +199,6 @@ public struct TrustedDeviceAlgorithm: SdkOpenEnum {
     public static let es256: Self = "ES256"
 }
 
-/// Required enumerated value serialized in the `platform` wire field.
 public struct BiometricCredentialPlatform: SdkOpenEnum {
     public let rawValue: String
 
@@ -110,7 +226,6 @@ public struct UserObject: SdkOpenEnum {
     public static let user: Self = "user"
 }
 
-/// Required enumerated value serialized in the `strategy` wire field.
 public struct VerificationGoogleOneTapStrategy: SdkOpenEnum {
     public let rawValue: String
 
@@ -129,7 +244,6 @@ public struct EnterpriseAccountProtocol: SdkOpenEnum {
     public static let saml: Self = "saml"
 }
 
-/// Required enumerated value serialized in the `platform` wire field.
 public struct TrustedDevicePlatform: SdkOpenEnum {
     public let rawValue: String
 
@@ -157,7 +271,6 @@ public struct EnterpriseAccountObject: SdkOpenEnum {
     public static let enterpriseAccount: Self = "enterprise_account"
 }
 
-/// Optional enumerated value serialized in the `nonce` wire field.
 public struct VerificationPasskeyNonce: SdkOpenEnum {
     public let rawValue: String
 
@@ -166,7 +279,6 @@ public struct VerificationPasskeyNonce: SdkOpenEnum {
     public static let nonce: Self = "nonce"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationPasskeyStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -175,8 +287,7 @@ public struct VerificationPasskeyStatus: SdkOpenEnum {
     public static let verified: Self = "verified"
 }
 
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationOauthObject: String, CaseIterable, Codable {
+public enum VerificationOauthObject: String, CaseIterable, Codable, Sendable {
     case verificationOauth = "verification_oauth"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -193,7 +304,6 @@ public enum VerificationOauthObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationWeb3Status: SdkOpenEnum {
     public let rawValue: String
 
@@ -205,7 +315,6 @@ public struct VerificationWeb3Status: SdkOpenEnum {
     public static let expired: Self = "expired"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct TrustedDeviceStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -226,8 +335,7 @@ public struct ExternalAccountWithVerificationObject: SdkOpenEnum {
     public static let googleAccount: Self = "google_account"
 }
 
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationGoogleOneTapObject: String, CaseIterable, Codable {
+public enum VerificationGoogleOneTapObject: String, CaseIterable, Codable, Sendable {
     case verificationGoogleOneTap = "verification_google_one_tap"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -244,7 +352,6 @@ public enum VerificationGoogleOneTapObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `strategy` wire field.
 public struct VerificationPasskeyStrategy: SdkOpenEnum {
     public let rawValue: String
 

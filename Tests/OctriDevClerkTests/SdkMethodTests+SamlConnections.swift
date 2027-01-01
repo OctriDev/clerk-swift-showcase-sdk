@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testCreateSamlConnection() async throws {
         let client = try mockClient()
         let example = try MethodExample("CreateSAMLConnection")
@@ -30,6 +31,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testCreateSamlConnection402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("CreateSAMLConnection", "402")
@@ -55,6 +57,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testDeleteSamlConnection() async throws {
         let client = try mockClient()
         let example = try MethodExample("DeleteSAMLConnection")
@@ -64,6 +67,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testDeleteSamlConnection402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("DeleteSAMLConnection", "402")
@@ -74,6 +78,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testGetSamlConnection() async throws {
         let client = try mockClient()
         let example = try MethodExample("GetSAMLConnection")
@@ -83,6 +88,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testGetSamlConnection402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("GetSAMLConnection", "402")
@@ -93,6 +99,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testListSamlConnections() async throws {
         let client = try mockClient()
         let example = try MethodExample("ListSAMLConnections")
@@ -106,6 +113,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testListSamlConnections402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("ListSAMLConnections", "402")
@@ -120,6 +128,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testUpdateSamlConnection() async throws {
         let client = try mockClient()
         let example = try MethodExample("UpdateSAMLConnection")
@@ -151,6 +160,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testUpdateSamlConnection402() async throws {
         let client = try mockClient(answering: 402)
         let example = try MethodExample("UpdateSAMLConnection", "402")

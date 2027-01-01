@@ -3,10 +3,8 @@
 
 import Foundation
 
-// EnterpriseConnections domain models
-
 /// Present when the enterprise connection uses OIDC or EASIE
-public struct EnterpriseConnectionOauthConfig: Codable {
+public struct EnterpriseConnectionOauthConfig: Codable, Sendable {
     /// OAuth config ID
     public var id: String?
     /// Custom OIDC provider display name
@@ -95,7 +93,7 @@ extension EnterpriseConnectionOauthConfig {
 }
 
 /// Present when the enterprise connection uses SAML
-public struct EnterpriseConnectionSamlConnection: Codable {
+public struct EnterpriseConnectionSamlConnection: Codable, Sendable {
     /// SAML connection ID
     public var id: String?
     /// SAML connection display name
@@ -214,15 +212,12 @@ extension EnterpriseConnectionSamlConnection {
     }
 }
 
-/// Typed representation of the `EnterpriseConnection` API schema.
-public struct EnterpriseConnection: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct EnterpriseConnection: Codable, Sendable, SdkResource {
     public var object: EnterpriseConnectionObject
     /// The enterprise connection ID
     public var id: String
     /// The display name of the connection
     public var name: String
-    /// Required `string` value serialized in the `provider` wire field.
     public var provider: String
     /// Whether the enterprise connection is active
     public var active: Bool
@@ -232,7 +227,6 @@ public struct EnterpriseConnection: Codable, SdkResource {
     public var createdAt: Int
     /// Unix timestamp in milliseconds when the connection was last updated
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `logo_public_url` wire field.
     public var logoPublicUrl: String?
     /// Organization ID when the connection is linked to an organization
     public var organizationId: String?
@@ -328,8 +322,7 @@ extension EnterpriseConnection {
     }
 }
 
-/// Required object value serialized in the `idp_certificates[]` wire field.
-public struct EnterpriseConnectionSamlConnectionIdpCertificatesItem: Codable {
+public struct EnterpriseConnectionSamlConnectionIdpCertificatesItem: Codable, Sendable {
     /// The X.509 certificate, base64 DER without PEM armor
     public var certificate: String
     /// Unix timestamp (milliseconds) of the X.509 NotBefore
@@ -359,8 +352,7 @@ extension EnterpriseConnectionSamlConnectionIdpCertificatesItem {
     }
 }
 
-/// Required object value serialized in the `custom_attributes[]` wire field.
-public struct EnterpriseConnectionCustomAttributesItem: Codable {
+public struct EnterpriseConnectionCustomAttributesItem: Codable, Sendable {
     /// Display name for the custom attribute
     public var name: String
     /// Key used to store the attribute in the user's public/private/unsafe metadata
@@ -414,7 +406,7 @@ extension EnterpriseConnectionCustomAttributesItem {
 }
 
 /// Configuration for the login_hint sent to the IdP on SSO sign-in
-public struct EnterpriseConnectionSamlConnectionLoginHint: Codable {
+public struct EnterpriseConnectionSamlConnectionLoginHint: Codable, Sendable {
     /// Controls the login_hint sent to the IdP on SSO sign-in
     public var mode: EnterpriseConnectionSamlConnectionLoginHintMode
     /// The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute
@@ -439,7 +431,6 @@ extension EnterpriseConnectionSamlConnectionLoginHint {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct EnterpriseConnectionObject: SdkOpenEnum {
     public let rawValue: String
 

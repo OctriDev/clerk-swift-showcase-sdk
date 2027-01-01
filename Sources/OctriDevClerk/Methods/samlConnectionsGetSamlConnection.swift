@@ -15,6 +15,7 @@ extension SamlConnectionsMethods {
     ///   - samlConnectionId: The ID of the SAML Connection
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func getSamlConnection(
         config: ClientConfig,
         samlConnectionId: String,

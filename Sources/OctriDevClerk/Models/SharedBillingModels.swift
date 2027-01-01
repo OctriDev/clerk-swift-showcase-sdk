@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedBilling domain models
-
-/// Typed representation of the `BillingDiscountsResponse` API schema.
-public struct BillingDiscountsResponse: Codable {
+public struct BillingDiscountsResponse: Codable, Sendable {
     /// Proration details from passed subscription time
     public var proration: BillingProrationDiscountDetail?
     /// Total discounts applied
@@ -31,8 +28,7 @@ extension BillingDiscountsResponse {
     }
 }
 
-/// Typed representation of the `BillingProrationDiscountDetail` API schema.
-public struct BillingProrationDiscountDetail: Codable {
+public struct BillingProrationDiscountDetail: Codable, Sendable {
     /// Credit amount with formatting
     public var amount: CommerceMoneyResponse
     /// Number of days that have passed in the billing cycle

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// TestingTokens domain models
-
-/// Typed representation of the `TestingToken` API schema.
-public struct TestingToken: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct TestingToken: Codable, Sendable, SdkResource {
     public var object: TestingTokenObject
     /// The actual token. This value is meant to be passed in the `__clerk_testing_token` query parameter with
     /// requests to the Frontend API.
@@ -40,7 +36,6 @@ extension TestingToken {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct TestingTokenObject: SdkOpenEnum {
     public let rawValue: String
 

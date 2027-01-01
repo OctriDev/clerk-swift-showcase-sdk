@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DirectoriesNamespace {
+public final class DirectoriesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns a list of all directories for the instance.
+    /// Returns a list of all directories for the instance.
     public func list(
         limit: Int? = nil,
         offset: Int? = nil,
@@ -27,9 +27,9 @@ public class DirectoriesNamespace {
         )
     }
 
-/// Creates a directory for provisioning users from an identity provider and associates it with an enterprise
-/// connection. Supply `enterprise_connection_id` and `provider`; optionally include a name and group-to-role mappings
-/// to create with the directory. The response includes the directory configuration and its API key.
+    /// Creates a directory for provisioning users from an identity provider and associates it with an enterprise
+    /// connection. Supply `enterprise_connection_id` and `provider`; optionally include a name and group-to-role
+    /// mappings to create with the directory. The response includes the directory configuration and its API key.
     ///
     /// Create a new directory for the instance.
     public func create(
@@ -49,8 +49,8 @@ public class DirectoriesNamespace {
         )
     }
 
-/// Retrieves the configuration for a directory used to provision users from an identity provider. Use `directory_id` to
-/// identify the directory whose details you need.
+    /// Retrieves the configuration for a directory used to provision users from an identity provider. Use
+    /// `directory_id` to identify the directory whose details you need.
     ///
     /// Returns the details of a directory.
     public func get(directoryId: String, requestOptions: RequestOptions? = nil) async throws -> Directory {
@@ -61,9 +61,9 @@ public class DirectoriesNamespace {
         )
     }
 
-/// Updates configurable properties of a directory used to provision users from an identity provider. Supply only the
-/// fields you want to change; `attribute_mapping` entries are merged into the existing mapping, and a key set to `null`
-/// is removed.
+    /// Updates configurable properties of a directory used to provision users from an identity provider. Supply only
+    /// the fields you want to change; `attribute_mapping` entries are merged into the existing mapping, and a key set
+    /// to `null` is removed.
     ///
     /// Updates a directory.
     public func update(
@@ -87,8 +87,8 @@ public class DirectoriesNamespace {
         )
     }
 
-/// Deletes a directory and stops provisioning for it. Provisioning requests authenticated with the directory's API key
-/// are rejected afterwards.
+    /// Deletes a directory and stops provisioning for it. Provisioning requests authenticated with the directory's API
+    /// key are rejected afterwards.
     public func delete(directoryId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
         return try await DirectoriesMethods.deleteDirectory(
             config: config,
@@ -97,9 +97,9 @@ public class DirectoriesNamespace {
         )
     }
 
-/// Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to obtain the
-/// key after creation, so make sure to update it in your identity provider. The previous key remains valid for a short
-/// grace period before it expires.
+    /// Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to obtain
+    /// the key after creation, so make sure to update it in your identity provider. The previous key remains valid for
+    /// a short grace period before it expires.
     public func rotateApiKey(directoryId: String, requestOptions: RequestOptions? = nil) async throws -> Directory {
         return try await DirectoriesMethods.rotateDirectoryApiKey(
             config: config,
@@ -108,7 +108,7 @@ public class DirectoriesNamespace {
         )
     }
 
-/// Returns the list of directory group to organization role mappings for a directory, ordered by precedence.
+    /// Returns the list of directory group to organization role mappings for a directory, ordered by precedence.
     public func listGroupRoleMappings(
         directoryId: String,
         requestOptions: RequestOptions? = nil
@@ -120,8 +120,8 @@ public class DirectoriesNamespace {
         )
     }
 
-/// Creates a new directory group to organization role mapping for a directory. Mappings can be created while group role
-/// mapping is disabled on the directory, but they only take effect once it is enabled.
+    /// Creates a new directory group to organization role mapping for a directory. Mappings can be created while group
+    /// role mapping is disabled on the directory, but they only take effect once it is enabled.
     public func createGroupRoleMapping(
         directoryId: String,
         roleId: String,
@@ -143,10 +143,10 @@ public class DirectoriesNamespace {
 }
 
 extension DirectoriesNamespace {
-/// Replaces the entire set of directory group role mappings for a directory. The position of each item in the
-/// `mappings` array determines its precedence (the first item gets precedence 1). Passing an empty array removes all
-/// mappings. Mappings can be replaced while group role mapping is disabled on the directory, but they only take effect
-/// once it is enabled.
+    /// Replaces the entire set of directory group role mappings for a directory. The position of each item in the
+    /// `mappings` array determines its precedence (the first item gets precedence 1). Passing an empty array removes
+    /// all mappings. Mappings can be replaced while group role mapping is disabled on the directory, but they only take
+    /// effect once it is enabled.
     public func replaceGroupRoleMappings(
         directoryId: String,
         mappings: [ReplaceDirectoryGroupRoleMappingsRequestBodyMappingsItem],
@@ -160,8 +160,8 @@ extension DirectoriesNamespace {
         )
     }
 
-/// Deletes a single directory group role mapping. Mappings can be deleted while group role mapping is disabled on the
-/// directory, but the change only takes effect once it is enabled.
+    /// Deletes a single directory group role mapping. Mappings can be deleted while group role mapping is disabled on
+    /// the directory, but the change only takes effect once it is enabled.
     public func deleteGroupRoleMapping(
         directoryId: String,
         mappingId: String,

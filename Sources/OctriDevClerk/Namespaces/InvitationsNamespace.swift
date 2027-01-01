@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class InvitationsNamespace {
+public final class InvitationsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a new invitation for the given email address and sends the invitation email. Keep in mind that you cannot
-/// create an invitation if there is already one for the given email address. Also, trying to create an invitation for
-/// an email address that already exists in your application will result to an error.
+    /// Creates a new invitation for the given email address and sends the invitation email. Keep in mind that you
+    /// cannot create an invitation if there is already one for the given email address. Also, trying to create an
+    /// invitation for an email address that already exists in your application will result to an error.
     public func create(
         emailAddress: String,
         publicMetadata: [String: JSONValue]? = nil,
@@ -39,7 +39,7 @@ public class InvitationsNamespace {
         )
     }
 
-/// Returns all non-revoked invitations for your application, sorted by creation date
+    /// Returns all non-revoked invitations for your application, sorted by creation date
     public func list(
         status: ListInvitationsStatus? = nil,
         query: String? = nil,
@@ -61,9 +61,9 @@ public class InvitationsNamespace {
         )
     }
 
-/// Creates multiple invitations for the supplied email addresses. Include an `email_address` in each item; set
-/// `ignore_existing` to allow an existing invitation, but you cannot invite an address associated with an existing
-/// user. Send at most 10 invitations per request, and use `notify` to control whether invitation emails are sent.
+    /// Creates multiple invitations for the supplied email addresses. Include an `email_address` in each item; set
+    /// `ignore_existing` to allow an existing invitation, but you cannot invite an address associated with an existing
+    /// user. Send at most 10 invitations per request, and use `notify` to control whether invitation emails are sent.
     ///
     /// Use this API operation to create multiple invitations for the provided email addresses. You can choose to send
     /// the invitations as emails by setting the `notify` parameter to `true`. There cannot be an existing invitation
@@ -82,10 +82,10 @@ public class InvitationsNamespace {
         )
     }
 
-/// Permanently deletes the given invitation and the copies of the invitation email Clerk stored for its recipient.
-/// Unlike revoking, deleting removes the invitation record itself, which helps honor a data erasure request from
-/// someone who was invited but never signed up. Other records that contain the same email address, such as users or
-/// organization invitations, are not affected. Invitations of any status can be deleted.
+    /// Permanently deletes the given invitation and the copies of the invitation email Clerk stored for its recipient.
+    /// Unlike revoking, deleting removes the invitation record itself, which helps honor a data erasure request from
+    /// someone who was invited but never signed up. Other records that contain the same email address, such as users or
+    /// organization invitations, are not affected. Invitations of any status can be deleted.
     public func delete(invitationId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
         return try await InvitationsMethods.deleteInvitation(
             config: config,
@@ -94,9 +94,9 @@ public class InvitationsNamespace {
         )
     }
 
-/// Revokes the given invitation. Revoking an invitation will prevent the user from using the invitation link that was
-/// sent to them. However, it doesn't prevent the user from signing up if they follow the sign up flow. Only active
-/// (i.e. non-revoked) invitations can be revoked.
+    /// Revokes the given invitation. Revoking an invitation will prevent the user from using the invitation link that
+    /// was sent to them. However, it doesn't prevent the user from signing up if they follow the sign up flow. Only
+    /// active (i.e. non-revoked) invitations can be revoked.
     public func revoke(invitationId: String, requestOptions: RequestOptions? = nil) async throws -> InvitationRevoked {
         return try await InvitationsMethods.revokeInvitation(
             config: config,

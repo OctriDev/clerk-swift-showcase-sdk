@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrganizationDomainsMethods {
-    public struct ListAllOrganizationDomainsOptions: Codable {
+    public struct ListAllOrganizationDomainsOptions: Codable, Sendable {
         public var organizationId: String?
         public var verified: ListAllOrganizationDomainsVerified?
         public var enrollmentMode: [ListAllOrganizationDomainsEnrollmentMode]?

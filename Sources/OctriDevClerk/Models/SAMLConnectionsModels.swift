@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SAMLConnections domain models
-
-/// Required object value serialized in the `idp_certificates[]` wire field.
-public struct SAMLConnectionIdpCertificatesItem: Codable {
+public struct SAMLConnectionIdpCertificatesItem: Codable, Sendable {
     /// The X.509 certificate, base64 DER without PEM armor
     public var certificate: String
     /// Unix timestamp (milliseconds) of the X.509 NotBefore
@@ -36,9 +33,7 @@ extension SAMLConnectionIdpCertificatesItem {
     }
 }
 
-/// Typed representation of the `SAMLConnections` API schema.
-public struct SAMLConnections: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct SAMLConnections: Codable, Sendable, SdkResource {
     public var data: [SAMLConnection]
     /// Total number of SAML Connections
     public var totalCount: Int
@@ -63,15 +58,10 @@ extension SAMLConnections {
     }
 }
 
-/// Typed representation of the `SAMLConnectionAttributeMapping` API schema.
-public struct SAMLConnectionAttributeMapping: Codable {
-    /// Required `string` value serialized in the `user_id` wire field.
+public struct SAMLConnectionAttributeMapping: Codable, Sendable {
     public var userId: String
-    /// Required `string` value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Required `string` value serialized in the `first_name` wire field.
     public var firstName: String
-    /// Required `string` value serialized in the `last_name` wire field.
     public var lastName: String
 
     enum CodingKeys: String, CodingKey {
@@ -99,19 +89,12 @@ extension SAMLConnectionAttributeMapping {
     }
 }
 
-/// Typed representation of the `SAMLConnection` API schema.
-public struct SAMLConnection: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct SAMLConnection: Codable, Sendable, SdkResource {
     public var object: SAMLConnectionObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `idp_entity_id` wire field.
     public var idpEntityId: String?
-    /// Required `string` value serialized in the `idp_sso_url` wire field.
     public var idpSsoUrl: String?
-    /// Required `string` value serialized in the `idp_certificate` wire field.
     public var idpCertificate: String?
     /// Unix timestamp (milliseconds) of the start of the IdP certificate validity window (X.509 NotBefore). Null
     /// when no certificate is configured.
@@ -122,27 +105,16 @@ public struct SAMLConnection: Codable, SdkResource {
     /// Every IdP signing certificate the connection trusts, primary first. A SAML response verifies against any of
     /// them.
     public var idpCertificates: [SAMLConnectionIdpCertificatesItem]
-    /// Required `string` value serialized in the `acs_url` wire field.
     public var acsUrl: String
-    /// Required `string` value serialized in the `sp_entity_id` wire field.
     public var spEntityId: String
-    /// Required `string` value serialized in the `sp_metadata_url` wire field.
     public var spMetadataUrl: String
-    /// Required `boolean` value serialized in the `active` wire field.
     public var active: Bool
-    /// Required `string` value serialized in the `provider` wire field.
     public var provider: String
-    /// Required `integer` value serialized in the `user_count` wire field.
     public var userCount: Int
-    /// Required `boolean` value serialized in the `sync_user_attributes` wire field.
     public var syncUserAttributes: Bool
-    /// Required `boolean` value serialized in the `allow_subdomains` wire field.
     public var allowSubdomains: Bool
-    /// Required `boolean` value serialized in the `allow_idp_initiated` wire field.
     public var allowIdpInitiated: Bool
-    /// Required `boolean` value serialized in the `disable_additional_identifications` wire field.
     public var disableAdditionalIdentifications: Bool
-    /// Required `boolean` value serialized in the `allow_organization_account_linking` wire field.
     public var allowOrganizationAccountLinking: Bool
     /// Enable or deactivate ForceAuthn
     public var forceAuthn: Bool
@@ -152,19 +124,12 @@ public struct SAMLConnection: Codable, SdkResource {
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `domain` wire field.
     public var domain: String?
-    /// Optional array value serialized in the `domains` wire field.
     public var domains: [String]?
-    /// Optional `string` value serialized in the `idp_metadata_url` wire field.
     public var idpMetadataUrl: String?
-    /// Optional `string` value serialized in the `idp_metadata` wire field.
     public var idpMetadata: String?
-    /// Optional `string` value serialized in the `organization_id` wire field.
     public var organizationId: String?
-    /// Optional object value serialized in the `attribute_mapping` wire field.
     public var attributeMapping: SAMLConnectionAttributeMapping?
-    /// Optional `string` value serialized in the `enterprise_connection_id` wire field.
     public var enterpriseConnectionId: String?
     public var sdkResource = SdkResourceContext()
 
@@ -307,7 +272,7 @@ extension SAMLConnection {
 }
 
 /// Configuration for the login_hint sent to the IdP on SSO sign-in
-public struct SAMLConnectionLoginHint: Codable {
+public struct SAMLConnectionLoginHint: Codable, Sendable {
     /// Controls the login_hint sent to the IdP on SSO sign-in
     public var mode: SAMLConnectionLoginHintMode
     /// The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute
@@ -332,7 +297,6 @@ extension SAMLConnectionLoginHint {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct SAMLConnectionObject: SdkOpenEnum {
     public let rawValue: String
 

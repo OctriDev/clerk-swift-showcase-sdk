@@ -3,11 +3,7 @@
 
 import Foundation
 
-// EnterpriseConnections domain models
-
-/// Typed representation of the `EnterpriseConnections` API schema.
-public struct EnterpriseConnections: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct EnterpriseConnections: Codable, Sendable, SdkResource {
     public var data: [EnterpriseConnection]
     /// Total number of enterprise connections
     public var totalCount: Int

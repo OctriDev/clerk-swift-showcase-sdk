@@ -10,7 +10,7 @@ import Foundation
 public enum OrganizationsMethods {}
 
 extension OrganizationsMethods {
-    public struct ListOrganizationsOptions: Codable {
+    public struct ListOrganizationsOptions: Codable, Sendable {
         public var includeMembersCount: Bool?
         public var includeMissingMemberWithElevatedPermissions: Bool?
         public var query: String?

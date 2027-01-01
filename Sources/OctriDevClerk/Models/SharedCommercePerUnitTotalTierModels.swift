@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedCommerce domain models
-
-/// Typed representation of the `CommercePerUnitTotalTier` API schema.
-public struct CommercePerUnitTotalTier: Codable {
+public struct CommercePerUnitTotalTier: Codable, Sendable {
     /// Price charged per block in this tier.
     public var feePerBlock: CommerceMoneyResponse
     /// Total charge for this tier.
@@ -36,8 +33,7 @@ extension CommercePerUnitTotalTier {
     }
 }
 
-/// Typed representation of the `CommerceCreditLedgerResponse` API schema.
-public struct CommerceCreditLedgerResponse: Codable, SdkResource {
+public struct CommerceCreditLedgerResponse: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always "commerce_credit_ledger".
     public var object: String
     /// Unique identifier for the ledger entry.
@@ -104,19 +100,12 @@ extension CommerceCreditLedgerResponse {
     }
 }
 
-/// Typed representation of the `CommerceTotalsResponse2` API schema.
-public struct CommerceTotalsResponse2: Codable {
-    /// Required object value serialized in the `subtotal` wire field.
+public struct CommerceTotalsResponse2: Codable, Sendable {
     public var subtotal: CommerceMoneyResponse
-    /// Required object value serialized in the `base_fee` wire field.
     public var baseFee: CommerceMoneyResponse
-    /// Required object value serialized in the `tax_total` wire field.
     public var taxTotal: CommerceMoneyResponse
-    /// Required object value serialized in the `grand_total` wire field.
     public var grandTotal: CommerceMoneyResponse
-    /// Optional array value serialized in the `per_unit_totals` wire field.
     public var perUnitTotals: [CommercePerUnitTotal2]?
-    /// Optional object value serialized in the `credits` wire field.
     public var credits: CommerceCreditsResponse?
     /// Information about the discounts applied to the payment
     public var discounts: BillingDiscountsResponse?
@@ -163,15 +152,10 @@ extension CommerceTotalsResponse2 {
     }
 }
 
-/// Typed representation of the `CommerceProrationCreditDetailResponse` API schema.
-public struct CommerceProrationCreditDetailResponse: Codable {
-    /// Required object value serialized in the `amount` wire field.
+public struct CommerceProrationCreditDetailResponse: Codable, Sendable {
     public var amount: CommerceMoneyResponse
-    /// Required `int64`-formatted value serialized in the `cycle_days_remaining` wire field.
     public var cycleDaysRemaining: Int
-    /// Required `int64`-formatted value serialized in the `cycle_days_total` wire field.
     public var cycleDaysTotal: Int
-    /// Required `double`-formatted value serialized in the `cycle_remaining_percent` wire field.
     public var cycleRemainingPercent: Double
 
     enum CodingKeys: String, CodingKey {

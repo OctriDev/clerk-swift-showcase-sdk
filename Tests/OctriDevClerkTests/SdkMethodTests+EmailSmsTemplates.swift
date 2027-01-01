@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testGetTemplate() async throws {
         let client = try mockClient()
         let example = try MethodExample("GetTemplate")
@@ -16,6 +17,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testGetTemplate400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetTemplate", "400")
@@ -27,6 +29,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testGetTemplateList() async throws {
         let client = try mockClient()
         let example = try MethodExample("GetTemplateList")
@@ -39,6 +42,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testGetTemplateList400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("GetTemplateList", "400")
@@ -52,6 +56,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testPreviewTemplate() async throws {
         let client = try mockClient()
         let example = try MethodExample("PreviewTemplate")
@@ -66,6 +71,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testPreviewTemplate400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("PreviewTemplate", "400")
@@ -81,6 +87,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRevertTemplate() async throws {
         let client = try mockClient()
         let example = try MethodExample("RevertTemplate")
@@ -91,6 +98,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRevertTemplate400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("RevertTemplate", "400")
@@ -102,6 +110,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testToggleTemplateDelivery() async throws {
         let client = try mockClient()
         let example = try MethodExample("ToggleTemplateDelivery")
@@ -113,6 +122,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testToggleTemplateDelivery400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("ToggleTemplateDelivery", "400")
@@ -125,6 +135,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testUpsertTemplate() async throws {
         let client = try mockClient()
         let example = try MethodExample("UpsertTemplate")
@@ -144,6 +155,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testUpsertTemplate400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("UpsertTemplate", "400")

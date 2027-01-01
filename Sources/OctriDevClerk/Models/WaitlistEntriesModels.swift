@@ -3,17 +3,10 @@
 
 import Foundation
 
-// WaitlistEntries domain models
-
-/// Typed representation of the `WaitlistEntry` API schema.
-public struct WaitlistEntry: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct WaitlistEntry: Codable, Sendable, SdkResource {
     public var object: WaitlistEntryObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `email`-formatted value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Required enumerated value serialized in the `status` wire field.
     /// - Example: "pending"
     public var status: WaitlistEntryStatus
     /// Unix timestamp of creation.
@@ -23,7 +16,6 @@ public struct WaitlistEntry: Codable, SdkResource {
     /// Indicates if the waitlist entry is locked. Locked entries are being processed in a batch action and are
     /// unavailable for other actions.
     public var isLocked: Bool?
-    /// Optional object value serialized in the `invitation` wire field.
     public var invitation: Invitation?
     public var sdkResource = SdkResourceContext()
 
@@ -75,9 +67,7 @@ extension WaitlistEntry {
     }
 }
 
-/// Typed representation of the `WaitlistEntries` API schema.
-public struct WaitlistEntries: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct WaitlistEntries: Codable, Sendable, SdkResource {
     public var data: [WaitlistEntry]
     /// Total number of waitlist entries
     public var totalCount: Int
@@ -113,7 +103,6 @@ public struct ListWaitlistEntriesStatus: SdkOpenEnum {
     public static let rejected: Self = "rejected"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct WaitlistEntryStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -125,7 +114,6 @@ public struct WaitlistEntryStatus: SdkOpenEnum {
     public static let completed: Self = "completed"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct WaitlistEntryObject: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `PaginatedCommerceSubscriptionItemResponse` API schema.
-public struct PaginatedCommerceSubscriptionItemResponse: Codable, SdkResource {
+public struct PaginatedCommerceSubscriptionItemResponse: Codable, Sendable, SdkResource {
     /// Array of subscription items.
     public var data: [CommerceSubscriptionItem]
     /// Total number of subscription items.

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// RoleSets domain models
-
-/// Typed representation of the `RoleSets` API schema.
-public struct RoleSets: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct RoleSets: Codable, Sendable, SdkResource {
     public var data: [RoleSet]
     /// Total number of role sets
     public var totalCount: Int
@@ -33,8 +29,7 @@ extension RoleSets {
 }
 
 /// Information about an ongoing role set migration
-public struct RoleSetMigration: Codable {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct RoleSetMigration: Codable, Sendable {
     public var object: RoleSetMigrationObject
     /// The unique identifier of the migration
     public var id: String
@@ -134,8 +129,7 @@ extension RoleSetMigration {
 }
 
 /// A role within a role set
-public struct RoleSetItem: Codable {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct RoleSetItem: Codable, Sendable {
     public var object: RoleSetItemObject
     /// The unique identifier of the role
     public var id: String
@@ -205,8 +199,7 @@ extension RoleSetItem {
 }
 
 /// A role set defines a collection of roles that can be assigned to organization members
-public struct RoleSet: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct RoleSet: Codable, Sendable, SdkResource {
     public var object: RoleSetObject
     /// The unique identifier of the role set
     public var id: String
@@ -294,7 +287,6 @@ extension RoleSet {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct RoleSetObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -303,7 +295,6 @@ public struct RoleSetObject: SdkOpenEnum {
     public static let roleSet: Self = "role_set"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct RoleSetItemObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -312,7 +303,6 @@ public struct RoleSetItemObject: SdkOpenEnum {
     public static let roleSetItem: Self = "role_set_item"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct RoleSetMigrationObject: SdkOpenEnum {
     public let rawValue: String
 

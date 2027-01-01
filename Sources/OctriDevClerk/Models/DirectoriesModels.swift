@@ -3,15 +3,11 @@
 
 import Foundation
 
-// Directories domain models
-
 public typealias Directories = [Directory]
 
 public typealias DirectoryGroupRoleMappings = [DirectoryGroupRoleMapping]
 
-/// Typed representation of the `DirectoryList` API schema.
-public struct DirectoryList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct DirectoryList: Codable, Sendable, SdkResource {
     public var data: Directories
     /// Total number of directories.
     public var totalCount: Int
@@ -37,7 +33,7 @@ extension DirectoryList {
 }
 
 /// A directory configuration for provisioning users from an identity provider.
-public struct Directory: Codable, SdkResource {
+public struct Directory: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always "directory".
     public var object: DirectoryObject
     /// Unique identifier for the directory.
@@ -134,9 +130,7 @@ extension Directory {
     }
 }
 
-/// Typed representation of the `DirectoryGroupRoleMappingList` API schema.
-public struct DirectoryGroupRoleMappingList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct DirectoryGroupRoleMappingList: Codable, Sendable, SdkResource {
     public var data: DirectoryGroupRoleMappings
     /// Total number of directory group role mappings in the directory.
     public var totalCount: Int
@@ -163,7 +157,7 @@ extension DirectoryGroupRoleMappingList {
 
 /// A mapping from a directory group to an organization role. Members of the group are assigned the role; the
 /// lowest-precedence match wins when a user belongs to multiple mapped groups.
-public struct DirectoryGroupRoleMapping: Codable, SdkResource {
+public struct DirectoryGroupRoleMapping: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always "directory_group_role_mapping".
     public var object: DirectoryGroupRoleMappingObject
     /// Unique identifier for the directory group role mapping.
@@ -186,7 +180,6 @@ public struct DirectoryGroupRoleMapping: Codable, SdkResource {
     public var createdAt: Int
     /// Unix timestamp (milliseconds) of when the mapping was last updated.
     public var updatedAt: Int
-    /// Optional object value serialized in the `role` wire field.
     public var role: Role?
     public var sdkResource = SdkResourceContext()
 
@@ -252,8 +245,7 @@ extension DirectoryGroupRoleMapping {
     }
 }
 
-/// Required object value serialized in the `custom_attributes[]` wire field.
-public struct DirectoryCustomAttributesItem: Codable {
+public struct DirectoryCustomAttributesItem: Codable, Sendable {
     /// Display name for the custom attribute
     public var name: String?
     /// Key used to store the attribute in the user's public/private/unsafe metadata
@@ -306,8 +298,7 @@ extension DirectoryCustomAttributesItem {
     }
 }
 
-/// Typed representation of the `DirectoryGroupRoleMappingDeleted` API schema.
-public struct DirectoryGroupRoleMappingDeleted: Codable, SdkResource {
+public struct DirectoryGroupRoleMappingDeleted: Codable, Sendable, SdkResource {
     /// String representing the object's type.
     public var object: DirectoryGroupRoleMappingDeletedObject
     /// The ID of the deleted directory group role mapping.

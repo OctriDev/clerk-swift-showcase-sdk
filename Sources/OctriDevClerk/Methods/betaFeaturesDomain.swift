@@ -22,6 +22,7 @@ extension BetaFeaturesMethods {
     ///   - isSecondary: Whether the domain is a secondary app.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func updateProductionInstanceDomain(
         config: ClientConfig,
         homeUrl: String? = nil,

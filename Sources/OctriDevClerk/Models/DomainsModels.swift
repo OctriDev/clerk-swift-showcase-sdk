@@ -3,19 +3,12 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `DNSTarget` API schema.
-public struct DNSTarget: Codable {
-    /// Required `string` value serialized in the `host` wire field.
+public struct DNSTarget: Codable, Sendable {
     public var host: String
-    /// Required `string` value serialized in the `value` wire field.
     public var value: String
-    /// Required enumerated value serialized in the `record_type` wire field.
     public var recordType: DNSTargetRecordType
     /// Denotes whether this DNS target is required to be set in order for the domain to be considered deployed.
     public var required: Bool
-    /// Optional enumerated value serialized in the `automation_disposition` wire field.
     public var automationDisposition: DNSTargetAutomationDisposition?
 
     enum CodingKeys: String, CodingKey {
@@ -52,11 +45,8 @@ extension DNSTarget {
     }
 }
 
-/// Typed representation of the `CNameTarget` API schema.
-public struct CNameTarget: Codable {
-    /// Required `string` value serialized in the `host` wire field.
+public struct CNameTarget: Codable, Sendable {
     public var host: String
-    /// Required `string` value serialized in the `value` wire field.
     public var value: String
     /// Denotes whether this CNAME target is required to be set in order for the domain to be considered deployed.
     public var required: Bool
@@ -83,9 +73,7 @@ extension CNameTarget {
     }
 }
 
-/// Typed representation of the `Domains` API schema.
-public struct Domains: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct Domains: Codable, Sendable, SdkResource {
     public var data: [Domain]
     /// Total number of domains
     public var totalCount: Int
@@ -110,23 +98,15 @@ extension Domains {
     }
 }
 
-/// Typed representation of the `Domain` API schema.
-public struct Domain: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct Domain: Codable, Sendable, SdkResource {
     public var object: DomainObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `boolean` value serialized in the `is_satellite` wire field.
     public var isSatellite: Bool
-    /// Required `string` value serialized in the `frontend_api_url` wire field.
     public var frontendApiUrl: String
-    /// Required `string` value serialized in the `development_origin` wire field.
     public var developmentOrigin: String
     /// Null for satellite domains.
     public var accountsPortalUrl: String?
-    /// Optional `string` value serialized in the `proxy_url` wire field.
     public var proxyUrl: String?
     /// Legacy CNAME-only DNS targets. Prefer `dns_targets` when present.
     public var cnameTargets: [CNameTarget]?
@@ -188,7 +168,6 @@ extension Domain {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct DomainObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -197,7 +176,6 @@ public struct DomainObject: SdkOpenEnum {
     public static let domain: Self = "domain"
 }
 
-/// Optional enumerated value serialized in the `automation_disposition` wire field.
 public struct DNSTargetAutomationDisposition: SdkOpenEnum {
     public let rawValue: String
 
@@ -208,7 +186,6 @@ public struct DNSTargetAutomationDisposition: SdkOpenEnum {
     public static let manualResolutionRequired: Self = "manual_resolution_required"
 }
 
-/// Required enumerated value serialized in the `record_type` wire field.
 public struct DNSTargetRecordType: SdkOpenEnum {
     public let rawValue: String
 

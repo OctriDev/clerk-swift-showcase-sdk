@@ -3,11 +3,7 @@
 
 import Foundation
 
-// EmailSMSTemplates domain models
-
-/// Typed representation of the `Template` API schema.
-public struct Template: Codable, SdkResource {
-    /// Optional `string` value serialized in the `id` wire field.
+public struct Template: Codable, Sendable, SdkResource {
     public var id: String?
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: TemplateObject?
@@ -41,15 +37,10 @@ public struct Template: Codable, SdkResource {
     public var availableVariables: [String]?
     /// list of variables that must be contained in the template body
     public var requiredVariables: [String]?
-    /// Optional `string` value serialized in the `from_email_name` wire field.
     public var fromEmailName: String?
-    /// Optional `string` value serialized in the `reply_to_email_name` wire field.
     public var replyToEmailName: String?
-    /// Optional `boolean` value serialized in the `delivered_by_clerk` wire field.
     public var deliveredByClerk: Bool?
-    /// Optional `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool?
-    /// Optional `boolean` value serialized in the `flagged_as_suspicious` wire field.
     public var flaggedAsSuspicious: Bool?
     /// Unix timestamp of last update.
     public var updatedAt: Int?

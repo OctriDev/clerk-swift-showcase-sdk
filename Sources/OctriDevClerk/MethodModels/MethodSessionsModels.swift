@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateSessionTokenFromTemplateResponse: Codable {
+public struct CreateSessionTokenFromTemplateResponse: Codable, Sendable {
     public var object: CreateSessionTokenFromTemplateResponseObject?
     public var jwt: String?
 
@@ -38,7 +38,7 @@ public struct CreateSessionTokenFromTemplateResponseObject: SdkOpenEnum {
     public static let token: Self = "token"
 }
 
-public struct CreateSessionTokenResponse: Codable {
+public struct CreateSessionTokenResponse: Codable, Sendable {
     public var object: CreateSessionTokenResponseObject?
     public var jwt: String?
 

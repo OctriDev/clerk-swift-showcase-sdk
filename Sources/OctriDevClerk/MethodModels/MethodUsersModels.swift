@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct VerifyTOTPResponse: Codable {
+public struct VerifyTOTPResponse: Codable, Sendable {
     public var verified: Bool?
     public var codeType: VerifyTOTPResponseCodeType?
 
@@ -39,7 +39,7 @@ public struct VerifyTOTPResponseCodeType: SdkOpenEnum {
     public static let backupCode: Self = "backup_code"
 }
 
-public struct VerifyPasswordResponse: Codable {
+public struct VerifyPasswordResponse: Codable, Sendable {
     public var verified: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -58,7 +58,7 @@ extension VerifyPasswordResponse {
     }
 }
 
-public struct DeleteTOTPResponse: Codable {
+public struct DeleteTOTPResponse: Codable, Sendable {
     public var userId: String?
 
     enum CodingKeys: String, CodingKey {
@@ -77,7 +77,7 @@ extension DeleteTOTPResponse {
     }
 }
 
-public struct DisableMFAResponse: Codable {
+public struct DisableMFAResponse: Codable, Sendable {
     public var userId: String?
 
     enum CodingKeys: String, CodingKey {
@@ -96,7 +96,7 @@ extension DisableMFAResponse {
     }
 }
 
-public struct DeleteBackupCodeResponse: Codable {
+public struct DeleteBackupCodeResponse: Codable, Sendable {
     public var userId: String?
 
     enum CodingKeys: String, CodingKey {

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AllowListBlockListNamespace {
+public final class AllowListBlockListNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Get a list of all identifiers allowed to sign up to an instance
+    /// Get a list of all identifiers allowed to sign up to an instance
     public func listAllowlistIdentifiers(
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -29,7 +29,7 @@ public class AllowListBlockListNamespace {
         )
     }
 
-/// Create an identifier allowed to sign up to an instance
+    /// Create an identifier allowed to sign up to an instance
     public func createAllowlistIdentifier(
         identifier: String,
         notify: Bool? = nil,
@@ -43,8 +43,8 @@ public class AllowListBlockListNamespace {
         )
     }
 
-/// Deletes an identifier from the instance allow-list. Use the `identifier_id` path parameter to select the entry to
-/// remove. The response confirms whether the object was deleted.
+    /// Deletes an identifier from the instance allow-list. Use the `identifier_id` path parameter to select the entry
+    /// to remove. The response confirms whether the object was deleted.
     ///
     /// Delete an identifier from the instance allow-list
     public func deleteAllowlistIdentifier(
@@ -58,7 +58,7 @@ public class AllowListBlockListNamespace {
         )
     }
 
-/// Get a list of all identifiers which are not allowed to access an instance
+    /// Get a list of all identifiers which are not allowed to access an instance
     public func listBlocklistIdentifiers(requestOptions: RequestOptions? = nil) async throws -> BlocklistIdentifiers {
         return try await AllowListBlockListMethods.listBlocklistIdentifiers(
             config: config,
@@ -66,7 +66,7 @@ public class AllowListBlockListNamespace {
         )
     }
 
-/// Create an identifier that is blocked from accessing an instance
+    /// Create an identifier that is blocked from accessing an instance
     public func createBlocklistIdentifier(
         identifier: String,
         requestOptions: RequestOptions? = nil
@@ -78,8 +78,8 @@ public class AllowListBlockListNamespace {
         )
     }
 
-/// Deletes an identifier from the instance block-list. Supply `identifier_id` to select the block-list identifier; a
-/// successful response indicates whether the object was deleted.
+    /// Deletes an identifier from the instance block-list. Supply `identifier_id` to select the block-list identifier;
+    /// a successful response indicates whether the object was deleted.
     ///
     /// Delete an identifier from the instance block-list
     public func deleteBlocklistIdentifier(

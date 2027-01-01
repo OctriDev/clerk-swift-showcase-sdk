@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class OrganizationRolesNamespace {
+public final class OrganizationRolesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// This request returns the list of organization roles for the instance. Results can be paginated using the optional
-/// `limit` and `offset` query parameters. The organization roles are ordered by descending creation date. Most recent
-/// roles will be returned first.
+    /// This request returns the list of organization roles for the instance. Results can be paginated using the
+    /// optional `limit` and `offset` query parameters. The organization roles are ordered by descending creation date.
+    /// Most recent roles will be returned first.
     public func list(
         query: String? = nil,
         orderBy: String? = nil,
@@ -33,10 +33,11 @@ public class OrganizationRolesNamespace {
         )
     }
 
-/// Creates a new organization role with the given name and permissions for an instance. The key must be unique for the
-/// instance and start with the 'org:' prefix, followed by lowercase alphanumeric characters and underscores only. You
-/// can optionally provide a description for the role and specify whether it should be included in the initial role set.
-/// Organization roles support permissions that can be assigned to control access within the organization.
+    /// Creates a new organization role with the given name and permissions for an instance. The key must be unique for
+    /// the instance and start with the 'org:' prefix, followed by lowercase alphanumeric characters and underscores
+    /// only. You can optionally provide a description for the role and specify whether it should be included in the
+    /// initial role set. Organization roles support permissions that can be assigned to control access within the
+    /// organization.
     public func create(
         name: String,
         key: String,
@@ -56,7 +57,7 @@ public class OrganizationRolesNamespace {
         )
     }
 
-/// Use this request to retrieve an existing organization role by its ID.
+    /// Use this request to retrieve an existing organization role by its ID.
     public func get(organizationRoleId: String, requestOptions: RequestOptions? = nil) async throws -> Role {
         return try await OrganizationRolesMethods.getOrganizationRole(
             config: config,
@@ -65,9 +66,9 @@ public class OrganizationRolesNamespace {
         )
     }
 
-/// Updates an existing organization role. You can update the name, key, description, and permissions of the role. All
-/// parameters are optional - you can update only the fields you want to change. If the role is used as a creator role
-/// or domain default role, updating the key will cascade the update to the organization settings.
+    /// Updates an existing organization role. You can update the name, key, description, and permissions of the role.
+    /// All parameters are optional - you can update only the fields you want to change. If the role is used as a
+    /// creator role or domain default role, updating the key will cascade the update to the organization settings.
     public func update(
         organizationRoleId: String,
         name: String? = nil,
@@ -87,8 +88,8 @@ public class OrganizationRolesNamespace {
         )
     }
 
-/// Deletes the organization role. The role cannot be deleted if it is currently used as the default creator role,
-/// domain default role, assigned to any members, or exists in any invitations.
+    /// Deletes the organization role. The role cannot be deleted if it is currently used as the default creator role,
+    /// domain default role, assigned to any members, or exists in any invitations.
     public func delete(
         organizationRoleId: String,
         requestOptions: RequestOptions? = nil
@@ -100,8 +101,8 @@ public class OrganizationRolesNamespace {
         )
     }
 
-/// Assigns a permission to an organization role. Use the `organization_role_id` and `permission_id` path parameters to
-/// identify the role and permission to link. The response contains the updated role and its permissions.
+    /// Assigns a permission to an organization role. Use the `organization_role_id` and `permission_id` path parameters
+    /// to identify the role and permission to link. The response contains the updated role and its permissions.
     ///
     /// Assigns a permission to an organization role
     public func assignPermissionTo(
@@ -117,8 +118,9 @@ public class OrganizationRolesNamespace {
         )
     }
 
-/// Removes a permission from an organization role. Use the `organization_role_id` and `permission_id` path parameters
-/// to identify the role and permission to unlink. The response contains the updated role and its remaining permissions.
+    /// Removes a permission from an organization role. Use the `organization_role_id` and `permission_id` path
+    /// parameters to identify the role and permission to unlink. The response contains the updated role and its
+    /// remaining permissions.
     ///
     /// Removes a permission from an organization role
     public func removePermissionFrom(

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedCommerce domain models
-
-/// Typed representation of the `CommercePaymentMethodResponse` API schema.
-public struct CommercePaymentMethodResponse: Codable {
+public struct CommercePaymentMethodResponse: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommercePaymentMethodResponseObject
     /// Unique identifier for the payment method.
@@ -124,8 +121,7 @@ extension CommercePaymentMethodResponse {
     }
 }
 
-/// Typed representation of the `CommerceMoneyResponse` API schema.
-public struct CommerceMoneyResponse: Codable {
+public struct CommerceMoneyResponse: Codable, Sendable {
     /// The amount in cents.
     public var amount: Int
     /// The formatted amount as a string (e.g., "$49.99").
@@ -160,8 +156,7 @@ extension CommerceMoneyResponse {
     }
 }
 
-/// Typed representation of the `CommercePlanUnitPriceTier` API schema.
-public struct CommercePlanUnitPriceTier: Codable {
+public struct CommercePlanUnitPriceTier: Codable, Sendable {
     /// Start block (inclusive) for this tier
     public var startsAtBlock: Int
     /// Price charged per block in this tier
@@ -191,8 +186,7 @@ extension CommercePlanUnitPriceTier {
     }
 }
 
-/// Typed representation of the `CommerceSubscriptionNextPayment` API schema.
-public struct CommerceSubscriptionNextPayment: Codable {
+public struct CommerceSubscriptionNextPayment: Codable, Sendable {
     /// Unix timestamp (milliseconds) of the next payment date.
     public var date: Int
     /// The base plan fee for the next payment. Does not include per-unit charges; see `totals.grand_total` for the
@@ -234,8 +228,7 @@ extension CommerceSubscriptionNextPayment {
     }
 }
 
-/// Typed representation of the `CommercePayerResponse` API schema.
-public struct CommercePayerResponse: Codable {
+public struct CommercePayerResponse: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommercePayerResponseObject
     /// Unique identifier for the payer.
@@ -329,19 +322,15 @@ extension CommercePayerResponse {
     }
 }
 
-/// Typed representation of the `CommercePlan` API schema.
-public struct CommercePlan: Codable {
+public struct CommercePlan: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommercePlanObject
     /// Unique identifier for the plan.
     public var id: String
     /// The name of the plan.
     public var name: String
-    /// Required object value serialized in the `fee` wire field.
     public var fee: CommerceMoneyResponse?
-    /// Required object value serialized in the `annual_monthly_fee` wire field.
     public var annualMonthlyFee: CommerceMoneyResponse?
-    /// Required object value serialized in the `annual_fee` wire field.
     public var annualFee: CommerceMoneyResponse?
     /// The description of the plan.
     public var description: String?
@@ -460,8 +449,7 @@ extension CommercePlan {
     }
 }
 
-/// Typed representation of the `CommercePlanUnitPrice` API schema.
-public struct CommercePlanUnitPrice: Codable {
+public struct CommercePlanUnitPrice: Codable, Sendable {
     /// Name of the billable unit (for example, seats)
     public var name: String
     /// Number of units included in each pricing block
@@ -491,8 +479,7 @@ extension CommercePlanUnitPrice {
     }
 }
 
-/// Typed representation of the `CommerceSubscriptionItemNextPaymentResponse` API schema.
-public struct CommerceSubscriptionItemNextPaymentResponse: Codable {
+public struct CommerceSubscriptionItemNextPaymentResponse: Codable, Sendable {
     /// Base plan fee for the next payment. Does not include per-unit (e.g. seat) charges; see `totals.grand_total`
     /// for the full amount.
     public var amount: CommerceMoneyResponse?
@@ -534,11 +521,8 @@ extension CommerceSubscriptionItemNextPaymentResponse {
     }
 }
 
-/// Typed representation of the `CommerceDiscountsResponse` API schema.
-public struct CommerceDiscountsResponse: Codable {
-    /// Required object value serialized in the `proration` wire field.
+public struct CommerceDiscountsResponse: Codable, Sendable {
     public var proration: CommerceProrationDiscountResponse?
-    /// Required object value serialized in the `total` wire field.
     public var total: CommerceMoneyResponse
 
     enum CodingKeys: String, CodingKey {
@@ -560,21 +544,13 @@ extension CommerceDiscountsResponse {
     }
 }
 
-/// Typed representation of the `CommerceTotalsResponse` API schema.
-public struct CommerceTotalsResponse: Codable {
-    /// Required object value serialized in the `subtotal` wire field.
+public struct CommerceTotalsResponse: Codable, Sendable {
     public var subtotal: CommerceMoneyResponse
-    /// Required object value serialized in the `base_fee` wire field.
     public var baseFee: CommerceMoneyResponse
-    /// Required object value serialized in the `tax_total` wire field.
     public var taxTotal: CommerceMoneyResponse
-    /// Required object value serialized in the `grand_total` wire field.
     public var grandTotal: CommerceMoneyResponse
-    /// Optional array value serialized in the `per_unit_totals` wire field.
     public var perUnitTotals: [CommercePerUnitTotal]?
-    /// Optional object value serialized in the `credits` wire field.
     public var credits: CommerceCreditsResponse?
-    /// Optional object value serialized in the `discounts` wire field.
     public var discounts: CommerceDiscountsResponse?
 
     enum CodingKeys: String, CodingKey {

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Users domain models
-
 public struct UsersGetOrganizationInvitationsStatus: SdkOpenEnum {
     public let rawValue: String
 

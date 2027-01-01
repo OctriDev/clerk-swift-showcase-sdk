@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `BillingPriceResponse` API schema.
-public struct BillingPriceResponse: Codable, SdkResource {
+public struct BillingPriceResponse: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: BillingPriceResponseObject
     /// Unique identifier for the price.
@@ -23,9 +20,7 @@ public struct BillingPriceResponse: Codable, SdkResource {
     public var amount: Int
     /// The monthly amount in cents when billed annually.
     public var annualMonthlyAmount: Int
-    /// Required object value serialized in the `fee` wire field.
     public var fee: CommerceMoneyResponse?
-    /// Required object value serialized in the `annual_monthly_fee` wire field.
     public var annualMonthlyFee: CommerceMoneyResponse?
     /// Whether this price is the default price for its plan.
     public var isDefault: Bool
@@ -108,7 +103,7 @@ extension BillingPriceResponse {
 }
 
 /// A statement group.
-public struct BillingStatementGroupsItem: Codable {
+public struct BillingStatementGroupsItem: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: BillingStatementGroupsItemObject
     /// Unix timestamp (in milliseconds) of the date the group's payment attempts were created
@@ -138,8 +133,7 @@ extension BillingStatementGroupsItem {
     }
 }
 
-/// Typed representation of the `CommercePayerResponse2` API schema.
-public struct CommercePayerResponse2: Codable {
+public struct CommercePayerResponse2: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommercePayerResponse2Object
     /// Unique identifier for the payer.
@@ -233,8 +227,7 @@ extension CommercePayerResponse2 {
     }
 }
 
-/// Typed representation of the `CommerceSubscriptionItem2` API schema.
-public struct CommerceSubscriptionItem2: Codable, SdkResource {
+public struct CommerceSubscriptionItem2: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommerceSubscriptionItem2Object
     /// Unique identifier for the subscription item.
@@ -407,8 +400,7 @@ extension CommerceSubscriptionItem2 {
     }
 }
 
-/// Typed representation of the `CommercePaymentSourceResponse` API schema.
-public struct CommercePaymentSourceResponse: Codable {
+public struct CommercePaymentSourceResponse: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommercePaymentSourceResponseObject
     /// Unique identifier for the payment source.
@@ -526,8 +518,7 @@ extension CommercePaymentSourceResponse {
     }
 }
 
-/// Typed representation of the `BillingStatement` API schema.
-public struct BillingStatement: Codable, SdkResource {
+public struct BillingStatement: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: BillingStatementObject
     /// Unique identifier for the billing statement.

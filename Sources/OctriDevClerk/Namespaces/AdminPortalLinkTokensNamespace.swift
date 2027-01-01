@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AdminPortalLinkTokensNamespace {
+public final class AdminPortalLinkTokensNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a single-use admin portal link token, optionally scoped to an organization and IT contact. Supply
-/// `organization_id`, `it_contact_id`, `scopes`, and `seconds_until_expiration` as needed; the expiration defaults to
-/// 3600 seconds. Treat the returned token as a secret because it is URL-borne.
+    /// Creates a single-use admin portal link token, optionally scoped to an organization and IT contact. Supply
+    /// `organization_id`, `it_contact_id`, `scopes`, and `seconds_until_expiration` as needed; the expiration defaults
+    /// to 3600 seconds. Treat the returned token as a secret because it is URL-borne.
     public func create(
         organizationId: String? = nil,
         itContactId: String? = nil,
@@ -33,8 +33,8 @@ public class AdminPortalLinkTokensNamespace {
         )
     }
 
-/// Revokes an admin portal link token identified by its token ID. You can include `revocation_reason` to record why the
-/// token was revoked. The response contains the token's updated revocation state.
+    /// Revokes an admin portal link token identified by its token ID. You can include `revocation_reason` to record why
+    /// the token was revoked. The response contains the token's updated revocation state.
     public func revoke(
         adminPortalLinkTokenId: String,
         revocationReason: String? = nil,

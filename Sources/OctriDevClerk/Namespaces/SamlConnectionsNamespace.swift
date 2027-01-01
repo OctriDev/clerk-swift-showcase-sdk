@@ -7,18 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SamlConnectionsNamespace {
+public final class SamlConnectionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns the list of SAML Connections for an instance. Results can be paginated using the optional `limit` and
-/// `offset` query parameters. The SAML Connections are ordered by descending creation date and the most recent will be
-/// returned first. Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed in future
-/// versions.
+    /// Returns the list of SAML Connections for an instance. Results can be paginated using the optional `limit` and
+    /// `offset` query parameters. The SAML Connections are ordered by descending creation date and the most recent will
+    /// be returned first. Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed in
+    /// future versions.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func list(
         limit: Int? = nil,
         offset: Int? = nil,
@@ -38,10 +39,11 @@ public class SamlConnectionsNamespace {
         )
     }
 
-/// Create a new SAML Connection. Deprecated: Use the Enterprise Connections API instead. This endpoint will be removed
-/// in future versions.
+    /// Create a new SAML Connection. Deprecated: Use the Enterprise Connections API instead. This endpoint will be
+    /// removed in future versions.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func create(
         options: SamlConnectionsMethods.CreateSAMLConnectionOptions,
         requestOptions: RequestOptions? = nil
@@ -53,10 +55,11 @@ public class SamlConnectionsNamespace {
         )
     }
 
-/// Fetches the SAML Connection whose ID matches the provided `saml_connection_id` in the path. Deprecated: Use the
-/// Enterprise Connections API instead. This endpoint will be removed in future versions.
+    /// Fetches the SAML Connection whose ID matches the provided `saml_connection_id` in the path. Deprecated: Use the
+    /// Enterprise Connections API instead. This endpoint will be removed in future versions.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func get(samlConnectionId: String, requestOptions: RequestOptions? = nil) async throws -> SAMLConnection {
         return try await SamlConnectionsMethods.getSamlConnection(
             config: config,
@@ -65,10 +68,11 @@ public class SamlConnectionsNamespace {
         )
     }
 
-/// Updates the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
-/// Connections API instead. This endpoint will be removed in future versions.
+    /// Updates the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
+    /// Connections API instead. This endpoint will be removed in future versions.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func update(
         options: SamlConnectionsMethods.UpdateSAMLConnectionOptions,
         requestOptions: RequestOptions? = nil
@@ -80,10 +84,11 @@ public class SamlConnectionsNamespace {
         )
     }
 
-/// Deletes the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
-/// Connections API instead. This endpoint will be removed in future versions.
+    /// Deletes the SAML Connection whose ID matches the provided `id` in the path. Deprecated: Use the Enterprise
+    /// Connections API instead. This endpoint will be removed in future versions.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func delete(samlConnectionId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
         return try await SamlConnectionsMethods.deleteSamlConnection(
             config: config,

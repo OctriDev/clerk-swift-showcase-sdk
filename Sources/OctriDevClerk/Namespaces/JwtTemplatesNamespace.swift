@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class JwtTemplatesNamespace {
+public final class JwtTemplatesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to control
-/// the number of templates returned and the starting position.
+    /// Lists JWT templates, with an option to return paginated or unpaginated results. Use `limit` and `offset` to
+    /// control the number of templates returned and the starting position.
     public func list(
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -30,9 +30,9 @@ public class JwtTemplatesNamespace {
         )
     }
 
-/// Creates a JWT template with the supplied name and claims. Include `name` and `claims`; set `lifetime` and
-/// `allowed_clock_skew` within their permitted ranges, and provide a signing algorithm and key when
-/// `custom_signing_key` is true. The response returns the created template.
+    /// Creates a JWT template with the supplied name and claims. Include `name` and `claims`; set `lifetime` and
+    /// `allowed_clock_skew` within their permitted ranges, and provide a signing algorithm and key when
+    /// `custom_signing_key` is true. The response returns the created template.
     ///
     /// Create a new JWT template
     public func create(
@@ -58,8 +58,8 @@ public class JwtTemplatesNamespace {
         )
     }
 
-/// Retrieves the details of a JWT template by its identifier. Use `template_id` to select the template whose claims,
-/// lifetime, and signing configuration you need.
+    /// Retrieves the details of a JWT template by its identifier. Use `template_id` to select the template whose
+    /// claims, lifetime, and signing configuration you need.
     ///
     /// Retrieve the details of a given JWT template
     public func get(templateId: String, requestOptions: RequestOptions? = nil) async throws -> JWTTemplate {
@@ -70,9 +70,9 @@ public class JwtTemplatesNamespace {
         )
     }
 
-/// Updates an existing JWT template's configuration. Include `name` and `claims`; `lifetime` and `allowed_clock_skew`
-/// must fall within their permitted ranges, and custom signing details are required when `custom_signing_key` is true.
-/// The response returns the updated template.
+    /// Updates an existing JWT template's configuration. Include `name` and `claims`; `lifetime` and
+    /// `allowed_clock_skew` must fall within their permitted ranges, and custom signing details are required when
+    /// `custom_signing_key` is true. The response returns the updated template.
     ///
     /// Updates an existing JWT template
     public func update(
@@ -86,8 +86,8 @@ public class JwtTemplatesNamespace {
         )
     }
 
-/// Deletes a JWT template by its identifier. Use `template_id` to select the template to remove. The response indicates
-/// whether the template was deleted.
+    /// Deletes a JWT template by its identifier. Use `template_id` to select the template to remove. The response
+    /// indicates whether the template was deleted.
     public func delete(templateId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
         return try await JwtTemplatesMethods.deleteJwtTemplate(
             config: config,

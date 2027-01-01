@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedVerification domain models
-
-public indirect enum VerificationFromOauthError {
+public indirect enum VerificationFromOauthError: Sendable {
     case clerkError(ClerkError)
 }
 
@@ -28,23 +26,14 @@ extension VerificationFromOauthError: Codable {
     }
 }
 
-/// Typed representation of the `VerificationSaml` API schema.
-public struct VerificationSaml: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationSaml: Codable, Sendable {
     public var status: VerificationSamlStatus
-    /// Required enumerated value serialized in the `strategy` wire field.
     public var strategy: VerificationSamlStrategy
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationSamlObject?
-    /// Optional `string` value serialized in the `external_verification_redirect_url` wire field.
     public var externalVerificationRedirectUrl: String?
-    /// Optional object value serialized in the `error` wire field.
     public var error: [String: JSONValue]?
-    /// Optional `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -99,21 +88,14 @@ extension VerificationSaml {
     }
 }
 
-/// Typed representation of the `VerificationOtp` API schema.
-public struct VerificationOtp: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationOtp: Codable, Sendable {
     public var status: VerificationOtpStatus
-    /// Required enumerated value serialized in the `strategy` wire field.
     public var strategy: VerificationOtpStrategy
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationOtpObject?
     /// The delivery channel of the code (phone codes only).
     public var channel: String?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -164,21 +146,13 @@ extension VerificationOtp {
     }
 }
 
-/// Typed representation of the `VerificationFromOauth` API schema.
-public struct VerificationFromOauth: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationFromOauth: Codable, Sendable {
     public var status: VerificationFromOauthStatus
-    /// Required `string` value serialized in the `strategy` wire field.
     public var strategy: String
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationFromOauthObject?
-    /// Optional object value serialized in the `error` wire field.
     public var error: [String: JSONValue]?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -231,7 +205,7 @@ extension VerificationFromOauth {
     }
 }
 
-public indirect enum VerificationSamlError {
+public indirect enum VerificationSamlError: Sendable {
     case clerkError(ClerkError)
 }
 
@@ -254,19 +228,12 @@ extension VerificationSamlError: Codable {
     }
 }
 
-/// Typed representation of the `VerificationTicket` API schema.
-public struct VerificationTicket: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationTicket: Codable, Sendable {
     public var status: VerificationTicketStatus
-    /// Required enumerated value serialized in the `strategy` wire field.
     public var strategy: VerificationTicketStrategy
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationTicketObject?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -313,17 +280,11 @@ extension VerificationTicket {
     }
 }
 
-/// Typed representation of the `VerificationScim` API schema.
-public struct VerificationScim: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationScim: Codable, Sendable {
     public var status: VerificationScimStatus
-    /// Required enumerated value serialized in the `strategy` wire field.
     public var strategy: VerificationScimStrategy
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationScimObject?
 
     enum CodingKeys: String, CodingKey {
@@ -366,19 +327,12 @@ extension VerificationScim {
     }
 }
 
-/// Typed representation of the `VerificationEmailLink` API schema.
-public struct VerificationEmailLink: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationEmailLink: Codable, Sendable {
     public var status: VerificationEmailLinkStatus
-    /// Required enumerated value serialized in the `strategy` wire field.
     public var strategy: VerificationEmailLinkStrategy
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationEmailLinkObject?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -425,19 +379,12 @@ extension VerificationEmailLink {
     }
 }
 
-/// Typed representation of the `VerificationAdmin` API schema.
-public struct VerificationAdmin: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationAdmin: Codable, Sendable {
     public var status: VerificationAdminStatus
-    /// Required enumerated value serialized in the `strategy` wire field.
     public var strategy: VerificationAdminStrategy
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationAdminObject?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -484,8 +431,7 @@ extension VerificationAdmin {
     }
 }
 
-/// Typed representation of the `VerificationResponse` API schema.
-public struct VerificationResponse: Codable, SdkResource {
+public struct VerificationResponse: Codable, Sendable, SdkResource {
     /// The type of the verification object.
     public var object: String?
     /// The ID of the verification. Pass this to attempt_verification.
@@ -544,8 +490,7 @@ extension VerificationResponse {
     }
 }
 
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationAdminObject: String, CaseIterable, Codable {
+public enum VerificationAdminObject: String, CaseIterable, Codable, Sendable {
     case verificationAdmin = "verification_admin"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -562,7 +507,6 @@ public enum VerificationAdminObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `strategy` wire field.
 public struct VerificationEmailLinkStrategy: SdkOpenEnum {
     public let rawValue: String
 
@@ -571,8 +515,7 @@ public struct VerificationEmailLinkStrategy: SdkOpenEnum {
     public static let emailLink: Self = "email_link"
 }
 
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationTicketObject: String, CaseIterable, Codable {
+public enum VerificationTicketObject: String, CaseIterable, Codable, Sendable {
     case verificationTicket = "verification_ticket"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -589,7 +532,6 @@ public enum VerificationTicketObject: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct VerificationAdminStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -598,7 +540,6 @@ public struct VerificationAdminStatus: SdkOpenEnum {
     public static let verified: Self = "verified"
 }
 
-/// Required enumerated value serialized in the `strategy` wire field.
 public struct VerificationTicketStrategy: SdkOpenEnum {
     public let rawValue: String
 
@@ -607,11 +548,60 @@ public struct VerificationTicketStrategy: SdkOpenEnum {
     public static let ticket: Self = "ticket"
 }
 
-/// Required enumerated value serialized in the `strategy` wire field.
 public struct VerificationAdminStrategy: SdkOpenEnum {
     public let rawValue: String
 
     public init(rawValue: String) { self.rawValue = rawValue }
 
     public static let admin: Self = "admin"
+}
+
+public enum VerificationSamlObject: String, CaseIterable, Codable, Sendable {
+    case verificationSaml = "verification_saml"
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
+}
+
+public struct VerificationScimStrategy: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let scim: Self = "scim"
+}
+
+public struct VerificationSamlStrategy: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let saml: Self = "saml"
+}
+
+public enum VerificationEmailLinkObject: String, CaseIterable, Codable, Sendable {
+    case verificationEmailLink = "verification_email_link"
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
+    }
 }

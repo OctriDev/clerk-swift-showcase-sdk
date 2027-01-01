@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SsoBypassNamespace {
+public final class SsoBypassNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns the users who may verify an email code instead of reaching their identity provider when enterprise SSO is
-/// unreachable.
+    /// Returns the users who may verify an email code instead of reaching their identity provider when enterprise SSO
+    /// is unreachable.
     public func listAllowlistUsers(
         enterpriseConnectionId: String? = nil,
         requestOptions: RequestOptions? = nil
@@ -26,8 +26,8 @@ public class SsoBypassNamespace {
         )
     }
 
-/// Puts a user on the allowlist. The request is rejected unless the user holds a verified email address on a domain one
-/// of the instance's enterprise connections serves.
+    /// Puts a user on the allowlist. The request is rejected unless the user holds a verified email address on a domain
+    /// one of the instance's enterprise connections serves.
     public func createAllowlistUser(
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -39,7 +39,7 @@ public class SsoBypassNamespace {
         )
     }
 
-/// Removes the user from the allowlist, across every enterprise connection that serves them.
+    /// Removes the user from the allowlist, across every enterprise connection that serves them.
     public func deleteAllowlistUser(
         userId: String,
         requestOptions: RequestOptions? = nil

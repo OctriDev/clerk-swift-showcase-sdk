@@ -3,11 +3,7 @@
 
 import Foundation
 
-// SharedOrganization domain models
-
-/// Typed representation of the `OrganizationMemberships` API schema.
-public struct OrganizationMemberships: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct OrganizationMemberships: Codable, Sendable, SdkResource {
     public var data: [OrganizationMembership]
     /// Total number of organization memberships
     public var totalCount: Int
@@ -32,9 +28,7 @@ extension OrganizationMemberships {
     }
 }
 
-/// Typed representation of the `OrganizationInvitationsWithPublicOrganizationData` API schema.
-public struct OrganizationInvitationsWithPublicOrganizationData: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct OrganizationInvitationsWithPublicOrganizationData: Codable, Sendable, SdkResource {
     public var data: [OrganizationInvitationWithPublicOrganizationData]
     /// Total number of organization invitations
     public var totalCount: Int
@@ -60,24 +54,17 @@ extension OrganizationInvitationsWithPublicOrganizationData {
 }
 
 /// An organization invitation with public organization data populated
-public struct OrganizationInvitationWithPublicOrganizationData: Codable {
+public struct OrganizationInvitationWithPublicOrganizationData: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: OrganizationInvitationWithPublicOrganizationDataObject
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String
-    /// Optional `string` value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Optional `string` value serialized in the `role` wire field.
     public var role: String
-    /// Optional `string` value serialized in the `role_name` wire field.
     public var roleName: String
-    /// Optional `string` value serialized in the `inviter_id` wire field.
     public var inviterId: String?
     /// An organization inviter's public user data
     public var publicInviterData: OrganizationInvitationPublicUserData?
-    /// Optional object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
     /// Unix timestamp of expiration.
     public var expiresAt: Int?
@@ -85,13 +72,9 @@ public struct OrganizationInvitationWithPublicOrganizationData: Codable {
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `organization_id` wire field.
     public var organizationId: String?
-    /// Optional `string` value serialized in the `status` wire field.
     public var status: String?
-    /// Optional object value serialized in the `private_metadata` wire field.
     public var privateMetadata: [String: JSONValue]?
-    /// Optional object value serialized in the `public_organization_data` wire field.
     public var publicOrganizationData: OrganizationInvitationPublicOrganizationData?
 
     enum CodingKeys: String, CodingKey {
@@ -173,26 +156,16 @@ extension OrganizationInvitationWithPublicOrganizationData {
 }
 
 /// An organization membership with public user data populated
-public struct OrganizationMembershipPublicUserData: Codable {
-    /// Required `string` value serialized in the `user_id` wire field.
+public struct OrganizationMembershipPublicUserData: Codable, Sendable {
     public var userId: String
-    /// Required `string` value serialized in the `first_name` wire field.
     public var firstName: String?
-    /// Required `string` value serialized in the `last_name` wire field.
     public var lastName: String?
-    /// Required `string` value serialized in the `profile_image_url` wire field.
     public var profileImageUrl: String?
-    /// Required `string` value serialized in the `image_url` wire field.
     public var imageUrl: String
-    /// Required `boolean` value serialized in the `has_image` wire field.
     public var hasImage: Bool
-    /// Optional `string` value serialized in the `identifier` wire field.
     public var identifier: String?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
-    /// Optional `boolean` value serialized in the `banned` wire field.
     public var banned: Bool?
-    /// Optional `boolean` value serialized in the `deprovisioned` wire field.
     public var deprovisioned: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -250,18 +223,12 @@ extension OrganizationMembershipPublicUserData {
 }
 
 /// An organization inviter's public user data
-public struct OrganizationInvitationPublicUserData: Codable {
-    /// Required `string` value serialized in the `user_id` wire field.
+public struct OrganizationInvitationPublicUserData: Codable, Sendable {
     public var userId: String
-    /// Required `string` value serialized in the `first_name` wire field.
     public var firstName: String?
-    /// Required `string` value serialized in the `last_name` wire field.
     public var lastName: String?
-    /// Required `string` value serialized in the `image_url` wire field.
     public var imageUrl: String
-    /// Required `boolean` value serialized in the `has_image` wire field.
     public var hasImage: Bool
-    /// Required `string` value serialized in the `identifier` wire field.
     public var identifier: String
 
     enum CodingKeys: String, CodingKey {
@@ -302,43 +269,28 @@ extension OrganizationInvitationPublicUserData {
     }
 }
 
-/// Typed representation of the `Organization` API schema.
-public struct Organization: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct Organization: Codable, Sendable, SdkResource {
     public var object: OrganizationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
-    /// Required `boolean` value serialized in the `has_image` wire field.
     public var hasImage: Bool
-    /// Required `integer` value serialized in the `max_allowed_memberships` wire field.
     public var maxAllowedMemberships: Int
-    /// Required `boolean` value serialized in the `admin_delete_enabled` wire field.
     public var adminDeleteEnabled: Bool
-    /// Required object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]
     /// Unix timestamp of creation.
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `image_url` wire field.
     public var imageUrl: String?
-    /// Optional `integer` value serialized in the `members_count` wire field.
     public var membersCount: Int?
-    /// Optional `boolean` value serialized in the `missing_member_with_elevated_permissions` wire field.
     public var missingMemberWithElevatedPermissions: Bool?
-    /// Optional `integer` value serialized in the `pending_invitations_count` wire field.
     public var pendingInvitationsCount: Int?
     /// Whether this organization can configure self-serve enterprise SSO.
     public var selfServeSsoEnabled: Bool?
     /// Whether this organization can configure self-serve Directory Sync (SCIM).
     public var selfServeDirectorySyncEnabled: Bool?
-    /// Optional object value serialized in the `private_metadata` wire field.
     public var privateMetadata: [String: JSONValue]?
-    /// Optional `string` value serialized in the `created_by` wire field.
     public var createdBy: String?
     /// Unix timestamp of last activity.
     public var lastActiveAt: Int?
@@ -442,24 +394,19 @@ extension Organization {
 }
 
 /// A user's membership in an organization
-public struct OrganizationMembership: Codable, SdkResource {
-    /// Required `string` value serialized in the `id` wire field.
+public struct OrganizationMembership: Codable, Sendable, SdkResource {
     public var id: String
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: OrganizationMembershipObject
-    /// Required `string` value serialized in the `role` wire field.
     public var role: String
-    /// Required array value serialized in the `permissions` wire field.
     public var permissions: [String]
     /// Metadata saved on the organization membership, accessible from both Frontend and Backend APIs
     public var publicMetadata: [String: JSONValue]
-    /// Required object value serialized in the `organization` wire field.
     public var organization: Organization
     /// Unix timestamp of creation.
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `role_name` wire field.
     public var roleName: String?
     /// Metadata saved on the organization membership, accessible only from the Backend API
     public var privateMetadata: [String: JSONValue]?
@@ -525,17 +472,11 @@ extension OrganizationMembership {
     }
 }
 
-/// Typed representation of the `OrganizationInvitationPublicOrganizationData` API schema.
-public struct OrganizationInvitationPublicOrganizationData: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct OrganizationInvitationPublicOrganizationData: Codable, Sendable {
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
-    /// Required `boolean` value serialized in the `has_image` wire field.
     public var hasImage: Bool
-    /// Optional `string` value serialized in the `image_url` wire field.
     public var imageUrl: String?
 
     enum CodingKeys: String, CodingKey {
@@ -566,7 +507,6 @@ extension OrganizationInvitationPublicOrganizationData {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct OrganizationObject: SdkOpenEnum {
     public let rawValue: String
 

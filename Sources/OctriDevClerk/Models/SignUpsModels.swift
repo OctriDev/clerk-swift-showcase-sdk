@@ -3,17 +3,10 @@
 
 import Foundation
 
-// SignUps domain models
-
-/// Typed representation of the `SignUpVerifications` API schema.
-public struct SignUpVerifications: Codable {
-    /// Required object value serialized in the `email_address` wire field.
+public struct SignUpVerifications: Codable, Sendable {
     public var emailAddress: SignUpVerification?
-    /// Required object value serialized in the `phone_number` wire field.
     public var phoneNumber: SignUpVerification?
-    /// Required object value serialized in the `web3_wallet` wire field.
     public var web3Wallet: SignUpVerification?
-    /// Required object value serialized in the `external_account` wire field.
     public var externalAccount: [String: JSONValue]?
 
     enum CodingKeys: String, CodingKey {
@@ -46,11 +39,8 @@ extension SignUpVerifications {
     }
 }
 
-/// Typed representation of the `SignUpVerification` API schema.
-public struct SignUpVerification: Codable {
-    /// Optional enumerated value serialized in the `next_action` wire field.
+public struct SignUpVerification: Codable, Sendable {
     public var nextAction: SignUpVerificationNextAction?
-    /// Optional array value serialized in the `supported_strategies` wire field.
     public var supportedStrategies: [String]?
     /// Keys the schema admits beside the declared fields.
     public var additionalProperties: [String: JSONValue] = [:]
@@ -84,45 +74,25 @@ extension SignUpVerification {
     }
 }
 
-/// Typed representation of the `SignUp` API schema.
-public struct SignUp: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct SignUp: Codable, Sendable, SdkResource {
     public var object: SignUpObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: SignUpStatus
-    /// Required array value serialized in the `required_fields` wire field.
     public var requiredFields: [String]
-    /// Required array value serialized in the `optional_fields` wire field.
     public var optionalFields: [String]
-    /// Required array value serialized in the `missing_fields` wire field.
     public var missingFields: [String]
-    /// Required array value serialized in the `unverified_fields` wire field.
     public var unverifiedFields: [String]
-    /// Required object value serialized in the `verifications` wire field.
     public var verifications: SignUpVerifications
-    /// Required `string` value serialized in the `username` wire field.
     public var username: String?
-    /// Required `string` value serialized in the `email_address` wire field.
     public var emailAddress: String?
-    /// Required `string` value serialized in the `phone_number` wire field.
     public var phoneNumber: String?
-    /// Required `string` value serialized in the `web3_wallet` wire field.
     public var web3Wallet: String?
-    /// Required `boolean` value serialized in the `password_enabled` wire field.
     public var passwordEnabled: Bool
-    /// Required `string` value serialized in the `first_name` wire field.
     public var firstName: String?
-    /// Required `string` value serialized in the `last_name` wire field.
     public var lastName: String?
-    /// Required `boolean` value serialized in the `custom_action` wire field.
     public var customAction: Bool
-    /// Required `string` value serialized in the `external_id` wire field.
     public var externalId: String?
-    /// Required `string` value serialized in the `created_session_id` wire field.
     public var createdSessionId: String?
-    /// Required `string` value serialized in the `created_user_id` wire field.
     public var createdUserId: String?
     /// Unix timestamp at which the user abandoned the sign up attempt.
     /// - Example: 1700690400000
@@ -130,9 +100,7 @@ public struct SignUp: Codable, SdkResource {
     /// Unix timestamp at which the user accepted the legal requirements.
     /// - Example: 1700690400000
     public var legalAcceptedAt: Int?
-    /// Optional object value serialized in the `unsafe_metadata` wire field.
     public var unsafeMetadata: [String: JSONValue]?
-    /// Optional object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]?
     /// The IANA timezone associated with the sign-up attempt.
     /// - Example: "America/New_York"
@@ -140,7 +108,6 @@ public struct SignUp: Codable, SdkResource {
     /// The user locale preference for the sign-up specified as a BCP-47 language tag.
     /// - Example: "en-US"
     public var locale: String?
-    /// Optional object value serialized in the `external_account` wire field.
     public var externalAccount: [String: JSONValue]?
     public var sdkResource = SdkResourceContext()
 
@@ -262,7 +229,6 @@ extension SignUp {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct SignUpObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -271,7 +237,6 @@ public struct SignUpObject: SdkOpenEnum {
     public static let signUpAttempt: Self = "sign_up_attempt"
 }
 
-/// Optional enumerated value serialized in the `next_action` wire field.
 public struct SignUpVerificationNextAction: SdkOpenEnum {
     public let rawValue: String
 
@@ -282,7 +247,6 @@ public struct SignUpVerificationNextAction: SdkOpenEnum {
     public static let unknown: Self = ""
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct SignUpStatus: SdkOpenEnum {
     public let rawValue: String
 

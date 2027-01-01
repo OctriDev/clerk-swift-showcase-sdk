@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ScimDirectoriesNamespace {
+public final class ScimDirectoriesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns a list of all directories for the instance.
+    /// Returns a list of all directories for the instance.
     public func list(
         limit: Int? = nil,
         offset: Int? = nil,
@@ -27,9 +27,9 @@ public class ScimDirectoriesNamespace {
         )
     }
 
-/// Creates a SCIM directory for the instance and associates it with an enterprise connection. Supply
-/// `enterprise_connection_id` and `provider`; you can also include group-to-role mappings to create with the directory.
-/// The created directory response includes its SCIM endpoint URL and API key.
+    /// Creates a SCIM directory for the instance and associates it with an enterprise connection. Supply
+    /// `enterprise_connection_id` and `provider`; you can also include group-to-role mappings to create with the
+    /// directory. The created directory response includes its SCIM endpoint URL and API key.
     ///
     /// Create a new directory for the instance.
     public func create(
@@ -49,8 +49,8 @@ public class ScimDirectoriesNamespace {
         )
     }
 
-/// Retrieves the configuration for a SCIM directory. Use its identifier to look up details such as its provider,
-/// endpoint URL, enabled state, and attribute mappings.
+    /// Retrieves the configuration for a SCIM directory. Use its identifier to look up details such as its provider,
+    /// endpoint URL, enabled state, and attribute mappings.
     ///
     /// Returns the details of a directory.
     public func get(scimDirectoryId: String, requestOptions: RequestOptions? = nil) async throws -> SCIMDirectory {
@@ -61,8 +61,8 @@ public class ScimDirectoriesNamespace {
         )
     }
 
-/// Updates the configuration of a SCIM directory. Supply only the settings you want to change; `attribute_mapping`
-/// entries are merged, and setting a key to `null` removes it from the mapping.
+    /// Updates the configuration of a SCIM directory. Supply only the settings you want to change; `attribute_mapping`
+    /// entries are merged, and setting a key to `null` removes it from the mapping.
     ///
     /// Updates a directory.
     public func update(
@@ -86,8 +86,8 @@ public class ScimDirectoriesNamespace {
         )
     }
 
-/// Deletes a directory and stops provisioning for it. SCIM requests authenticated with the directory's API key are
-/// rejected afterwards.
+    /// Deletes a directory and stops provisioning for it. SCIM requests authenticated with the directory's API key are
+    /// rejected afterwards.
     public func delete(scimDirectoryId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
         return try await ScimDirectoriesMethods.deleteScimDirectory(
             config: config,
@@ -96,9 +96,9 @@ public class ScimDirectoriesNamespace {
         )
     }
 
-/// Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to obtain the
-/// key after creation, so make sure to update it in your identity provider. The previous key remains valid for a short
-/// grace period before it expires.
+    /// Generates a new API key for the directory and returns it in the `api_key` field. This is the only way to obtain
+    /// the key after creation, so make sure to update it in your identity provider. The previous key remains valid for
+    /// a short grace period before it expires.
     public func rotateApiKey(
         scimDirectoryId: String,
         requestOptions: RequestOptions? = nil
@@ -110,7 +110,7 @@ public class ScimDirectoriesNamespace {
         )
     }
 
-/// Returns the list of SCIM group to organization role mappings for a directory, ordered by precedence.
+    /// Returns the list of SCIM group to organization role mappings for a directory, ordered by precedence.
     public func listScimGroupRoleMappings(
         scimDirectoryId: String,
         requestOptions: RequestOptions? = nil
@@ -122,8 +122,8 @@ public class ScimDirectoriesNamespace {
         )
     }
 
-/// Creates a new SCIM group to organization role mapping for a directory. Mappings can be created while group role
-/// mapping is disabled on the directory, but they only take effect once it is enabled.
+    /// Creates a new SCIM group to organization role mapping for a directory. Mappings can be created while group role
+    /// mapping is disabled on the directory, but they only take effect once it is enabled.
     public func createScimGroupRoleMapping(
         scimDirectoryId: String,
         scimGroupId: String,
@@ -143,10 +143,10 @@ public class ScimDirectoriesNamespace {
 }
 
 extension ScimDirectoriesNamespace {
-/// Replaces the entire set of SCIM group role mappings for a directory. The position of each item in the `mappings`
-/// array determines its precedence (the first item gets precedence 1). Passing an empty array removes all mappings.
-/// Mappings can be replaced while group role mapping is disabled on the directory, but they only take effect once it is
-/// enabled.
+    /// Replaces the entire set of SCIM group role mappings for a directory. The position of each item in the `mappings`
+    /// array determines its precedence (the first item gets precedence 1). Passing an empty array removes all mappings.
+    /// Mappings can be replaced while group role mapping is disabled on the directory, but they only take effect once
+    /// it is enabled.
     public func replaceScimGroupRoleMappings(
         scimDirectoryId: String,
         mappings: [ReplaceSCIMGroupRoleMappingsRequestBodyMappingsItem],
@@ -160,8 +160,8 @@ extension ScimDirectoriesNamespace {
         )
     }
 
-/// Deletes a single SCIM group role mapping. Mappings can be deleted while group role mapping is disabled on the
-/// directory, but the change only takes effect once it is enabled.
+    /// Deletes a single SCIM group role mapping. Mappings can be deleted while group role mapping is disabled on the
+    /// directory, but the change only takes effect once it is enabled.
     public func deleteScimGroupRoleMapping(
         scimDirectoryId: String,
         mappingId: String,

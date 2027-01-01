@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Users domain models
-
-/// Typed representation of the `BiometricCredentialList` API schema.
-public struct BiometricCredentialList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BiometricCredentialList: Codable, Sendable, SdkResource {
     public var data: [BiometricCredential]
     /// Total number of biometric credentials
     public var totalCount: Int

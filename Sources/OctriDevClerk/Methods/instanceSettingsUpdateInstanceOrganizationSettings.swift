@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension InstanceSettingsMethods {
-    public struct UpdateInstanceOrganizationSettingsOptions: Codable {
+    public struct UpdateInstanceOrganizationSettingsOptions: Codable, Sendable {
         public var enabled: Bool?
         public var maxAllowedMemberships: Int?
         public var adminDeleteEnabled: Bool?

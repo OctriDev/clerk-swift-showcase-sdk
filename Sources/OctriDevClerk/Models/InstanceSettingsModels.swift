@@ -3,11 +3,7 @@
 
 import Foundation
 
-// InstanceSettings domain models
-
-/// Typed representation of the `InstanceProtect` API schema.
-public struct InstanceProtect: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct InstanceProtect: Codable, Sendable, SdkResource {
     public var object: InstanceProtectObject
     /// Whether Protect rules are enforced on this instance. False does not mean the instance is outside Protect —
     /// by default it is still evaluated in shadow, where rules are scored and recorded but never block.
@@ -62,33 +58,24 @@ extension InstanceProtect {
     }
 }
 
-/// Typed representation of the `OrganizationSettings` API schema.
-public struct OrganizationSettings: Codable, SdkResource {
+public struct OrganizationSettings: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: OrganizationSettingsObject
-    /// Required `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool
-    /// Required `integer` value serialized in the `max_allowed_memberships` wire field.
     public var maxAllowedMemberships: Int
-    /// Required `integer` value serialized in the `max_allowed_roles` wire field.
     public var maxAllowedRoles: Int
-    /// Required `integer` value serialized in the `max_allowed_domains` wire field.
     public var maxAllowedDomains: Int
     /// The role key that a user will be assigned after creating an organization.
     public var creatorRole: String
     /// The default for whether an admin can delete an organization with the Frontend API.
     public var adminDeleteEnabled: Bool
-    /// Required `boolean` value serialized in the `domains_enabled` wire field.
     public var domainsEnabled: Bool
-    /// Required array value serialized in the `domains_enrollment_modes` wire field.
     public var domainsEnrollmentModes: [OrganizationSettingsDomainsEnrollmentModesItem]
     /// The role key that it will be used in order to create an organization invitation or suggestion.
     public var domainsDefaultRole: String
-    /// Optional `integer` value serialized in the `max_role_sets_allowed` wire field.
     public var maxRoleSetsAllowed: Int?
     /// max_allowed_permissions is now a no-op, as permissions are now unlimited
     public var maxAllowedPermissions: Int?
-    /// Optional `boolean` value serialized in the `slug_disabled` wire field.
     public var slugDisabled: Bool?
     /// The role set key that it will be used to create new organizations.
     public var initialRoleSetKey: String?
@@ -164,16 +151,12 @@ extension OrganizationSettings {
     }
 }
 
-/// Typed representation of the `Instance` API schema.
-public struct Instance: Codable, SdkResource {
+public struct Instance: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: InstanceObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `environment_type` wire field.
     /// - Example: "development"
     public var environmentType: String
-    /// Required array value serialized in the `allowed_origins` wire field.
     /// - Example: ["http://localhost:3000","https://some-domain"]
     public var allowedOrigins: [String]?
     /// Subdomains of the instance's own domains that may originate requests, when the subdomain allowlist is
@@ -233,8 +216,7 @@ extension Instance {
 }
 
 /// Per-instance SMS communication settings, including the SMS country blocklist.
-public struct InstanceCommunication: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct InstanceCommunication: Codable, Sendable, SdkResource {
     public var object: InstanceCommunicationObject
     /// ISO 3166-1 alpha-2 country codes that are blocked for SMS delivery on this instance. Codes that aren't
     /// recognized are silently dropped.
@@ -260,8 +242,7 @@ extension InstanceCommunication {
     }
 }
 
-/// Typed representation of the `OAuthApplicationSettings` API schema.
-public struct OAuthApplicationSettings: Codable, SdkResource {
+public struct OAuthApplicationSettings: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: OAuthApplicationSettingsObject
     /// Whether dynamic OAuth client registration is enabled for the instance (RFC 7591).
@@ -359,19 +340,13 @@ extension OAuthApplicationSettings {
     }
 }
 
-/// Typed representation of the `InstanceRestrictions` API schema.
-public struct InstanceRestrictions: Codable, SdkResource {
+public struct InstanceRestrictions: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: InstanceRestrictionsObject
-    /// Required `boolean` value serialized in the `allowlist` wire field.
     public var allowlist: Bool
-    /// Required `boolean` value serialized in the `blocklist` wire field.
     public var blocklist: Bool
-    /// Required `boolean` value serialized in the `allowlist_blocklist_disabled_on_sign_in` wire field.
     public var allowlistBlocklistDisabledOnSignIn: Bool
-    /// Required `boolean` value serialized in the `block_email_subaddresses` wire field.
     public var blockEmailSubaddresses: Bool
-    /// Required `boolean` value serialized in the `block_disposable_email_domains` wire field.
     public var blockDisposableEmailDomains: Bool
     public var sdkResource = SdkResourceContext()
 
@@ -431,7 +406,6 @@ public struct InstanceObject: SdkOpenEnum {
     public static let instance: Self = "instance"
 }
 
-/// Required enumerated value serialized in the `domains_enrollment_modes[]` wire field.
 public struct OrganizationSettingsDomainsEnrollmentModesItem: SdkOpenEnum {
     public let rawValue: String
 
@@ -442,7 +416,6 @@ public struct OrganizationSettingsDomainsEnrollmentModesItem: SdkOpenEnum {
     public static let automaticSuggestion: Self = "automatic_suggestion"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct InstanceProtectObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -460,7 +433,6 @@ public struct OAuthApplicationSettingsObject: SdkOpenEnum {
     public static let oauthApplicationSettings: Self = "oauth_application_settings"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct InstanceCommunicationObject: SdkOpenEnum {
     public let rawValue: String
 

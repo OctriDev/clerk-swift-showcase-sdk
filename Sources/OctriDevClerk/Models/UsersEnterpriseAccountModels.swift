@@ -3,47 +3,182 @@
 
 import Foundation
 
-// Users domain models
+public struct EnterpriseAccount: Codable, Sendable {
+    public var id: String
+    /// String representing the object's type. Objects of the same type share the same value.
+    public var object: EnterpriseAccountObject
+    public var provider: String
+    public var active: Bool
+    public var emailAddress: String
+    public var verification: EnterpriseAccountVerification?
+    /// The authentication protocol used to sign in.
+    public var `protocol`: EnterpriseAccountProtocol?
+    public var firstName: String?
+    public var lastName: String?
+    /// The unique ID of the user in the external provider's system
+    public var providerUserId: String?
+    public var enterpriseConnectionId: String?
+    public var publicMetadata: [String: JSONValue]?
+    public var enterpriseConnection: [String: JSONValue]?
+    /// Unix timestamp of last authentication.
+    public var lastAuthenticatedAt: Int?
 
-/// Typed representation of the `User` API schema.
-public struct User: Codable, SdkResource {
-    /// Required `string` value serialized in the `id` wire field.
+    enum CodingKeys: String, CodingKey {
+        case id
+        case object
+        case provider
+        case active
+        case emailAddress = "email_address"
+        case verification
+        case `protocol`
+        case firstName = "first_name"
+        case lastName = "last_name"
+        case providerUserId = "provider_user_id"
+        case enterpriseConnectionId = "enterprise_connection_id"
+        case publicMetadata = "public_metadata"
+        case enterpriseConnection = "enterprise_connection"
+        case lastAuthenticatedAt = "last_authenticated_at"
+    }
+
+    public init(
+        id: String,
+        object: EnterpriseAccountObject,
+        provider: String,
+        active: Bool,
+        emailAddress: String,
+        verification: EnterpriseAccountVerification?,
+        `protocol`: EnterpriseAccountProtocol? = nil,
+        firstName: String? = nil,
+        lastName: String? = nil,
+        providerUserId: String? = nil,
+        enterpriseConnectionId: String? = nil,
+        publicMetadata: [String: JSONValue]? = nil,
+        enterpriseConnection: [String: JSONValue]? = nil,
+        lastAuthenticatedAt: Int? = nil
+    ) {
+        self.id = id
+        self.object = object
+        self.provider = provider
+        self.active = active
+        self.emailAddress = emailAddress
+        self.verification = verification
+        self.`protocol` = `protocol`
+        self.firstName = firstName
+        self.lastName = lastName
+        self.providerUserId = providerUserId
+        self.enterpriseConnectionId = enterpriseConnectionId
+        self.publicMetadata = publicMetadata
+        self.enterpriseConnection = enterpriseConnection
+        self.lastAuthenticatedAt = lastAuthenticatedAt
+    }
+}
+
+extension EnterpriseAccount {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try container.sdkDecodeRequired(.id)
+        self.object = try container.sdkDecodeRequired(.object)
+        self.provider = try container.sdkDecodeRequired(.provider)
+        self.active = try container.sdkDecodeRequired(.active)
+        self.emailAddress = try container.sdkDecodeRequired(.emailAddress)
+        self.verification = try container.sdkDecodeIfPresent(.verification)
+        self.`protocol` = try container.sdkDecodeIfPresent(.`protocol`)
+        self.firstName = try container.sdkDecodeIfPresent(.firstName)
+        self.lastName = try container.sdkDecodeIfPresent(.lastName)
+        self.providerUserId = try container.sdkDecodeIfPresent(.providerUserId)
+        self.enterpriseConnectionId = try container.sdkDecodeIfPresent(.enterpriseConnectionId)
+        self.publicMetadata = try container.sdkDecodeIfPresent(.publicMetadata)
+        self.enterpriseConnection = try container.sdkDecodeIfPresent(.enterpriseConnection)
+        self.lastAuthenticatedAt = try container.sdkDecodeIfPresent(.lastAuthenticatedAt)
+    }
+}
+
+public struct Passkey: Codable, Sendable {
+    /// String representing the object's type. Objects of the same type share the same value.
+    public var object: PasskeyObject
+    public var name: String
+    /// Unix timestamp of when the passkey was last used.
+    public var lastUsedAt: Int
+    public var verification: [String: JSONValue]?
+    public var id: String?
+
+    enum CodingKeys: String, CodingKey {
+        case object
+        case name
+        case lastUsedAt = "last_used_at"
+        case verification
+        case id
+    }
+
+    public init(
+        object: PasskeyObject,
+        name: String,
+        lastUsedAt: Int,
+        verification: [String: JSONValue]?,
+        id: String? = nil
+    ) {
+        self.object = object
+        self.name = name
+        self.lastUsedAt = lastUsedAt
+        self.verification = verification
+        self.id = id
+    }
+}
+
+extension Passkey {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.object = try container.sdkDecodeRequired(.object)
+        self.name = try container.sdkDecodeRequired(.name)
+        self.lastUsedAt = try container.sdkDecodeRequired(.lastUsedAt)
+        self.verification = try container.sdkDecodeIfPresent(.verification)
+        self.id = try container.sdkDecodeIfPresent(.id)
+    }
+}
+
+public indirect enum VerificationGoogleOneTapError: Sendable {
+    case clerkError(ClerkError)
+}
+
+extension VerificationGoogleOneTapError: Codable {
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let value = try? container.decode(ClerkError.self) {
+            self = .clerkError(value)
+            return
+        }
+        throw DecodingError.dataCorruptedError(in: container, debugDescription: "No variant matched for \(Self.self)")
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        switch self {
+        case let .clerkError(value): try container.encode(value)
+        }
+    }
+}
+
+public struct User: Codable, Sendable, SdkResource {
     public var id: String
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: UserObject
-    /// Required `string` value serialized in the `external_id` wire field.
     public var externalId: String?
-    /// Required `string` value serialized in the `primary_email_address_id` wire field.
     public var primaryEmailAddressId: String?
-    /// Required `string` value serialized in the `primary_phone_number_id` wire field.
     public var primaryPhoneNumberId: String?
-    /// Required `string` value serialized in the `primary_web3_wallet_id` wire field.
     public var primaryWeb3WalletId: String?
-    /// Required `string` value serialized in the `username` wire field.
     public var username: String?
-    /// Required `string` value serialized in the `first_name` wire field.
     public var firstName: String?
-    /// Required `string` value serialized in the `last_name` wire field.
     public var lastName: String?
-    /// Required `boolean` value serialized in the `has_image` wire field.
     public var hasImage: Bool
-    /// Required object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]
-    /// Required array value serialized in the `email_addresses` wire field.
     public var emailAddresses: [EmailAddress]
-    /// Required array value serialized in the `phone_numbers` wire field.
     public var phoneNumbers: [PhoneNumber]
-    /// Required array value serialized in the `web3_wallets` wire field.
     public var web3Wallets: [Web3Wallet]
-    /// Required array value serialized in the `passkeys` wire field.
     public var passkeys: [Passkey]
-    /// Required `boolean` value serialized in the `password_enabled` wire field.
     public var passwordEnabled: Bool
-    /// Required `boolean` value serialized in the `two_factor_enabled` wire field.
     public var twoFactorEnabled: Bool
-    /// Required `boolean` value serialized in the `totp_enabled` wire field.
     public var totpEnabled: Bool
-    /// Required `boolean` value serialized in the `backup_code_enabled` wire field.
     public var backupCodeEnabled: Bool
     /// Unix timestamp of when MFA was last enabled for this user. It should be noted that this field is not
     /// nullified if MFA is disabled.
@@ -51,11 +186,8 @@ public struct User: Codable, SdkResource {
     /// Unix timestamp of when MFA was last disabled for this user. It should be noted that this field is not
     /// nullified if MFA is enabled again.
     public var mfaDisabledAt: Int?
-    /// Required array value serialized in the `external_accounts` wire field.
     public var externalAccounts: [ExternalAccountWithVerification]
-    /// Required array value serialized in the `saml_accounts` wire field.
     public var samlAccounts: [SAMLAccount]
-    /// Required array value serialized in the `enterprise_accounts` wire field.
     public var enterpriseAccounts: [EnterpriseAccount]
     /// Unix timestamp of last sign-in.
     public var lastSignInAt: Int?
@@ -84,21 +216,14 @@ public struct User: Codable, SdkResource {
     /// Unix timestamp of when the user accepted the legal requirements.
     /// - Example: 1700690400000
     public var legalAcceptedAt: Int?
-    /// Optional `string` value serialized in the `locale` wire field.
     public var locale: String? = .none
-    /// Optional `string` value serialized in the `timezone` wire field.
     public var timezone: String? = .none
-    /// Optional `string` value serialized in the `profile_image_url` wire field.
     public var profileImageUrl: String? = .none
-    /// Optional `string` value serialized in the `image_url` wire field.
     public var imageUrl: String? = .none
-    /// Optional object value serialized in the `private_metadata` wire field.
     public var privateMetadata: [String: JSONValue]? = .none
-    /// Optional object value serialized in the `unsafe_metadata` wire field.
     public var unsafeMetadata: [String: JSONValue]? = .none
     /// Unix timestamp of when the user's password was last updated.
     public var passwordLastUpdatedAt: Int? = .none
-    /// Optional array value serialized in the `organization_memberships` wire field.
     public var organizationMemberships: [OrganizationMembership]? = .none
     /// Flag to denote whether user has been deprovisioned and is restricted from signing in.
     public var deprovisioned: Bool? = .none
@@ -412,14 +537,11 @@ extension User {
 /// Metadata describing a user's linkage to a directory. Included in user responses when directory data is
 /// requested, and in directory-triggered user webhooks. Its absence does not necessarily mean the user is not
 /// managed by a directory.
-public struct SCIMUserMetadata: Codable {
+public struct SCIMUserMetadata: Codable, Sendable {
     /// The user's resource ID in this directory.
     public var id: String
-    /// Required `string` value serialized in the `directory_name` wire field.
     public var directoryName: String
-    /// Required `string` value serialized in the `provider` wire field.
     public var provider: String
-    /// Required `string` value serialized in the `enterprise_connection_id` wire field.
     public var enterpriseConnectionId: String?
     /// The ID of the directory the user is provisioned from.
     public var directoryId: String
@@ -474,138 +596,4 @@ extension SCIMUserMetadata {
         self.externalId = try container.sdkDecodeIfPresent(.externalId)
         self.groups = try container.sdkDecodeIfPresent(.groups)
     }
-}
-
-/// Typed representation of the `TrustedDevice` API schema.
-public struct TrustedDevice: Codable, SdkResource {
-    /// String representing the object's type.
-    public var object: TrustedDeviceObject
-    /// Required `string` value serialized in the `id` wire field.
-    public var id: String
-    /// Required enumerated value serialized in the `platform` wire field.
-    public var platform: TrustedDevicePlatform
-    /// Required `string` value serialized in the `app_identifier` wire field.
-    public var appIdentifier: String
-    /// Required enumerated value serialized in the `algorithm` wire field.
-    public var algorithm: TrustedDeviceAlgorithm
-    /// Required enumerated value serialized in the `status` wire field.
-    public var status: TrustedDeviceStatus
-    /// Unix timestamp of creation in milliseconds.
-    public var createdAt: Int
-    /// Unix timestamp of the last update in milliseconds.
-    public var updatedAt: Int
-    /// Optional `string` value serialized in the `name` wire field.
-    public var name: String?
-    /// Unix timestamp of the last use in milliseconds.
-    public var lastUsedAt: Int?
-    /// Unix timestamp of revocation in milliseconds.
-    public var revokedAt: Int?
-    public var sdkResource = SdkResourceContext()
-
-    enum CodingKeys: String, CodingKey {
-        case object
-        case id
-        case platform
-        case appIdentifier = "app_identifier"
-        case algorithm
-        case status
-        case createdAt = "created_at"
-        case updatedAt = "updated_at"
-        case name
-        case lastUsedAt = "last_used_at"
-        case revokedAt = "revoked_at"
-    }
-
-    public init(
-        object: TrustedDeviceObject,
-        id: String,
-        platform: TrustedDevicePlatform,
-        appIdentifier: String,
-        algorithm: TrustedDeviceAlgorithm,
-        status: TrustedDeviceStatus,
-        createdAt: Int,
-        updatedAt: Int,
-        name: String? = nil,
-        lastUsedAt: Int? = nil,
-        revokedAt: Int? = nil
-    ) {
-        self.object = object
-        self.id = id
-        self.platform = platform
-        self.appIdentifier = appIdentifier
-        self.algorithm = algorithm
-        self.status = status
-        self.createdAt = createdAt
-        self.updatedAt = updatedAt
-        self.name = name
-        self.lastUsedAt = lastUsedAt
-        self.revokedAt = revokedAt
-    }
-}
-
-extension TrustedDevice {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.platform = try container.sdkDecodeRequired(.platform)
-        self.appIdentifier = try container.sdkDecodeRequired(.appIdentifier)
-        self.algorithm = try container.sdkDecodeRequired(.algorithm)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
-    }
-}
-
-/// Optional enumerated value serialized in the `object` wire field.
-public enum VerificationWeb3Object: String, CaseIterable, Codable {
-    case verificationWeb3 = "verification_web3"
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        let rawValue = try container.decode(String.self)
-        guard let value = Self(rawValue: rawValue) else {
-            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
-            throw SdkValidationError(
-                field: field,
-                code: "enum",
-                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
-            )
-        }
-        self = value
-    }
-}
-
-/// Required enumerated value serialized in the `status` wire field.
-public struct BiometricCredentialStatus: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let active: Self = "active"
-    public static let revoked: Self = "revoked"
-}
-
-/// Required enumerated value serialized in the `status` wire field.
-public struct VerificationOauthStatus: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let unverified: Self = "unverified"
-    public static let verified: Self = "verified"
-    public static let failed: Self = "failed"
-    public static let expired: Self = "expired"
-    public static let transferable: Self = "transferable"
-}
-
-/// String representing the object's type. Objects of the same type share the same value.
-public struct SAMLAccountObject: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let samlAccount: Self = "saml_account"
 }

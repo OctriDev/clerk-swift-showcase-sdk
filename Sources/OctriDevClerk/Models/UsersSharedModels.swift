@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Users domain models
-
-public indirect enum EnterpriseAccountVerification {
+public indirect enum EnterpriseAccountVerification: Sendable {
     case verificationTicket(VerificationTicket)
     case verificationSaml(VerificationSaml)
     case verificationOauth(VerificationOauth)
@@ -71,7 +69,7 @@ extension EnterpriseAccountVerification {
     }
 }
 
-public indirect enum ExternalAccountWithVerificationVerification {
+public indirect enum ExternalAccountWithVerificationVerification: Sendable {
     case verificationOauth(VerificationOauth)
     case verificationGoogleOneTap(VerificationGoogleOneTap)
     /// A member whose `object` names no branch this SDK knows, kept as received.
@@ -137,7 +135,7 @@ extension ExternalAccountWithVerificationVerification {
 
 public typealias PasswordHasher = String
 
-public indirect enum SAMLAccountVerification {
+public indirect enum SAMLAccountVerification: Sendable {
     case verificationSaml(VerificationSaml)
     case verificationTicket(VerificationTicket)
     /// A member whose `object` names no branch this SDK knows, kept as received.
@@ -199,7 +197,7 @@ extension SAMLAccountVerification {
     }
 }
 
-public indirect enum Web3WalletVerification {
+public indirect enum Web3WalletVerification: Sendable {
     case verificationWeb3(VerificationWeb3)
     case verificationAdmin(VerificationAdmin)
     /// A member whose `object` names no branch this SDK knows, kept as received.
@@ -261,7 +259,7 @@ extension Web3WalletVerification {
     }
 }
 
-public indirect enum PasskeyVerification {
+public indirect enum PasskeyVerification: Sendable {
     case verificationPasskey(VerificationPasskey)
 }
 
@@ -284,25 +282,18 @@ extension PasskeyVerification: Codable {
     }
 }
 
-/// Typed representation of the `BiometricCredential` API schema.
-public struct BiometricCredential: Codable, SdkResource {
+public struct BiometricCredential: Codable, Sendable, SdkResource {
     /// String representing the object's type.
     public var object: BiometricCredentialObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required enumerated value serialized in the `platform` wire field.
     public var platform: BiometricCredentialPlatform
-    /// Required `string` value serialized in the `app_identifier` wire field.
     public var appIdentifier: String
-    /// Required enumerated value serialized in the `algorithm` wire field.
     public var algorithm: BiometricCredentialAlgorithm
-    /// Required enumerated value serialized in the `status` wire field.
     public var status: BiometricCredentialStatus
     /// Unix timestamp of creation in milliseconds.
     public var createdAt: Int
     /// Unix timestamp of the last update in milliseconds.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
     /// Unix timestamp of the last use in milliseconds.
     public var lastUsedAt: Int?
@@ -368,23 +359,14 @@ extension BiometricCredential {
     }
 }
 
-/// Typed representation of the `VerificationOauth` API schema.
-public struct VerificationOauth: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationOauth: Codable, Sendable {
     public var status: VerificationOauthStatus
-    /// Required `string` value serialized in the `strategy` wire field.
     public var strategy: String
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationOauthObject?
-    /// Optional `string` value serialized in the `external_verification_redirect_url` wire field.
     public var externalVerificationRedirectUrl: String?
-    /// Optional object value serialized in the `error` wire field.
     public var error: [String: JSONValue]?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -441,11 +423,8 @@ extension VerificationOauth {
     }
 }
 
-/// Required object value serialized in the `groups[]` wire field.
-public struct SCIMUserMetadataGroupsItem: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct SCIMUserMetadataGroupsItem: Codable, Sendable {
     public var id: String
-    /// Required `string` value serialized in the `display_name` wire field.
     public var displayName: String
 
     enum CodingKeys: String, CodingKey {
@@ -467,7 +446,7 @@ extension SCIMUserMetadataGroupsItem {
     }
 }
 
-public indirect enum SAMLAccountSamlConnection {
+public indirect enum SAMLAccountSamlConnection: Sendable {
     case sAmlAccountConnection(SAMLAccountConnection)
 }
 
@@ -490,19 +469,15 @@ extension SAMLAccountSamlConnection: Codable {
     }
 }
 
-/// Typed representation of the `Web3Wallet` API schema.
-public struct Web3Wallet: Codable {
+public struct Web3Wallet: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: Web3WalletObject
-    /// Required `string` value serialized in the `web3_wallet` wire field.
     public var web3Wallet: String
-    /// Required object value serialized in the `verification` wire field.
     public var verification: Web3WalletVerification?
     /// Unix timestamp of creation
     public var createdAt: Int
     /// Unix timestamp of creation
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String?
 
     enum CodingKeys: String, CodingKey {
@@ -543,7 +518,7 @@ extension Web3Wallet {
     }
 }
 
-public indirect enum EnterpriseAccountEnterpriseConnection {
+public indirect enum EnterpriseAccountEnterpriseConnection: Sendable {
     case enterpriseAccountConnection(EnterpriseAccountConnection)
 }
 

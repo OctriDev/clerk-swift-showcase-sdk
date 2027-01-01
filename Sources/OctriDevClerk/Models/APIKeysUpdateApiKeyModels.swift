@@ -3,11 +3,7 @@
 
 import Foundation
 
-// APIKeys domain models
-
-/// Typed representation of the `UpdateApiKeyNotFoundError` API schema.
-public struct UpdateApiKeyNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct UpdateApiKeyNotFoundError: Codable, Sendable {
     public var errors: [UpdateApiKeyNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -26,15 +22,11 @@ extension UpdateApiKeyNotFoundError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct UpdateApiKeyNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct UpdateApiKeyNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -60,15 +52,11 @@ extension UpdateApiKeyNotFoundErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct UpdateApiKeyBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct UpdateApiKeyBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -94,9 +82,7 @@ extension UpdateApiKeyBadRequestErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `UpdateApiKeyBadRequestError` API schema.
-public struct UpdateApiKeyBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct UpdateApiKeyBadRequestError: Codable, Sendable {
     public var errors: [UpdateApiKeyBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {

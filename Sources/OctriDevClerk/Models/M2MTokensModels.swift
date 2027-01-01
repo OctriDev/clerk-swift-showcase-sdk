@@ -3,17 +3,11 @@
 
 import Foundation
 
-// M2MTokens domain models
-
-/// Required object value serialized in the `errors[]` wire field.
-public struct GetM2MTokensNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct GetM2MTokensNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -39,9 +33,7 @@ extension GetM2MTokensNotFoundErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `GetM2MTokensBadRequestError` API schema.
-public struct GetM2MTokensBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct GetM2MTokensBadRequestError: Codable, Sendable {
     public var errors: [GetM2MTokensBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -60,15 +52,11 @@ extension GetM2MTokensBadRequestError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct VerifyM2MTokenNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct VerifyM2MTokenNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -94,9 +82,7 @@ extension VerifyM2MTokenNotFoundErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `CreateM2MTokenConflictError` API schema.
-public struct CreateM2MTokenConflictError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct CreateM2MTokenConflictError: Codable, Sendable {
     public var errors: [CreateM2MTokenConflictErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -115,15 +101,11 @@ extension CreateM2MTokenConflictError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct RevokeM2MTokenNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RevokeM2MTokenNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -149,9 +131,7 @@ extension RevokeM2MTokenNotFoundErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `RevokeM2MTokenNotFoundError` API schema.
-public struct RevokeM2MTokenNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct RevokeM2MTokenNotFoundError: Codable, Sendable {
     public var errors: [RevokeM2MTokenNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -170,15 +150,11 @@ extension RevokeM2MTokenNotFoundError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct CreateM2MTokenBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct CreateM2MTokenBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -204,9 +180,7 @@ extension CreateM2MTokenBadRequestErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `RevokeM2MTokenBadRequestError` API schema.
-public struct RevokeM2MTokenBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct RevokeM2MTokenBadRequestError: Codable, Sendable {
     public var errors: [RevokeM2MTokenBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -225,15 +199,11 @@ extension RevokeM2MTokenBadRequestError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct GetM2MTokensPermissionDeniedErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct GetM2MTokensPermissionDeniedErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -259,9 +229,7 @@ extension GetM2MTokensPermissionDeniedErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `VerifyM2MTokenNotFoundError` API schema.
-public struct VerifyM2MTokenNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct VerifyM2MTokenNotFoundError: Codable, Sendable {
     public var errors: [VerifyM2MTokenNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -280,15 +248,11 @@ extension VerifyM2MTokenNotFoundError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct GetM2MTokensBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct GetM2MTokensBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -314,9 +278,7 @@ extension GetM2MTokensBadRequestErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `GetM2MTokensNotFoundError` API schema.
-public struct GetM2MTokensNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct GetM2MTokensNotFoundError: Codable, Sendable {
     public var errors: [GetM2MTokensNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -335,9 +297,7 @@ extension GetM2MTokensNotFoundError {
     }
 }
 
-/// Typed representation of the `VerifyM2MTokenBadRequestError` API schema.
-public struct VerifyM2MTokenBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct VerifyM2MTokenBadRequestError: Codable, Sendable {
     public var errors: [VerifyM2MTokenBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -356,15 +316,11 @@ extension VerifyM2MTokenBadRequestError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct RevokeM2MTokenBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RevokeM2MTokenBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -390,9 +346,7 @@ extension RevokeM2MTokenBadRequestErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `GetM2MTokensPermissionDeniedError` API schema.
-public struct GetM2MTokensPermissionDeniedError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct GetM2MTokensPermissionDeniedError: Codable, Sendable {
     public var errors: [GetM2MTokensPermissionDeniedErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -411,9 +365,7 @@ extension GetM2MTokensPermissionDeniedError {
     }
 }
 
-/// Typed representation of the `CreateM2MTokenBadRequestError` API schema.
-public struct CreateM2MTokenBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct CreateM2MTokenBadRequestError: Codable, Sendable {
     public var errors: [CreateM2MTokenBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -432,15 +384,11 @@ extension CreateM2MTokenBadRequestError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct VerifyM2MTokenBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct VerifyM2MTokenBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -466,15 +414,11 @@ extension VerifyM2MTokenBadRequestErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct CreateM2MTokenConflictErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct CreateM2MTokenConflictErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 

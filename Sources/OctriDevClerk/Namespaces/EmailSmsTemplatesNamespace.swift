@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class EmailSmsTemplatesNamespace {
+public final class EmailSmsTemplatesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns a list of all templates. The templates are returned sorted by position.
+    /// Returns a list of all templates. The templates are returned sorted by position.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func getTemplateList(
         templateType: GetTemplateListTemplateType,
         paginated: Bool? = nil,
@@ -33,12 +34,13 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Retrieves the details of an email or SMS template by its slug. Use `template_type` to select the template category
-/// and `slug` to identify the template. This operation is deprecated.
+    /// Retrieves the details of an email or SMS template by its slug. Use `template_type` to select the template
+    /// category and `slug` to identify the template. This operation is deprecated.
     ///
     /// Returns the details of a template
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func getTemplate(
         templateType: GetTemplateTemplateType,
         slug: String,
@@ -52,9 +54,10 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Updates the existing template of the given type and slug
+    /// Updates the existing template of the given type and slug
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func upsertTemplate(
         options: EmailSmsTemplatesMethods.UpsertTemplateOptions,
         requestOptions: RequestOptions? = nil
@@ -66,12 +69,13 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Reverts an email or SMS template to its corresponding system default. Use `template_type` and `slug` to identify the
-/// template to restore.
+    /// Reverts an email or SMS template to its corresponding system default. Use `template_type` and `slug` to identify
+    /// the template to restore.
     ///
     /// Reverts an updated template to its default state
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func revertTemplate(
         templateType: RevertTemplateTemplateType,
         slug: String,
@@ -85,12 +89,14 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Returns a preview of a template using the specified template type, slug, and optional body values. Use the body
-/// fields to preview changes; `subject`, `from_email_name`, and `reply_to_email_name` apply only to email templates.
+    /// Returns a preview of a template using the specified template type, slug, and optional body values. Use the body
+    /// fields to preview changes; `subject`, `from_email_name`, and `reply_to_email_name` apply only to email
+    /// templates.
     ///
     /// Returns a preview of a template for a given template_type, slug and body
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func previewTemplate(
         templateType: String,
         slug: String,
@@ -112,11 +118,12 @@ public class EmailSmsTemplatesNamespace {
         )
     }
 
-/// Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk will not deliver the
-/// resulting email or SMS. The app developer will need to listen to the `email.created` or `sms.created` webhooks in
-/// order to handle delivery themselves.
+    /// Toggles the delivery by Clerk for a template of a given type and slug. If disabled, Clerk will not deliver the
+    /// resulting email or SMS. The app developer will need to listen to the `email.created` or `sms.created` webhooks
+    /// in order to handle delivery themselves.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func toggleTemplateDelivery(
         templateType: ToggleTemplateDeliveryTemplateType,
         slug: String,

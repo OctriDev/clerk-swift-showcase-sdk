@@ -3,15 +3,9 @@
 
 import Foundation
 
-// RedirectURLs domain models
-
-/// Typed representation of the `RedirectURL` API schema.
-public struct RedirectURL: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct RedirectURL: Codable, Sendable, SdkResource {
     public var object: RedirectURLObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String
     /// Unix timestamp of creation.
     public var createdAt: Int
@@ -47,7 +41,6 @@ extension RedirectURL {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct RedirectURLObject: SdkOpenEnum {
     public let rawValue: String
 

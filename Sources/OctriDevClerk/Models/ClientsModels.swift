@@ -3,21 +3,14 @@
 
 import Foundation
 
-// Clients domain models
-
-/// Typed representation of the `Client` API schema.
-public struct Client: Codable, SdkResource {
+public struct Client: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: ClientObject
     /// String representing the identifier of the session.
     public var id: String
-    /// Required array value serialized in the `session_ids` wire field.
     public var sessionIds: [String]
-    /// Required array value serialized in the `sessions` wire field.
     public var sessions: [Session]
-    /// Required `string` value serialized in the `sign_in_id` wire field.
     public var signInId: String?
-    /// Required `string` value serialized in the `sign_up_id` wire field.
     public var signUpId: String?
     /// Last active session_id.
     public var lastActiveSessionId: String?

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateAdminPortalLinkTokenResponse: Codable {
+public struct CreateAdminPortalLinkTokenResponse: Codable, Sendable {
     public var object: CreateAdminPortalLinkTokenResponseObject
     /// - Example: "aplt_3beecc9c60adb5f9b850e91a83beecc9"
     public var id: String
@@ -132,7 +132,7 @@ public struct CreateAdminPortalLinkTokenResponseObject: SdkOpenEnum {
     public static let adminPortalLinkToken: Self = "admin_portal_link_token"
 }
 
-public struct RevokeAdminPortalLinkTokenResponse: Codable {
+public struct RevokeAdminPortalLinkTokenResponse: Codable, Sendable {
     public var object: RevokeAdminPortalLinkTokenResponseObject
     /// - Example: "aplt_3beecc9c60adb5f9b850e91a83beecc9"
     public var id: String

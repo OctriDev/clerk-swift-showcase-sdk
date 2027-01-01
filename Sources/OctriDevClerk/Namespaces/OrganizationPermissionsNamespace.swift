@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class OrganizationPermissionsNamespace {
+public final class OrganizationPermissionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves all organization permissions for the given instance.
+    /// Retrieves all organization permissions for the given instance.
     public func list(
         query: String? = nil,
         orderBy: String? = nil,
@@ -31,7 +31,7 @@ public class OrganizationPermissionsNamespace {
         )
     }
 
-/// Creates a new organization permission for the given instance.
+    /// Creates a new organization permission for the given instance.
     public func create(
         name: String,
         key: String,
@@ -47,7 +47,7 @@ public class OrganizationPermissionsNamespace {
         )
     }
 
-/// Retrieves the details of an organization permission.
+    /// Retrieves the details of an organization permission.
     public func get(permissionId: String, requestOptions: RequestOptions? = nil) async throws -> Permission {
         return try await OrganizationPermissionsMethods.getOrganizationPermission(
             config: config,
@@ -56,7 +56,7 @@ public class OrganizationPermissionsNamespace {
         )
     }
 
-/// Updates the properties of an existing organization permission. System permissions cannot be updated.
+    /// Updates the properties of an existing organization permission. System permissions cannot be updated.
     public func update(
         permissionId: String,
         name: String? = nil,
@@ -74,7 +74,7 @@ public class OrganizationPermissionsNamespace {
         )
     }
 
-/// Deletes an organization permission. System permissions cannot be deleted.
+    /// Deletes an organization permission. System permissions cannot be deleted.
     public func delete(permissionId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
         return try await OrganizationPermissionsMethods.deleteOrganizationPermission(
             config: config,

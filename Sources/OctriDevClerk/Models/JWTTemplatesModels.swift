@@ -3,25 +3,14 @@
 
 import Foundation
 
-// JWTTemplates domain models
-
-/// Typed representation of the `JWTTemplate` API schema.
-public struct JWTTemplate: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct JWTTemplate: Codable, Sendable, SdkResource {
     public var object: JWTTemplateObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required object value serialized in the `claims` wire field.
     public var claims: [String: JSONValue]
-    /// Required `integer` value serialized in the `lifetime` wire field.
     public var lifetime: Int
-    /// Required `integer` value serialized in the `allowed_clock_skew` wire field.
     public var allowedClockSkew: Int
-    /// Required `boolean` value serialized in the `custom_signing_key` wire field.
     public var customSigningKey: Bool
-    /// Required `string` value serialized in the `signing_algorithm` wire field.
     public var signingAlgorithm: String
     /// Unix timestamp of creation.
     public var createdAt: Int
@@ -83,7 +72,6 @@ extension JWTTemplate {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct JWTTemplateObject: SdkOpenEnum {
     public let rawValue: String
 

@@ -3,19 +3,12 @@
 
 import Foundation
 
-// BetaFeatures domain models
-
-/// Typed representation of the `InstanceSettings` API schema.
-public struct InstanceSettings: Codable, SdkResource {
+public struct InstanceSettings: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: InstanceSettingsObject?
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String?
-    /// Optional `boolean` value serialized in the `restricted_to_allowlist` wire field.
     public var restrictedToAllowlist: Bool?
-    /// Optional `string` value serialized in the `from_email_address` wire field.
     public var fromEmailAddress: String?
-    /// Optional `boolean` value serialized in the `progressive_sign_up` wire field.
     public var progressiveSignUp: Bool?
     /// Deprecated. This setting is retired and no longer affects email delivery; all email is sent through the
     /// instance's configured email sending domain. The field is preserved for API compatibility only and will be

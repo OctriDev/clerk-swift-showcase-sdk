@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BillingMethods {
-    public struct GetCommerceSubscriptionItemListOptions: Codable {
+    public struct GetCommerceSubscriptionItemListOptions: Codable, Sendable {
         public var paginated: Bool?
         public var limit: Int?
         public var offset: Int?

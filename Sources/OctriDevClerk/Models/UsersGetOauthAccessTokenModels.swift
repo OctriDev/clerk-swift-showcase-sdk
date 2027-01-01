@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Users domain models
-
 public typealias OAuthAccessToken = [OAuthAccessTokenItem]
 
-public struct OAuthAccessTokenItem: Codable {
+public struct OAuthAccessTokenItem: Codable, Sendable {
     public var object: OAuthAccessTokenItemObject
     /// External account ID
     public var externalAccountId: String

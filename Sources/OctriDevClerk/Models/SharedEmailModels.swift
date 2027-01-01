@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedEmail domain models
-
-public indirect enum EmailAddressVerification {
+public indirect enum EmailAddressVerification: Sendable {
     case verificationOtp(VerificationOtp)
     case verificationAdmin(VerificationAdmin)
     case verificationFromOauth(VerificationFromOauth)
@@ -87,23 +85,17 @@ extension EmailAddressVerification {
     }
 }
 
-/// Typed representation of the `EmailAddress` API schema.
-public struct EmailAddress: Codable, SdkResource {
+public struct EmailAddress: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: EmailAddressObject
-    /// Required `string` value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Required `boolean` value serialized in the `reserved` wire field.
     public var reserved: Bool
-    /// Required object value serialized in the `verification` wire field.
     public var verification: EmailAddressVerification?
-    /// Required array value serialized in the `linked_to` wire field.
     public var linkedTo: [IdentificationLink]
     /// Unix timestamp of creation
     public var createdAt: Int
     /// Unix timestamp of creation
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String?
     /// Indicates whether this email address domain matches an active enterprise connection.
     public var matchesSsoConnection: Bool?

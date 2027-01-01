@@ -25,6 +25,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testListClients() async throws {
         let client = try mockClient()
         let example = try MethodExample("listClients")
@@ -36,6 +37,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testListClients400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listClients", "400")

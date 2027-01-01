@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `PaginatedBillingPaymentAttemptResponse` API schema.
-public struct PaginatedBillingPaymentAttemptResponse: Codable, SdkResource {
+public struct PaginatedBillingPaymentAttemptResponse: Codable, Sendable, SdkResource {
     /// Array of billing payment attempts.
     public var data: [BillingPaymentAttempt]
     /// Total number of billing payment attempts.

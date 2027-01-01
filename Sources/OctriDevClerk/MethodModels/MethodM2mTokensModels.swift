@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct RevokeM2MTokenResponse: Codable {
+public struct RevokeM2MTokenResponse: Codable, Sendable {
     public var object: RevokeM2MTokenResponseObject
     /// - Example: "mt_f7f0ba8c3b4843ce7d85fcdd5e71853e"
     public var id: String
@@ -108,7 +108,7 @@ public struct RevokeM2MTokenResponseObject: SdkOpenEnum {
     public static let machineToMachineToken: Self = "machine_to_machine_token"
 }
 
-public struct GetM2MTokensResponseM2mTokensItem: Codable {
+public struct GetM2MTokensResponseM2mTokensItem: Codable, Sendable {
     public var object: GetM2MTokensResponseM2mTokensItemObject
     /// - Example: "mt_f7f0ba8c3b4843ce7d85fcdd5e71853e"
     public var id: String
@@ -209,7 +209,7 @@ public struct GetM2MTokensResponseM2mTokensItemObject: SdkOpenEnum {
     public static let machineToMachineToken: Self = "machine_to_machine_token"
 }
 
-public struct VerifyM2MTokenResponse: Codable {
+public struct VerifyM2MTokenResponse: Codable, Sendable {
     public var object: VerifyM2MTokenResponseObject
     /// - Example: "mt_f7f0ba8c3b4843ce7d85fcdd5e71853e"
     public var id: String
@@ -310,7 +310,7 @@ public struct VerifyM2MTokenResponseObject: SdkOpenEnum {
     public static let machineToMachineToken: Self = "machine_to_machine_token"
 }
 
-public struct CreateM2MTokenResponse: Codable {
+public struct CreateM2MTokenResponse: Codable, Sendable {
     public var object: CreateM2MTokenResponseObject
     /// - Example: "mt_f7f0ba8c3b4843ce7d85fcdd5e71853e"
     public var id: String
@@ -417,7 +417,7 @@ public struct CreateM2MTokenResponseObject: SdkOpenEnum {
     public static let machineToMachineToken: Self = "machine_to_machine_token"
 }
 
-public struct GetM2MTokensResponse: Codable {
+public struct GetM2MTokensResponse: Codable, Sendable {
     public var m2mTokens: [GetM2MTokensResponseM2mTokensItem]
     public var totalCount: Double
 

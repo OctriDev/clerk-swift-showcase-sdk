@@ -3,11 +3,7 @@
 
 import Foundation
 
-// APIKeys domain models
-
-/// Typed representation of the `GetApiKeyBadRequestError` API schema.
-public struct GetApiKeyBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct GetApiKeyBadRequestError: Codable, Sendable {
     public var errors: [GetApiKeyBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension GetApiKeyBadRequestError {
     }
 }
 
-/// Typed representation of the `GetApiKeyNotFoundError` API schema.
-public struct GetApiKeyNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct GetApiKeyNotFoundError: Codable, Sendable {
     public var errors: [GetApiKeyNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -47,15 +41,11 @@ extension GetApiKeyNotFoundError {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct GetApiKeyNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct GetApiKeyNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -81,15 +71,11 @@ extension GetApiKeyNotFoundErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct GetApiKeyBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct GetApiKeyBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 

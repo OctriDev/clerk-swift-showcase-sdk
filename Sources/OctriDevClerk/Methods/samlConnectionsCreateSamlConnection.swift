@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension SamlConnectionsMethods {
-    public struct CreateSAMLConnectionOptions: Codable {
+    public struct CreateSAMLConnectionOptions: Codable, Sendable {
         public var name: String
         public var provider: CreateSAMLConnectionRequestBodyProvider
         public var domain: String?
@@ -87,6 +87,7 @@ extension SamlConnectionsMethods {
     ///   - loginHint: Configuration for the login_hint sent to the IdP on SSO sign-in
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func createSamlConnection(
         config: ClientConfig,
         options: CreateSAMLConnectionOptions,

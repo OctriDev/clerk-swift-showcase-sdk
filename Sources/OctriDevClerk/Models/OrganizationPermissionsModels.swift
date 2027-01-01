@@ -3,11 +3,7 @@
 
 import Foundation
 
-// OrganizationPermissions domain models
-
-/// Typed representation of the `Permissions` API schema.
-public struct Permissions: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct Permissions: Codable, Sendable, SdkResource {
     public var data: [Permission]
     /// Total number of permissions
     public var totalCount: Int

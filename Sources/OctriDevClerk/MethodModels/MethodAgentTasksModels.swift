@@ -9,7 +9,7 @@ import Foundation
 
 /// Identifies the user on whose behalf the agent task is created. Exactly one of user_id or identifier must be
 /// provided.
-public struct CreateAgentTaskRequestBodyOnBehalfOf: Codable {
+public struct CreateAgentTaskRequestBodyOnBehalfOf: Codable, Sendable {
     /// The ID of the user.
     public var userId: String?
     /// A verified identifier (e.g. email address) belonging to the user.

@@ -3,27 +3,18 @@
 
 import Foundation
 
-// OrganizationInvitations domain models
-
 /// An organization invitation
-public struct OrganizationInvitation: Codable, SdkResource {
+public struct OrganizationInvitation: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: OrganizationInvitationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Required `string` value serialized in the `role` wire field.
     public var role: String
-    /// Required `string` value serialized in the `role_name` wire field.
     public var roleName: String
-    /// Required `string` value serialized in the `inviter_id` wire field.
     public var inviterId: String?
     /// An organization inviter's public user data
     public var publicInviterData: OrganizationInvitationPublicUserData?
-    /// Required object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]
-    /// Required `string` value serialized in the `url` wire field.
     public var url: String?
     /// Unix timestamp of expiration.
     public var expiresAt: Int?
@@ -31,11 +22,8 @@ public struct OrganizationInvitation: Codable, SdkResource {
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `organization_id` wire field.
     public var organizationId: String?
-    /// Optional `string` value serialized in the `status` wire field.
     public var status: String?
-    /// Optional object value serialized in the `private_metadata` wire field.
     public var privateMetadata: [String: JSONValue]?
     public var sdkResource = SdkResourceContext()
 
@@ -113,9 +101,7 @@ extension OrganizationInvitation {
     }
 }
 
-/// Typed representation of the `OrganizationInvitations` API schema.
-public struct OrganizationInvitations: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct OrganizationInvitations: Codable, Sendable, SdkResource {
     public var data: [OrganizationInvitation]
     /// Total number of organization invitations
     public var totalCount: Int

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OrganizationMembershipsMethods {
-    public struct ListOrganizationMembershipsOptions: Codable {
+    public struct ListOrganizationMembershipsOptions: Codable, Sendable {
         public var organizationId: String
         public var orderBy: String?
         public var userId: [String]?

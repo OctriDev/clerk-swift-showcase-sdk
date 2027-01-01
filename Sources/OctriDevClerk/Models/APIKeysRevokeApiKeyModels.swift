@@ -3,17 +3,11 @@
 
 import Foundation
 
-// APIKeys domain models
-
-/// Required object value serialized in the `errors[]` wire field.
-public struct RevokeApiKeyNotFoundErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RevokeApiKeyNotFoundErrorErrorsItem: Codable, Sendable {
     /// - Example: "some details about the error"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "some details about the error"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "some_error_code"
     public var code: String
 
@@ -39,15 +33,11 @@ extension RevokeApiKeyNotFoundErrorErrorsItem {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct RevokeApiKeyBadRequestErrorErrorsItem: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct RevokeApiKeyBadRequestErrorErrorsItem: Codable, Sendable {
     /// - Example: "Bad Request"
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     /// - Example: "Invalid 'url_parameter.example': Failed regex check"
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     /// - Example: "bad_request"
     public var code: String
 
@@ -73,9 +63,7 @@ extension RevokeApiKeyBadRequestErrorErrorsItem {
     }
 }
 
-/// Typed representation of the `RevokeApiKeyBadRequestError` API schema.
-public struct RevokeApiKeyBadRequestError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct RevokeApiKeyBadRequestError: Codable, Sendable {
     public var errors: [RevokeApiKeyBadRequestErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {
@@ -94,9 +82,7 @@ extension RevokeApiKeyBadRequestError {
     }
 }
 
-/// Typed representation of the `RevokeApiKeyNotFoundError` API schema.
-public struct RevokeApiKeyNotFoundError: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct RevokeApiKeyNotFoundError: Codable, Sendable {
     public var errors: [RevokeApiKeyNotFoundErrorErrorsItem]
 
     enum CodingKeys: String, CodingKey {

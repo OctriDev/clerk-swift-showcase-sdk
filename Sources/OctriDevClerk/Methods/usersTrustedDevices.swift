@@ -14,6 +14,7 @@ extension UsersMethods {
     ///   - userId: The ID of the user whose trusted devices are returned
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listUserTrustedDevices(
         config: ClientConfig,
         userId: String,
@@ -38,6 +39,7 @@ extension UsersMethods {
     ///   - trustedDeviceId: The ID of the trusted device to revoke
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func revokeUserTrustedDevice(
         config: ClientConfig,
         userId: String,

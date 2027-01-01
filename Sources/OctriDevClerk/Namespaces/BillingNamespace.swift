@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BillingNamespace {
+public final class BillingNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
-/// newest plans appearing first. This includes both free and paid plans. Pagination is supported.
+    /// Returns a list of all billing plans for the instance. The plans are returned sorted by creation date, with the
+    /// newest plans appearing first. This includes both free and paid plans. Pagination is supported.
     public func getCommercePlanList(
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -32,8 +32,8 @@ public class BillingNamespace {
         )
     }
 
-/// Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by creation
-/// date descending. This includes both default and custom prices. Pagination is supported.
+    /// Returns a list of all prices for the instance. The prices are returned sorted by amount ascending, then by
+    /// creation date descending. This includes both default and custom prices. Pagination is supported.
     public func getPriceList(
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -51,8 +51,8 @@ public class BillingNamespace {
         )
     }
 
-/// Creates a custom price for a billing plan. Custom prices allow you to offer different pricing to specific customers
-/// while maintaining the same plan structure.
+    /// Creates a custom price for a billing plan. Custom prices allow you to offer different pricing to specific
+    /// customers while maintaining the same plan structure.
     public func createPrice(
         planId: String,
         amount: Int?,
@@ -74,9 +74,9 @@ public class BillingNamespace {
         )
     }
 
-/// Returns a list of all subscription items for the instance. The subscription items are returned sorted by creation
-/// date, with the newest appearing first. This includes subscriptions for both users and organizations. Pagination is
-/// supported.
+    /// Returns a list of all subscription items for the instance. The subscription items are returned sorted by
+    /// creation date, with the newest appearing first. This includes subscriptions for both users and organizations.
+    /// Pagination is supported.
     public func getCommerceSubscriptionItemList(
         options: BillingMethods.GetCommerceSubscriptionItemListOptions,
         requestOptions: RequestOptions? = nil
@@ -88,8 +88,8 @@ public class BillingNamespace {
         )
     }
 
-/// Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the current
-/// billing period.
+    /// Cancel a specific subscription item. The subscription item can be canceled immediately or at the end of the
+    /// current billing period.
     public func cancelCommerceSubscriptionItem(
         subscriptionItemId: String,
         endNow: Bool? = nil,
@@ -103,10 +103,10 @@ public class BillingNamespace {
         )
     }
 
-/// Extends the free trial period for a specific subscription item to the specified timestamp. The subscription item
-/// must be currently in a free trial period, and the plan must support free trials. The timestamp must be in the future
-/// and not more than 365 days from the end of the current trial period This operation is idempotent - repeated requests
-/// with the same timestamp will not change the trial period.
+    /// Extends the free trial period for a specific subscription item to the specified timestamp. The subscription item
+    /// must be currently in a free trial period, and the plan must support free trials. The timestamp must be in the
+    /// future and not more than 365 days from the end of the current trial period This operation is idempotent -
+    /// repeated requests with the same timestamp will not change the trial period.
     public func extendSubscriptionItemFreeTrial(
         subscriptionItemId: String,
         extendTo: Date,
@@ -120,8 +120,8 @@ public class BillingNamespace {
         )
     }
 
-/// Creates a price transition for the specified subscription item. This may create an upcoming subscription item or
-/// activate immediately depending on plan and payer rules.
+    /// Creates a price transition for the specified subscription item. This may create an upcoming subscription item or
+    /// activate immediately depending on plan and payer rules.
     public func createPriceTransition(
         subscriptionItemId: String,
         fromPriceId: String,
@@ -137,9 +137,9 @@ public class BillingNamespace {
         )
     }
 
-/// Applies an existing discount to a subscription item. Manual application is an override path: self-serve distribution
-/// rules are not enforced. At most one active discount is allowed per subscription item; applying a different discount
-/// replaces the currently active one. Re-applying the same active discount returns a conflict.
+    /// Applies an existing discount to a subscription item. Manual application is an override path: self-serve
+    /// distribution rules are not enforced. At most one active discount is allowed per subscription item; applying a
+    /// different discount replaces the currently active one. Re-applying the same active discount returns a conflict.
     public func applySubscriptionItemDiscount(
         subscriptionItemId: String,
         discountId: String,
@@ -155,8 +155,8 @@ public class BillingNamespace {
 }
 
 extension BillingNamespace {
-/// Removes the active discount from a subscription item. The discount_id must match the subscription item's currently
-/// active discount.
+    /// Removes the active discount from a subscription item. The discount_id must match the subscription item's
+    /// currently active discount.
     public func removeSubscriptionItemDiscount(
         subscriptionItemId: String,
         discountId: String,
@@ -170,8 +170,8 @@ extension BillingNamespace {
         )
     }
 
-/// Returns a list of all billing statements for the instance. The statements are returned sorted by creation date, with
-/// the newest statements appearing first. Pagination is supported.
+    /// Returns a list of all billing statements for the instance. The statements are returned sorted by creation date,
+    /// with the newest statements appearing first. Pagination is supported.
     public func getStatementList(
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -187,8 +187,8 @@ extension BillingNamespace {
         )
     }
 
-/// Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the statement’s payer, current
-/// status, totals, and grouped items.
+    /// Retrieves a billing statement by its unique identifier. Use `statementID` to inspect the statement’s payer,
+    /// current status, totals, and grouped items.
     ///
     /// Retrieves the details of a billing statement.
     public func getStatement(
@@ -202,8 +202,8 @@ extension BillingNamespace {
         )
     }
 
-/// Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned sorted by
-/// creation date, with the newest payment attempts appearing first. Pagination is supported.
+    /// Returns a list of all payment attempts for a specific billing statement. The payment attempts are returned
+    /// sorted by creation date, with the newest payment attempts appearing first. Pagination is supported.
     public func getStatementPaymentAttempts(
         statementId: String,
         paginated: Bool? = nil,

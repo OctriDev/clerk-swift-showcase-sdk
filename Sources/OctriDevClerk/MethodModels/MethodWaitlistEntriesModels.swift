@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateBulkWaitlistEntriesRequestBodyItem: Codable {
+public struct CreateBulkWaitlistEntriesRequestBodyItem: Codable, Sendable {
     /// The email address to add to the waitlist
     public var emailAddress: String
     /// Optional flag which denotes whether a confirmation email should be sent to the given email address. Defaults
@@ -22,7 +22,7 @@ public struct CreateBulkWaitlistEntriesRequestBodyItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case notify
     }
 

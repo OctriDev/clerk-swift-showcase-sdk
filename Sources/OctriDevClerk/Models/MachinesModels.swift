@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Machines domain models
-
-/// Typed representation of the `MachineDeleted` API schema.
-public struct MachineDeleted: Codable, SdkResource {
+public struct MachineDeleted: Codable, Sendable, SdkResource {
     /// String representing the object's type.
     public var object: MachineDeletedObject
     /// The ID of the deleted machine
@@ -37,9 +34,7 @@ extension MachineDeleted {
     }
 }
 
-/// Typed representation of the `MachineWithoutScopedMachines` API schema.
-public struct MachineWithoutScopedMachines: Codable {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct MachineWithoutScopedMachines: Codable, Sendable {
     public var object: MachineWithoutScopedMachinesObject
     /// Unique identifier for the machine.
     public var id: String
@@ -120,8 +115,7 @@ extension MachineWithoutScopedMachines {
     }
 }
 
-/// Typed representation of the `MachineScopeDeleted` API schema.
-public struct MachineScopeDeleted: Codable, SdkResource {
+public struct MachineScopeDeleted: Codable, Sendable, SdkResource {
     /// String representing the object's type.
     public var object: MachineScopeDeletedObject
     /// The ID of the machine that had access to the target machine
@@ -157,8 +151,7 @@ extension MachineScopeDeleted {
     }
 }
 
-/// Typed representation of the `MachineSecretKey` API schema.
-public struct MachineSecretKey: Codable, SdkResource {
+public struct MachineSecretKey: Codable, Sendable, SdkResource {
     /// String representing the object's type.
     public var object: MachineSecretKeyObject
     /// The secret key for the machine.
@@ -184,9 +177,7 @@ extension MachineSecretKey {
     }
 }
 
-/// Typed representation of the `MachineScope` API schema.
-public struct MachineScope: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct MachineScope: Codable, Sendable, SdkResource {
     public var object: MachineScopeObject
     /// The ID of the machine that has access to the target machine.
     public var fromMachineId: String
@@ -221,9 +212,7 @@ extension MachineScope {
     }
 }
 
-/// Typed representation of the `MachineList` API schema.
-public struct MachineList: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct MachineList: Codable, Sendable, SdkResource {
     public var data: [Machine]
     /// Total number of machines
     public var totalCount: Int
@@ -248,9 +237,7 @@ extension MachineList {
     }
 }
 
-/// Typed representation of the `MachineCreated` API schema.
-public struct MachineCreated: Codable {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct MachineCreated: Codable, Sendable {
     public var object: MachineWithoutScopedMachinesObject
     /// Unique identifier for the machine.
     public var id: String
@@ -343,9 +330,7 @@ extension MachineCreated {
     }
 }
 
-/// Typed representation of the `Machine` API schema.
-public struct Machine: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct Machine: Codable, Sendable, SdkResource {
     public var object: MachineWithoutScopedMachinesObject
     /// Unique identifier for the machine.
     public var id: String
@@ -460,7 +445,6 @@ public struct MachineSecretKeyObject: SdkOpenEnum {
     public static let machineSecretKey: Self = "machine_secret_key"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct MachineWithoutScopedMachinesObject: SdkOpenEnum {
     public let rawValue: String
 
@@ -469,7 +453,6 @@ public struct MachineWithoutScopedMachinesObject: SdkOpenEnum {
     public static let machine: Self = "machine"
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct MachineScopeObject: SdkOpenEnum {
     public let rawValue: String
 

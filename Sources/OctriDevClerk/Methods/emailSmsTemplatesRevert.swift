@@ -18,6 +18,7 @@ extension EmailSmsTemplatesMethods {
     ///   - slug: The slug of the template to revert
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func revertTemplate(
         config: ClientConfig,
         templateType: RevertTemplateTemplateType,

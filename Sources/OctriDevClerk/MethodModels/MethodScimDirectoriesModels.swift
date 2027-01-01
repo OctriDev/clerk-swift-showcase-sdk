@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateSCIMDirectoryRequestBodyGroupRoleMappingsItem: Codable {
+public struct CreateSCIMDirectoryRequestBodyGroupRoleMappingsItem: Codable, Sendable {
     /// The SCIM group ID from the identity provider.
     public var scimGroupId: String
     /// The organization role ID to assign to members of the SCIM group.
@@ -75,7 +75,7 @@ extension CreateSCIMDirectoryRequestBodyGroupRoleMappingsItem {
     }
 }
 
-public struct ReplaceSCIMGroupRoleMappingsRequestBodyMappingsItem: Codable {
+public struct ReplaceSCIMGroupRoleMappingsRequestBodyMappingsItem: Codable, Sendable {
     /// The SCIM group ID from the identity provider.
     public var scimGroupId: String
     /// The ID of the organization role to assign to members of the SCIM group.

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 /// Configuration for the login_hint sent to the IdP on SSO sign-in
-public struct UpdateSAMLConnectionRequestBodyLoginHint: Codable {
+public struct UpdateSAMLConnectionRequestBodyLoginHint: Codable, Sendable {
     /// Controls the login_hint sent to the IdP on SSO sign-in
     public var mode: UpdateSAMLConnectionRequestBodyLoginHintMode
     /// The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute
@@ -45,7 +45,7 @@ public struct UpdateSAMLConnectionRequestBodyLoginHintMode: SdkOpenEnum {
 }
 
 /// Define the attribute name mapping between Identity Provider and Clerk's user properties
-public struct UpdateSAMLConnectionRequestBodyAttributeMapping: Codable {
+public struct UpdateSAMLConnectionRequestBodyAttributeMapping: Codable, Sendable {
     public var userId: String?
     public var emailAddress: String?
     public var firstName: String?
@@ -77,7 +77,7 @@ extension UpdateSAMLConnectionRequestBodyAttributeMapping {
 }
 
 /// Define the attribute name mapping between Identity Provider and Clerk's user properties
-public struct CreateSAMLConnectionRequestBodyAttributeMapping: Codable {
+public struct CreateSAMLConnectionRequestBodyAttributeMapping: Codable, Sendable {
     public var userId: String?
     public var emailAddress: String?
     public var firstName: String?
@@ -109,7 +109,7 @@ extension CreateSAMLConnectionRequestBodyAttributeMapping {
 }
 
 /// Configuration for the login_hint sent to the IdP on SSO sign-in
-public struct CreateSAMLConnectionRequestBodyLoginHint: Codable {
+public struct CreateSAMLConnectionRequestBodyLoginHint: Codable, Sendable {
     /// Controls the login_hint sent to the IdP on SSO sign-in
     public var mode: CreateSAMLConnectionRequestBodyLoginHintMode
     /// The user public_metadata key whose value is sent as the login_hint when mode is custom_attribute

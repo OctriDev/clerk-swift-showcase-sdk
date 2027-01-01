@@ -10,7 +10,7 @@ import Foundation
 public enum ApiKeysMethods {}
 
 extension ApiKeysMethods {
-    public struct CreateApiKeyOptions: Codable {
+    public struct CreateApiKeyOptions: Codable, Sendable {
         public var name: String
         public var subject: String
         public var type: String?

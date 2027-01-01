@@ -3,11 +3,7 @@
 
 import Foundation
 
-// OrganizationDomains domain models
-
-/// Typed representation of the `OrganizationDomains` API schema.
-public struct OrganizationDomains: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct OrganizationDomains: Codable, Sendable, SdkResource {
     public var data: [OrganizationDomain]
     /// Total number of organization domains
     public var totalCount: Int
@@ -33,7 +29,7 @@ extension OrganizationDomains {
 }
 
 /// The verification object from an organization domain
-public struct OrganizationDomainVerification: Codable {
+public struct OrganizationDomainVerification: Codable, Sendable {
     /// Status of the verification. It can be `unverified`, `verified`, `failed`, or `expired`.
     public var status: String
     /// Name of the strategy used to verify the domain
@@ -75,7 +71,7 @@ extension OrganizationDomainVerification {
 }
 
 /// An organization domain
-public struct OrganizationDomain: Codable, SdkResource {
+public struct OrganizationDomain: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value. Always
     /// `organization_domain`
     public var object: OrganizationDomainObject

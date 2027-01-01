@@ -3,10 +3,7 @@
 
 import Foundation
 
-// EnterpriseConnections domain models
-
-/// Typed representation of the `EnterpriseConnectionTestRunResponse` API schema.
-public struct EnterpriseConnectionTestRunResponse: Codable, SdkResource {
+public struct EnterpriseConnectionTestRunResponse: Codable, Sendable, SdkResource {
     /// A short-lived URL that can be used to initiate the test run flow
     public var url: String
     public var sdkResource = SdkResourceContext()

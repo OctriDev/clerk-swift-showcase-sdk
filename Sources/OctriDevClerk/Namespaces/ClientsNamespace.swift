@@ -7,16 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ClientsNamespace {
+public final class ClientsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients appearing
-/// first. Warning: the endpoint is being deprecated and will be removed in future versions.
+    /// Returns a list of all clients. The clients are returned sorted by creation date, with the newest clients
+    /// appearing first. Warning: the endpoint is being deprecated and will be removed in future versions.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func list(
         paginated: Bool? = nil,
         limit: Int? = nil,
@@ -32,16 +33,16 @@ public class ClientsNamespace {
         )
     }
 
-/// Verifies a client by validating the JWT supplied in the request body. Send the token for the active client to
-/// retrieve the associated client and session details.
+    /// Verifies a client by validating the JWT supplied in the request body. Send the token for the active client to
+    /// retrieve the associated client and session details.
     ///
     /// Verifies the client in the provided token
     public func verify(token: String, requestOptions: RequestOptions? = nil) async throws -> Client {
         return try await ClientsMethods.verifyClient(config: config, token: token, requestOptions: requestOptions)
     }
 
-/// Retrieves the details of a client and its associated session information. Use `client_id` to look up the client
-/// whose sessions and authentication state you need to inspect.
+    /// Retrieves the details of a client and its associated session information. Use `client_id` to look up the client
+    /// whose sessions and authentication state you need to inspect.
     ///
     /// Returns the details of a client.
     public func get(clientId: String, requestOptions: RequestOptions? = nil) async throws -> Client {

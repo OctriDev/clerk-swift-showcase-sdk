@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension EnterpriseConnectionsMethods {
-    public struct UpdateEnterpriseConnectionOptions: Codable {
+    public struct UpdateEnterpriseConnectionOptions: Codable, Sendable {
         public var enterpriseConnectionId: String
         public var name: String?
         public var domains: [String]?

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension SamlConnectionsMethods {
-    public struct UpdateSAMLConnectionOptions: Codable {
+    public struct UpdateSAMLConnectionOptions: Codable, Sendable {
         public var samlConnectionId: String
         public var name: String?
         public var domain: String?
@@ -122,6 +122,7 @@ extension SamlConnectionsMethods {
     ///     false or omitted, the request fails when any such verified domain exists.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func updateSamlConnection(
         config: ClientConfig,
         options: UpdateSAMLConnectionOptions,

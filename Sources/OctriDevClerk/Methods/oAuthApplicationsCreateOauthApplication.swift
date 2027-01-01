@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension OAuthApplicationsMethods {
-    public struct CreateOAuthApplicationOptions: Codable {
+    public struct CreateOAuthApplicationOptions: Codable, Sendable {
         public var name: String
         public var redirectUris: [String]?
         public var callbackUrl: String?

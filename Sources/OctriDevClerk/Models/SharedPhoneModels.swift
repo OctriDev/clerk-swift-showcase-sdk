@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedPhone domain models
-
-public indirect enum PhoneNumberVerification {
+public indirect enum PhoneNumberVerification: Sendable {
     case verificationOtp(VerificationOtp)
     case verificationAdmin(VerificationAdmin)
     /// A member whose `object` names no branch this SDK knows, kept as received.
@@ -67,29 +65,20 @@ extension PhoneNumberVerification {
     }
 }
 
-/// Typed representation of the `PhoneNumber` API schema.
-public struct PhoneNumber: Codable, SdkResource {
+public struct PhoneNumber: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: PhoneNumberObject
-    /// Required `string` value serialized in the `phone_number` wire field.
     public var phoneNumber: String
-    /// Required `boolean` value serialized in the `reserved` wire field.
     public var reserved: Bool
-    /// Required object value serialized in the `verification` wire field.
     public var verification: PhoneNumberVerification?
-    /// Required array value serialized in the `linked_to` wire field.
     public var linkedTo: [IdentificationLink]
     /// Unix timestamp of creation
     public var createdAt: Int
     /// Unix timestamp of creation
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String?
-    /// Optional `boolean` value serialized in the `reserved_for_second_factor` wire field.
     public var reservedForSecondFactor: Bool?
-    /// Optional `boolean` value serialized in the `default_second_factor` wire field.
     public var defaultSecondFactor: Bool?
-    /// Optional array value serialized in the `backup_codes` wire field.
     public var backupCodes: [String]?
     public var sdkResource = SdkResourceContext()
 

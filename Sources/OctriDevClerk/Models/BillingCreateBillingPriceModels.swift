@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `CreateBillingPriceRequest` API schema.
-public struct CreateBillingPriceRequest: Codable {
+public struct CreateBillingPriceRequest: Codable, Sendable {
     /// The ID of the plan this price belongs to.
     public var planId: String
     /// The monthly amount in cents. Use `0` for a complimentary price. Positive amounts must be at least $1 (100
@@ -34,7 +31,7 @@ public struct CreateBillingPriceRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case annualMonthlyAmount = "annual_monthly_amount"
     }
 

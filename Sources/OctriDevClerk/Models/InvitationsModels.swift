@@ -3,17 +3,10 @@
 
 import Foundation
 
-// Invitations domain models
-
-/// Typed representation of the `InvitationRevoked` API schema.
-public struct InvitationRevoked: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct InvitationRevoked: Codable, Sendable, SdkResource {
     public var object: InvitationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `email`-formatted value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Required object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]
     /// - Example: "revoked"
     public var status: InvitationRevokedStatus
@@ -23,7 +16,6 @@ public struct InvitationRevoked: Codable, SdkResource {
     public var updatedAt: Int
     /// - Example: true
     public var revoked: Bool?
-    /// Optional `string` value serialized in the `url` wire field.
     public var url: String?
     /// Unix timestamp of expiration.
     public var expiresAt: Int?

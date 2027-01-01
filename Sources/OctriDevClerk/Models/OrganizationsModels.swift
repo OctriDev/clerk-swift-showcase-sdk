@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `Organizations` API schema.
-public struct Organizations: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct Organizations: Codable, Sendable, SdkResource {
     public var data: [Organization]
     /// Total number of organizations
     public var totalCount: Int
@@ -32,41 +28,28 @@ extension Organizations {
     }
 }
 
-/// Typed representation of the `OrganizationWithLogo` API schema.
-public struct OrganizationWithLogo: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct OrganizationWithLogo: Codable, Sendable, SdkResource {
     public var object: OrganizationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `slug` wire field.
     public var slug: String
     public var imageUrl: String
     public var hasImage: Bool
-    /// Required `integer` value serialized in the `max_allowed_memberships` wire field.
     public var maxAllowedMemberships: Int
-    /// Required `boolean` value serialized in the `admin_delete_enabled` wire field.
     public var adminDeleteEnabled: Bool
-    /// Required object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]
     /// Unix timestamp of creation.
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `integer` value serialized in the `members_count` wire field.
     public var membersCount: Int?
-    /// Optional `boolean` value serialized in the `missing_member_with_elevated_permissions` wire field.
     public var missingMemberWithElevatedPermissions: Bool?
-    /// Optional `integer` value serialized in the `pending_invitations_count` wire field.
     public var pendingInvitationsCount: Int?
     /// Whether this organization can configure self-serve enterprise SSO.
     public var selfServeSsoEnabled: Bool?
     /// Whether this organization can configure self-serve Directory Sync (SCIM).
     public var selfServeDirectorySyncEnabled: Bool?
-    /// Optional object value serialized in the `private_metadata` wire field.
     public var privateMetadata: [String: JSONValue]?
-    /// Optional `string` value serialized in the `created_by` wire field.
     public var createdBy: String?
     /// Unix timestamp of last activity.
     public var lastActiveAt: Int?

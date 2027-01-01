@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class TestingTokensNamespace {
+public final class TestingTokensNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a testing token for use with Frontend API requests. Pass the returned `token` value in the
-/// `__clerk_testing_token` query parameter; the response includes its expiration time as `expires_at`.
+    /// Creates a testing token for use with Frontend API requests. Pass the returned `token` value in the
+    /// `__clerk_testing_token` query parameter; the response includes its expiration time as `expires_at`.
     ///
     /// Retrieve a new testing token.
     public func create(requestOptions: RequestOptions? = nil) async throws -> TestingToken {

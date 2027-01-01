@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedCommerce domain models
-
-/// Typed representation of the `CommercePerUnitTotal` API schema.
-public struct CommercePerUnitTotal: Codable {
+public struct CommercePerUnitTotal: Codable, Sendable {
     /// Name of the billable unit (for example, `seats`).
     public var name: String
     /// Number of units included in each pricing block.
@@ -36,15 +33,10 @@ extension CommercePerUnitTotal {
     }
 }
 
-/// Typed representation of the `CommerceProrationDiscountResponse` API schema.
-public struct CommerceProrationDiscountResponse: Codable {
-    /// Required object value serialized in the `amount` wire field.
+public struct CommerceProrationDiscountResponse: Codable, Sendable {
     public var amount: CommerceMoneyResponse
-    /// Required `int64`-formatted value serialized in the `cycle_days_passed` wire field.
     public var cycleDaysPassed: Int
-    /// Required `int64`-formatted value serialized in the `cycle_days_total` wire field.
     public var cycleDaysTotal: Int
-    /// Required `float`-formatted value serialized in the `cycle_passed_percent` wire field.
     public var cyclePassedPercent: Double
 
     enum CodingKeys: String, CodingKey {
@@ -72,11 +64,8 @@ extension CommerceProrationDiscountResponse {
     }
 }
 
-/// Typed representation of the `CommercePayerCreditResponse` API schema.
-public struct CommercePayerCreditResponse: Codable {
-    /// Required object value serialized in the `remaining_balance` wire field.
+public struct CommercePayerCreditResponse: Codable, Sendable {
     public var remainingBalance: CommerceMoneyResponse
-    /// Required object value serialized in the `applied_amount` wire field.
     public var appliedAmount: CommerceMoneyResponse
 
     enum CodingKeys: String, CodingKey {
@@ -98,8 +87,7 @@ extension CommercePayerCreditResponse {
     }
 }
 
-/// Typed representation of the `CommerceSubscriptionItemSeatsResponse` API schema.
-public struct CommerceSubscriptionItemSeatsResponse: Codable {
+public struct CommerceSubscriptionItemSeatsResponse: Codable, Sendable {
     /// Seat quantity being billed; null means unlimited
     public var quantity: Int?
     /// Per-unit cost breakdown by pricing tier
@@ -124,8 +112,7 @@ extension CommerceSubscriptionItemSeatsResponse {
     }
 }
 
-/// Typed representation of the `CommerceCreditBalanceResponse` API schema.
-public struct CommerceCreditBalanceResponse: Codable, SdkResource {
+public struct CommerceCreditBalanceResponse: Codable, Sendable, SdkResource {
     /// String representing the object's type. Always "commerce_credit_balance".
     public var object: String
     /// The current credit balance. Null when the payer has never had credits.
@@ -151,8 +138,7 @@ extension CommerceCreditBalanceResponse {
     }
 }
 
-/// Typed representation of the `CommerceSubscription` API schema.
-public struct CommerceSubscription: Codable, SdkResource {
+public struct CommerceSubscription: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommerceSubscriptionObject
     /// Unique identifier for the commerce subscription.
@@ -241,8 +227,7 @@ extension CommerceSubscription {
     }
 }
 
-/// Typed representation of the `CommercePerUnitTotalTier2` API schema.
-public struct CommercePerUnitTotalTier2: Codable {
+public struct CommercePerUnitTotalTier2: Codable, Sendable {
     /// Price charged per block in this tier
     public var feePerBlock: CommerceMoneyResponse
     /// Total charge for this tier
@@ -272,8 +257,7 @@ extension CommercePerUnitTotalTier2 {
     }
 }
 
-/// Typed representation of the `CommerceSubscriptionCreditResponse` API schema.
-public struct CommerceSubscriptionCreditResponse: Codable {
+public struct CommerceSubscriptionCreditResponse: Codable, Sendable {
     /// Credit amount.
     public var amount: CommerceMoneyResponse?
     /// Percentage of the billing cycle remaining.
@@ -298,8 +282,7 @@ extension CommerceSubscriptionCreditResponse {
     }
 }
 
-/// Typed representation of the `CommercePerUnitTotal2` API schema.
-public struct CommercePerUnitTotal2: Codable {
+public struct CommercePerUnitTotal2: Codable, Sendable {
     /// Name of the billable unit (for example, seats)
     public var name: String
     /// Number of units included in each pricing block
@@ -329,13 +312,9 @@ extension CommercePerUnitTotal2 {
     }
 }
 
-/// Typed representation of the `CommerceCreditsResponse` API schema.
-public struct CommerceCreditsResponse: Codable {
-    /// Required object value serialized in the `proration` wire field.
+public struct CommerceCreditsResponse: Codable, Sendable {
     public var proration: CommerceProrationCreditDetailResponse?
-    /// Required object value serialized in the `payer` wire field.
     public var payer: CommercePayerCreditResponse?
-    /// Required object value serialized in the `total` wire field.
     public var total: CommerceMoneyResponse
 
     enum CodingKeys: String, CodingKey {
@@ -364,8 +343,7 @@ extension CommerceCreditsResponse {
     }
 }
 
-/// Typed representation of the `CommerceSubscriptionItem` API schema.
-public struct CommerceSubscriptionItem: Codable, SdkResource {
+public struct CommerceSubscriptionItem: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommerceSubscriptionItemObject
     /// Unique identifier for the subscription item.

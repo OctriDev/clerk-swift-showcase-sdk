@@ -3,37 +3,22 @@
 
 import Foundation
 
-// Users domain models
-
-/// Typed representation of the `EnterpriseAccountConnection` API schema.
-public struct EnterpriseAccountConnection: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct EnterpriseAccountConnection: Codable, Sendable {
     public var id: String
-    /// Required `string` value serialized in the `protocol` wire field.
     public var `protocol`: String
-    /// Required `string` value serialized in the `provider` wire field.
     public var provider: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `logo_public_url` wire field.
     public var logoPublicUrl: String?
-    /// Required `boolean` value serialized in the `active` wire field.
     public var active: Bool
-    /// Required `boolean` value serialized in the `sync_user_attributes` wire field.
     public var syncUserAttributes: Bool
-    /// Required `boolean` value serialized in the `allow_subdomains` wire field.
     public var allowSubdomains: Bool
-    /// Required `boolean` value serialized in the `allow_idp_initiated` wire field.
     public var allowIdpInitiated: Bool
-    /// Required `boolean` value serialized in the `disable_additional_identifications` wire field.
     public var disableAdditionalIdentifications: Bool
     /// Unix timestamp of creation.
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `domain` wire field.
     public var domain: String?
-    /// Optional array value serialized in the `domains` wire field.
     public var domains: [String]?
 
     enum CodingKeys: String, CodingKey {
@@ -106,23 +91,14 @@ extension EnterpriseAccountConnection {
     }
 }
 
-/// Typed representation of the `VerificationPasskey` API schema.
-public struct VerificationPasskey: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationPasskey: Codable, Sendable {
     public var status: VerificationPasskeyStatus
-    /// Required enumerated value serialized in the `strategy` wire field.
     public var strategy: VerificationPasskeyStrategy
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationPasskeyObject?
-    /// Optional enumerated value serialized in the `nonce` wire field.
     public var nonce: VerificationPasskeyNonce?
-    /// Optional `string` value serialized in the `message` wire field.
     public var message: String?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -177,31 +153,20 @@ extension VerificationPasskey {
     }
 }
 
-/// Typed representation of the `SAMLAccountConnection` API schema.
-public struct SAMLAccountConnection: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct SAMLAccountConnection: Codable, Sendable {
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `boolean` value serialized in the `active` wire field.
     public var active: Bool
-    /// Required `string` value serialized in the `provider` wire field.
     public var provider: String
-    /// Required `boolean` value serialized in the `sync_user_attributes` wire field.
     public var syncUserAttributes: Bool
     /// Unix timestamp of creation.
     public var createdAt: Int
     /// Unix timestamp of last update.
     public var updatedAt: Int
-    /// Optional `string` value serialized in the `domain` wire field.
     public var domain: String?
-    /// Optional array value serialized in the `domains` wire field.
     public var domains: [String]?
-    /// Optional `boolean` value serialized in the `allow_subdomains` wire field.
     public var allowSubdomains: Bool?
-    /// Optional `boolean` value serialized in the `allow_idp_initiated` wire field.
     public var allowIdpInitiated: Bool?
-    /// Optional `boolean` value serialized in the `disable_additional_identifications` wire field.
     public var disableAdditionalIdentifications: Bool?
 
     enum CodingKeys: String, CodingKey {
@@ -266,7 +231,7 @@ extension SAMLAccountConnection {
     }
 }
 
-public indirect enum VerificationOauthError {
+public indirect enum VerificationOauthError: Sendable {
     case clerkError(ClerkError)
 }
 
@@ -289,23 +254,14 @@ extension VerificationOauthError: Codable {
     }
 }
 
-/// Typed representation of the `VerificationWeb3` API schema.
-public struct VerificationWeb3: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct VerificationWeb3: Codable, Sendable {
     public var status: VerificationWeb3Status
-    /// Required enumerated value serialized in the `strategy` wire field.
     public var strategy: VerificationWeb3Strategy
-    /// Required `integer` value serialized in the `attempts` wire field.
     public var attempts: Int?
-    /// Required `integer` value serialized in the `expire_at` wire field.
     public var expireAt: Int?
-    /// Optional enumerated value serialized in the `object` wire field.
     public var object: VerificationWeb3Object?
-    /// Optional `string` value serialized in the `nonce` wire field.
     public var nonce: String?
-    /// Optional `string` value serialized in the `message` wire field.
     public var message: String?
-    /// Optional `string` value serialized in the `verified_at_client` wire field.
     public var verifiedAtClient: String?
 
     enum CodingKeys: String, CodingKey {
@@ -360,31 +316,20 @@ extension VerificationWeb3 {
     }
 }
 
-/// Typed representation of the `SAMLAccount` API schema.
-public struct SAMLAccount: Codable {
-    /// Required `string` value serialized in the `id` wire field.
+public struct SAMLAccount: Codable, Sendable {
     public var id: String
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: SAMLAccountObject
-    /// Required `string` value serialized in the `provider` wire field.
     public var provider: String
-    /// Required `boolean` value serialized in the `active` wire field.
     public var active: Bool
-    /// Required `string` value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Required object value serialized in the `verification` wire field.
     public var verification: SAMLAccountVerification?
-    /// Optional `string` value serialized in the `first_name` wire field.
     public var firstName: String?
-    /// Optional `string` value serialized in the `last_name` wire field.
     public var lastName: String?
-    /// Optional `string` value serialized in the `provider_user_id` wire field.
     public var providerUserId: String?
     /// Unix timestamp of last authentication.
     public var lastAuthenticatedAt: Int?
-    /// Optional object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]?
-    /// Optional object value serialized in the `saml_connection` wire field.
     public var samlConnection: [String: JSONValue]?
 
     enum CodingKeys: String, CodingKey {
@@ -449,33 +394,23 @@ extension SAMLAccount {
     }
 }
 
-/// Typed representation of the `ExternalAccountWithVerification` API schema.
-public struct ExternalAccountWithVerification: Codable {
+public struct ExternalAccountWithVerification: Codable, Sendable {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: ExternalAccountWithVerificationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `provider` wire field.
     public var provider: String
-    /// Required `string` value serialized in the `identification_id` wire field.
     public var identificationId: String
     /// The unique ID of the user in the external provider's system
     public var providerUserId: String
-    /// Required `string` value serialized in the `approved_scopes` wire field.
     public var approvedScopes: String
-    /// Required `string` value serialized in the `email_address` wire field.
     public var emailAddress: String
-    /// Required `string` value serialized in the `first_name` wire field.
     public var firstName: String
-    /// Required `string` value serialized in the `last_name` wire field.
     public var lastName: String
-    /// Required object value serialized in the `public_metadata` wire field.
     public var publicMetadata: [String: JSONValue]
     /// Unix timestamp of creation
     public var createdAt: Int
     /// Unix timestamp of creation
     public var updatedAt: Int
-    /// Required object value serialized in the `verification` wire field.
     public var verification: ExternalAccountWithVerificationVerification?
     /// Whether the email was verified by the OAuth provider at creation time. null = unknown (pre-migration data or
     /// custom OAuth providers), true = provider confirmed email was verified, false = provider confirmed email was
@@ -483,13 +418,9 @@ public struct ExternalAccountWithVerification: Codable {
     public var emailAddressVerified: Bool?
     /// Please use `image_url` instead
     public var avatarUrl: String?
-    /// Optional `string` value serialized in the `image_url` wire field.
     public var imageUrl: String?
-    /// Optional `string` value serialized in the `username` wire field.
     public var username: String?
-    /// Optional `string` value serialized in the `phone_number` wire field.
     public var phoneNumber: String?
-    /// Optional `string` value serialized in the `label` wire field.
     public var label: String?
     /// Keys the schema admits beside the declared fields.
     public var additionalProperties: [String: JSONValue] = [:]
@@ -608,5 +539,62 @@ extension ExternalAccountWithVerification {
         try container.encodeIfPresent(username, forKey: .username)
         try container.encodeIfPresent(phoneNumber, forKey: .phoneNumber)
         try container.encodeIfPresent(label, forKey: .label)
+    }
+}
+
+public struct VerificationGoogleOneTap: Codable, Sendable {
+    public var status: VerificationGoogleOneTapStatus
+    public var strategy: VerificationGoogleOneTapStrategy
+    public var expireAt: Int?
+    public var attempts: Int?
+    public var object: VerificationGoogleOneTapObject?
+    public var verifiedAtClient: String?
+    public var error: [String: JSONValue]?
+
+    enum CodingKeys: String, CodingKey {
+        case status
+        case strategy
+        case expireAt = "expire_at"
+        case attempts
+        case object
+        case verifiedAtClient = "verified_at_client"
+        case error
+    }
+
+    public init(
+        status: VerificationGoogleOneTapStatus,
+        strategy: VerificationGoogleOneTapStrategy,
+        expireAt: Int?,
+        attempts: Int?,
+        object: VerificationGoogleOneTapObject? = nil,
+        verifiedAtClient: String? = nil,
+        error: [String: JSONValue]? = nil
+    ) throws {
+        self.status = status
+        self.strategy = strategy
+        self.expireAt = expireAt
+        self.attempts = attempts
+        self.object = object
+        self.verifiedAtClient = verifiedAtClient
+        self.error = error
+        if let value = self.object {
+            try sdkValidateRawEnum("object", value, VerificationGoogleOneTapObject.allCases.map(\.rawValue))
+        }
+    }
+}
+
+extension VerificationGoogleOneTap {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.status = try container.sdkDecodeRequired(.status)
+        self.strategy = try container.sdkDecodeRequired(.strategy)
+        self.expireAt = try container.sdkDecodeIfPresent(.expireAt)
+        self.attempts = try container.sdkDecodeIfPresent(.attempts)
+        self.object = try container.sdkDecodeIfPresent(.object)
+        self.verifiedAtClient = try container.sdkDecodeIfPresent(.verifiedAtClient)
+        self.error = try container.sdkDecodeIfPresent(.error)
+        if let value = self.object {
+            try sdkValidateRawEnum("object", value, VerificationGoogleOneTapObject.allCases.map(\.rawValue))
+        }
     }
 }

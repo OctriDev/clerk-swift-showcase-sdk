@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AllowListBlockList domain models
-
-/// Typed representation of the `BlocklistIdentifiers` API schema.
-public struct BlocklistIdentifiers: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct BlocklistIdentifiers: Codable, Sendable, SdkResource {
     public var data: [BlocklistIdentifier]
     /// Total number of blocklist identifiers
     public var totalCount: Int
@@ -32,19 +28,14 @@ extension BlocklistIdentifiers {
     }
 }
 
-/// Typed representation of the `AllowlistIdentifier` API schema.
-public struct AllowlistIdentifier: Codable, SdkResource {
+public struct AllowlistIdentifier: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: AllowlistIdentifierObject?
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String?
-    /// Optional `string` value serialized in the `invitation_id` wire field.
     public var invitationId: String?
     /// An email address or a phone number.
     public var identifier: String?
-    /// Optional enumerated value serialized in the `identifier_type` wire field.
     public var identifierType: AllowlistIdentifierIdentifierType?
-    /// Optional `string` value serialized in the `instance_id` wire field.
     public var instanceId: String?
     /// Unix timestamp of creation
     public var createdAt: Int?
@@ -98,17 +89,13 @@ extension AllowlistIdentifier {
     }
 }
 
-/// Typed representation of the `BlocklistIdentifier` API schema.
-public struct BlocklistIdentifier: Codable, SdkResource {
+public struct BlocklistIdentifier: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: BlocklistIdentifierObject?
-    /// Optional `string` value serialized in the `id` wire field.
     public var id: String?
     /// An email address, email domain, phone number or web3 wallet.
     public var identifier: String?
-    /// Optional enumerated value serialized in the `identifier_type` wire field.
     public var identifierType: BlocklistIdentifierIdentifierType?
-    /// Optional `string` value serialized in the `instance_id` wire field.
     public var instanceId: String?
     /// Unix timestamp of creation
     public var createdAt: Int?
@@ -167,7 +154,6 @@ public struct AllowlistIdentifierObject: SdkOpenEnum {
     public static let allowlistIdentifier: Self = "allowlist_identifier"
 }
 
-/// Optional enumerated value serialized in the `identifier_type` wire field.
 public struct BlocklistIdentifierIdentifierType: SdkOpenEnum {
     public let rawValue: String
 
@@ -178,7 +164,6 @@ public struct BlocklistIdentifierIdentifierType: SdkOpenEnum {
     public static let web3Wallet: Self = "web3_wallet"
 }
 
-/// Optional enumerated value serialized in the `identifier_type` wire field.
 public struct AllowlistIdentifierIdentifierType: SdkOpenEnum {
     public let rawValue: String
 

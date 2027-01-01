@@ -3,15 +3,10 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `CommercePriceTransitionResponse` API schema.
-public struct CommercePriceTransitionResponse: Codable, SdkResource {
+public struct CommercePriceTransitionResponse: Codable, Sendable, SdkResource {
     /// String representing the object's type. Objects of the same type share the same value.
     public var object: CommercePriceTransitionResponseObject
-    /// Required object value serialized in the `subscription_item` wire field.
     public var subscriptionItem: CommerceSubscriptionItem2
-    /// Required object value serialized in the `transition` wire field.
     public var transition: CommercePriceTransitionDetails
     public var sdkResource = SdkResourceContext()
 
@@ -41,11 +36,8 @@ extension CommercePriceTransitionResponse {
     }
 }
 
-/// Typed representation of the `CommercePriceTransitionDetails` API schema.
-public struct CommercePriceTransitionDetails: Codable {
-    /// Required object value serialized in the `previous_plan` wire field.
+public struct CommercePriceTransitionDetails: Codable, Sendable {
     public var previousPlan: CommercePlan2
-    /// Required object value serialized in the `previous_price` wire field.
     public var previousPrice: BillingPriceResponse
     /// Unix timestamp (milliseconds) when the new price takes effect.
     public var effectiveAt: Int
@@ -112,8 +104,7 @@ extension CommercePriceTransitionDetails {
     }
 }
 
-/// Typed representation of the `PriceTransitionRequest` API schema.
-public struct PriceTransitionRequest: Codable {
+public struct PriceTransitionRequest: Codable, Sendable {
     /// The current price ID of the subscription item.
     public var fromPriceId: String
     /// The target price ID to transition to.

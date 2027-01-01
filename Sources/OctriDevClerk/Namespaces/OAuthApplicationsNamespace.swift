@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class OAuthApplicationsNamespace {
+public final class OAuthApplicationsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// This request returns the list of OAuth applications for an instance. Results can be paginated using the optional
-/// `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation date. Most recent
-/// OAuth applications will be returned first.
+    /// This request returns the list of OAuth applications for an instance. Results can be paginated using the optional
+    /// `limit` and `offset` query parameters. The OAuth applications are ordered by descending creation date. Most
+    /// recent OAuth applications will be returned first.
     public func list(
         limit: Int? = nil,
         offset: Int? = nil,
@@ -33,8 +33,8 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Creates a new OAuth application with the given name and callback URL for an instance. The callback URL must be a
-/// valid URL. All URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...
+    /// Creates a new OAuth application with the given name and callback URL for an instance. The callback URL must be a
+    /// valid URL. All URL schemes are allowed such as `http://`, `https://`, `myapp://`, etc...
     public func create(
         options: OAuthApplicationsMethods.CreateOAuthApplicationOptions,
         requestOptions: RequestOptions? = nil
@@ -46,7 +46,7 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Fetches the OAuth application whose ID matches the provided `id` in the path.
+    /// Fetches the OAuth application whose ID matches the provided `id` in the path.
     public func get(
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
@@ -58,9 +58,9 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Updates an existing OAuth application with the properties you provide. Use `scopes` to replace the application's
-/// complete built-in and custom scope ceiling, rather than adding individual scopes. Include required built-in scopes
-/// and use custom scope keys from the instance OAuth scope catalog.
+    /// Updates an existing OAuth application with the properties you provide. Use `scopes` to replace the application's
+    /// complete built-in and custom scope ceiling, rather than adding individual scopes. Include required built-in
+    /// scopes and use custom scope keys from the instance OAuth scope catalog.
     ///
     /// Updates an existing OAuth application
     public func update(
@@ -74,7 +74,7 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Deletes the given OAuth application. This is not reversible.
+    /// Deletes the given OAuth application. This is not reversible.
     public func delete(
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
@@ -86,9 +86,9 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Uploads an image to set or replace an OAuth application's logo. Send the request as `multipart/form-data` with the
-/// image in the `file` field; supported types are JPEG, PNG, GIF, and WebP, and the file must not exceed 10 MB. You can
-/// provide `uploader_user_id` to credit a user with the upload.
+    /// Uploads an image to set or replace an OAuth application's logo. Send the request as `multipart/form-data` with
+    /// the image in the `file` field; supported types are JPEG, PNG, GIF, and WebP, and the file must not exceed 10 MB.
+    /// You can provide `uploader_user_id` to credit a user with the upload.
     ///
     /// Set or replace an OAuth application's logo by uploading an image file. This endpoint uses the
     /// `multipart/form-data` request content type and accepts a file of image type. The file size cannot exceed 10MB.
@@ -108,8 +108,8 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Rotates the OAuth application's client secret. When the client secret is rotated, make sure to update it in
-/// authorized OAuth clients.
+    /// Rotates the OAuth application's client secret. When the client secret is rotated, make sure to update it in
+    /// authorized OAuth clients.
     public func rotateSecret(
         oauthApplicationId: String,
         requestOptions: RequestOptions? = nil
@@ -121,8 +121,8 @@ public class OAuthApplicationsNamespace {
         )
     }
 
-/// Revoke both OAuth access token and refresh token for the associated grant for the given OAuth application. The
-/// request may specify either token. JWT access tokens cannot be revoked.
+    /// Revoke both OAuth access token and refresh token for the associated grant for the given OAuth application. The
+    /// request may specify either token. JWT access tokens cannot be revoked.
     @discardableResult
     public func revokeToken(
         oauthApplicationId: String,

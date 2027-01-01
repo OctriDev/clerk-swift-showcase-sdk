@@ -3,54 +3,33 @@
 
 import Foundation
 
-// OAuthApplications domain models
-
-/// Typed representation of the `OAuthApplicationWithSecret` API schema.
-public struct OAuthApplicationWithSecret: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct OAuthApplicationWithSecret: Codable, Sendable, SdkResource {
     public var object: OAuthApplicationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `instance_id` wire field.
     public var instanceId: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `client_id` wire field.
     public var clientId: String
-    /// Required `string` value serialized in the `client_uri` wire field.
     public var clientUri: String?
-    /// Required `string` value serialized in the `client_image_url` wire field.
     public var clientImageUrl: String?
-    /// Required `boolean` value serialized in the `dynamically_registered` wire field.
     public var dynamicallyRegistered: Bool
-    /// Required `boolean` value serialized in the `consent_screen_enabled` wire field.
     public var consentScreenEnabled: Bool
-    /// Required `boolean` value serialized in the `pkce_required` wire field.
     public var pkceRequired: Bool
     /// The active application audience URI, whose registry identity is permanently reserved to this application.
     public var audienceUri: String?
     /// Whether this confidential application accepts token exchanges from its active audience.
     public var tokenExchangeEnabled: Bool
-    /// Required `boolean` value serialized in the `device_authorization_grant_enabled` wire field.
     public var deviceAuthorizationGrantEnabled: Bool
-    /// Required `boolean` value serialized in the `public` wire field.
     public var `public`: Bool
     /// The complete scope ceiling for the OAuth application, as a space-delimited list of built-in and assigned
     /// custom scope keys.
     public var scopes: String
-    /// Required array value serialized in the `redirect_uris` wire field.
     public var redirectUris: [String]
     /// Deprecated: Use redirect_uris instead.
     public var callbackUrl: String
-    /// Required `string` value serialized in the `authorize_url` wire field.
     public var authorizeUrl: String
-    /// Required `string` value serialized in the `token_fetch_url` wire field.
     public var tokenFetchUrl: String
-    /// Required `string` value serialized in the `user_info_url` wire field.
     public var userInfoUrl: String
-    /// Required `string` value serialized in the `discovery_url` wire field.
     public var discoveryUrl: String
-    /// Required `string` value serialized in the `token_introspection_url` wire field.
     public var tokenIntrospectionUrl: String
     /// Unix timestamp of creation.
     public var createdAt: Int
@@ -174,52 +153,33 @@ extension OAuthApplicationWithSecret {
     }
 }
 
-/// Typed representation of the `OAuthApplication` API schema.
-public struct OAuthApplication: Codable, SdkResource {
-    /// Required enumerated value serialized in the `object` wire field.
+public struct OAuthApplication: Codable, Sendable, SdkResource {
     public var object: OAuthApplicationObject
-    /// Required `string` value serialized in the `id` wire field.
     public var id: String
-    /// Required `string` value serialized in the `instance_id` wire field.
     public var instanceId: String
-    /// Required `string` value serialized in the `name` wire field.
     public var name: String
-    /// Required `string` value serialized in the `client_id` wire field.
     public var clientId: String
-    /// Required `string` value serialized in the `client_uri` wire field.
     public var clientUri: String?
-    /// Required `string` value serialized in the `client_image_url` wire field.
     public var clientImageUrl: String?
-    /// Required `boolean` value serialized in the `dynamically_registered` wire field.
     public var dynamicallyRegistered: Bool
-    /// Required `boolean` value serialized in the `consent_screen_enabled` wire field.
     public var consentScreenEnabled: Bool
-    /// Required `boolean` value serialized in the `pkce_required` wire field.
     public var pkceRequired: Bool
     /// The active application audience URI, whose registry identity is permanently reserved to this application.
     public var audienceUri: String?
     /// Whether this confidential application accepts token exchanges from its active audience.
     public var tokenExchangeEnabled: Bool
-    /// Required `boolean` value serialized in the `device_authorization_grant_enabled` wire field.
     public var deviceAuthorizationGrantEnabled: Bool
-    /// Required `boolean` value serialized in the `public` wire field.
     public var `public`: Bool
     /// The complete scope ceiling for the OAuth application, as a space-delimited list of built-in and assigned
     /// custom scope keys.
     public var scopes: String
-    /// Required array value serialized in the `redirect_uris` wire field.
     public var redirectUris: [String]
     /// Deprecated: Use redirect_uris instead.
     public var callbackUrl: String
-    /// Required `string` value serialized in the `authorize_url` wire field.
     public var authorizeUrl: String
-    /// Required `string` value serialized in the `token_fetch_url` wire field.
     public var tokenFetchUrl: String
-    /// Required `string` value serialized in the `user_info_url` wire field.
     public var userInfoUrl: String
-    /// Required `string` value serialized in the `discovery_url` wire field.
     public var discoveryUrl: String
-    /// Required `string` value serialized in the `token_introspection_url` wire field.
     public var tokenIntrospectionUrl: String
     /// Unix timestamp of creation.
     public var createdAt: Int
@@ -337,9 +297,7 @@ extension OAuthApplication {
     }
 }
 
-/// Typed representation of the `OAuthApplications` API schema.
-public struct OAuthApplications: Codable, SdkResource {
-    /// Required array value serialized in the `data` wire field.
+public struct OAuthApplications: Codable, Sendable, SdkResource {
     public var data: [OAuthApplication]
     /// Total number of OAuth applications
     public var totalCount: Int
@@ -364,7 +322,6 @@ extension OAuthApplications {
     }
 }
 
-/// Required enumerated value serialized in the `object` wire field.
 public struct OAuthApplicationObject: SdkOpenEnum {
     public let rawValue: String
 

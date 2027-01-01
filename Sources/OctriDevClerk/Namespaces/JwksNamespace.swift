@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class JwksNamespace {
+public final class JwksNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves the instance's JSON Web Key Set. Use the returned keys when you need the public key material associated
-/// with the instance.
+    /// Retrieves the instance's JSON Web Key Set. Use the returned keys when you need the public key material
+    /// associated with the instance.
     ///
     /// Retrieve the JSON Web Key Set of the instance
     public func get(requestOptions: RequestOptions? = nil) async throws -> JWKS {

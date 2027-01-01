@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct VerifyApiKeyResponse: Codable {
+public struct VerifyApiKeyResponse: Codable, Sendable {
     public var object: VerifyApiKeyResponseObject
     /// - Example: "ak_3beecc9c60adb5f9b850e91a8ee1e992"
     public var id: String
@@ -146,7 +146,7 @@ public struct VerifyApiKeyResponseObject: SdkOpenEnum {
     public static let apiKey: Self = "api_key"
 }
 
-public struct DeleteApiKeyResponse: Codable {
+public struct DeleteApiKeyResponse: Codable, Sendable {
     /// - Example: "ak_3beecc9c60adb5f9b850e91a8ee1e992"
     public var id: String
     public var object: DeleteApiKeyResponseObject
@@ -182,7 +182,7 @@ public struct DeleteApiKeyResponseObject: SdkOpenEnum {
     public static let apiKey: Self = "api_key"
 }
 
-public struct GetApiKeySecretResponse: Codable {
+public struct GetApiKeySecretResponse: Codable, Sendable {
     public var secret: String
 
     enum CodingKeys: String, CodingKey {
@@ -201,7 +201,7 @@ extension GetApiKeySecretResponse {
     }
 }
 
-public struct UpdateApiKeyResponse: Codable {
+public struct UpdateApiKeyResponse: Codable, Sendable {
     public var object: UpdateApiKeyResponseObject
     /// - Example: "ak_3beecc9c60adb5f9b850e91a8ee1e992"
     public var id: String
@@ -340,7 +340,7 @@ public struct UpdateApiKeyResponseObject: SdkOpenEnum {
     public static let apiKey: Self = "api_key"
 }
 
-public struct RevokeApiKeyResponse: Codable {
+public struct RevokeApiKeyResponse: Codable, Sendable {
     public var object: RevokeApiKeyResponseObject
     /// - Example: "ak_3beecc9c60adb5f9b850e91a8ee1e992"
     public var id: String
@@ -479,7 +479,7 @@ public struct RevokeApiKeyResponseObject: SdkOpenEnum {
     public static let apiKey: Self = "api_key"
 }
 
-public struct ListApiKeysResponse: Codable {
+public struct ListApiKeysResponse: Codable, Sendable {
     public var data: [ListApiKeysResponseDataItem]
     public var totalCount: Double
 

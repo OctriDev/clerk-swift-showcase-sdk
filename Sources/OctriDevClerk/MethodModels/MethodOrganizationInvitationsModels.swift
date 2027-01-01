@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateOrganizationInvitationBulkRequestBodyItem: Codable {
+public struct CreateOrganizationInvitationBulkRequestBodyItem: Codable, Sendable {
     /// The email address of the new member that is going to be invited to the organization
     public var emailAddress: String
     /// The role of the new member in the organization
@@ -46,7 +46,7 @@ public struct CreateOrganizationInvitationBulkRequestBodyItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case inviterUserId = "inviter_user_id"
         case publicMetadata = "public_metadata"
         case privateMetadata = "private_metadata"

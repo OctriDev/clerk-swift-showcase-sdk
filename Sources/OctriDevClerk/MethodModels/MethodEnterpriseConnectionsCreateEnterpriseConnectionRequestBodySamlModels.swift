@@ -10,7 +10,7 @@ import Foundation
 /// SAML connection-specific properties. Only applied when the enterprise connection uses SAML (e.g. provider is
 /// saml_custom). Use this to set IdP configuration, attribute mapping, and other SAML-specific settings at creation
 /// time.
-public struct CreateEnterpriseConnectionRequestBodySaml: Codable {
+public struct CreateEnterpriseConnectionRequestBodySaml: Codable, Sendable {
     /// IdP entity ID
     public var idpEntityId: String?
     /// IdP SSO URL
@@ -50,7 +50,7 @@ public struct CreateEnterpriseConnectionRequestBodySaml: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case idpEntityId = "idp_entity_id"
         case idpSsoUrl = "idp_sso_url"
         case idpCertificate = "idp_certificate"
@@ -134,7 +134,7 @@ extension CreateEnterpriseConnectionRequestBodySaml {
 }
 
 /// Attribute mapping for SAML attributes
-public struct CreateEnterpriseConnectionRequestBodySamlAttributeMapping: Codable {
+public struct CreateEnterpriseConnectionRequestBodySamlAttributeMapping: Codable, Sendable {
     public var userId: String?
     public var emailAddress: String?
     public var firstName: String?
@@ -150,7 +150,7 @@ public struct CreateEnterpriseConnectionRequestBodySamlAttributeMapping: Codable
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case userId = "user_id"
         case emailAddress = "email_address"
         case firstName = "first_name"

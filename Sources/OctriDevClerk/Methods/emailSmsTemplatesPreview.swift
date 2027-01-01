@@ -27,6 +27,7 @@ extension EmailSmsTemplatesMethods {
     ///     local part is 'hello'. Applicable only to email templates.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func previewTemplate(
         config: ClientConfig,
         templateType: String,

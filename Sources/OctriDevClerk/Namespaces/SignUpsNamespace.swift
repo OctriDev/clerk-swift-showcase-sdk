@@ -7,20 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SignUpsNamespace {
+public final class SignUpsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieve the details of the sign-up with the given ID
+    /// Retrieve the details of the sign-up with the given ID
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> SignUp {
         return try await SignUpsMethods.getSignUp(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Updates an existing sign-up with the fields you provide. Use `external_id` to associate the sign-up with an
-/// identifier from your external system, or set `custom_action` to mark it as a custom action. The response includes
-/// the sign-up's current status and verification details.
+    /// Updates an existing sign-up with the fields you provide. Use `external_id` to associate the sign-up with an
+    /// identifier from your external system, or set `custom_action` to mark it as a custom action. The response
+    /// includes the sign-up's current status and verification details.
     ///
     /// Update the sign-up with the given ID
     public func update(

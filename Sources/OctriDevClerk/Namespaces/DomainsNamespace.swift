@@ -7,27 +7,28 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DomainsNamespace {
+public final class DomainsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Use this endpoint to get a list of all domains for an instance. The response will contain the primary domain for the
-/// instance and any satellite domains. Each domain in the response contains information about the URLs where Clerk
-/// operates and the required CNAME targets.
+    /// Use this endpoint to get a list of all domains for an instance. The response will contain the primary domain for
+    /// the instance and any satellite domains. Each domain in the response contains information about the URLs where
+    /// Clerk operates and the required CNAME targets.
     public func list(requestOptions: RequestOptions? = nil) async throws -> Domains {
         return try await DomainsMethods.listDomains(config: config, requestOptions: requestOptions)
     }
 
-/// Add a new domain for your instance. Useful in the case of multi-domain instances, allows adding satellite domains to
-/// an instance. The new domain must have a `name`. The domain name can contain the port for development instances, like
-/// `localhost:3000`. Set `is_satellite` to `true` to add a satellite domain. To migrate a production instance from an
-/// active provider domain to its first custom primary domain, set `is_satellite` to `false`. The custom domain becomes
-/// active and the provider domain stays attached. Additional custom primary domains are not supported. If you're
-/// planning to configure the new satellite domain to run behind a proxy, pass the `proxy_url` parameter accordingly.
-/// Adding a custom primary domain returns 403 `domain_managed_by_integration` for applications in a Vercel-managed
-/// workspace; change the domain from the Vercel integration instead.
+    /// Add a new domain for your instance. Useful in the case of multi-domain instances, allows adding satellite
+    /// domains to an instance. The new domain must have a `name`. The domain name can contain the port for development
+    /// instances, like `localhost:3000`. Set `is_satellite` to `true` to add a satellite domain. To migrate a
+    /// production instance from an active provider domain to its first custom primary domain, set `is_satellite` to
+    /// `false`. The custom domain becomes active and the provider domain stays attached. Additional custom primary
+    /// domains are not supported. If you're planning to configure the new satellite domain to run behind a proxy, pass
+    /// the `proxy_url` parameter accordingly. Adding a custom primary domain returns 403
+    /// `domain_managed_by_integration` for applications in a Vercel-managed workspace; change the domain from the
+    /// Vercel integration instead.
     public func add(
         name: String,
         isSatellite: Bool,
@@ -43,21 +44,21 @@ public class DomainsNamespace {
         )
     }
 
-/// Deletes a domain for the instance. The instance's active domain cannot be deleted. Deleting a non-satellite domain
-/// returns 403 `domain_managed_by_integration` for applications in a Vercel-managed workspace; change the domain from
-/// the Vercel integration instead.
+    /// Deletes a domain for the instance. The instance's active domain cannot be deleted. Deleting a non-satellite
+    /// domain returns 403 `domain_managed_by_integration` for applications in a Vercel-managed workspace; change the
+    /// domain from the Vercel integration instead.
     public func delete(domainId: String, requestOptions: RequestOptions? = nil) async throws -> DeletedObject {
         return try await DomainsMethods.deleteDomain(config: config, domainId: domainId, requestOptions: requestOptions)
     }
 
-/// The `proxy_url` can be updated only for production instances. Update one of the instance's domains. Both primary and
-/// satellite domains can be updated. If you choose to use Clerk via proxy, use this endpoint to specify the
-/// `proxy_url`. Whenever you decide you'd rather switch to DNS setup for Clerk, simply set `proxy_url` to `null` for
-/// the domain. When you update a production instance's primary domain name, you have to make sure that you've completed
-/// all the necessary setup steps for DNS and emails to work. Expect downtime otherwise. Updating a primary domain's
-/// name will also update the instance's home origin, affecting the default application paths. Updating the `name` or
-/// `is_secondary` of a primary domain returns 403 `domain_managed_by_integration` for applications in a Vercel-managed
-/// workspace; change the domain from the Vercel integration instead.
+    /// The `proxy_url` can be updated only for production instances. Update one of the instance's domains. Both primary
+    /// and satellite domains can be updated. If you choose to use Clerk via proxy, use this endpoint to specify the
+    /// `proxy_url`. Whenever you decide you'd rather switch to DNS setup for Clerk, simply set `proxy_url` to `null`
+    /// for the domain. When you update a production instance's primary domain name, you have to make sure that you've
+    /// completed all the necessary setup steps for DNS and emails to work. Expect downtime otherwise. Updating a
+    /// primary domain's name will also update the instance's home origin, affecting the default application paths.
+    /// Updating the `name` or `is_secondary` of a primary domain returns 403 `domain_managed_by_integration` for
+    /// applications in a Vercel-managed workspace; change the domain from the Vercel integration instead.
     public func update(
         domainId: String,
         name: String? = nil,

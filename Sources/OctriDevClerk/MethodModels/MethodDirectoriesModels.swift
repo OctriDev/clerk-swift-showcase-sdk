@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateDirectoryRequestBodyGroupRoleMappingsItem: Codable {
+public struct CreateDirectoryRequestBodyGroupRoleMappingsItem: Codable, Sendable {
     /// The organization role ID to assign to members of the group.
     public var roleId: String
     /// The group ID from the identity provider. Exactly one of `directory_group_id` or `scim_group_id` is required.
@@ -95,7 +95,7 @@ extension CreateDirectoryRequestBodyGroupRoleMappingsItem {
     }
 }
 
-public struct ReplaceDirectoryGroupRoleMappingsRequestBodyMappingsItem: Codable {
+public struct ReplaceDirectoryGroupRoleMappingsRequestBodyMappingsItem: Codable, Sendable {
     /// The ID of the organization role to assign to members of the group.
     public var roleId: String
     /// The group ID from the identity provider. Exactly one of `directory_group_id` or `scim_group_id` is required.

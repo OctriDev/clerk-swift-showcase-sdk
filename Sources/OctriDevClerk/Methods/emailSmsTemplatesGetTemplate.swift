@@ -18,6 +18,7 @@ extension EmailSmsTemplatesMethods {
     ///   - slug: The slug (i.e. machine-friendly name) of the template to retrieve
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func getTemplate(
         config: ClientConfig,
         templateType: GetTemplateTemplateType,

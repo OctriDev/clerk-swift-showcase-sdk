@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct CreateBulkInvitationsRequestBodyItem: Codable {
+public struct CreateBulkInvitationsRequestBodyItem: Codable, Sendable {
     /// The email address the invitation will be sent to
     public var emailAddress: String
     /// Metadata that will be attached to the newly created invitation. The value of this property should be a
@@ -41,7 +41,7 @@ public struct CreateBulkInvitationsRequestBodyItem: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case publicMetadata = "public_metadata"
         case redirectUrl = "redirect_url"
         case notify

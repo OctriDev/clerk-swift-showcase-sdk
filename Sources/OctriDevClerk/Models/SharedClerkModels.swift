@@ -3,15 +3,9 @@
 
 import Foundation
 
-// SharedClerk domain models
-
-/// Typed representation of the `ClerkErrors` API schema.
-public struct ClerkErrors: Codable {
-    /// Required array value serialized in the `errors` wire field.
+public struct ClerkErrors: Codable, Sendable {
     public var errors: [ClerkError]
-    /// Optional object value serialized in the `meta` wire field.
     public var meta: [String: JSONValue]?
-    /// Optional `string` value serialized in the `clerk_trace_id` wire field.
     public var clerkTraceId: String?
 
     enum CodingKeys: String, CodingKey {
@@ -36,15 +30,10 @@ extension ClerkErrors {
     }
 }
 
-/// Typed representation of the `ClerkError` API schema.
-public struct ClerkError: Codable {
-    /// Required `string` value serialized in the `message` wire field.
+public struct ClerkError: Codable, Sendable {
     public var message: String
-    /// Required `string` value serialized in the `long_message` wire field.
     public var longMessage: String
-    /// Required `string` value serialized in the `code` wire field.
     public var code: String
-    /// Optional object value serialized in the `meta` wire field.
     public var meta: [String: JSONValue]?
 
     enum CodingKeys: String, CodingKey {
